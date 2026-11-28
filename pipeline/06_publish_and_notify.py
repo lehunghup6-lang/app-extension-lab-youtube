@@ -223,16 +223,24 @@ def publish_via_studio_storage(
             locale="vi-VN",
         )
         page = ctx.new_page()
-        page.goto(f"{STUDIO_CHANNEL_URL}/videos/upload?d=ud", wait_until="domcontentloaded", timeout=45000)
+        debug_shot = mp4_path.parent / "studio_debug.png"
         try:
-            page.locator("ytcp-uploads-file-picker, #select-files-button, #upload-icon, #create-icon, ytcp-welcome-dialog").first.wait_for(state="attached", timeout=15000)
+            page.goto(f"{STUDIO_CHANNEL_URL}/videos/upload?d=ud", wait_until="domcontentloaded", timeout=45000)
+            try:
+                page.locator("ytcp-uploads-file-picker, #select-files-button, #upload-icon, #create-icon, ytcp-welcome-dialog").first.wait_for(state="attached", timeout=15000)
+            except Exception:
+                pass
+            page.wait_for_timeout(3000)
+            print(f"[stage6] Studio loaded (exe={exe or 'bundled-chromium'}): url={page.url} | title={page.title()}")
+            if not page.url.startswith("https://studio.youtube.com"):
+                raise RuntimeError(f"Phiên Studio storage_state hết hạn/chuyển hướng tới: {page.url}")
         except Exception:
-            pass
-        page.wait_for_timeout(3000)
-        print(f"[stage6] Studio loaded (exe={exe or 'bundled-chromium'}): url={page.url} | title={page.title()}")
-        if not page.url.startswith("https://studio.youtube.com"):
+            try:
+                page.screenshot(path=str(debug_shot))
+            except Exception:
+                pass
             browser.close()
-            raise RuntimeError(f"Phiên Studio storage_state hết hạn/chuyển hướng tới: {page.url}")
+            raise
 
         # Dismiss any welcome/consent dialogs on fresh headless runner
         for txt in ["Continue", "Tiếp tục", "Dismiss", "Bỏ qua", "Close", "Đóng", "Got it", "Đã hiểu"]:
@@ -286,11 +294,49 @@ def publish_via_studio_storage(
             fc_info.value.set_files(str(mp4_path.resolve()))
         page.wait_for_timeout(6000)
 
+        # Log every open dialog/overlay & immediately detect Google Re-Auth / Verify prompts on cloud IPs
+        def _dump_overlays(tag_name: str) -> list[dict[str, Any]]:
+            info = page.evaluate("""() => {
+                const res = [];
+                for (const el of document.querySelectorAll('tp-yt-paper-dialog, ytcp-dialog, ytcp-uploads-dialog, ytcp-confirmation-dialog, ytcp-reauth-dialog, [role="dialog"]')) {
+                    const r = el.getBoundingClientRect();
+                    const st = getComputedStyle(el);
+                    if ((r.width > 0 && r.height > 0) || el.hasAttribute('opened')) {
+                        res.push({
+                            tag: el.tagName,
+                            id: el.id || '',
+                            cls: (el.className || '').toString().slice(0, 70),
+                            z: st.zIndex,
+                            w: Math.round(r.width),
+                            h: Math.round(r.height),
+                            txt: (el.innerText || '').slice(0, 220).replace(/\\s+/g, ' ')
+                        });
+                    }
+                }
+                return res;
+            }""")
+            print(f"[stage6] overlays({tag_name}): {json.dumps(info, ensure_ascii=False)}")
+            return info
+
+        overlays = _dump_overlays("after_attach")
+        for dlg in overlays:
+            low_txt = (dlg.get("txt") or "").lower()
+            if any(k in low_txt for k in ["xác minh đó là bạn", "verify it's you", "xác minh danh tính", "confirm it's you", "đăng nhập lại", "sign in again"]):
+                try:
+                    page.screenshot(path=str(debug_shot))
+                except Exception:
+                    pass
+                browser.close()
+                raise RuntimeError(
+                    f"Google yêu cầu xác minh danh tính (Re-Auth) trên IP máy chủ cloud: {dlg.get('txt', '')[:160]}. "
+                    "Dùng YT_OAUTH_TOKEN_B64 (YouTube Data API v3 chính chủ) để upload cloud không bao giờ bị chặn IP."
+                )
+
         def _safe_click(loc, label: str = "el", timeout_ms: int = 8000) -> None:
             try:
                 loc.click(timeout=min(timeout_ms, 5000))
             except Exception:
-                # Dismiss any Studio overlay / onboarding dialog that might sit above the upload modal
+                # Dismiss any benign Studio tooltip/onboarding dialog above upload modal
                 for txt in ["Đã hiểu", "Got it", "Đóng", "Close", "Bỏ qua", "Dismiss", "Tiếp tục", "Continue"]:
                     try:
                         ob = page.locator(
@@ -307,7 +353,7 @@ def publish_via_studio_storage(
                 try:
                     loc.click(force=True, timeout=timeout_ms)
                 except Exception:
-                    loc.evaluate("el => el.click()")
+                    loc.evaluate("el => el.click()", timeout=timeout_ms)
                 print(f"[stage6] _safe_click fallback used for {label}")
 
         def _set_contenteditable(loc, text: str, label: str) -> None:
@@ -351,13 +397,15 @@ def publish_via_studio_storage(
                 pl_trig.scroll_into_view_if_needed()
                 _safe_click(pl_trig, "playlist-trigger", timeout_ms=6000)
                 page.wait_for_timeout(1000)
-                pl_lbl = page.locator(f"ytcp-playlist-dialog label:has-text('{target_pl}')").first
-                if pl_lbl.count() > 0:
-                    _safe_click(pl_lbl, "playlist-item", timeout_ms=5000)
-                    page.wait_for_timeout(400)
-                pl_done = page.locator("ytcp-playlist-dialog button:has-text('Xong'), ytcp-playlist-dialog button:has-text('Done')").first
-                _safe_click(pl_done, "playlist-done", timeout_ms=5000)
-                page.wait_for_timeout(500)
+                if page.locator("ytcp-playlist-dialog").count() > 0:
+                    pl_lbl = page.locator(f"ytcp-playlist-dialog label:has-text('{target_pl}')").first
+                    if pl_lbl.count() > 0:
+                        _safe_click(pl_lbl, "playlist-item", timeout_ms=5000)
+                        page.wait_for_timeout(400)
+                    pl_done = page.locator("ytcp-playlist-dialog ytcp-button.done-button, ytcp-playlist-dialog button:has-text('Xong'), ytcp-playlist-dialog button:has-text('Done')").first
+                    if pl_done.count() > 0:
+                        _safe_click(pl_done, "playlist-done", timeout_ms=5000)
+                        page.wait_for_timeout(500)
             except Exception as exc:
                 print(f"[stage6] studio playlist warn: {exc}")
 
@@ -388,33 +436,43 @@ def publish_via_studio_storage(
         yt_url = _extract_yt_url()
 
         for step_idx in range(3):
-            _safe_click(page.locator("#next-button").first, f"next-button-{step_idx+1}", timeout_ms=10000)
+            _safe_click(page.locator("#next-button button, #next-button").first, f"next-button-{step_idx+1}", timeout_ms=10000)
             page.wait_for_timeout(1200)
 
         if not yt_url:
             yt_url = _extract_yt_url()
 
-        if mode == "scheduled":
+        try:
+            if mode == "scheduled":
+                try:
+                    _safe_click(page.locator("#schedule-radio-button, tp-yt-paper-radio-button[name='SCHEDULE']").first, "schedule-radio", timeout_ms=8000)
+                    page.wait_for_timeout(800)
+                    time_inp = page.locator("ytcp-datetime-picker #time-of-day-trigger input, input[aria-label*='Giờ'], input[aria-label*='Time']").first
+                    if time_inp.count() > 0:
+                        _safe_click(time_inp, "schedule-time", timeout_ms=6000)
+                        page.keyboard.press("Control+A")
+                        page.keyboard.press("Backspace")
+                        page.keyboard.type(dt_vn.strftime("%H:%M"))
+                        page.keyboard.press("Enter")
+                        page.wait_for_timeout(500)
+                except Exception as exc:
+                    print(f"[stage6] schedule picker fallback -> PUBLIC: {exc}")
+                    _safe_click(page.locator("tp-yt-paper-radio-button[name='PUBLIC']").first, "public-fallback", timeout_ms=8000)
+            elif mode == "public":
+                _safe_click(page.locator("tp-yt-paper-radio-button[name='PUBLIC']").first, "public-radio", timeout_ms=10000)
+            elif mode == "private":
+                _safe_click(page.locator("tp-yt-paper-radio-button[name='PRIVATE']").first, "private-radio", timeout_ms=10000)
+            else:
+                _safe_click(page.locator("tp-yt-paper-radio-button[name='UNLISTED']").first, "unlisted-radio", timeout_ms=10000)
+        except Exception:
+            _dump_overlays("visibility_error")
             try:
-                _safe_click(page.locator("#schedule-radio-button, tp-yt-paper-radio-button[name='SCHEDULE']").first, "schedule-radio", timeout_ms=8000)
-                page.wait_for_timeout(800)
-                time_inp = page.locator("ytcp-datetime-picker #time-of-day-trigger input, input[aria-label*='Giờ'], input[aria-label*='Time']").first
-                if time_inp.count() > 0:
-                    _safe_click(time_inp, "schedule-time", timeout_ms=6000)
-                    page.keyboard.press("Control+A")
-                    page.keyboard.press("Backspace")
-                    page.keyboard.type(dt_vn.strftime("%H:%M"))
-                    page.keyboard.press("Enter")
-                    page.wait_for_timeout(500)
-            except Exception as exc:
-                print(f"[stage6] schedule picker fallback -> PUBLIC: {exc}")
-                _safe_click(page.locator("tp-yt-paper-radio-button[name='PUBLIC']").first, "public-fallback", timeout_ms=8000)
-        elif mode == "public":
-            _safe_click(page.locator("tp-yt-paper-radio-button[name='PUBLIC']").first, "public-radio", timeout_ms=10000)
-        elif mode == "private":
-            _safe_click(page.locator("tp-yt-paper-radio-button[name='PRIVATE']").first, "private-radio", timeout_ms=10000)
-        else:
-            _safe_click(page.locator("tp-yt-paper-radio-button[name='UNLISTED']").first, "unlisted-radio", timeout_ms=10000)
+                page.screenshot(path=str(debug_shot))
+                print(f"[stage6] Saved diagnostic screenshot: {debug_shot}")
+            except Exception:
+                pass
+            browser.close()
+            raise
 
         # Wait for file upload transfer to finish before clicking Save/Publish
         for _ in range(40):

@@ -80,6 +80,7 @@ jobs:
             jobs/*/qc_sheet_3x3.png
             jobs/*/qc_report.json
             jobs/*/caption.txt
+            jobs/*/studio_debug.png
           retention-days: 7
 
       - name: Commit updated Anti-Duplication State back to Shared Repo
