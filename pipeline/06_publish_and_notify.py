@@ -286,19 +286,61 @@ def publish_via_studio_storage(
             fc_info.value.set_files(str(mp4_path.resolve()))
         page.wait_for_timeout(6000)
 
+        def _safe_click(loc, label: str = "el", timeout_ms: int = 8000) -> None:
+            try:
+                loc.click(timeout=min(timeout_ms, 5000))
+            except Exception:
+                # Dismiss any Studio overlay / onboarding dialog that might sit above the upload modal
+                for txt in ["Đã hiểu", "Got it", "Đóng", "Close", "Bỏ qua", "Dismiss", "Tiếp tục", "Continue"]:
+                    try:
+                        ob = page.locator(
+                            f"ytcp-welcome-dialog button:has-text('{txt}'), "
+                            f"ytcp-onboarding-dialog button:has-text('{txt}'), "
+                            f"ytcp-confirmation-dialog button:has-text('{txt}'), "
+                            f"ytcp-feature-discovery-dialog button:has-text('{txt}')"
+                        ).first
+                        if ob.count() > 0 and ob.is_visible(timeout=500):
+                            ob.click(force=True, timeout=3000)
+                            page.wait_for_timeout(400)
+                    except Exception:
+                        pass
+                try:
+                    loc.click(force=True, timeout=timeout_ms)
+                except Exception:
+                    loc.evaluate("el => el.click()")
+                print(f"[stage6] _safe_click fallback used for {label}")
+
+        def _set_contenteditable(loc, text: str, label: str) -> None:
+            _safe_click(loc, label, timeout_ms=10000)
+            loc.evaluate("el => el.focus()")
+            page.keyboard.press("Control+A")
+            page.keyboard.press("Backspace")
+            page.keyboard.insert_text(text)
+            page.wait_for_timeout(400)
+            cur = (loc.inner_text() or "").strip()
+            if text[:15].strip() not in cur:
+                loc.evaluate(
+                    """(el, val) => {
+                        el.focus();
+                        const sel = window.getSelection();
+                        const range = document.createRange();
+                        range.selectNodeContents(el);
+                        sel.removeAllRanges();
+                        sel.addRange(range);
+                        document.execCommand('insertText', false, val);
+                        el.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+                    }""",
+                    text,
+                )
+                page.wait_for_timeout(400)
+                print(f"[stage6] DOM execCommand fallback applied for {label}")
+
         tbox = page.locator("ytcp-social-suggestions-textbox#title-textarea #textbox").first
         tbox.wait_for(state="visible", timeout=30000)
-        tbox.click()
-        page.keyboard.press("Control+A")
-        page.keyboard.press("Backspace")
-        page.keyboard.insert_text(script["video_title"][:100])
-        page.wait_for_timeout(400)
+        _set_contenteditable(tbox, script["video_title"][:100], "title-textbox")
 
         dbox = page.locator("ytcp-social-suggestions-textbox#description-textarea #textbox").first
-        dbox.click()
-        page.keyboard.press("Control+A")
-        page.keyboard.press("Backspace")
-        page.keyboard.insert_text(script["video_description"][:4900])
+        _set_contenteditable(dbox, script["video_description"][:4900], "description-textbox")
         page.wait_for_timeout(500)
 
         # Assign matching Playlist (works on both Vietnamese & English Studio UI)
@@ -307,13 +349,14 @@ def publish_via_studio_storage(
             try:
                 pl_trig = page.locator("ytcp-video-metadata-playlists ytcp-dropdown-trigger").first
                 pl_trig.scroll_into_view_if_needed()
-                pl_trig.click(timeout=6000)
+                _safe_click(pl_trig, "playlist-trigger", timeout_ms=6000)
                 page.wait_for_timeout(1000)
                 pl_lbl = page.locator(f"ytcp-playlist-dialog label:has-text('{target_pl}')").first
                 if pl_lbl.count() > 0:
-                    pl_lbl.click()
+                    _safe_click(pl_lbl, "playlist-item", timeout_ms=5000)
                     page.wait_for_timeout(400)
-                page.locator("ytcp-playlist-dialog button:has-text('Xong'), ytcp-playlist-dialog button:has-text('Done')").first.click(timeout=5000)
+                pl_done = page.locator("ytcp-playlist-dialog button:has-text('Xong'), ytcp-playlist-dialog button:has-text('Done')").first
+                _safe_click(pl_done, "playlist-done", timeout_ms=5000)
                 page.wait_for_timeout(500)
             except Exception as exc:
                 print(f"[stage6] studio playlist warn: {exc}")
@@ -322,7 +365,7 @@ def publish_via_studio_storage(
         try:
             nfk = page.locator("tp-yt-paper-radio-button[name='VIDEO_MADE_FOR_KIDS_NOT_MFK']").first
             nfk.scroll_into_view_if_needed()
-            nfk.click(timeout=5000)
+            _safe_click(nfk, "not-made-for-kids", timeout_ms=5000)
         except Exception:
             pass
 
@@ -344,20 +387,20 @@ def publish_via_studio_storage(
 
         yt_url = _extract_yt_url()
 
-        for _ in range(3):
-            page.locator("#next-button").first.click(timeout=10000)
-            page.wait_for_timeout(1000)
+        for step_idx in range(3):
+            _safe_click(page.locator("#next-button").first, f"next-button-{step_idx+1}", timeout_ms=10000)
+            page.wait_for_timeout(1200)
 
         if not yt_url:
             yt_url = _extract_yt_url()
 
         if mode == "scheduled":
             try:
-                page.locator("#schedule-radio-button, tp-yt-paper-radio-button[name='SCHEDULE']").first.click(timeout=8000)
+                _safe_click(page.locator("#schedule-radio-button, tp-yt-paper-radio-button[name='SCHEDULE']").first, "schedule-radio", timeout_ms=8000)
                 page.wait_for_timeout(800)
                 time_inp = page.locator("ytcp-datetime-picker #time-of-day-trigger input, input[aria-label*='Giờ'], input[aria-label*='Time']").first
                 if time_inp.count() > 0:
-                    time_inp.click()
+                    _safe_click(time_inp, "schedule-time", timeout_ms=6000)
                     page.keyboard.press("Control+A")
                     page.keyboard.press("Backspace")
                     page.keyboard.type(dt_vn.strftime("%H:%M"))
@@ -365,13 +408,13 @@ def publish_via_studio_storage(
                     page.wait_for_timeout(500)
             except Exception as exc:
                 print(f"[stage6] schedule picker fallback -> PUBLIC: {exc}")
-                page.locator("tp-yt-paper-radio-button[name='PUBLIC']").first.click(timeout=8000)
+                _safe_click(page.locator("tp-yt-paper-radio-button[name='PUBLIC']").first, "public-fallback", timeout_ms=8000)
         elif mode == "public":
-            page.locator("tp-yt-paper-radio-button[name='PUBLIC']").first.click(timeout=10000)
+            _safe_click(page.locator("tp-yt-paper-radio-button[name='PUBLIC']").first, "public-radio", timeout_ms=10000)
         elif mode == "private":
-            page.locator("tp-yt-paper-radio-button[name='PRIVATE']").first.click(timeout=10000)
+            _safe_click(page.locator("tp-yt-paper-radio-button[name='PRIVATE']").first, "private-radio", timeout_ms=10000)
         else:
-            page.locator("tp-yt-paper-radio-button[name='UNLISTED']").first.click(timeout=10000)
+            _safe_click(page.locator("tp-yt-paper-radio-button[name='UNLISTED']").first, "unlisted-radio", timeout_ms=10000)
 
         # Wait for file upload transfer to finish before clicking Save/Publish
         for _ in range(40):
@@ -405,7 +448,7 @@ def publish_via_studio_storage(
 
         done_btn = page.locator("#done-button").first
         done_btn.wait_for(state="visible", timeout=15000)
-        done_btn.click(timeout=15000)
+        _safe_click(done_btn, "done-button", timeout_ms=15000)
         page.wait_for_timeout(6000)
 
         if not yt_url:
