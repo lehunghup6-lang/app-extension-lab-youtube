@@ -40,13 +40,14 @@ VN_TZ = timezone(timedelta(hours=7))
 LOCAL_TELEGRAM_SCRIPT = Path.home() / ".gemini" / "config" / "telegram" / "send_telegram.py"
 
 
-def compute_schedule_iso(time_vn: str = "11:30") -> tuple[datetime, str]:
+def compute_schedule_iso(time_vn: str = "11:30", fmt: str = "short") -> tuple[datetime, str]:
     """
-    Pick the earliest FREE upcoming golden-hour slot (11:30 / 19:30 GMT+7, >= 30 mins ahead)
-    that is NOT already booked by an uploaded video in `state/registry_videos.json`.
-    Enables safe multi-day rolling buffer queues with zero slot collisions!
+    Pick the earliest FREE upcoming golden-hour slot (>= 30 mins ahead) matching the active Growth Phase:
+      - Launch Phase (30 days): Shorts at 11:30 / 17:30 / 20:30 daily; Long Videos at 19:00 daily.
+      - Steady Phase (after 30 days): Shorts at 11:30 / 19:30 daily; Long Videos at 19:00 on Wed & Sun.
+    Prevents slot collisions cleanly across multi-day rolling buffers!
     """
-    from .common import DAILY_SLOTS
+    from .common import get_active_daily_plan
 
     now_vn = datetime.now(VN_TZ)
     booked: set[str] = set()
@@ -55,17 +56,22 @@ def compute_schedule_iso(time_vn: str = "11:30") -> tuple[datetime, str]:
         try:
             for v in json.loads(reg_path.read_text(encoding="utf-8")):
                 if v.get("status") == "uploaded" and v.get("scheduled_for"):
-                    booked.add(v["scheduled_for"].replace(" GMT+7", "").strip())
+                    v_fmt = v.get("format", "short")
+                    if v_fmt == fmt:
+                        booked.add(v["scheduled_for"].replace(" GMT+7", "").strip())
         except Exception:
             pass
 
-    slot_times = [s["time_vn"] for s in DAILY_SLOTS]
-    if time_vn in slot_times and len(slot_times) > 1:
-        # Check chronological slots across days (11:30 then 19:30 each day) so buffer fills cleanly in order
-        slot_times = sorted(set(slot_times))
-
-    for day_offset in range(0, 60):
+    for day_offset in range(0, 90):
         base_day = now_vn + timedelta(days=day_offset)
+        plan = get_active_daily_plan(base_day)
+        if fmt == "long":
+            if base_day.weekday() not in plan["long_weekdays"]:
+                continue
+            slot_times = [str(plan["long_time_vn"])]
+        else:
+            slot_times = sorted(set(s["time_vn"] for s in plan["short_slots"]))
+
         for st_str in slot_times:
             hh, mm = map(int, st_str.split(":"))
             cand = base_day.replace(hour=hh, minute=mm, second=0, microsecond=0)
@@ -75,7 +81,6 @@ def compute_schedule_iso(time_vn: str = "11:30") -> tuple[datetime, str]:
             if key not in booked:
                 return cand, cand.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    # Fallback if 60 days full
     hh, mm = map(int, time_vn.split(":"))
     target = (now_vn + timedelta(days=1)).replace(hour=hh, minute=mm, second=0, microsecond=0)
     return target, target.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -158,8 +163,9 @@ def publish_via_youtube_api(
     yt = build("youtube", "v3", credentials=creds)
     publish_at_iso = None
     sched_str = ""
+    fmt = script.get("format", "short")
     if mode == "scheduled":
-        dt_vn, publish_at_iso = compute_schedule_iso(script.get("scheduled_time_vn", "11:30"))
+        dt_vn, publish_at_iso = compute_schedule_iso(script.get("scheduled_time_vn", "11:30"), fmt=fmt)
         sched_str = dt_vn.strftime("%Y-%m-%d %H:%M GMT+7")
 
     body: dict[str, Any] = {
@@ -205,7 +211,21 @@ def publish_via_youtube_api(
         except Exception as exc:
             print(f"[stage6] playlist assign warn: {exc}")
 
-    url = f"https://youtube.com/shorts/{vid_id}" if script.get("format") == "short" else f"https://youtu.be/{vid_id}"
+    # Auto-upload custom 1280x720 Thumbnail for Long-Form 16:9 videos (graceful catch if channel needs phone verify)
+    thumb_uploaded = False
+    thumb_file = mp4_path.parent / "thumbnail_1280x720.jpg"
+    if fmt == "long" and thumb_file.exists():
+        try:
+            yt.thumbnails().set(
+                videoId=vid_id,
+                media_body=MediaFileUpload(str(thumb_file), mimetype="image/jpeg"),
+            ).execute()
+            thumb_uploaded = True
+            print(f"[stage6] Uploaded custom 1280x720 thumbnail for {vid_id}")
+        except Exception as exc:
+            print(f"[stage6] custom thumbnail warn (non-fatal): {exc}")
+
+    url = f"https://youtube.com/shorts/{vid_id}" if fmt == "short" else f"https://youtu.be/{vid_id}"
     return {
         "ok": True,
         "backend": "api",
@@ -214,6 +234,7 @@ def publish_via_youtube_api(
         "studio_edit_url": f"https://studio.youtube.com/video/{vid_id}/edit",
         "actual_privacy": actual_privacy,
         "playlist_assigned": playlist_assigned,
+        "thumb_uploaded": thumb_uploaded,
         "scheduled_for": sched_str,
         "publish_mode": mode,
     }
@@ -592,16 +613,19 @@ def run_stage_6(job_dir: Path, backend: str = "dry-run", mode: str = "scheduled"
         mkt_score = qc.get("marketing_audit", {}).get("total_score", 0)
         status_icon = "✅ ĐÃ TỰ ĐỘNG ĐĂNG" if uploaded_ok else ("⚠️ CẦN ĐĂNG THỦ CÔNG (Đã đính kèm MP4)" if upload_err else "🧪 CHẾ ĐỘ DRY-RUN")
         err_line = f"\n• Ghi chú upload: {upload_err[:180]}" if upload_err else ""
+        sched_line = f"\n• Lịch tự công khai: {res['scheduled_for']}" if res.get("scheduled_for") else ""
         studio_line = f"\n• YouTube Studio: {res['studio_edit_url']} (Chế độ: {res.get('actual_privacy', mode)})" if res.get("studio_edit_url") else ""
+        fmt_badge = "VIDEO DÀI 16:9" if script.get("format") == "long" else "SHORTS 9:16"
         msg = (
-            f"🎬 {CHANNEL_NAME} — {status_icon}\n"
+            f"🎬 {CHANNEL_NAME} [{fmt_badge}] — {status_icon}\n"
             f"• Tiêu đề: {script['video_title']}\n"
-            f"• Trụ cột: {script['pillar']} | Hook: {script.get('hook_name', '')}\n"
-            f"• Điểm MKT/QC: {mkt_score}/100 (PASS)\n"
+            f"• Trụ cột: {script['pillar']} | Điểm MKT/QC: {mkt_score}/100 (PASS)\n"
             f"• Playlist: {script.get('playlist', '')}\n"
-            f"• Link: {res.get('youtube_url') or mp4_path.name}{studio_line}{err_line}"
+            f"• Link: {res.get('youtube_url') or mp4_path.name}{sched_line}{studio_line}{err_line}"
         )
         attach = [job_dir / "qc_sheet_3x3.png"]
+        if (job_dir / "thumbnail_1280x720.jpg").exists():
+            attach.append(job_dir / "thumbnail_1280x720.jpg")
         if not uploaded_ok:
             attach.append(mp4_path)
         send_telegram_alert(msg, files=[p for p in attach if p.exists()])

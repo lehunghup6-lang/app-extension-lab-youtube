@@ -519,10 +519,11 @@ def produce_audio_for_job(script: dict[str, Any], audio_dir: Path, voice: str = 
     ]
 
     scene_audios = []
+    long_prosody = [("+12%", "+1Hz"), ("+11%", "+0Hz"), ("+12%", "+0Hz"), ("+10%", "-1Hz")]
     for i, sc in enumerate(script["scenes"]):
         mp3_p = audio_dir / f"scene_{i:02d}.mp3"
         wav_p = audio_dir / f"scene_{i:02d}.wav"
-        sc_rate, sc_pitch = (TTS_RATE_LONG, "+0Hz") if is_long else scene_prosody[min(i, len(scene_prosody) - 1)]
+        sc_rate, sc_pitch = long_prosody[i % len(long_prosody)] if is_long else scene_prosody[min(i, len(scene_prosody) - 1)]
         raw_w = asyncio.run(_synth_edge_tts_with_retry(sc["tts_text"], mp3_p, voice=voice, rate=sc_rate, pitch=sc_pitch))
         pcm = _decode_mp3_to_pcm16(mp3_p, wav_p)
         trimmed, trim_s = _trim_tts_cleanly(pcm)
@@ -589,11 +590,18 @@ def produce_audio_for_job(script: dict[str, Any], audio_dir: Path, voice: str = 
     for entry in timeline:
         st = entry["start_s"]
         idx = entry["index"]
-        if idx in (1, 3):
-            _add_wave(mix, _gen_whoosh(0.18, rng), max(0.0, st - 0.05), 0.055)
-        if idx in (1, 2, 3):
-            # Subtle realistic mouse-click timed to mid-scene cursor tap
-            _add_wave(mix, _gen_soft_click(rng), st + min(entry["dur_s"] * 0.45, 1.8), 0.14)
+        role = entry["meta"].get("role", "")
+        if is_long:
+            if role == "tool_intro":
+                _add_wave(mix, _gen_whoosh(0.20, rng), max(0.0, st - 0.05), 0.05)
+            elif role == "tool_demo":
+                _add_wave(mix, _gen_soft_click(rng), st + min(entry["dur_s"] * 0.42, 2.4), 0.13)
+        else:
+            if idx in (1, 3):
+                _add_wave(mix, _gen_whoosh(0.18, rng), max(0.0, st - 0.05), 0.055)
+            if idx in (1, 2, 3):
+                # Subtle realistic mouse-click timed to mid-scene cursor tap
+                _add_wave(mix, _gen_soft_click(rng), st + min(entry["dur_s"] * 0.45, 1.8), 0.14)
 
     raw_wav = audio_dir / "master_prenorm.wav"
     master_wav = audio_dir / "master_mix.wav"
@@ -611,17 +619,141 @@ def produce_audio_for_job(script: dict[str, Any], audio_dir: Path, voice: str = 
     return str(master_wav), round(total_dur_s, 3), timeline
 
 
+def _capture_single_tool_widescreen(url: str, tool_name: str, note: str, out_dir: Path, idx: int) -> tuple[list[Path], str]:
+    """Capture 2 real 16:9 widescreen screenshots (hero + scrolled/zoom) for a tool, with anti-bot rejection."""
+    domain = urlparse(url).netloc.replace("www.", "") if url else "Windows 11"
+    shots: list[Path] = []
+    if url:
+        try:
+            from playwright.sync_api import sync_playwright
+
+            with sync_playwright() as p:
+                browser = _launch_playwright_browser(p)
+                ctx = browser.new_context(viewport={"width": 1280, "height": 720}, device_scale_factor=1.5, locale="vi-VN")
+                page = ctx.new_page()
+                page.goto(url, wait_until="domcontentloaded", timeout=20000)
+                page.wait_for_timeout(1800)
+                page.add_style_tag(
+                    content="""
+                    [id*="cookie"], [class*="cookie"], [id*="consent"], [class*="consent"],
+                    [aria-label*="cookie" i], .modal-backdrop { display: none !important; }
+                    """
+                )
+                page.wait_for_timeout(250)
+                page_sig = (page.title() + " " + (page.locator("body").inner_text()[:800] if page.locator("body").count() else "")).lower()
+                blocked_markers = [
+                    "just a moment", "verify you are human", "xác minh bảo mật", "xác minh bạn là con người",
+                    "cloudflare", "attention required", "access denied", "403 forbidden", "checking your browser",
+                    "enable javascript and cookies", "ddos-guard", "ray id:", "sign in to continue", "đăng nhập để tiếp tục",
+                ]
+                if any(m in page_sig for m in blocked_markers):
+                    print(f"[stage3-long] Rejected anti-bot screen on {domain} -> clean card")
+                    browser.close()
+                    raise RuntimeError(f"Blocked on {domain}")
+
+                sp0 = out_dir / f"tool_{idx:02d}_hero.png"
+                page.screenshot(path=str(sp0), type="png")
+                im0 = Image.open(sp0).convert("RGB")
+                if not all(lo == hi for lo, hi in im0.getextrema()):
+                    shots.append(sp0)
+
+                scroll_h = int(page.evaluate("() => Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)"))
+                if scroll_h > 920:
+                    page.evaluate(f"window.scrollTo(0, {min(680, scroll_h - 720)})")
+                    page.wait_for_timeout(550)
+                    sp1 = out_dir / f"tool_{idx:02d}_detail.png"
+                    page.screenshot(path=str(sp1), type="png")
+                    im1 = Image.open(sp1).convert("RGB")
+                    if not all(lo == hi for lo, hi in im1.getextrema()):
+                        shots.append(sp1)
+                browser.close()
+        except Exception as exc:
+            print(f"[stage3-long] capture fallback ({domain}): {exc}")
+
+    if len(shots) == 1:
+        z_p = _make_detail_zoom_crop(shots[0], out_dir / f"tool_{idx:02d}_zoom.png", (0.05, 0.06, 0.95, 0.80))
+        shots.append(z_p)
+    elif not shots:
+        fake_script = {
+            "item_title": tool_name,
+            "cover_sub": _smart_trunc(note, 58),
+            "pillar_label": f"CÔNG CỤ #{idx + 1}",
+            "extra": {"shortcut": _smart_trunc(tool_name, 28), "command": _smart_trunc(note, 58), "platform": domain},
+            "scenes": [{"display_text": note}, {"display_text": note, "badge_text": f"CÔNG CỤ #{idx + 1}"}, {"display_text": note, "badge_text": "MIỄN PHÍ"}, {"display_text": note, "badge_text": "TIỆN LỢI"}],
+        }
+        cards = _build_card_markups(fake_script)
+        c_paths = [out_dir / f"tool_{idx:02d}_card0.png", out_dir / f"tool_{idx:02d}_card1.png"]
+        _render_cards_via_playwright([cards[0], cards[2]], c_paths, width=1280, height=720)
+        shots = c_paths
+
+    return shots[:2], domain
+
+
+def capture_long_visuals_for_job(script: dict[str, Any], visuals_dir: Path) -> tuple[list[str], list[str]]:
+    """Capture 16:9 widescreen visuals aligned 1:1 to every scene in a Long-Form compilation video."""
+    visuals_dir.mkdir(parents=True, exist_ok=True)
+    tools = script.get("tools") or []
+    tool_media: list[tuple[list[Path], str]] = []
+    for i, t in enumerate(tools):
+        t_shots, t_dom = _capture_single_tool_widescreen(t.get("url", ""), t.get("name", f"Tool {i+1}"), t.get("note", ""), visuals_dir, i)
+        tool_media.append((t_shots, t_dom))
+
+    shot_paths: list[str] = []
+    scene_domains: list[str] = []
+    for sc in script.get("scenes", []):
+        ti = max(0, min(len(tool_media) - 1, int(sc.get("tool_index", 0)))) if tool_media else 0
+        if tool_media:
+            t_shots, t_dom = tool_media[ti]
+            pick = t_shots[1] if (sc.get("role") == "tool_demo" and len(t_shots) > 1) else t_shots[0]
+            shot_paths.append(str(pick))
+            scene_domains.append(t_dom)
+    return shot_paths, scene_domains
+
+
 def run_stage_3(job_dir: Path, voice: str = TTS_VOICE_PRIMARY) -> dict[str, Any]:
     script = json.loads((job_dir / "script.json").read_text(encoding="utf-8"))
-    shot_paths, domain = capture_visuals_for_job(script, job_dir / "visuals")
+    is_long = script.get("format") == "long"
+
+    if is_long:
+        shot_paths, scene_domains = capture_long_visuals_for_job(script, job_dir / "visuals")
+        domain = scene_domains[0] if scene_domains else "appextensionlab"
+    else:
+        shot_paths, domain = capture_visuals_for_job(script, job_dir / "visuals")
+        scene_domains = [domain] * len(script.get("scenes", []))
+
     master_wav, total_dur_s, timeline = produce_audio_for_job(script, job_dir / "audio", voice=voice)
+
+    # For Long-Form videos, inject EXACT YouTube Chapters (MM:SS) from the real audio clock into video_description!
+    if is_long:
+        chap_lines = []
+        seen_ts: set[str] = set()
+        for entry in timeline:
+            role = entry["meta"].get("role", "")
+            if role in ("intro", "tool_intro", "outro"):
+                sec = int(round(entry["start_s"]))
+                ts_lbl = "00:00" if role == "intro" else f"{sec // 60:02d}:{sec % 60:02d}"
+                if ts_lbl in seen_ts:
+                    continue
+                seen_ts.add(ts_lbl)
+                ct = (entry["meta"].get("chapter_title") or ("Mở đầu" if role == "intro" else ("Tổng kết" if role == "outro" else f"Mục {entry['index']}"))).strip()
+                chap_lines.append(f"{ts_lbl} {ct}")
+        chapters_block = "Mục lục nhanh:\n" + "\n".join(chap_lines) if chap_lines else ""
+        if "{{CHAPTERS}}" in script.get("video_description", ""):
+            script["video_description"] = script["video_description"].replace("{{CHAPTERS}}", chapters_block)
+            (job_dir / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
+            (job_dir / "caption.txt").write_text(
+                f"TITLE: {script['video_title']}\nPLAYLIST: {script.get('playlist', '')}\nFORMAT: LONG 16:9\n\n--- DESCRIPTION ---\n{script['video_description']}\n",
+                encoding="utf-8",
+            )
 
     manifest = {
         "job_id": script["job_id"],
+        "format": script.get("format", "short"),
         "domain": domain,
+        "scene_domains": scene_domains,
         "shot_paths": shot_paths,
         "master_wav": master_wav,
-        "cover_dur_s": 0.0 if script.get("format") == "long" else 0.16,
+        "cover_dur_s": 0.0 if is_long else 0.16,
         "total_dur_s": total_dur_s,
         "voice": voice,
         "timeline": timeline,

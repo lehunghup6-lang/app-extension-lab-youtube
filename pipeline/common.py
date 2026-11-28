@@ -46,10 +46,63 @@ PILLAR_LABELS_VI = {
 }
 
 # Target pillar mix & daily schedule (GMT+7 Vietnam)
-DAILY_SLOTS = [
+# Auto-Throttle Growth Plan:
+#   - Launch Phase (30 days: 2026-11-28 -> 2026-12-27): 3 Shorts/day + 1 Long Video (16:9)/day
+#   - Steady Phase (after 1 month, >= 2026-12-28):      2 Shorts/day + 2 Long Videos/week (Wed & Sun)
+LAUNCH_START_DATE = os.environ.get("YT_LAUNCH_START_DATE", "2026-11-28")
+LAUNCH_DAYS = int(os.environ.get("YT_LAUNCH_DAYS", "30"))
+
+DAILY_SLOTS_LAUNCH = [
+    {"slot": 1, "time_vn": "11:30", "preferred_pillars": ["extensions", "apps"]},
+    {"slot": 2, "time_vn": "17:30", "preferred_pillars": ["pc_tips", "extensions", "ai_tools"]},
+    {"slot": 3, "time_vn": "20:30", "preferred_pillars": ["apps", "ai_tools", "extensions"]},
+]
+
+DAILY_SLOTS_STEADY = [
     {"slot": 1, "time_vn": "11:30", "preferred_pillars": ["extensions", "apps"]},
     {"slot": 2, "time_vn": "19:30", "preferred_pillars": ["pc_tips", "ai_tools", "extensions"]},
 ]
+
+LONG_SLOT_TIME_VN = "19:00"
+LONG_TOPICS_PATH = STATE_DIR / "long_topics.json"
+
+
+def get_active_daily_plan(today_vn: "datetime | None" = None) -> dict[str, object]:
+    """Return active daily cadence automatically: 3 Shorts + 1 Long in first 30 days, then 2 Shorts + 2 Long/week."""
+    from datetime import date, datetime, timedelta, timezone
+
+    vn_tz = timezone(timedelta(hours=7))
+    now_vn = today_vn or datetime.now(vn_tz)
+    start_d = date.fromisoformat(LAUNCH_START_DATE)
+    days_elapsed = (now_vn.date() - start_d).days
+    in_launch = days_elapsed < LAUNCH_DAYS
+
+    if in_launch:
+        return {
+            "phase": "launch_30d",
+            "days_elapsed": max(0, days_elapsed),
+            "days_remaining": max(0, LAUNCH_DAYS - max(0, days_elapsed)),
+            "shorts_count": 3,
+            "long_count": 1,
+            "short_slots": DAILY_SLOTS_LAUNCH,
+            "long_time_vn": LONG_SLOT_TIME_VN,
+            "long_weekdays": [0, 1, 2, 3, 4, 5, 6],  # Daily
+        }
+    # Steady phase: 2 Shorts/day + Long Video on Wednesday (2) & Sunday (6)
+    is_long_day = now_vn.weekday() in (2, 6)
+    return {
+        "phase": "steady",
+        "days_elapsed": days_elapsed,
+        "days_remaining": 0,
+        "shorts_count": 2,
+        "long_count": 1 if is_long_day else 0,
+        "short_slots": DAILY_SLOTS_STEADY,
+        "long_time_vn": LONG_SLOT_TIME_VN,
+        "long_weekdays": [2, 6],  # Wed & Sun
+    }
+
+
+DAILY_SLOTS = get_active_daily_plan()["short_slots"]
 
 # 7 Rotating High-Retention Shorts Hook Frameworks (Anti-Repetition Marketing Doctrine)
 HOOK_FRAMEWORKS = [

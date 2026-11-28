@@ -389,9 +389,316 @@ def _render_cover_frame(
     return img
 
 
+def _wrap_text_lines(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont, max_w: int, max_lines: int = 3) -> list[str]:
+    words = text.split()
+    lines: list[str] = []
+    cur = ""
+    for w in words:
+        cand = f"{cur} {w}".strip()
+        if cur and draw.textlength(cand, font=font) > max_w:
+            lines.append(cur)
+            cur = w
+            if len(lines) >= max_lines:
+                break
+        else:
+            cur = cand
+    if cur and len(lines) < max_lines:
+        lines.append(cur)
+    return lines
+
+
+def _render_long_thumbnail_1280x720(
+    hero_shot: Image.Image,
+    script: dict[str, Any],
+    theme: dict[str, tuple[int, int, int]],
+    logo_rgba: Image.Image,
+    out_jpg: Path,
+) -> Path:
+    """Render a High-CTR Minimal Clean Pro 1280x720 YouTube widescreen thumbnail."""
+    tw, th = 1280, 720
+    y = np.linspace(0.0, 1.0, th, dtype=np.float32)[:, None]
+    top = np.array((15, 23, 42), dtype=np.float32)
+    bot = np.array((30, 41, 59), dtype=np.float32)
+    arr = np.broadcast_to((top * (1.0 - y) + bot * y)[:, None, :], (th, tw, 3)).astype(np.uint8).copy()
+    yy, xx = np.ogrid[:th, :tw]
+    dist = np.sqrt(((xx - tw * 0.78) / 520.0) ** 2 + ((yy - th * 0.48) / 420.0) ** 2)
+    glow = np.clip(1.0 - dist, 0.0, 1.0) ** 2 * 0.28
+    acc = np.array(theme["accent"], dtype=np.float32)
+    arr = np.clip(arr.astype(np.float32) * (1.0 - glow[..., None]) + acc * glow[..., None], 0, 255).astype(np.uint8)
+
+    img = Image.fromarray(arr, mode="RGB")
+    draw = ImageDraw.Draw(img)
+    accent = theme["accent"]
+
+    # Top-left channel tag
+    logo_sm = logo_rgba.resize((42, 42), Image.Resampling.LANCZOS)
+    img.paste(logo_sm, (56, 48), logo_sm)
+    draw.text((112, 55), CHANNEL_NAME, font=_font("bold", 24), fill=(226, 232, 240))
+
+    # High-contrast Badge
+    badge = (script.get("thumb_badge") or f"TOP {len(script.get('tools', [])) or 4} MIỄN PHÍ").upper()[:18]
+    f_b = _font("extrabold", 28)
+    bw = int(draw.textlength(badge, font=f_b)) + 48
+    draw.rounded_rectangle((56, 132, 56 + bw, 192), radius=16, fill=accent)
+    draw.text((80, 144), badge, font=f_b, fill=(255, 255, 255))
+
+    # Big 2-3 line Vietnamese Headline on left half
+    head = (script.get("thumb_headline") or script.get("video_title", "CÔNG CỤ HAY"))[:36].upper()
+    f_h = _font("extrabold", 74)
+    h_lines = _wrap_text_lines(draw, head, f_h, max_w=540, max_lines=3)
+    if len(h_lines) >= 3 and any(draw.textlength(l, font=f_h) > 540 for l in h_lines):
+        f_h = _font("extrabold", 62)
+        h_lines = _wrap_text_lines(draw, head, f_h, max_w=540, max_lines=3)
+    hy = 228
+    for li, line in enumerate(h_lines):
+        draw.text((56, hy + li * 86), line, font=f_h, fill=(255, 255, 255) if li != len(h_lines) - 1 else (250, 204, 21))
+
+    # Sub-caption
+    sub = (script.get("thumb_sub") or "Nhẹ máy • Miễn phí 100%")[:40]
+    draw.text((56, hy + len(h_lines) * 86 + 24), sub, font=_font("semibold", 28), fill=(203, 213, 225))
+
+    # Right-side crisp desktop preview browser card
+    fx, fy, fw, fh, bar_h = 640, 88, 588, 544, 42
+    frame = Image.new("RGBA", (fw, fh), (255, 255, 255, 255))
+    fd = ImageDraw.Draw(frame)
+    fd.rectangle((0, 0, fw, bar_h), fill=(241, 245, 249, 255))
+    for i, col in enumerate([(239, 68, 68), (245, 158, 11), (16, 185, 129)]):
+        fd.ellipse((20 + i * 20 - 5, 16, 20 + i * 20 + 5, 26), fill=col)
+    view = _prepare_stage_shot(hero_shot, fw, fh - bar_h, 0.0, "ui_top")
+    frame.paste(view, (0, bar_h))
+    mask = Image.new("L", (fw, fh), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, fw - 1, fh - 1), radius=24, fill=255)
+    img.paste(frame, (fx, fy), mask)
+    draw.rounded_rectangle((fx, fy, fx + fw - 1, fy + fh - 1), radius=24, outline=accent, width=5)
+
+    img.save(out_jpg, format="JPEG", quality=93)
+    return out_jpg
+
+
+def _render_long_video_16x9(job_dir: Path, script: dict[str, Any], manifest: dict[str, Any]) -> dict[str, Any]:
+    """Fast 1920x1080 24fps CFR widescreen editorial renderer with right chapter sidebar & Premiere-style captions."""
+    lw, lh, lfps = 1920, 1080, 24
+    timeline = manifest["timeline"]
+    total_dur_s = float(manifest["total_dur_s"])
+    master_wav = Path(manifest["master_wav"])
+    scene_domains = manifest.get("scene_domains") or [manifest.get("domain", "appextensionlab")] * len(timeline)
+    shots = [Image.open(p).convert("RGB") for p in manifest["shot_paths"]]
+    tools = script.get("tools") or []
+    theme = _pick_theme(script["job_id"])
+    accent = theme["accent"]
+
+    # Build static 1920x1080 studio gradient backdrop ONCE
+    y = np.linspace(0.0, 1.0, lh, dtype=np.float32)[:, None]
+    top = np.array(theme["bg_top"], dtype=np.float32)
+    bot = np.array(theme["bg_bot"], dtype=np.float32)
+    arr = np.broadcast_to((top * (1.0 - y) + bot * y)[:, None, :], (lh, lw, 3)).astype(np.uint8).copy()
+    yy, xx = np.ogrid[:lh, :lw]
+    dist = np.sqrt(((xx - lw * 0.85) / 680.0) ** 2 + ((yy - lh * 0.22) / 520.0) ** 2)
+    glow = np.clip(1.0 - dist, 0.0, 1.0) ** 2 * 0.08
+    acc = np.array(accent, dtype=np.float32)
+    arr = np.clip(arr.astype(np.float32) * (1.0 - glow[..., None]) + acc * glow[..., None], 0, 255).astype(np.uint8)
+    base_bg = Image.fromarray(arr, mode="RGB")
+
+    logo_rgba = _load_mini_logo(40)
+    thumb_jpg = _render_long_thumbnail_1280x720(shots[0], script, theme, logo_rgba, job_dir / "thumbnail_1280x720.jpg")
+
+    # Browser stage geometry (left main area)
+    fx, fy, fw, fh, bar_h = 48, 46, 1344, 804, 52
+    stage_shadow = _build_stage_shadow(fw, fh)
+    stage_mask = Image.new("L", (fw, fh), 0)
+    ImageDraw.Draw(stage_mask).rounded_rectangle((0, 0, fw - 1, fh - 1), radius=24, fill=255)
+
+    # Pre-render static scene shell (background + right sidebar + domain bar chrome) ONCE per scene for blazing speed!
+    sx0, sy0, sw, sh = 1424, 46, 448, 804
+    scene_shells: list[Image.Image] = []
+    f_sub = _font("extrabold", 36)
+    scene_pages: list[list[list[list[dict[str, Any]]]]] = []
+
+    for sc_idx, entry in enumerate(timeline):
+        meta = entry["meta"]
+        ti = max(0, min(len(tools) - 1, int(meta.get("tool_index", 0)))) if tools else 0
+        role = meta.get("role", "")
+
+        shell = base_bg.copy()
+        shell.paste(stage_shadow, (fx - 18, fy - 14), stage_shadow)
+        draw = ImageDraw.Draw(shell)
+
+        # Right Editorial Sidebar Card
+        draw.rounded_rectangle((sx0, sy0, sx0 + sw, sy0 + sh), radius=26, fill=(255, 255, 255), outline=PALETTE["border"], width=2)
+        shell.paste(logo_rgba, (sx0 + 24, sy0 + 24), logo_rgba)
+        draw.text((sx0 + 76, sy0 + 30), CHANNEL_NAME, font=_font("bold", 22), fill=PALETTE["ink_dark"])
+        draw.line((sx0 + 24, sy0 + 82, sx0 + sw - 24, sy0 + 82), fill=PALETTE["border"], width=2)
+
+        # Active Badge & Chapter Header
+        badge_txt = (meta.get("badge_text") or script.get("pillar_label", "CÔNG CỤ HAY")).upper()[:22]
+        f_b = _font("bold", 20)
+        bw = min(sw - 48, int(draw.textlength(badge_txt, font=f_b)) + 36)
+        draw.rounded_rectangle((sx0 + 24, sy0 + 102, sx0 + 24 + bw, sy0 + 144), radius=12, fill=theme["accent_soft"], outline=theme["accent_border"], width=2)
+        draw.text((sx0 + 42, sy0 + 111), badge_txt, font=f_b, fill=accent)
+
+        chap_title = (meta.get("chapter_title") or (tools[ti]["name"].split("—")[0].strip() if tools else script["video_title"]))[:42]
+        f_ct = _font("extrabold", 28)
+        ct_lines = _wrap_text_lines(draw, chap_title, f_ct, max_w=sw - 48, max_lines=2)
+        for li, line in enumerate(ct_lines):
+            draw.text((sx0 + 24, sy0 + 162 + li * 38), line, font=f_ct, fill=PALETTE["ink_dark"])
+
+        # Key Takeaway Card
+        kp = (meta.get("key_point") or meta.get("display_text", ""))[:88]
+        kp_y = sy0 + 252
+        draw.rounded_rectangle((sx0 + 24, kp_y, sx0 + sw - 24, kp_y + 118), radius=18, fill=(248, 250, 252), outline=PALETTE["border"], width=2)
+        f_kp = _font("semibold", 21)
+        for li, line in enumerate(_wrap_text_lines(draw, kp, f_kp, max_w=sw - 80, max_lines=3)):
+            draw.text((sx0 + 40, kp_y + 16 + li * 30), line, font=f_kp, fill=PALETTE["ink_muted"])
+
+        # Optional Stat Chip
+        sv = (meta.get("stat_value") or "").strip()[:14]
+        sl = (meta.get("stat_label") or "").strip()[:22]
+        list_y = kp_y + 140
+        if sv:
+            draw.rounded_rectangle((sx0 + 24, list_y, sx0 + sw - 24, list_y + 68), radius=16, fill=PALETTE["card_dark"])
+            draw.rounded_rectangle((sx0 + 38, list_y + 18, sx0 + 46, list_y + 50), radius=4, fill=accent)
+            draw.text((sx0 + 62, list_y + 18), f"{sv}  {sl}".strip(), font=_font("bold", 24), fill=(255, 255, 255))
+            list_y += 88
+
+        # Live Checklist of all Tools in the Compilation
+        draw.text((sx0 + 24, list_y), "DANH SÁCH TRONG VIDEO", font=_font("mono", 16), fill=PALETTE["ink_muted"])
+        list_y += 30
+        for idx_t, tool_item in enumerate(tools[:4]):
+            is_cur = (idx_t == ti) and role in ("tool_intro", "tool_demo")
+            row_fill = theme["accent_soft"] if is_cur else (255, 255, 255)
+            row_out = accent if is_cur else PALETTE["border"]
+            draw.rounded_rectangle((sx0 + 24, list_y, sx0 + sw - 24, list_y + 58), radius=14, fill=row_fill, outline=row_out, width=2)
+            num_fill = accent if is_cur else (100, 116, 139)
+            draw.rounded_rectangle((sx0 + 36, list_y + 12, sx0 + 70, list_y + 46), radius=10, fill=num_fill)
+            draw.text((sx0 + 47, list_y + 16), str(idx_t + 1), font=_font("bold", 20), fill=(255, 255, 255))
+            t_short = tool_item["name"].split("—")[0].split("(")[0].strip()[:28]
+            draw.text((sx0 + 84, list_y + 17), t_short, font=_font("bold" if is_cur else "semibold", 20), fill=PALETTE["ink_dark"] if is_cur else PALETTE["ink_muted"])
+            list_y += 68
+
+        scene_shells.append(shell)
+        scene_pages.append(_chunk_balanced_karaoke_pages(entry["words"], f_sub, max_w=1620))
+
+    out_mp4 = job_dir / f"{script['job_id']}.mp4"
+    total_frames = int(math.ceil(total_dur_s * lfps))
+    xfade_s = 0.20
+
+    cmd = [
+        "ffmpeg", "-y", "-loglevel", "error",
+        "-f", "rawvideo", "-vcodec", "rawvideo", "-pix_fmt", "rgb24",
+        "-s", f"{lw}x{lh}", "-r", str(lfps), "-i", "-",
+        "-i", str(master_wav),
+        "-map", "0:v:0", "-map", "1:a:0",
+        "-map_metadata", "-1", "-fflags", "+bitexact",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+        "-r", str(lfps), "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest",
+        str(out_mp4),
+    ]
+
+    prev_stage_views: dict[int, Image.Image] = {}
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    assert proc.stdin is not None
+    try:
+        for fidx in range(total_frames):
+            t_s = fidx / lfps
+            active_idx = len(timeline) - 1
+            for idx, entry in enumerate(timeline):
+                if entry["start_s"] <= t_s < entry["end_s"]:
+                    active_idx = idx
+                    break
+
+            entry = timeline[active_idx]
+            scene_t = max(0.0, t_s - entry["start_s"])
+            sc_prog = min(1.0, max(0.0, scene_t / max(0.01, entry["dur_s"])))
+            dom = scene_domains[active_idx % len(scene_domains)]
+
+            frame = scene_shells[active_idx].copy()
+            # Draw 16:9 Browser Stage with smooth stage-only dissolve
+            s_frame = Image.new("RGBA", (fw, fh), (255, 255, 255, 255))
+            fd = ImageDraw.Draw(s_frame)
+            fd.rectangle((0, 0, fw, bar_h), fill=(248, 250, 252, 255))
+            fd.line((0, bar_h - 1, fw, bar_h - 1), fill=(226, 232, 240, 255), width=2)
+            for i, col in enumerate([(239, 68, 68), (245, 158, 11), (16, 185, 129)]):
+                fd.ellipse((24 + i * 22 - 6, 20, 24 + i * 22 + 6, 32), fill=col)
+            fd.rounded_rectangle((112, 10, fw - 112, bar_h - 10), radius=10, fill=(255, 255, 255, 255), outline=(226, 232, 240, 255), width=2)
+            f_dom = _font("mono", 18)
+            db = fd.textbbox((0, 0), dom[:48], font=f_dom)
+            fd.text(((fw - (db[2] - db[0])) // 2, 14), dom[:48], font=f_dom, fill=PALETTE["ink_muted"])
+
+            foc = "ui_zoom" if entry["meta"].get("role") == "tool_demo" else "ui_top"
+            cur_view = _prepare_stage_shot(shots[active_idx % len(shots)], fw, fh - bar_h, sc_prog, foc)
+            if active_idx > 0 and scene_t < xfade_s and (active_idx - 1) in prev_stage_views:
+                alpha = ease_out_cubic(scene_t / xfade_s)
+                s_frame.paste(Image.blend(prev_stage_views[active_idx - 1], cur_view, alpha), (0, bar_h))
+            else:
+                s_frame.paste(cur_view, (0, bar_h))
+            prev_stage_views[active_idx] = cur_view
+            frame.paste(s_frame, (fx, fy), stage_mask)
+            draw = ImageDraw.Draw(frame)
+            draw.rounded_rectangle((fx, fy, fx + fw - 1, fy + fh - 1), radius=24, outline=(203, 213, 225), width=3)
+
+            # Live cursor during tool_demo scenes
+            if entry["meta"].get("role") == "tool_demo":
+                _draw_desktop_cursor(frame, fx, fy, fw, fh, (active_idx % 3) + 1, sc_prog, accent)
+
+            # Bottom Premiere-style Floating Captions (Y=888..1038)
+            pages = scene_pages[active_idx]
+            if pages:
+                active_page = pages[0]
+                for pg in pages:
+                    fw_w, lw_w = pg[0][0], pg[-1][-1]
+                    if scene_t >= fw_w["offset_s"] - 0.12:
+                        active_page = pg
+                    if fw_w["offset_s"] - 0.12 <= scene_t <= lw_w["offset_s"] + lw_w["duration_s"] + 0.25:
+                        active_page = pg
+                        break
+                line_h = 64
+                start_y = 892 + (140 - len(active_page) * line_h) // 2
+                gap = 14
+                for li, line in enumerate(active_page):
+                    widths = [int(draw.textlength(w["text"], font=f_sub)) for w in line]
+                    total_w = sum(widths) + gap * (len(line) - 1)
+                    x = (lw - total_w) // 2
+                    cy = start_y + li * line_h
+                    draw.rounded_rectangle((max(48, x - 24), cy - 8, min(lw - 48, x + total_w + 24), cy + 50), radius=15, fill=(255, 255, 255), outline=(226, 232, 240), width=2)
+                    for w, tw in zip(line, widths):
+                        ws, we = w["offset_s"], w["offset_s"] + max(0.12, w["duration_s"])
+                        if ws - 0.04 <= scene_t <= we + 0.06:
+                            draw.rounded_rectangle((x - 8, cy - 4, x + tw + 8, cy + 46), radius=11, fill=accent)
+                            draw.text((x, cy), w["text"], font=f_sub, fill=(255, 255, 255))
+                        else:
+                            draw.text((x, cy), w["text"], font=f_sub, fill=PALETTE["ink_dark"] if scene_t >= ws else (71, 85, 105))
+                        x += tw + gap
+
+            # Subtle bottom progress rail
+            draw.rectangle((0, lh - 8, lw, lh), fill=(226, 232, 240))
+            draw.rectangle((0, lh - 8, max(8, int(lw * min(1.0, t_s / max(0.1, total_dur_s)))), lh), fill=accent)
+
+            proc.stdin.write(frame.tobytes())
+    finally:
+        proc.stdin.close()
+        ret = proc.wait()
+        if ret != 0:
+            raise RuntimeError(f"FFmpeg 16:9 render failed (code {ret})")
+
+    size_mb = round(out_mp4.stat().st_size / (1024 * 1024), 2)
+    upsert_video_record({"job_id": script["job_id"], "mp4_path": str(out_mp4), "thumb_path": str(thumb_jpg), "status": "rendered"})
+    export_git_registries()
+    return {
+        "stage": "04_render_video",
+        "format": "long",
+        "job_id": script["job_id"],
+        "mp4_path": str(out_mp4),
+        "thumb_path": str(thumb_jpg),
+        "size_mb": size_mb,
+        "duration_s": total_dur_s,
+    }
+
+
 def run_stage_4(job_dir: Path) -> dict[str, Any]:
     script = json.loads((job_dir / "script.json").read_text(encoding="utf-8"))
     manifest = json.loads((job_dir / "media_manifest.json").read_text(encoding="utf-8"))
+    if script.get("format") == "long":
+        return _render_long_video_16x9(job_dir, script, manifest)
 
     timeline = manifest["timeline"]
     total_dur_s = float(manifest["total_dur_s"])

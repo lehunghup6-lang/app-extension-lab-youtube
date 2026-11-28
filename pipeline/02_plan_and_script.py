@@ -26,8 +26,11 @@ from .common import (
     DAILY_SLOTS,
     GEMINI_MODELS,
     JOBS_DIR,
+    LONG_SLOT_TIME_VN,
+    LONG_TOPICS_PATH,
     PILLAR_LABELS_VI,
     PILLAR_PLAYLISTS,
+    STATE_DIR,
     load_gemini_keys,
 )
 from .dedup_store import (
@@ -266,12 +269,250 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
     }
 
 
+def _pick_next_long_topic() -> dict[str, Any]:
+    """Pick the next unused compilation topic from state/long_topics.json, or auto-compose a fresh 4-tool topic."""
+    data = {"long_topics": []}
+    if LONG_TOPICS_PATH.exists():
+        try:
+            data = json.loads(LONG_TOPICS_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            data = {"long_topics": []}
+
+    topics = data.get("long_topics", [])
+    for t in topics:
+        if t.get("status", "new") == "new":
+            t["status"] = "used"
+            t["used_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            LONG_TOPICS_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+            return t
+
+    # Auto-compose a brand-new non-repeating 4-tool compilation from my_apps.json + content_hub.db!
+    used_ids = {t.get("id", "") for t in topics}
+    my_apps_path = STATE_DIR / "my_apps.json"
+    my_apps = []
+    if my_apps_path.exists():
+        my_apps = [a for a in json.loads(my_apps_path.read_text(encoding="utf-8")).get("my_apps", []) if a.get("enabled", True)]
+
+    from .dedup_store import get_conn
+
+    idx_num = len(topics) + 1
+    chosen_app = my_apps[(idx_num - 1) % len(my_apps)] if my_apps else None
+    tools: list[dict[str, str]] = []
+    if chosen_app:
+        tools.append(
+            {
+                "name": chosen_app["name"],
+                "url": chosen_app.get("url", ""),
+                "store_url": chosen_app.get("store_url", ""),
+                "note": chosen_app.get("tagline", ""),
+            }
+        )
+    with get_conn() as conn:
+        rows = conn.execute(
+            "SELECT title, url, summary, pillar FROM items WHERE url != '' ORDER BY RANDOM() LIMIT 12"
+        ).fetchall()
+    seen_names = {t["name"].lower() for t in tools}
+    for r in rows:
+        nm = r["title"].split("—")[0].strip()
+        if nm.lower() not in seen_names:
+            tools.append({"name": nm, "url": r["url"], "note": r["summary"][:120]})
+            seen_names.add(nm.lower())
+        if len(tools) >= 4:
+            break
+
+    pillar = chosen_app.get("pillar", "extensions") if chosen_app else "apps"
+    new_topic = {
+        "id": f"long_auto_{idx_num:03d}_{datetime.now().strftime('%Y%m%d')}",
+        "pillar": pillar,
+        "title": f"Top {len(tools)} Công Cụ & Tiện Ích Máy Tính Miễn Phí Đáng Dùng Nhất (Phần {idx_num})",
+        "angle": "Tổng hợp thực chiến các công cụ gọn nhẹ giúp tiết kiệm thời gian làm việc trên máy tính",
+        "featured_my_app": chosen_app["id"] if chosen_app else "",
+        "tools": tools,
+        "status": "used",
+        "used_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+    }
+    if new_topic["id"] not in used_ids:
+        topics.append(new_topic)
+        data["long_topics"] = topics
+        LONG_TOPICS_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    return new_topic
+
+
+def plan_and_write_long() -> dict[str, Any]:
+    """Generate a 2.5–3.8 minute 16:9 widescreen Top-Tools Deep-Dive script with human tech-reviewer voice."""
+    init_store()
+    topic = _pick_next_long_topic()
+    pillar = topic.get("pillar", "extensions")
+    playlist = PILLAR_PLAYLISTS.get(pillar, PILLAR_PLAYLISTS["extensions"])
+    pillar_label = PILLAR_LABELS_VI.get(pillar, "CÔNG CỤ HAY")
+    tools = topic.get("tools", [])[:4]
+
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    job_id = f"{ts}_long_{slugify(topic['title'])[:32]}"
+    job_dir = JOBS_DIR / job_id
+    job_dir.mkdir(parents=True, exist_ok=True)
+
+    prompt = f"""Bạn là một kỹ sư công nghệ người Việt đang làm video YouTube ngang 16:9 (dạng chia sẻ thực tế, tự nhiên như ngồi nói chuyện với anh em) cho kênh "{CHANNEL_NAME}".
+
+NHIỆM VỤ: Viết kịch bản Video Dài (thời lượng mục tiêu 2.5 – 3.8 phút, tổng 360–460 từ tiếng Việt) cho chủ đề tổng hợp:
+- Chủ đề: {topic['title']}
+- Góc tiếp cận: {topic.get('angle', '')}
+- Danh sách ĐÚNG {len(tools)} công cụ cần review theo thứ tự (tool_index 0..{len(tools)-1}):
+{json.dumps(tools, ensure_ascii=False, indent=2)}
+
+QUY TẮC CHỐNG VĂN PHONG AI (BẮT BUỘC):
+- Nói tự nhiên, gần gũi như người dùng thật chia sẻ kinh nghiệm ("mình cài dùng hằng ngày...", "anh em làm văn phòng rất hay vướng...", "điểm mình thích nhất là...").
+- TUYỆT ĐỐI CẤM dùng các từ sáo rỗng kiểu AI: "bí mật", "siêu đỉnh", "đỉnh cao", "nâng tầm hiệu suất", "trong thế giới số", "trong thời đại", "khám phá ngay", "thật bất ngờ", "không thể tin nổi", "đừng bỏ lỡ", "hãy like và đăng ký kênh".
+- KHÔNG chào "Xin chào các bạn đã quay trở lại kênh...". Vào thẳng vấn đề ngay câu đầu tiên.
+
+CẤU TRÚC ĐÚNG {len(tools) * 2 + 2} PHÂN CẢNH (scenes):
+1. Cảnh 0 (`role`: "intro", `tool_index`: 0, 26–36 từ): Mở đầu chạm thẳng tình huống thực tế trên máy tính + giới thiệu ngắn bộ {len(tools)} công cụ miễn phí trong video.
+2. Với MỖI công cụ k từ 0 đến {len(tools)-1}, viết ĐÚNG 2 cảnh liên tiếp (`tool_index`: k):
+   - Cảnh `tool_intro` (36–48 từ): Giới thiệu tên công cụ số k+1, nó giải quyết gọn vấn đề khó chịu nào và vì sao đáng cài.
+   - Cảnh `tool_demo` (38–50 từ): Hướng dẫn cụ thể cách bấm/sử dụng trên màn hình + mẹo hay thực tế hoặc ưu điểm miễn phí/nhẹ máy.
+3. Cảnh cuối (`role`: "outro", `tool_index`: 0, 24–34 từ): Tóm gọn 1 câu + hỏi tự nhiên anh em thích công cụ số mấy nhất để comment bên dưới, nhắc link chính thức để ngay phần mô tả.
+
+ĐỊNH DẠNG MỖI CẢNH:
+- "role": "intro" | "tool_intro" | "tool_demo" | "outro"
+- "tool_index": số nguyên 0..{len(tools)-1}
+- "chapter_title": tên ngắn cho mục lục YouTube (VD: "1. Xem Video Nổi Stealth PiP", <= 38 ký tự; chỉ cần rõ ràng ở cảnh intro và tool_intro)
+- "display_text": Tiếng Việt tự nhiên có dấu câu rõ ràng.
+- "tts_text": Viết tự nhiên cho giọng đọc tiếng Việt (KHÔNG phiên âm gượng kiểu "Ích ten sần"; đổi thành "tiện ích Chrome", "trình duyệt", "công cụ"; thay +, /, -> bằng chữ).
+- "badge_text": Nhãn ngắn 2–4 từ IN HOA (<= 22 ký tự).
+- "stat_value": Con số / phím tắt ngắn (<= 11 ký tự) hoặc "".
+- "stat_label": Nhãn ngắn (<= 16 ký tự) hoặc "".
+- "key_point": ĐÚNG 1 dòng ngắn (< 64 ký tự) tóm tắt ý chính hiển thị ở khung sidebar bên phải.
+
+CÁC TRƯỜNG META (VIDEO NGANG 16:9 — TUYỆT ĐỐI KHÔNG CÓ "#Shorts"):
+- "video_title": Tiêu đề hấp dẫn tự nhiên cho YouTube ngang (45–75 ký tự, KHÔNG có #Shorts, KHÔNG dùng "Bí Mật"/"Siêu Đỉnh").
+- "thumb_headline": 2–4 từ CỰC MẠNH, DỄ ĐỌC cho ảnh Thumbnail 1280x720 (<= 24 ký tự, IN HOA).
+- "thumb_sub": 4–6 từ ngắn giải thích lợi ích (<= 36 ký tự).
+- "thumb_badge": Nhãn góc thumbnail (VD: "TOP 4 MIỄN PHÍ", <= 16 ký tự).
+- "viewer_benefit_summary": 1–2 câu ngắn (< 170 ký tự) tóm tắt nội dung video cho người xem.
+- "pinned_comment": 1 câu bình luận ghim tự nhiên hỏi người xem đang dùng công cụ số mấy.
+- "tags": 12–15 từ khóa SEO tiếng Việt & tên các công cụ.
+- "hashtags": 3–4 hashtag (KHÔNG có #Shorts, có #AppExtensionLab).
+
+Trả về DUY NHẤT 1 JSON hợp lệ:
+{{
+  "video_title": "...",
+  "thumb_headline": "...",
+  "thumb_sub": "...",
+  "thumb_badge": "TOP {len(tools)} MIỄN PHÍ",
+  "viewer_benefit_summary": "...",
+  "pinned_comment": "...",
+  "tags": ["..."],
+  "hashtags": ["#AppExtensionLab", "..."],
+  "scenes": [
+    {{
+      "role": "intro",
+      "tool_index": 0,
+      "chapter_title": "Mở đầu",
+      "display_text": "...",
+      "tts_text": "...",
+      "badge_text": "...",
+      "stat_value": "",
+      "stat_label": "",
+      "key_point": "..."
+    }}
+  ]
+}}"""
+
+    script = call_gemini_json(prompt, temperature=0.76)
+
+    # Strip any accidental #Shorts from long-form title/hashtags
+    raw_title = re.sub(r"\s*#shorts\b", "", script.get("video_title") or topic["title"], flags=re.IGNORECASE).strip()
+    script["video_title"] = raw_title[:95]
+    clean_hashtags = [h for h in script.get("hashtags", ["#AppExtensionLab", "#PhanMemHay", "#ThuThuatMayTinh"]) if "#shorts" not in h.lower()]
+    if "#AppExtensionLab" not in clean_hashtags:
+        clean_hashtags.insert(0, "#AppExtensionLab")
+    script["hashtags"] = clean_hashtags[:4]
+
+    link_lines = []
+    for idx_t, t in enumerate(tools, start=1):
+        nm = re.sub(r"\s*\([^)]*\)\s*$", "", t["name"].split("—")[0]).strip() or t["name"]
+        if t.get("store_url") and t.get("store_url") != t.get("url"):
+            link_lines.append(f"{idx_t}. {nm}: {t['url']} (Chrome Web Store: {t['store_url']})")
+        elif t.get("url"):
+            link_lines.append(f"{idx_t}. {nm}: {t['url']}")
+        else:
+            link_lines.append(f"{idx_t}. {nm} — {t.get('note', '')}")
+    links_block = "Link các công cụ trong video:\n" + "\n".join(link_lines)
+
+    summary_line = script.get("viewer_benefit_summary") or topic.get("angle", "")
+    pinned_q = script.get("pinned_comment", "Anh em thấy công cụ số mấy hữu ích nhất? Comment bên dưới nhé.")
+    description = (
+        f"{summary_line}\n\n"
+        f"{links_block}\n\n"
+        f"{{{{CHAPTERS}}}}\n\n"
+        f"{pinned_q}\n\n"
+        f"{' '.join(script['hashtags'])}"
+    )
+
+    script.update(
+        {
+            "job_id": job_id,
+            "item_id": None,
+            "long_topic_id": topic["id"],
+            "format": "long",
+            "slot": 1,
+            "scheduled_time_vn": LONG_SLOT_TIME_VN,
+            "hook_id": "long_listicle",
+            "hook_name": "Top Listicle Deep-Dive",
+            "video_description": description,
+            "playlist": playlist,
+            "pillar": pillar,
+            "pillar_label": pillar_label,
+            "item_title": topic["title"],
+            "item_url": tools[0].get("url", "") if tools else "",
+            "tools": tools,
+            "extra": {"long_topic_id": topic["id"], "featured_my_app": topic.get("featured_my_app", "")},
+        }
+    )
+
+    (job_dir / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
+    (job_dir / "caption.txt").write_text(
+        f"TITLE: {script['video_title']}\nPLAYLIST: {playlist}\nFORMAT: LONG 16:9\n\n--- DESCRIPTION ---\n{description}\n",
+        encoding="utf-8",
+    )
+
+    upsert_video_record(
+        {
+            "job_id": job_id,
+            "format": "long",
+            "pillar": pillar,
+            "hook_id": "long_listicle",
+            "title": script["video_title"],
+            "description": description,
+            "pinned_comment": pinned_q,
+            "tags": script.get("tags", []),
+            "playlist": playlist,
+            "scheduled_for": f"{datetime.now().strftime('%Y-%m-%d')} {LONG_SLOT_TIME_VN}",
+            "status": "scripted",
+        }
+    )
+    export_git_registries()
+
+    return {
+        "stage": "02_plan_and_script",
+        "format": "long",
+        "job_id": job_id,
+        "job_dir": str(job_dir),
+        "item_title": topic["title"],
+        "pillar": pillar,
+        "hook_id": "long_listicle",
+        "video_title": script["video_title"],
+        "model": script.get("_meta_model"),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Stage 2: Plan topic & generate viral Marketing SHOTBOOK script")
-    parser.add_argument("--slot", type=int, default=1, help="Daily slot (1=11:30, 2=19:30)")
+    parser.add_argument("--format", choices=["short", "long"], default="short")
+    parser.add_argument("--slot", type=int, default=1, help="Daily slot (1=11:30, 2=17:30, 3=20:30)")
     parser.add_argument("--pillar", type=str, default="", help="Optional pillar override (extensions/apps/pc_tips/ai_tools)")
     args = parser.parse_args()
-    res = plan_and_write_short(slot=args.slot, pillar_override=args.pillar)
+    res = plan_and_write_long() if args.format == "long" else plan_and_write_short(slot=args.slot, pillar_override=args.pillar)
     print(json.dumps(res, ensure_ascii=False, indent=2))
 
 

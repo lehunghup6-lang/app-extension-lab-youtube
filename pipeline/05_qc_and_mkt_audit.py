@@ -127,42 +127,55 @@ def evaluate_marketing_rubric(script: dict[str, Any], manifest: dict[str, Any], 
     title = script.get("video_title", "")
     desc = script.get("video_description", "")
 
+    is_long = script.get("format") == "long"
+
     # 1. Hook & Cover Stopping Power (25 pts)
     hook_pts = 0
     hook_text = scenes[0]["display_text"] if scenes else ""
     hook_dur = float(timeline[0]["dur_s"]) if timeline else 9.9
-    if hook_dur <= 6.0:
+    max_hook = 18.0 if is_long else 6.0
+    if hook_dur <= max_hook:
         hook_pts += 8
     else:
-        warnings.append(f"Hook scene too slow ({hook_dur:.1f}s > 6.0s)")
+        warnings.append(f"Hook scene too slow ({hook_dur:.1f}s > {max_hook:.1f}s)")
     if not any(g in hook_text.lower() for g in ["xin chào", "chào các bạn", "chào mừng"]):
         hook_pts += 7
     else:
         warnings.append("Hook contains slow generic greeting ('Xin chào')")
-    cov_words = len((script.get("cover_headline") or "").split())
-    if 2 <= cov_words <= 5:
+    cov_src = (script.get("thumb_headline") if is_long else script.get("cover_headline")) or ""
+    cov_words = len(cov_src.split())
+    if 2 <= cov_words <= 6:
         hook_pts += 5
     else:
-        warnings.append(f"Cover headline word count={cov_words} (ideal 2-5)")
+        warnings.append(f"Cover/Thumb headline word count={cov_words} (ideal 2-6)")
     if script.get("hook_id"):
         hook_pts += 5
     breakdown["hook_power"] = {"score": hook_pts, "max": 25}
 
     # 2. Retention Pacing & Visual Variety (20 pts)
     pace_pts = 0
-    if 24.0 <= dur_s <= 48.0:
-        pace_pts += 10
-    elif 18.0 <= dur_s <= 58.0:
-        pace_pts += 6
-        warnings.append(f"Duration {dur_s}s slightly outside sweet spot 24-48s")
+    if is_long:
+        if 105.0 <= dur_s <= 480.0:
+            pace_pts += 10
+        elif 75.0 <= dur_s <= 600.0:
+            pace_pts += 6
+            warnings.append(f"Long video duration {dur_s}s slightly outside sweet spot 105-480s")
+        else:
+            warnings.append(f"Long video duration {dur_s}s far from sweet spot")
     else:
-        warnings.append(f"Duration {dur_s}s far from Shorts sweet spot")
+        if 24.0 <= dur_s <= 48.0:
+            pace_pts += 10
+        elif 18.0 <= dur_s <= 58.0:
+            pace_pts += 6
+            warnings.append(f"Duration {dur_s}s slightly outside sweet spot 24-48s")
+        else:
+            warnings.append(f"Duration {dur_s}s far from Shorts sweet spot")
     total_words = sum(len(s.get("display_text", "").split()) for s in scenes)
     wpm = (total_words / max(1.0, dur_s)) * 60.0
-    if 130 <= wpm <= 255:
+    if 125 <= wpm <= 255:
         pace_pts += 5
     else:
-        warnings.append(f"Speaking cadence {wpm:.0f} WPM outside ideal 130-255 WPM")
+        warnings.append(f"Speaking cadence {wpm:.0f} WPM outside ideal 125-255 WPM")
     unique_shots = len(set(manifest.get("shot_paths", [])))
     if unique_shots >= 3:
         pace_pts += 5
@@ -199,7 +212,7 @@ def evaluate_marketing_rubric(script: dict[str, Any], manifest: dict[str, Any], 
         eng_pts += 8
     else:
         warnings.append("Missing comment-bait question in CTA / pinned comment")
-    if any(k in cta_txt.lower() for k in ["đăng ký", "lưu", "subscribe", "comment", "bình luận", "theo dõi"]):
+    if any(k in cta_txt.lower() for k in ["đăng ký", "lưu", "subscribe", "comment", "bình luận", "theo dõi", "mô tả"]):
         eng_pts += 6
     if "http" in desc or "Thao tác" in desc or "Phím tắt" in desc:
         eng_pts += 6
@@ -209,16 +222,30 @@ def evaluate_marketing_rubric(script: dict[str, Any], manifest: dict[str, Any], 
 
     # 5. SEO & Algorithm Packaging (20 pts)
     seo_pts = 0
-    if 25 <= len(title) <= 72 and "#shorts" in title.lower():
-        seo_pts += 7
+    if is_long:
+        if 30 <= len(title) <= 95 and "#shorts" not in title.lower():
+            seo_pts += 7
+        else:
+            warnings.append(f"Long title length={len(title)} or contains #Shorts")
+        if "00:00" in desc:
+            seo_pts += 4
+        else:
+            warnings.append("Long video missing 00:00 YouTube Chapters in description")
+        if len(script.get("tags", [])) >= 8:
+            seo_pts += 5
+        if script.get("playlist"):
+            seo_pts += 4
     else:
-        warnings.append(f"Title length={len(title)} or missing #Shorts")
-    if len(script.get("tags", [])) >= 8:
-        seo_pts += 5
-    if "#AppExtensionLab" in desc:
-        seo_pts += 4
-    if script.get("playlist"):
-        seo_pts += 4
+        if 25 <= len(title) <= 72 and "#shorts" in title.lower():
+            seo_pts += 7
+        else:
+            warnings.append(f"Title length={len(title)} or missing #Shorts")
+        if len(script.get("tags", [])) >= 8:
+            seo_pts += 5
+        if "#AppExtensionLab" in desc:
+            seo_pts += 4
+        if script.get("playlist"):
+            seo_pts += 4
     breakdown["seo_packaging"] = {"score": seo_pts, "max": 20}
 
     total_score = sum(v["score"] for v in breakdown.values())

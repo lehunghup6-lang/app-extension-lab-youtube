@@ -1,16 +1,21 @@
-name: Daily Auto Shorts (2 Videos/Day — App & Extension Lab)
+name: Daily Auto Production (Launch 3 Shorts + 1 Long -> Auto-Throttle)
 
 on:
   # Triggered reliably on exact schedule via cron-job.org (07:00 GMT+7 daily)
-  # to avoid GitHub's 15-60 min schedule drift and 60-day auto-pause.
+  # Auto-Phase: First 30 days (2026-11-28..2026-12-27) = 3 Shorts + 1 Long/day;
+  # After 1 month (>= 2026-12-28) automatically drops to 2 Shorts/day + 2 Long/week (Wed & Sun).
   workflow_dispatch:
     inputs:
       count:
-        description: 'Number of Shorts to produce'
+        description: 'Number of Shorts (auto | 0..5)'
         required: false
-        default: '2'
+        default: 'auto'
+      long_count:
+        description: 'Number of 16:9 Long Videos (auto | 0..2)'
+        required: false
+        default: 'auto'
       backend:
-        description: 'Publish backend (auto | studio | api | dry-run)'
+        description: 'Publish backend (auto | api | studio | dry-run)'
         required: false
         default: 'auto'
       mode:
@@ -24,7 +29,7 @@ permissions:
 jobs:
   produce-and-publish-shorts:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
 
     steps:
       - name: Checkout shared repository & state
@@ -55,7 +60,16 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          COUNT="${{ github.event.inputs.count || '2' }}"
+          RAW_COUNT="${{ github.event.inputs.count }}"
+          RAW_LONG="${{ github.event.inputs.long_count }}"
+          if [ -z "$RAW_LONG" ] && { [ -z "$RAW_COUNT" ] || [ "$RAW_COUNT" = "2" ]; }; then
+            # Backward-compatible bridge for existing cron-job.org payload -> use 30-day auto-throttle plan
+            COUNT="auto"
+            LONG_COUNT="auto"
+          else
+            COUNT="${RAW_COUNT:-auto}"
+            LONG_COUNT="${RAW_LONG:-auto}"
+          fi
           BACKEND="${{ github.event.inputs.backend || 'auto' }}"
           MODE="${{ github.event.inputs.mode || 'scheduled' }}"
           if [ "$BACKEND" = "auto" ]; then
@@ -67,16 +81,17 @@ jobs:
               BACKEND="dry-run"
             fi
           fi
-          echo "Selected publish backend: $BACKEND (mode=$MODE, count=$COUNT)"
-          python -m pipeline.run_pipeline --count "$COUNT" --backend "$BACKEND" --mode "$MODE"
+          echo "Selected publish backend: $BACKEND (mode=$MODE, shorts=$COUNT, long=$LONG_COUNT)"
+          python -m pipeline.run_pipeline --count "$COUNT" --long-count "$LONG_COUNT" --backend "$BACKEND" --mode "$MODE"
 
-      - name: Upload rendered Shorts & QC Audit Sheets as GitHub Artifacts (7 days)
+      - name: Upload rendered Videos, Thumbnails & QC Audit Sheets as GitHub Artifacts (7 days)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: daily-shorts-${{ github.run_id }}
+          name: daily-production-${{ github.run_id }}
           path: |
             jobs/*/*.mp4
+            jobs/*/thumbnail_1280x720.jpg
             jobs/*/qc_sheet_3x3.png
             jobs/*/qc_report.json
             jobs/*/caption.txt
@@ -86,7 +101,7 @@ jobs:
         run: |
           git config user.name "AppExtensionLab Bot"
           git config user.email "bot@appextensionlab.local"
-          git add state/registry_items.json state/registry_videos.json state/master_idea_bank.csv state/content_hub.db
+          git add state/registry_items.json state/registry_videos.json state/master_idea_bank.csv state/content_hub.db state/long_topics.json
           if ! git diff --staged --quiet; then
             git commit -m "chore(state): sync anti-dup registry after daily run [skip ci]"
             git pull --rebase origin main
