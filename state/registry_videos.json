@@ -151,5 +151,22 @@
     "scheduled_for": "",
     "status": "upload_fallback",
     "created_at": "2026-11-28 05:15:06"
+  },
+  {
+    "job_id": "20261128_052500_s1_pairdrop-truyen-file-giua-dien-thoai",
+    "format": "short",
+    "pillar": "apps",
+    "hook_id": "time_saved_metric",
+    "title": "Mẹo Bắn File Giữa Điện Thoại Và PC Không Cần Cài App #Shorts",
+    "playlist": "Phần Mềm & App Máy Tính Đáng Dùng",
+    "duration_s": 24.623,
+    "tech_qc_passed": true,
+    "mkt_score": 100,
+    "youtube_video_id": "",
+    "youtube_url": "",
+    "publish_mode": "unlisted",
+    "scheduled_for": "",
+    "status": "upload_fallback",
+    "created_at": "2026-11-28 05:25:44"
   }
 ]
