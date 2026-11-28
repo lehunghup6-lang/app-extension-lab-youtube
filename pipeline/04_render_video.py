@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 from .common import ASSETS_DIR, CHANNEL_NAME, PALETTE, resolve_font
 from .dedup_store import export_git_registries, mark_item_status, upsert_video_record
@@ -457,19 +457,41 @@ def _render_long_thumbnail_1280x720(
     sub = (script.get("thumb_sub") or "Nhẹ máy • Miễn phí 100%")[:40]
     draw.text((56, hy + len(h_lines) * 86 + 24), sub, font=_font("semibold", 28), fill=(203, 213, 225))
 
-    # Right-side crisp desktop preview browser card
-    fx, fy, fw, fh, bar_h = 640, 88, 588, 544, 42
+    # Right-side crisp 16:9 desktop preview browser card (zero horizontal clipping!)
+    fx, fy, fw, bar_h = 606, 148, 626, 38
+    view_h = int(round(fw * 9 / 16))  # 352px -> exact 16:9 viewport
+    fh = bar_h + view_h
     frame = Image.new("RGBA", (fw, fh), (255, 255, 255, 255))
     fd = ImageDraw.Draw(frame)
     fd.rectangle((0, 0, fw, bar_h), fill=(241, 245, 249, 255))
     for i, col in enumerate([(239, 68, 68), (245, 158, 11), (16, 185, 129)]):
-        fd.ellipse((20 + i * 20 - 5, 16, 20 + i * 20 + 5, 26), fill=col)
-    view = _prepare_stage_shot(hero_shot, fw, fh - bar_h, 0.0, "ui_top")
+        fd.ellipse((20 + i * 20 - 5, 14, 20 + i * 20 + 5, 24), fill=col)
+    view = ImageOps.fit(hero_shot, (fw, view_h), method=Image.Resampling.LANCZOS, centering=(0.5, 0.0))
     frame.paste(view, (0, bar_h))
     mask = Image.new("L", (fw, fh), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, fw - 1, fh - 1), radius=24, fill=255)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, fw - 1, fh - 1), radius=22, fill=255)
     img.paste(frame, (fx, fy), mask)
-    draw.rounded_rectangle((fx, fy, fx + fw - 1, fy + fh - 1), radius=24, outline=accent, width=5)
+    draw.rounded_rectangle((fx, fy, fx + fw - 1, fy + fh - 1), radius=22, outline=accent, width=5)
+
+    # Compact bottom pill strip listing tools under the browser card
+    tools = script.get("tools") or []
+    if tools:
+        cx, cy = fx, fy + fh + 22
+        f_chip = _font("bold", 19)
+        for ti, t_item in enumerate(tools[:4]):
+            raw_t = t_item["name"].split("—")[0].split("(")[0].strip()
+            words = raw_t.split()
+            chip_txt = " ".join(words[:3]) if len(raw_t) > 18 else raw_t
+            label = f"{ti + 1}. {chip_txt}"
+            cw = int(draw.textlength(label, font=f_chip)) + 28
+            if cx + cw > fx + fw:
+                cx = fx
+                cy += 44
+                if cy + 36 > th - 24:
+                    break
+            draw.rounded_rectangle((cx, cy, cx + cw, cy + 36), radius=11, fill=(30, 41, 59), outline=(71, 85, 105), width=2)
+            draw.text((cx + 14, cy + 7), label, font=f_chip, fill=(241, 245, 249))
+            cx += cw + 10
 
     img.save(out_jpg, format="JPEG", quality=93)
     return out_jpg
@@ -571,8 +593,21 @@ def _render_long_video_16x9(job_dir: Path, script: dict[str, Any], manifest: dic
             num_fill = accent if is_cur else (100, 116, 139)
             draw.rounded_rectangle((sx0 + 36, list_y + 12, sx0 + 70, list_y + 46), radius=10, fill=num_fill)
             draw.text((sx0 + 47, list_y + 16), str(idx_t + 1), font=_font("bold", 20), fill=(255, 255, 255))
-            t_short = tool_item["name"].split("—")[0].split("(")[0].strip()[:28]
-            draw.text((sx0 + 84, list_y + 17), t_short, font=_font("bold" if is_cur else "semibold", 20), fill=PALETTE["ink_dark"] if is_cur else PALETTE["ink_muted"])
+            raw_t = tool_item["name"].split("—")[0].split("(")[0].strip()
+            f_row = _font("bold" if is_cur else "semibold", 20)
+            max_row_w = sw - 122
+            if draw.textlength(raw_t, font=f_row) <= max_row_w:
+                t_short = raw_t
+            else:
+                kept: list[str] = []
+                for w_tok in raw_t.split():
+                    cand = " ".join(kept + [w_tok]) + "…"
+                    if draw.textlength(cand, font=f_row) <= max_row_w:
+                        kept.append(w_tok)
+                    else:
+                        break
+                t_short = (" ".join(kept) + "…") if kept else (raw_t[:18].rstrip() + "…")
+            draw.text((sx0 + 84, list_y + 17), t_short, font=f_row, fill=PALETTE["ink_dark"] if is_cur else PALETTE["ink_muted"])
             list_y += 68
 
         scene_shells.append(shell)
