@@ -253,5 +253,39 @@
     "scheduled_for": "2026-11-30 11:30 GMT+7",
     "status": "uploaded",
     "created_at": "2026-11-28 06:35:02"
+  },
+  {
+    "job_id": "20261128_100103_s1_instant-data-scraper",
+    "format": "short",
+    "pillar": "extensions",
+    "hook_id": "time_saved_metric",
+    "title": "Cách Tự Động Lấy Dữ Liệu Web Ra Excel Trong 5 Giây #Shorts",
+    "playlist": "Chrome Extension & Tiện Ích Trình Duyệt",
+    "duration_s": 24.281,
+    "tech_qc_passed": true,
+    "mkt_score": 100,
+    "youtube_video_id": "sSzvpALjtJE",
+    "youtube_url": "https://youtube.com/shorts/sSzvpALjtJE",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2026-11-28 20:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-11-28 10:01:40"
+  },
+  {
+    "job_id": "20261128_100306_long_top-4-tien-ich-chrome-dan-van-ph",
+    "format": "long",
+    "pillar": "extensions",
+    "hook_id": "long_listicle",
+    "title": "Top 4 Tiện Ích Chrome Cực Nhẹ Cho Dân Văn Phòng Làm Việc Nhanh Hơn",
+    "playlist": "Chrome Extension & Tiện Ích Trình Duyệt",
+    "duration_s": 120.968,
+    "tech_qc_passed": true,
+    "mkt_score": 100,
+    "youtube_video_id": "798QNwayYSA",
+    "youtube_url": "https://youtu.be/798QNwayYSA",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2026-11-28 19:00 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-11-28 10:03:37"
   }
 ]

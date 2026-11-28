@@ -7,12 +7,30 @@
       "angle": "Bộ 4 tiện ích nhẹ máy giúp vừa làm việc vừa giải trí gọn gàng, bảo vệ sức khỏe và chặn phiền nhiễu",
       "featured_my_app": "stealth_pip",
       "tools": [
-        {"name": "Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP)", "url": "https://xemvideonoi.netlify.app", "store_url": "https://chromewebstore.google.com/detail/mlkiaffdkhbmjnabalggmdfffjkbgjhk", "note": "Tách video nổi không viền, tự ẩn khi rời chuột và tự đi theo khi đổi tab"},
-        {"name": "Đứng Dậy Thôi! (Stand Up Buddy)", "url": "https://nhacdungday.pages.dev", "note": "Nhắc đứng dậy giãn cơ 45 giây, uống nước và nghỉ mắt chuẩn 20-20-20 kèm phím Boss Key"},
-        {"name": "uBlock Origin Lite", "url": "https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh", "note": "Chặn quảng cáo siêu nhẹ chuẩn Manifest V3 không tốn RAM"},
-        {"name": "OneTab", "url": "https://www.one-tab.com/", "note": "Gom hàng chục tab Chrome về 1 danh sách gọn gàng, giảm tới 95% RAM"}
+        {
+          "name": "Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP)",
+          "url": "https://xemvideonoi.netlify.app",
+          "store_url": "https://chromewebstore.google.com/detail/mlkiaffdkhbmjnabalggmdfffjkbgjhk",
+          "note": "Tách video nổi không viền, tự ẩn khi rời chuột và tự đi theo khi đổi tab"
+        },
+        {
+          "name": "Đứng Dậy Thôi! (Stand Up Buddy)",
+          "url": "https://nhacdungday.pages.dev",
+          "note": "Nhắc đứng dậy giãn cơ 45 giây, uống nước và nghỉ mắt chuẩn 20-20-20 kèm phím Boss Key"
+        },
+        {
+          "name": "uBlock Origin Lite",
+          "url": "https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh",
+          "note": "Chặn quảng cáo siêu nhẹ chuẩn Manifest V3 không tốn RAM"
+        },
+        {
+          "name": "OneTab",
+          "url": "https://www.one-tab.com/",
+          "note": "Gom hàng chục tab Chrome về 1 danh sách gọn gàng, giảm tới 95% RAM"
+        }
       ],
-      "status": "new"
+      "status": "used",
+      "used_at": "2026-11-28 10:03:06"
     },
     {
       "id": "long_02_gmaps_travel_pack",
@@ -21,10 +39,27 @@
       "angle": "Giải quyết triệt để lỗi Google Maps PC thiếu chỉ đường xe máy, tính tiền xăng và chuẩn bị chuyến đi",
       "featured_my_app": "gmaps_moto",
       "tools": [
-        {"name": "Chỉ Đường Xe Máy trên Máy Tính - Google Maps", "url": "https://chiduongxemay.netlify.app", "store_url": "https://chromewebstore.google.com/detail/oloiocnkignocghnmhaabaflikjfemee", "note": "Mở khóa nút chỉ đường Xe máy nguyên bản trên Google Maps PC & tự tính tiền xăng"},
-        {"name": "Windy.com", "url": "https://www.windy.com/", "note": "Xem radar mưa, gió, thời tiết trực quan theo từng giờ trước khi chạy xe"},
-        {"name": "Excalidraw", "url": "https://excalidraw.com/", "note": "Vẽ nhanh sơ đồ lịch trình, checklist đồ đạc ngay trên trình duyệt không cần đăng nhập"},
-        {"name": "PairDrop", "url": "https://pairdrop.net/", "note": "Gửi nhanh ảnh bản đồ, vé xe, file PDF giữa laptop và điện thoại qua Wi-Fi"}
+        {
+          "name": "Chỉ Đường Xe Máy trên Máy Tính - Google Maps",
+          "url": "https://chiduongxemay.netlify.app",
+          "store_url": "https://chromewebstore.google.com/detail/oloiocnkignocghnmhaabaflikjfemee",
+          "note": "Mở khóa nút chỉ đường Xe máy nguyên bản trên Google Maps PC & tự tính tiền xăng"
+        },
+        {
+          "name": "Windy.com",
+          "url": "https://www.windy.com/",
+          "note": "Xem radar mưa, gió, thời tiết trực quan theo từng giờ trước khi chạy xe"
+        },
+        {
+          "name": "Excalidraw",
+          "url": "https://excalidraw.com/",
+          "note": "Vẽ nhanh sơ đồ lịch trình, checklist đồ đạc ngay trên trình duyệt không cần đăng nhập"
+        },
+        {
+          "name": "PairDrop",
+          "url": "https://pairdrop.net/",
+          "note": "Gửi nhanh ảnh bản đồ, vé xe, file PDF giữa laptop và điện thoại qua Wi-Fi"
+        }
       ],
       "status": "new"
     },
@@ -35,10 +70,26 @@
       "angle": "Combo hoàn hảo cho người mê đọc truyện chữ, sách nói YouTube, Manga/Manhwa và lướt diễn đàn",
       "featured_my_app": "yt_truyen_epub",
       "tools": [
-        {"name": "YT Truyện EPUB", "url": "https://taitruyentuyoutube.pages.dev", "note": "Biến video truyện dài hơn 12 tiếng trên YouTube thành sách EPUB 3.0 cho Kindle/Boox chỉ trong 2 giây"},
-        {"name": "AI Manga Translator", "url": "https://chromewebstore.google.com/detail/jphfnnjdaaekkgpgaghjjjpleealfljp", "note": "Dịch trực tiếp Manga, Manhwa, Webtoon ngay trên web, tặng 100 trang/tuần hoặc gắn Gemini Key vô hạn"},
-        {"name": "XamVoz Page Navigator", "url": "https://xamvoz.netlify.app", "note": "Lướt diễn đàn Voz/XenForo siêu mượt bằng phím tắt, gom toàn bộ ảnh vào Gallery và lọc bài theo tác giả"},
-        {"name": "Calibre", "url": "https://calibre-ebook.com/", "note": "Quản lý thư viện sách điện tử và chuyển đổi mọi định dạng EPUB, AZW3, PDF miễn phí"}
+        {
+          "name": "YT Truyện EPUB",
+          "url": "https://taitruyentuyoutube.pages.dev",
+          "note": "Biến video truyện dài hơn 12 tiếng trên YouTube thành sách EPUB 3.0 cho Kindle/Boox chỉ trong 2 giây"
+        },
+        {
+          "name": "AI Manga Translator",
+          "url": "https://chromewebstore.google.com/detail/jphfnnjdaaekkgpgaghjjjpleealfljp",
+          "note": "Dịch trực tiếp Manga, Manhwa, Webtoon ngay trên web, tặng 100 trang/tuần hoặc gắn Gemini Key vô hạn"
+        },
+        {
+          "name": "XamVoz Page Navigator",
+          "url": "https://xamvoz.netlify.app",
+          "note": "Lướt diễn đàn Voz/XenForo siêu mượt bằng phím tắt, gom toàn bộ ảnh vào Gallery và lọc bài theo tác giả"
+        },
+        {
+          "name": "Calibre",
+          "url": "https://calibre-ebook.com/",
+          "note": "Quản lý thư viện sách điện tử và chuyển đổi mọi định dạng EPUB, AZW3, PDF miễn phí"
+        }
       ],
       "status": "new"
     },
@@ -49,10 +100,26 @@
       "angle": "Những phần mềm nhẹ, sạch, mã nguồn mở giúp tăng tốc thao tác Windows hằng ngày rõ rệt",
       "featured_my_app": "",
       "tools": [
-        {"name": "Microsoft PowerToys", "url": "https://learn.microsoft.com/en-us/windows/powertoys/", "note": "Bộ tiện ích chính chủ Microsoft: chia cửa sổ FancyZones, copy chữ từ ảnh Text Extractor"},
-        {"name": "Everything Search", "url": "https://www.voidtools.com/", "note": "Tìm mọi file trên ổ cứng Windows gần như tức thì thay thế ô tìm kiếm mặc định chậm chạp"},
-        {"name": "LocalSend", "url": "https://localsend.org/", "note": "AirDrop miễn phí đa nền tảng gửi file tốc độ cao giữa Windows, Mac, Android và iPhone"},
-        {"name": "ShareX", "url": "https://getsharex.com/", "note": "Chụp ảnh màn hình cuộn trang, quay GIF, đo pixel và chỉnh chú thích siêu gọn"}
+        {
+          "name": "Microsoft PowerToys",
+          "url": "https://learn.microsoft.com/en-us/windows/powertoys/",
+          "note": "Bộ tiện ích chính chủ Microsoft: chia cửa sổ FancyZones, copy chữ từ ảnh Text Extractor"
+        },
+        {
+          "name": "Everything Search",
+          "url": "https://www.voidtools.com/",
+          "note": "Tìm mọi file trên ổ cứng Windows gần như tức thì thay thế ô tìm kiếm mặc định chậm chạp"
+        },
+        {
+          "name": "LocalSend",
+          "url": "https://localsend.org/",
+          "note": "AirDrop miễn phí đa nền tảng gửi file tốc độ cao giữa Windows, Mac, Android và iPhone"
+        },
+        {
+          "name": "ShareX",
+          "url": "https://getsharex.com/",
+          "note": "Chụp ảnh màn hình cuộn trang, quay GIF, đo pixel và chỉnh chú thích siêu gọn"
+        }
       ],
       "status": "new"
     },
@@ -63,10 +130,27 @@
       "angle": "Bảo vệ mắt, cổ vai gáy và giữ nhịp tập trung sâu cho dân văn phòng & lập trình viên",
       "featured_my_app": "stand_up_buddy",
       "tools": [
-        {"name": "Đứng Dậy Thôi! (Stand Up Buddy)", "url": "https://nhacdungday.pages.dev", "note": "Nhắc đứng dậy giãn cơ 45 giây, uống nước, nghỉ mắt 20-20-20 kèm phím tắt Sếp Tới ẩn tức thì"},
-        {"name": "Dark Reader", "url": "https://darkreader.org/", "note": "Chuyển mọi trang web chói mắt sang nền tối dịu mắt vào ban đêm"},
-        {"name": "Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP)", "url": "https://xemvideonoi.netlify.app", "store_url": "https://chromewebstore.google.com/detail/mlkiaffdkhbmjnabalggmdfffjkbgjhk", "note": "Mở nhạc Lofi hoặc video học tập ở góc màn hình không vướng không gian làm việc"},
-        {"name": "Pomofocus", "url": "https://pomofocus.io/", "note": "Đồng hồ Pomodoro tối giản trên web giúp chia ca làm việc 25 phút tập trung"}
+        {
+          "name": "Đứng Dậy Thôi! (Stand Up Buddy)",
+          "url": "https://nhacdungday.pages.dev",
+          "note": "Nhắc đứng dậy giãn cơ 45 giây, uống nước, nghỉ mắt 20-20-20 kèm phím tắt Sếp Tới ẩn tức thì"
+        },
+        {
+          "name": "Dark Reader",
+          "url": "https://darkreader.org/",
+          "note": "Chuyển mọi trang web chói mắt sang nền tối dịu mắt vào ban đêm"
+        },
+        {
+          "name": "Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP)",
+          "url": "https://xemvideonoi.netlify.app",
+          "store_url": "https://chromewebstore.google.com/detail/mlkiaffdkhbmjnabalggmdfffjkbgjhk",
+          "note": "Mở nhạc Lofi hoặc video học tập ở góc màn hình không vướng không gian làm việc"
+        },
+        {
+          "name": "Pomofocus",
+          "url": "https://pomofocus.io/",
+          "note": "Đồng hồ Pomodoro tối giản trên web giúp chia ca làm việc 25 phút tập trung"
+        }
       ],
       "status": "new"
     },
@@ -77,10 +161,26 @@
       "angle": "Chỉnh ảnh, xử lý PDF, nén file và thiết kế nhanh ngay trên trình duyệt cho máy cấu hình yếu",
       "featured_my_app": "",
       "tools": [
-        {"name": "Photopea", "url": "https://www.photopea.com/", "note": "Chỉnh sửa ảnh PSD, PNG giống hệt Photoshop chạy trực tiếp trên trình duyệt"},
-        {"name": "TinyWow", "url": "https://tinywow.com/", "note": "Hơn 200 công cụ ghép PDF, tách nền ảnh, cắt video miễn phí không cần đăng ký"},
-        {"name": "Squoosh", "url": "https://squoosh.app/", "note": "Nén dung lượng ảnh cực mạnh của Google mà vẫn giữ độ nét cao"},
-        {"name": "Excalidraw", "url": "https://excalidraw.com/", "note": "Vẽ sơ đồ tư duy, kiến trúc hệ thống phong cách vẽ tay cực đẹp"}
+        {
+          "name": "Photopea",
+          "url": "https://www.photopea.com/",
+          "note": "Chỉnh sửa ảnh PSD, PNG giống hệt Photoshop chạy trực tiếp trên trình duyệt"
+        },
+        {
+          "name": "TinyWow",
+          "url": "https://tinywow.com/",
+          "note": "Hơn 200 công cụ ghép PDF, tách nền ảnh, cắt video miễn phí không cần đăng ký"
+        },
+        {
+          "name": "Squoosh",
+          "url": "https://squoosh.app/",
+          "note": "Nén dung lượng ảnh cực mạnh của Google mà vẫn giữ độ nét cao"
+        },
+        {
+          "name": "Excalidraw",
+          "url": "https://excalidraw.com/",
+          "note": "Vẽ sơ đồ tư duy, kiến trúc hệ thống phong cách vẽ tay cực đẹp"
+        }
       ],
       "status": "new"
     },
@@ -91,10 +191,26 @@
       "angle": "Không vẽ vời màu mè — 4 công cụ AI giúp đọc tài liệu, lọc âm, dịch truyện và nghiên cứu nhanh",
       "featured_my_app": "ai_manga_translator",
       "tools": [
-        {"name": "NotebookLM", "url": "https://notebooklm.google.com/", "note": "Nạp PDF/YouTube để AI tóm tắt tài liệu chuẩn nguồn và tạo podcast thảo luận"},
-        {"name": "Adobe Podcast Enhance Speech", "url": "https://podcast.adobe.com/enhance", "note": "Lọc sạch tiếng quạt, tiếng ồn biến thu âm thường thành chất lượng phòng thu"},
-        {"name": "AI Manga Translator", "url": "https://chromewebstore.google.com/detail/jphfnnjdaaekkgpgaghjjjpleealfljp", "note": "Dịch trực tiếp truyện tranh & ảnh tài liệu tiếng Nhật/Hàn/Anh ngay trên trình duyệt"},
-        {"name": "Perplexity AI", "url": "https://www.perplexity.ai/", "note": "Tra cứu thông tin có trích dẫn nguồn gốc rõ ràng thay thế việc mở hàng chục tab tìm kiếm"}
+        {
+          "name": "NotebookLM",
+          "url": "https://notebooklm.google.com/",
+          "note": "Nạp PDF/YouTube để AI tóm tắt tài liệu chuẩn nguồn và tạo podcast thảo luận"
+        },
+        {
+          "name": "Adobe Podcast Enhance Speech",
+          "url": "https://podcast.adobe.com/enhance",
+          "note": "Lọc sạch tiếng quạt, tiếng ồn biến thu âm thường thành chất lượng phòng thu"
+        },
+        {
+          "name": "AI Manga Translator",
+          "url": "https://chromewebstore.google.com/detail/jphfnnjdaaekkgpgaghjjjpleealfljp",
+          "note": "Dịch trực tiếp truyện tranh & ảnh tài liệu tiếng Nhật/Hàn/Anh ngay trên trình duyệt"
+        },
+        {
+          "name": "Perplexity AI",
+          "url": "https://www.perplexity.ai/",
+          "note": "Tra cứu thông tin có trích dẫn nguồn gốc rõ ràng thay thế việc mở hàng chục tab tìm kiếm"
+        }
       ],
       "status": "new"
     },
@@ -105,10 +221,27 @@
       "angle": "Tối ưu trải nghiệm duyệt web hằng ngày: chuyển trang tự động, gom ảnh, chặn quảng cáo và xem video nổi",
       "featured_my_app": "xamvoz_navigator",
       "tools": [
-        {"name": "XamVoz Page Navigator", "url": "https://xamvoz.netlify.app", "note": "Chuyển trang tự động, xem Gallery ảnh gọn gàng và lọc bài theo thành viên trên Voz & XenForo"},
-        {"name": "Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP)", "url": "https://xemvideonoi.netlify.app", "store_url": "https://chromewebstore.google.com/detail/mlkiaffdkhbmjnabalggmdfffjkbgjhk", "note": "Xem video góc màn hình không viền, rê chuột ra là tự ẩn sạch sẽ"},
-        {"name": "SponsorBlock", "url": "https://sponsor.ajay.app/", "note": "Tự động tua qua đoạn quảng cáo tài trợ lồng trong video YouTube"},
-        {"name": "Bitwarden", "url": "https://bitwarden.com/", "note": "Lưu và tự điền mật khẩu mã nguồn mở an toàn miễn phí trên mọi thiết bị"}
+        {
+          "name": "XamVoz Page Navigator",
+          "url": "https://xamvoz.netlify.app",
+          "note": "Chuyển trang tự động, xem Gallery ảnh gọn gàng và lọc bài theo thành viên trên Voz & XenForo"
+        },
+        {
+          "name": "Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP)",
+          "url": "https://xemvideonoi.netlify.app",
+          "store_url": "https://chromewebstore.google.com/detail/mlkiaffdkhbmjnabalggmdfffjkbgjhk",
+          "note": "Xem video góc màn hình không viền, rê chuột ra là tự ẩn sạch sẽ"
+        },
+        {
+          "name": "SponsorBlock",
+          "url": "https://sponsor.ajay.app/",
+          "note": "Tự động tua qua đoạn quảng cáo tài trợ lồng trong video YouTube"
+        },
+        {
+          "name": "Bitwarden",
+          "url": "https://bitwarden.com/",
+          "note": "Lưu và tự điền mật khẩu mã nguồn mở an toàn miễn phí trên mọi thiết bị"
+        }
       ],
       "status": "new"
     },
@@ -119,10 +252,26 @@
       "angle": "Không cần cài thêm phần mềm — chỉ dùng đúng 5 tổ hợp phím tắt tích hợp sẵn trong Windows 10/11",
       "featured_my_app": "",
       "tools": [
-        {"name": "Win + V (Lịch sử Clipboard)", "url": "", "note": "Xem lại và dán hàng chục nội dung chữ và ảnh đã copy trước đó"},
-        {"name": "Win + Shift + S (Chụp vùng màn hình)", "url": "", "note": "Chụp nhanh một vùng màn hình, tự chép vào clipboard để dán thẳng vào Zalo/Docs"},
-        {"name": "Ctrl + Shift + T (Mở lại tab vừa tắt)", "url": "", "note": "Khôi phục ngay tab trình duyệt vừa lỡ tay đóng nhầm"},
-        {"name": "Win + . (Bảng Emoji & Ký tự đặc biệt)", "url": "", "note": "Chèn nhanh biểu tượng cảm xúc, mũi tên, ký hiệu toán học ở mọi ô nhập chữ"}
+        {
+          "name": "Win + V (Lịch sử Clipboard)",
+          "url": "",
+          "note": "Xem lại và dán hàng chục nội dung chữ và ảnh đã copy trước đó"
+        },
+        {
+          "name": "Win + Shift + S (Chụp vùng màn hình)",
+          "url": "",
+          "note": "Chụp nhanh một vùng màn hình, tự chép vào clipboard để dán thẳng vào Zalo/Docs"
+        },
+        {
+          "name": "Ctrl + Shift + T (Mở lại tab vừa tắt)",
+          "url": "",
+          "note": "Khôi phục ngay tab trình duyệt vừa lỡ tay đóng nhầm"
+        },
+        {
+          "name": "Win + . (Bảng Emoji & Ký tự đặc biệt)",
+          "url": "",
+          "note": "Chèn nhanh biểu tượng cảm xúc, mũi tên, ký hiệu toán học ở mọi ô nhập chữ"
+        }
       ],
       "status": "new"
     },
@@ -133,10 +282,26 @@
       "angle": "Sửa trực tiếp file PDF không dính watermark, gộp trang và đóng gói sách EPUB cho máy đọc sách",
       "featured_my_app": "yt_truyen_epub",
       "tools": [
-        {"name": "PDFgear", "url": "https://www.pdfgear.com/", "note": "Chỉnh sửa chữ, ký tên, chuyển đổi PDF sang Word hoàn toàn miễn phí không giới hạn"},
-        {"name": "YT Truyện EPUB", "url": "https://taitruyentuyoutube.pages.dev", "note": "Tải phụ đề video truyện dài trên YouTube, tự phục hồi dấu câu và xuất sách EPUB 3.0 trong 2 giây"},
-        {"name": "Stirling PDF", "url": "https://www.stirlingpdf.com/", "note": "Bộ công cụ xử lý PDF mã nguồn mở hỗ trợ tách, gộp, nén và OCR"},
-        {"name": "SumatraPDF", "url": "https://www.sumatrapdfreader.org/", "note": "Trình đọc PDF và EPUB siêu nhẹ mở file trăm trang trong tích tắc"}
+        {
+          "name": "PDFgear",
+          "url": "https://www.pdfgear.com/",
+          "note": "Chỉnh sửa chữ, ký tên, chuyển đổi PDF sang Word hoàn toàn miễn phí không giới hạn"
+        },
+        {
+          "name": "YT Truyện EPUB",
+          "url": "https://taitruyentuyoutube.pages.dev",
+          "note": "Tải phụ đề video truyện dài trên YouTube, tự phục hồi dấu câu và xuất sách EPUB 3.0 trong 2 giây"
+        },
+        {
+          "name": "Stirling PDF",
+          "url": "https://www.stirlingpdf.com/",
+          "note": "Bộ công cụ xử lý PDF mã nguồn mở hỗ trợ tách, gộp, nén và OCR"
+        },
+        {
+          "name": "SumatraPDF",
+          "url": "https://www.sumatrapdfreader.org/",
+          "note": "Trình đọc PDF và EPUB siêu nhẹ mở file trăm trang trong tích tắc"
+        }
       ],
       "status": "new"
     },
@@ -147,10 +312,26 @@
       "angle": "Kiểm tra file lạ trước khi mở, quản lý mật khẩu sạch và chặn trình theo dõi trên trình duyệt",
       "featured_my_app": "",
       "tools": [
-        {"name": "VirusTotal", "url": "https://www.virustotal.com/", "note": "Quét file tải về hoặc đường link nghi ngờ bằng hơn 70 bộ diệt virus ngay trên web"},
-        {"name": "Bitwarden", "url": "https://bitwarden.com/", "note": "Trình quản lý mật khẩu mã nguồn mở miễn phí đồng bộ điện thoại và máy tính"},
-        {"name": "Privacy Badger", "url": "https://privacybadger.org/", "note": "Tiện ích của tổ chức EFF tự động chặn các trình theo dõi hành vi ẩn trên web"},
-        {"name": "BleachBit", "url": "https://www.bleachbit.org/", "note": "Dọn file rác hệ thống và lịch sử duyệt web sạch sẽ, mã nguồn mở không quảng cáo"}
+        {
+          "name": "VirusTotal",
+          "url": "https://www.virustotal.com/",
+          "note": "Quét file tải về hoặc đường link nghi ngờ bằng hơn 70 bộ diệt virus ngay trên web"
+        },
+        {
+          "name": "Bitwarden",
+          "url": "https://bitwarden.com/",
+          "note": "Trình quản lý mật khẩu mã nguồn mở miễn phí đồng bộ điện thoại và máy tính"
+        },
+        {
+          "name": "Privacy Badger",
+          "url": "https://privacybadger.org/",
+          "note": "Tiện ích của tổ chức EFF tự động chặn các trình theo dõi hành vi ẩn trên web"
+        },
+        {
+          "name": "BleachBit",
+          "url": "https://www.bleachbit.org/",
+          "note": "Dọn file rác hệ thống và lịch sử duyệt web sạch sẽ, mã nguồn mở không quảng cáo"
+        }
       ],
       "status": "new"
     },
@@ -161,10 +342,27 @@
       "angle": "Vừa xem bài giảng nổi vừa ghi chú, nhắc nghỉ mắt, tổng hợp tài liệu bằng AI",
       "featured_my_app": "stealth_pip",
       "tools": [
-        {"name": "Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP)", "url": "https://xemvideonoi.netlify.app", "store_url": "https://chromewebstore.google.com/detail/mlkiaffdkhbmjnabalggmdfffjkbgjhk", "note": "Tách video bài giảng góc màn hình để vừa xem vừa gõ ghi chú toàn màn hình"},
-        {"name": "Obsidian", "url": "https://obsidian.md/", "note": "Ghi chú cá nhân lưu offline dạng Markdown siêu nhanh, liên kết kiến thức trực quan"},
-        {"name": "NotebookLM", "url": "https://notebooklm.google.com/", "note": "Hỏi đáp trực tiếp trên giáo trình PDF và slide bài giảng của riêng bạn"},
-        {"name": "Đứng Dậy Thôi! (Stand Up Buddy)", "url": "https://nhacdungday.pages.dev", "note": "Nhắc nghỉ mắt 20-20-20 và uống nước đều đặn khi ôn thi ngồi máy tính nhiều giờ"}
+        {
+          "name": "Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP)",
+          "url": "https://xemvideonoi.netlify.app",
+          "store_url": "https://chromewebstore.google.com/detail/mlkiaffdkhbmjnabalggmdfffjkbgjhk",
+          "note": "Tách video bài giảng góc màn hình để vừa xem vừa gõ ghi chú toàn màn hình"
+        },
+        {
+          "name": "Obsidian",
+          "url": "https://obsidian.md/",
+          "note": "Ghi chú cá nhân lưu offline dạng Markdown siêu nhanh, liên kết kiến thức trực quan"
+        },
+        {
+          "name": "NotebookLM",
+          "url": "https://notebooklm.google.com/",
+          "note": "Hỏi đáp trực tiếp trên giáo trình PDF và slide bài giảng của riêng bạn"
+        },
+        {
+          "name": "Đứng Dậy Thôi! (Stand Up Buddy)",
+          "url": "https://nhacdungday.pages.dev",
+          "note": "Nhắc nghỉ mắt 20-20-20 và uống nước đều đặn khi ôn thi ngồi máy tính nhiều giờ"
+        }
       ],
       "status": "new"
     },
@@ -175,10 +373,27 @@
       "angle": "Giảm giật lag rõ rệt cho laptop 8GB RAM khi mở nhiều tab làm việc",
       "featured_my_app": "gmaps_moto",
       "tools": [
-        {"name": "OneTab", "url": "https://www.one-tab.com/", "note": "Đóng gói toàn bộ tab đang mở thành 1 trang danh sách nhẹ tênh"},
-        {"name": "uBlock Origin Lite", "url": "https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh", "note": "Chặn script quảng cáo nặng trang giúp web tải nhanh hơn rõ rệt"},
-        {"name": "Chỉ Đường Xe Máy trên Máy Tính - Google Maps", "url": "https://chiduongxemay.netlify.app", "store_url": "https://chromewebstore.google.com/detail/oloiocnkignocghnmhaabaflikjfemee", "note": "Tiện ích siêu nhẹ chỉ kích hoạt đúng trên Google Maps để bật chế độ xe máy & tính xăng"},
-        {"name": "Chrome Memory Saver", "url": "https://www.google.com/chrome/", "note": "Tính năng có sẵn trong Cài đặt Hiệu suất của Chrome tự động ngủ đông tab lâu không dùng"}
+        {
+          "name": "OneTab",
+          "url": "https://www.one-tab.com/",
+          "note": "Đóng gói toàn bộ tab đang mở thành 1 trang danh sách nhẹ tênh"
+        },
+        {
+          "name": "uBlock Origin Lite",
+          "url": "https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh",
+          "note": "Chặn script quảng cáo nặng trang giúp web tải nhanh hơn rõ rệt"
+        },
+        {
+          "name": "Chỉ Đường Xe Máy trên Máy Tính - Google Maps",
+          "url": "https://chiduongxemay.netlify.app",
+          "store_url": "https://chromewebstore.google.com/detail/oloiocnkignocghnmhaabaflikjfemee",
+          "note": "Tiện ích siêu nhẹ chỉ kích hoạt đúng trên Google Maps để bật chế độ xe máy & tính xăng"
+        },
+        {
+          "name": "Chrome Memory Saver",
+          "url": "https://www.google.com/chrome/",
+          "note": "Tính năng có sẵn trong Cài đặt Hiệu suất của Chrome tự động ngủ đông tab lâu không dùng"
+        }
       ],
       "status": "new"
     },
@@ -189,10 +404,26 @@
       "angle": "Bộ công cụ miễn phí sạch sẽ cho người làm nội dung, giảng dạy hoặc gửi hướng dẫn cho đồng nghiệp",
       "featured_my_app": "",
       "tools": [
-        {"name": "OBS Studio", "url": "https://obsproject.com/", "note": "Quay màn hình 1080p/4K mượt mà, mã nguồn mở miễn phí hoàn toàn không đóng logo"},
-        {"name": "LosslessCut", "url": "https://mifi.no/losslesscut/", "note": "Cắt ghép video cực nhanh không cần render lại, giữ nguyên 100% chất lượng gốc"},
-        {"name": "Audacity", "url": "https://www.audacityteam.org/", "note": "Chỉnh sửa âm thanh, lọc nhiễu và cắt ghép voice-over miễn phí đa nền tảng"},
-        {"name": "HandBrake", "url": "https://handbrake.fr/", "note": "Nén dung lượng file video MP4 giảm 60-70% để gửi Zalo/Telegram nhanh hơn"}
+        {
+          "name": "OBS Studio",
+          "url": "https://obsproject.com/",
+          "note": "Quay màn hình 1080p/4K mượt mà, mã nguồn mở miễn phí hoàn toàn không đóng logo"
+        },
+        {
+          "name": "LosslessCut",
+          "url": "https://mifi.no/losslesscut/",
+          "note": "Cắt ghép video cực nhanh không cần render lại, giữ nguyên 100% chất lượng gốc"
+        },
+        {
+          "name": "Audacity",
+          "url": "https://www.audacityteam.org/",
+          "note": "Chỉnh sửa âm thanh, lọc nhiễu và cắt ghép voice-over miễn phí đa nền tảng"
+        },
+        {
+          "name": "HandBrake",
+          "url": "https://handbrake.fr/",
+          "note": "Nén dung lượng file video MP4 giảm 60-70% để gửi Zalo/Telegram nhanh hơn"
+        }
       ],
       "status": "new"
     },
@@ -203,10 +434,28 @@
       "angle": "Những tiện ích giải quyết đúng các nhu cầu thực tế của người Việt trên máy tính hằng ngày",
       "featured_my_app": "gmaps_moto",
       "tools": [
-        {"name": "Chỉ Đường Xe Máy trên Máy Tính - Google Maps", "url": "https://chiduongxemay.netlify.app", "store_url": "https://chromewebstore.google.com/detail/oloiocnkignocghnmhaabaflikjfemee", "note": "Bật lại nút chỉ đường Xe máy cho Google Maps PC kèm tính tiền xăng chuẩn giá Việt Nam"},
-        {"name": "Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP)", "url": "https://xemvideonoi.netlify.app", "store_url": "https://chromewebstore.google.com/detail/mlkiaffdkhbmjnabalggmdfffjkbgjhk", "note": "Xem video nổi không viền, rê chuột ra là tự ẩn trong suốt gọn mắt"},
-        {"name": "Đứng Dậy Thôi! (Stand Up Buddy)", "url": "https://nhacdungday.pages.dev", "note": "Nhắc giãn cơ 45 giây chống đau lưng cổ vai gáy kèm phím tắt Sếp Tới"},
-        {"name": "YT Truyện EPUB", "url": "https://taitruyentuyoutube.pages.dev", "note": "Đóng gói truyện dài trên YouTube thành file sách EPUB đọc offline trên Kindle/Boox"}
+        {
+          "name": "Chỉ Đường Xe Máy trên Máy Tính - Google Maps",
+          "url": "https://chiduongxemay.netlify.app",
+          "store_url": "https://chromewebstore.google.com/detail/oloiocnkignocghnmhaabaflikjfemee",
+          "note": "Bật lại nút chỉ đường Xe máy cho Google Maps PC kèm tính tiền xăng chuẩn giá Việt Nam"
+        },
+        {
+          "name": "Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP)",
+          "url": "https://xemvideonoi.netlify.app",
+          "store_url": "https://chromewebstore.google.com/detail/mlkiaffdkhbmjnabalggmdfffjkbgjhk",
+          "note": "Xem video nổi không viền, rê chuột ra là tự ẩn trong suốt gọn mắt"
+        },
+        {
+          "name": "Đứng Dậy Thôi! (Stand Up Buddy)",
+          "url": "https://nhacdungday.pages.dev",
+          "note": "Nhắc giãn cơ 45 giây chống đau lưng cổ vai gáy kèm phím tắt Sếp Tới"
+        },
+        {
+          "name": "YT Truyện EPUB",
+          "url": "https://taitruyentuyoutube.pages.dev",
+          "note": "Đóng gói truyện dài trên YouTube thành file sách EPUB đọc offline trên Kindle/Boox"
+        }
       ],
       "status": "new"
     },
@@ -217,10 +466,26 @@
       "angle": "Tăng tốc tìm kiếm, chuyển file, quản lý clipboard và bảo vệ mắt khi code nhiều giờ",
       "featured_my_app": "stand_up_buddy",
       "tools": [
-        {"name": "Windows Terminal", "url": "https://apps.microsoft.com/detail/9n0dx20hk701", "note": "Quản lý nhiều tab PowerShell, WSL, Git Bash đẹp và mượt hơn CMD cũ rất nhiều"},
-        {"name": "Ditto Clipboard Manager", "url": "https://ditto-cp.sourceforge.io/", "note": "Lưu trữ và tìm kiếm hàng nghìn đoạn code, lệnh terminal đã từng copy"},
-        {"name": "Đứng Dậy Thôi! (Stand Up Buddy)", "url": "https://nhacdungday.pages.dev", "note": "Cứu cột sống dân code với bộ đếm nhắc đứng dậy giãn cơ và nghỉ mắt 20-20-20"},
-        {"name": "DevToys", "url": "https://devtoys.app/", "note": "Con dao Thụy Sĩ offline cho lập trình viên: format JSON, decode Base64, test Regex"}
+        {
+          "name": "Windows Terminal",
+          "url": "https://apps.microsoft.com/detail/9n0dx20hk701",
+          "note": "Quản lý nhiều tab PowerShell, WSL, Git Bash đẹp và mượt hơn CMD cũ rất nhiều"
+        },
+        {
+          "name": "Ditto Clipboard Manager",
+          "url": "https://ditto-cp.sourceforge.io/",
+          "note": "Lưu trữ và tìm kiếm hàng nghìn đoạn code, lệnh terminal đã từng copy"
+        },
+        {
+          "name": "Đứng Dậy Thôi! (Stand Up Buddy)",
+          "url": "https://nhacdungday.pages.dev",
+          "note": "Cứu cột sống dân code với bộ đếm nhắc đứng dậy giãn cơ và nghỉ mắt 20-20-20"
+        },
+        {
+          "name": "DevToys",
+          "url": "https://devtoys.app/",
+          "note": "Con dao Thụy Sĩ offline cho lập trình viên: format JSON, decode Base64, test Regex"
+        }
       ],
       "status": "new"
     },
@@ -231,10 +496,26 @@
       "angle": "Đọc bản raw tiếng Nhật/Hàn không cần đợi nhóm dịch, chuyển truyện audio thành Ebook và lướt forum mượt",
       "featured_my_app": "ai_manga_translator",
       "tools": [
-        {"name": "AI Manga Translator", "url": "https://chromewebstore.google.com/detail/jphfnnjdaaekkgpgaghjjjpleealfljp", "note": "Dịch trực tiếp khung thoại Manga/Manhwa ngay trên trang web, gắn Gemini Key dịch không giới hạn"},
-        {"name": "YT Truyện EPUB", "url": "https://taitruyentuyoutube.pages.dev", "note": "Chuyển truyện audio YouTube 12+ tiếng thành file EPUB sạch dấu câu để đọc trên máy đọc sách"},
-        {"name": "XamVoz Page Navigator", "url": "https://xamvoz.netlify.app", "note": "Xem Gallery toàn bộ ảnh truyện/review trên diễn đàn chỉ với 1 nút bấm"},
-        {"name": "Dark Reader", "url": "https://darkreader.org/", "note": "Chế độ nền tối dịu mắt khi đọc truyện buổi tối lâu không bị chói"}
+        {
+          "name": "AI Manga Translator",
+          "url": "https://chromewebstore.google.com/detail/jphfnnjdaaekkgpgaghjjjpleealfljp",
+          "note": "Dịch trực tiếp khung thoại Manga/Manhwa ngay trên trang web, gắn Gemini Key dịch không giới hạn"
+        },
+        {
+          "name": "YT Truyện EPUB",
+          "url": "https://taitruyentuyoutube.pages.dev",
+          "note": "Chuyển truyện audio YouTube 12+ tiếng thành file EPUB sạch dấu câu để đọc trên máy đọc sách"
+        },
+        {
+          "name": "XamVoz Page Navigator",
+          "url": "https://xamvoz.netlify.app",
+          "note": "Xem Gallery toàn bộ ảnh truyện/review trên diễn đàn chỉ với 1 nút bấm"
+        },
+        {
+          "name": "Dark Reader",
+          "url": "https://darkreader.org/",
+          "note": "Chế độ nền tối dịu mắt khi đọc truyện buổi tối lâu không bị chói"
+        }
       ],
       "status": "new"
     },
@@ -245,10 +526,26 @@
       "angle": "Dùng đúng công cụ chính chủ và mã nguồn mở để máy chạy mượt mà không dính adware",
       "featured_my_app": "",
       "tools": [
-        {"name": "WizTree", "url": "https://diskanalyzer.com/", "note": "Quét toàn bộ ổ C chỉ trong 2 giây để thấy chính xác thư mục nào đang chiếm hết dung lượng"},
-        {"name": "BCUninstaller", "url": "https://www.bcuninstaller.com/", "note": "Gỡ sạch phần mềm cứng đầu kèm toàn bộ file rác còn sót lại hoàn toàn miễn phí"},
-        {"name": "Winget (Windows Package Manager)", "url": "https://learn.microsoft.com/en-us/windows/package-manager/winget/", "note": "Cập nhật hàng loạt phần mềm trên máy chỉ bằng đúng 1 dòng lệnh winget upgrade --all"},
-        {"name": "Storage Sense (Windows Settings)", "url": "https://support.microsoft.com/en-us/windows/manage-drive-space-with-storage-sense-654f6ada-7bfc-45e5-966b-e24aded96ad5", "note": "Tính năng có sẵn tự động dọn thùng rác và file tạm định kỳ trên Windows"}
+        {
+          "name": "WizTree",
+          "url": "https://diskanalyzer.com/",
+          "note": "Quét toàn bộ ổ C chỉ trong 2 giây để thấy chính xác thư mục nào đang chiếm hết dung lượng"
+        },
+        {
+          "name": "BCUninstaller",
+          "url": "https://www.bcuninstaller.com/",
+          "note": "Gỡ sạch phần mềm cứng đầu kèm toàn bộ file rác còn sót lại hoàn toàn miễn phí"
+        },
+        {
+          "name": "Winget (Windows Package Manager)",
+          "url": "https://learn.microsoft.com/en-us/windows/package-manager/winget/",
+          "note": "Cập nhật hàng loạt phần mềm trên máy chỉ bằng đúng 1 dòng lệnh winget upgrade --all"
+        },
+        {
+          "name": "Storage Sense (Windows Settings)",
+          "url": "https://support.microsoft.com/en-us/windows/manage-drive-space-with-storage-sense-654f6ada-7bfc-45e5-966b-e24aded96ad5",
+          "note": "Tính năng có sẵn tự động dọn thùng rác và file tạm định kỳ trên Windows"
+        }
       ],
       "status": "new"
     },
@@ -259,10 +556,26 @@
       "angle": "Gửi ảnh, video 4K và tài liệu giữ nguyên 100% chất lượng gốc không cần cáp USB",
       "featured_my_app": "",
       "tools": [
-        {"name": "LocalSend", "url": "https://localsend.org/", "note": "Gửi file tốc độ mạng LAN nội bộ, không giới hạn dung lượng, không cần internet"},
-        {"name": "PairDrop", "url": "https://pairdrop.net/", "note": "Mở trình duyệt quét mã QR là bắn file qua lại ngay không cần cài app"},
-        {"name": "KDE Connect", "url": "https://kdeconnect.kde.org/", "note": "Đồng bộ clipboard, gửi file, nhận thông báo điện thoại ngay trên máy tính Windows"},
-        {"name": "Syncthing", "url": "https://syncthing.net/", "note": "Tự động đồng bộ thư mục làm việc giữa nhiều máy tính mà không cần trả phí lưu trữ đám mây"}
+        {
+          "name": "LocalSend",
+          "url": "https://localsend.org/",
+          "note": "Gửi file tốc độ mạng LAN nội bộ, không giới hạn dung lượng, không cần internet"
+        },
+        {
+          "name": "PairDrop",
+          "url": "https://pairdrop.net/",
+          "note": "Mở trình duyệt quét mã QR là bắn file qua lại ngay không cần cài app"
+        },
+        {
+          "name": "KDE Connect",
+          "url": "https://kdeconnect.kde.org/",
+          "note": "Đồng bộ clipboard, gửi file, nhận thông báo điện thoại ngay trên máy tính Windows"
+        },
+        {
+          "name": "Syncthing",
+          "url": "https://syncthing.net/",
+          "note": "Tự động đồng bộ thư mục làm việc giữa nhiều máy tính mà không cần trả phí lưu trữ đám mây"
+        }
       ],
       "status": "new"
     },
@@ -273,10 +586,27 @@
       "angle": "Kết hợp FancyZones, Stealth PiP và bộ công cụ gọn nhẹ cho người chỉ dùng 1 màn hình laptop 14 inch",
       "featured_my_app": "stealth_pip",
       "tools": [
-        {"name": "Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP)", "url": "https://xemvideonoi.netlify.app", "store_url": "https://chromewebstore.google.com/detail/mlkiaffdkhbmjnabalggmdfffjkbgjhk", "note": "Ghim video nổi không viền ở góc, rê chuột vào hiện rõ, rê ra ẩn đi để không che chữ"},
-        {"name": "Microsoft PowerToys FancyZones", "url": "https://learn.microsoft.com/en-us/windows/powertoys/fancyzones", "note": "Chia bố cục cửa sổ tùy ý, giữ phím Shift kéo cửa sổ vào khung cực nhanh"},
-        {"name": "QuickLook", "url": "https://github.com/QL-Win/QuickLook", "note": "Bấm phím Space trên Windows để xem trước ảnh, PDF, video giống hệt máy Mac"},
-        {"name": "Flow Launcher", "url": "https://www.flowlauncher.com/", "note": "Bấm Alt + Space để mở nhanh app, tìm file, tính toán như Spotlight trên macOS"}
+        {
+          "name": "Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP)",
+          "url": "https://xemvideonoi.netlify.app",
+          "store_url": "https://chromewebstore.google.com/detail/mlkiaffdkhbmjnabalggmdfffjkbgjhk",
+          "note": "Ghim video nổi không viền ở góc, rê chuột vào hiện rõ, rê ra ẩn đi để không che chữ"
+        },
+        {
+          "name": "Microsoft PowerToys FancyZones",
+          "url": "https://learn.microsoft.com/en-us/windows/powertoys/fancyzones",
+          "note": "Chia bố cục cửa sổ tùy ý, giữ phím Shift kéo cửa sổ vào khung cực nhanh"
+        },
+        {
+          "name": "QuickLook",
+          "url": "https://github.com/QL-Win/QuickLook",
+          "note": "Bấm phím Space trên Windows để xem trước ảnh, PDF, video giống hệt máy Mac"
+        },
+        {
+          "name": "Flow Launcher",
+          "url": "https://www.flowlauncher.com/",
+          "note": "Bấm Alt + Space để mở nhanh app, tìm file, tính toán như Spotlight trên macOS"
+        }
       ],
       "status": "new"
     }
