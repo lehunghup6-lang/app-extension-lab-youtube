@@ -117,5 +117,22 @@
     "scheduled_for": "",
     "status": "upload_fallback",
     "created_at": "2026-11-28 05:03:36"
+  },
+  {
+    "job_id": "20261128_050931_s1_tinywow-200-cong-cu-pdf-anh-video-mi",
+    "format": "short",
+    "pillar": "apps",
+    "hook_id": "stop_doing_wrong",
+    "title": "Trang Web Thay Thế 200 App Chỉnh Ảnh PDF Miễn Phí #Shorts",
+    "playlist": "Phần Mềm & App Máy Tính Đáng Dùng",
+    "duration_s": 26.216,
+    "tech_qc_passed": true,
+    "mkt_score": 100,
+    "youtube_video_id": "",
+    "youtube_url": "",
+    "publish_mode": "unlisted",
+    "scheduled_for": "",
+    "status": "upload_fallback",
+    "created_at": "2026-11-28 05:09:49"
   }
 ]
