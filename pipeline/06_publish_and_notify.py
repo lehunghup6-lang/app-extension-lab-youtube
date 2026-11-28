@@ -201,12 +201,27 @@ def publish_via_studio_storage(
 
     dt_vn, _ = compute_schedule_iso(script.get("scheduled_time_vn", "11:30"))
     exe = resolve_chrome_executable()
+    desktop_ua = (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/136.0.0.0 Safari/537.36"
+    )
     with sync_playwright() as p:
-        kwargs: dict[str, Any] = {"headless": True, "args": ["--no-sandbox", "--disable-blink-features=AutomationControlled"]}
+        kwargs: dict[str, Any] = {
+            "headless": True,
+            "args": ["--no-sandbox", "--disable-blink-features=AutomationControlled"],
+        }
         if exe:
             kwargs["executable_path"] = exe
+        else:
+            kwargs["channel"] = "chromium"
         browser = p.chromium.launch(**kwargs)
-        ctx = browser.new_context(storage_state=str(storage_path), viewport={"width": 1366, "height": 900})
+        ctx = browser.new_context(
+            storage_state=str(storage_path),
+            viewport={"width": 1366, "height": 900},
+            user_agent=desktop_ua,
+            locale="vi-VN",
+        )
         page = ctx.new_page()
         page.goto(f"{STUDIO_CHANNEL_URL}/videos/upload?d=ud", wait_until="domcontentloaded", timeout=45000)
         try:
@@ -214,7 +229,7 @@ def publish_via_studio_storage(
         except Exception:
             pass
         page.wait_for_timeout(3000)
-        print(f"[stage6] Studio loaded: url={page.url} | title={page.title()}")
+        print(f"[stage6] Studio loaded (exe={exe or 'bundled-chromium'}): url={page.url} | title={page.title()}")
         if not page.url.startswith("https://studio.youtube.com"):
             browser.close()
             raise RuntimeError(f"Phiên Studio storage_state hết hạn/chuyển hướng tới: {page.url}")
@@ -275,11 +290,14 @@ def publish_via_studio_storage(
         tbox.wait_for(state="visible", timeout=30000)
         tbox.click()
         page.keyboard.press("Control+A")
+        page.keyboard.press("Backspace")
         page.keyboard.insert_text(script["video_title"][:100])
+        page.wait_for_timeout(400)
 
         dbox = page.locator("ytcp-social-suggestions-textbox#description-textarea #textbox").first
         dbox.click()
         page.keyboard.press("Control+A")
+        page.keyboard.press("Backspace")
         page.keyboard.insert_text(script["video_description"][:4900])
         page.wait_for_timeout(500)
 
@@ -308,15 +326,30 @@ def publish_via_studio_storage(
         except Exception:
             pass
 
-        yt_url = ""
-        try:
-            yt_url = page.locator("a[href*='youtu.be'], a[href*='youtube.com/shorts']").first.get_attribute("href") or ""
-        except Exception:
-            pass
+        def _extract_yt_url() -> str:
+            for sel in [
+                "a.ytcp-video-info[href*='youtu']",
+                "a[href*='youtube.com/shorts/']",
+                "a[href*='youtu.be/']",
+            ]:
+                try:
+                    loc = page.locator(sel).first
+                    if loc.count() > 0:
+                        href = (loc.get_attribute("href") or "").strip()
+                        if href and ("youtu.be/" in href or "/shorts/" in href):
+                            return href
+                except Exception:
+                    continue
+            return ""
+
+        yt_url = _extract_yt_url()
 
         for _ in range(3):
             page.locator("#next-button").first.click(timeout=10000)
-            page.wait_for_timeout(900)
+            page.wait_for_timeout(1000)
+
+        if not yt_url:
+            yt_url = _extract_yt_url()
 
         if mode == "scheduled":
             try:
@@ -326,6 +359,7 @@ def publish_via_studio_storage(
                 if time_inp.count() > 0:
                     time_inp.click()
                     page.keyboard.press("Control+A")
+                    page.keyboard.press("Backspace")
                     page.keyboard.type(dt_vn.strftime("%H:%M"))
                     page.keyboard.press("Enter")
                     page.wait_for_timeout(500)
@@ -339,15 +373,44 @@ def publish_via_studio_storage(
         else:
             page.locator("tp-yt-paper-radio-button[name='UNLISTED']").first.click(timeout=10000)
 
-        # Wait briefly for upload & checks to finish transferring
-        for _ in range(35):
-            ptxt = page.locator("ytcp-video-upload-progress").inner_text() if page.locator("ytcp-video-upload-progress").count() else ""
-            if any(ok_w in ptxt for ok_w in ["100%", "Kiểm tra xong", "Checks complete", "Đã tải lên", "Finished processing"]):
+        # Wait for file upload transfer to finish before clicking Save/Publish
+        for _ in range(40):
+            if not yt_url:
+                yt_url = _extract_yt_url()
+            ptxt = ""
+            try:
+                if page.locator("ytcp-video-upload-progress").count() > 0:
+                    ptxt = page.locator("ytcp-video-upload-progress").inner_text()
+            except Exception:
+                pass
+            if any(
+                ok_w in ptxt
+                for ok_w in [
+                    "100%",
+                    "Kiểm tra xong",
+                    "Checks complete",
+                    "Đã tải lên",
+                    "Upload complete",
+                    "Finished processing",
+                    "Đã xử lý xong",
+                    "Chưa phát hiện vấn đề nào",
+                    "No issues found",
+                ]
+            ):
                 break
             page.wait_for_timeout(1500)
 
-        page.locator("#done-button").first.click(timeout=15000)
-        page.wait_for_timeout(4000)
+        if not yt_url:
+            yt_url = _extract_yt_url()
+
+        done_btn = page.locator("#done-button").first
+        done_btn.wait_for(state="visible", timeout=15000)
+        done_btn.click(timeout=15000)
+        page.wait_for_timeout(6000)
+
+        if not yt_url:
+            yt_url = _extract_yt_url()
+        print(f"[stage6] Studio upload completed! youtube_url={yt_url} | mode={mode}")
         browser.close()
 
     vid_id = yt_url.rstrip("/").split("/")[-1] if yt_url else ""
