@@ -185,5 +185,22 @@
     "scheduled_for": "",
     "status": "uploaded",
     "created_at": "2026-11-28 05:51:25"
+  },
+  {
+    "job_id": "20261128_055847_s1_truoc-va-sau-khi-dung-chi-duong-xe-m",
+    "format": "short",
+    "pillar": "extensions",
+    "hook_id": "stop_doing_wrong",
+    "title": "Cách Bật Nút Chỉ Đường Xe Máy Google Maps Trên Máy Tính #Shorts",
+    "playlist": "Chrome Extension & Tiện Ích Trình Duyệt",
+    "duration_s": 23.674,
+    "tech_qc_passed": true,
+    "mkt_score": 96,
+    "youtube_video_id": "Oqe4ga-tpzw",
+    "youtube_url": "https://youtube.com/shorts/Oqe4ga-tpzw",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2026-11-29 11:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-11-28 05:59:22"
   }
 ]
