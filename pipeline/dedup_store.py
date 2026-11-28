@@ -361,17 +361,28 @@ def pick_next_item(preferred_pillars: list[str] | None = None, exclude_ids: set[
 
 
 def pick_next_hook() -> dict[str, str]:
-    """Rotate across 7 viral Hook frameworks so consecutive videos NEVER reuse the same opening style."""
+    """Rotate across 7 viral Hook frameworks, prioritizing top-performing hooks learned from weekly YouTube Analytics."""
     init_store()
+    from .common import GROWTH_INSIGHTS_PATH
+
     with get_conn() as conn:
         recent = [
             r["hook_id"]
             for r in conn.execute("SELECT hook_id FROM videos WHERE hook_id != '' ORDER BY id DESC LIMIT 4").fetchall()
         ]
-    for h in HOOK_FRAMEWORKS:
+    ordered = list(HOOK_FRAMEWORKS)
+    if GROWTH_INSIGHTS_PATH.exists():
+        try:
+            ins = json.loads(GROWTH_INSIGHTS_PATH.read_text(encoding="utf-8"))
+            ranked_ids = [h["hook_id"] for h in ins.get("top_hooks", []) if h.get("hook_id")]
+            if ranked_ids:
+                ordered.sort(key=lambda h: ranked_ids.index(h["id"]) if h["id"] in ranked_ids else 99)
+        except Exception:
+            pass
+    for h in ordered:
         if h["id"] not in recent:
             return h
-    return HOOK_FRAMEWORKS[len(recent) % len(HOOK_FRAMEWORKS)]
+    return ordered[len(recent) % len(ordered)]
 
 
 def get_all_titles() -> list[str]:

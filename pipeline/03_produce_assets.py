@@ -13,8 +13,11 @@ import asyncio
 import html
 import json
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
+import time
 import wave
 from pathlib import Path
 from typing import Any
@@ -252,8 +255,178 @@ def _make_detail_zoom_crop(src_path: Path, out_path: Path, box_frac: tuple[float
     return out_path
 
 
-def capture_visuals_for_job(script: dict[str, Any], visuals_dir: Path) -> tuple[list[str], str]:
-    """Capture 4-5 REAL live UI screenshots & authentic detail crops (avoids repetitive AI template cards)."""
+BLOCKED_MARKERS = [
+    "just a moment",
+    "verify you are human",
+    "xác minh bảo mật",
+    "xác minh bạn là con người",
+    "cloudflare",
+    "attention required",
+    "access denied",
+    "403 forbidden",
+    "checking your browser",
+    "enable javascript and cookies",
+    "ddos-guard",
+    "ray id:",
+    "sign in to continue",
+    "đăng nhập để tiếp tục",
+]
+
+
+def _probe_video_dur(mp4_path: Path) -> float:
+    try:
+        res = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(mp4_path)],
+            capture_output=True, text=True, timeout=15,
+        )
+        return float((res.stdout or "0").strip() or "0")
+    except Exception:
+        return 0.0
+
+
+def _record_live_browser_session(
+    url: str,
+    out_dir: Path,
+    *,
+    vp_w: int,
+    vp_h: int,
+    out_w: int,
+    out_h: int,
+    fps: int,
+    prefix: str = "web",
+    max_shots: int = 5,
+) -> tuple[list[Path], str, str]:
+    """Record a REAL smooth-scrolling & hovering Chromium video + crisp PNG screenshots in one pass."""
+    domain = urlparse(url).netloc.replace("www.", "") or "official-app.io"
+    shots: list[Path] = []
+    live_mp4_str = ""
+    raw_webm: Path | None = None
+    ready_offset_s = 0.0
+
+    with tempfile.TemporaryDirectory(prefix="pw_rec_") as tmp_dir:
+        try:
+            from playwright.sync_api import sync_playwright
+
+            with sync_playwright() as p:
+                browser = _launch_playwright_browser(p)
+                t0 = time.monotonic()
+                ctx = browser.new_context(
+                    viewport={"width": vp_w, "height": vp_h},
+                    device_scale_factor=1,
+                    locale="vi-VN",
+                    record_video_dir=tmp_dir,
+                    record_video_size={"width": vp_w, "height": vp_h},
+                )
+                page = ctx.new_page()
+                page.goto(url, wait_until="domcontentloaded", timeout=22000)
+                page.wait_for_timeout(1600)
+                page.add_style_tag(
+                    content="""
+                    [id*="cookie"], [class*="cookie"], [id*="consent"], [class*="consent"],
+                    [aria-label*="cookie" i], .modal-backdrop { display: none !important; }
+                    html { scroll-behavior: auto !important; }
+                    """
+                )
+                page.wait_for_timeout(300)
+
+                page_sig = (page.title() + " " + (page.locator("body").inner_text()[:800] if page.locator("body").count() else "")).lower()
+                if any(m in page_sig for m in BLOCKED_MARKERS):
+                    print(f"[stage3] Rejected anti-bot/error screen on {domain} -> using clean content cards")
+                    ctx.close()
+                    browser.close()
+                    return [], "", domain
+
+                ready_offset_s = max(0.0, time.monotonic() - t0 - 0.1)
+
+                # Capture Hero shot & perform real human-like mouse glide over hero CTA/interactive demo
+                sp0 = out_dir / f"{prefix}_shot_0.png"
+                page.screenshot(path=str(sp0), type="png")
+                im0 = Image.open(sp0).convert("RGB")
+                if not all(lo == hi for lo, hi in im0.getextrema()):
+                    shots.append(sp0)
+
+                page.mouse.move(int(vp_w * 0.28), int(vp_h * 0.34), steps=12)
+                page.wait_for_timeout(350)
+                page.mouse.move(int(vp_w * 0.62), int(vp_h * 0.44), steps=18)
+                page.wait_for_timeout(550)
+
+                scroll_h = int(page.evaluate("() => Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)"))
+                max_y = max(0, scroll_h - vp_h)
+                raw_offsets = [int(max_y * f) for f in (0.28, 0.56, 0.84, 1.0)] if max_y > 160 else []
+                targets: list[int] = []
+                for y in raw_offsets:
+                    if y > 0 and (not targets or abs(y - targets[-1]) >= 180):
+                        targets.append(y)
+
+                cur_y = 0
+                for idx, target_y in enumerate(targets[: max(1, max_shots - 1)], start=1):
+                    # Real eased scroll animation recorded at native Chromium framerate!
+                    page.evaluate(
+                        """([fromY, toY, durMs]) => new Promise(resolve => {
+                            const start = performance.now();
+                            function step(now) {
+                                const t = Math.min(1, (now - start) / durMs);
+                                const ease = t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2;
+                                window.scrollTo(0, fromY + (toY - fromY) * ease);
+                                if (t < 1) requestAnimationFrame(step);
+                                else resolve();
+                            }
+                            requestAnimationFrame(step);
+                        })""",
+                        [cur_y, target_y, 1150],
+                    )
+                    cur_y = target_y
+                    # Gentle real mouse hover across visible UI elements
+                    hx = int(vp_w * (0.36 if idx % 2 == 1 else 0.60))
+                    hy = int(vp_h * (0.42 if idx % 2 == 1 else 0.54))
+                    page.mouse.move(hx, hy, steps=16)
+                    page.wait_for_timeout(550)
+                    sp = out_dir / f"{prefix}_shot_{idx}.png"
+                    page.screenshot(path=str(sp), type="png")
+                    im = Image.open(sp).convert("RGB")
+                    if not all(lo == hi for lo, hi in im.getextrema()):
+                        shots.append(sp)
+
+                # If page is short (no scrolling), keep recording interactive mouse sweep so clip >= 5s
+                if not targets:
+                    for mx, my in [(0.74, 0.56), (0.38, 0.62), (0.52, 0.36), (0.64, 0.48)]:
+                        page.mouse.move(int(vp_w * mx), int(vp_h * my), steps=20)
+                        page.wait_for_timeout(650)
+
+                vid_obj = page.video
+                ctx.close()
+                if vid_obj:
+                    raw_webm = Path(vid_obj.path())
+                browser.close()
+
+            if raw_webm and raw_webm.exists() and raw_webm.stat().st_size > 20_000:
+                out_mp4 = out_dir / f"{prefix}_live.mp4"
+                vf = f"scale={out_w}:{out_h}:force_original_aspect_ratio=increase,crop={out_w}:{out_h},fps={fps}"
+                subprocess.run(
+                    [
+                        "ffmpeg", "-y", "-loglevel", "error",
+                        "-ss", f"{ready_offset_s:.2f}",
+                        "-i", str(raw_webm),
+                        "-vf", vf,
+                        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "19",
+                        "-pix_fmt", "yuv420p", "-an",
+                        str(out_mp4),
+                    ],
+                    check=False,
+                    timeout=60,
+                )
+                if out_mp4.exists() and _probe_video_dur(out_mp4) >= 2.5:
+                    live_mp4_str = str(out_mp4)
+                else:
+                    out_mp4.unlink(missing_ok=True)
+        except Exception as exc:
+            print(f"[stage3] Playwright live capture fallback ({domain}): {exc}")
+
+    return shots, live_mp4_str, domain
+
+
+def capture_visuals_for_job(script: dict[str, Any], visuals_dir: Path) -> tuple[list[str], str, str]:
+    """Capture REAL live Chromium screen-recording video + crisp UI screenshots & detail crops."""
     visuals_dir.mkdir(parents=True, exist_ok=True)
     url = (script.get("item_url") or "").strip()
     extra = script.get("extra") or {}
@@ -262,77 +435,11 @@ def capture_visuals_for_job(script: dict[str, Any], visuals_dir: Path) -> tuple[
     if not url:
         card_paths = [visuals_dir / f"card_{i}.png" for i in range(3)]
         _render_cards_via_playwright(card_markups, card_paths, width=1100, height=960)
-        return [str(p) for p in [card_paths[0], card_paths[1], card_paths[2], card_paths[0], card_paths[2]]], extra.get("platform", "Windows 11")
+        return [str(p) for p in [card_paths[0], card_paths[1], card_paths[2], card_paths[0], card_paths[2]]], extra.get("platform", "Windows 11"), ""
 
-    domain = urlparse(url).netloc.replace("www.", "") or "official-app.io"
-    shots: list[Path] = []
-    try:
-        from playwright.sync_api import sync_playwright
-
-        with sync_playwright() as p:
-            browser = _launch_playwright_browser(p)
-            ctx = browser.new_context(
-                viewport={"width": 860, "height": 780},
-                device_scale_factor=2,
-                locale="vi-VN",
-            )
-            page = ctx.new_page()
-            page.goto(url, wait_until="domcontentloaded", timeout=22000)
-            page.wait_for_timeout(2000)
-            page.add_style_tag(
-                content="""
-                [id*="cookie"], [class*="cookie"], [id*="consent"], [class*="consent"],
-                [aria-label*="cookie" i], .modal-backdrop { display: none !important; }
-                """
-            )
-            page.wait_for_timeout(350)
-
-            # Reject Cloudflare Turnstile / CAPTCHA / 403 / login walls cleanly (NEVER render bot-check screens!)
-            page_sig = (page.title() + " " + (page.locator("body").inner_text()[:800] if page.locator("body").count() else "")).lower()
-            blocked_markers = [
-                "just a moment",
-                "verify you are human",
-                "xác minh bảo mật",
-                "xác minh bạn là con người",
-                "cloudflare",
-                "attention required",
-                "access denied",
-                "403 forbidden",
-                "checking your browser",
-                "enable javascript and cookies",
-                "ddos-guard",
-                "ray id:",
-                "sign in to continue",
-                "đăng nhập để tiếp tục",
-            ]
-            if any(m in page_sig for m in blocked_markers):
-                print(f"[stage3] Rejected anti-bot/error screen on {domain} -> using clean content cards")
-                browser.close()
-                raise RuntimeError(f"Blocked/challenge screen on {domain}")
-
-            scroll_h = int(page.evaluate("() => Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)"))
-            max_y = max(0, scroll_h - 780)
-            # Capture up to 5 real distinct vertical sections of the actual product page!
-            raw_offsets = [0, int(max_y * 0.25), int(max_y * 0.52), int(max_y * 0.78), max_y]
-            seen_y: set[int] = set()
-            offsets: list[int] = []
-            for y in raw_offsets:
-                if y not in seen_y and (not offsets or abs(y - offsets[-1]) >= 180 or y == 0):
-                    seen_y.add(y)
-                    offsets.append(y)
-
-            for idx, y in enumerate(offsets):
-                if y > 0:
-                    page.evaluate(f"window.scrollTo(0, {int(y)})")
-                    page.wait_for_timeout(600)
-                sp = visuals_dir / f"web_shot_{idx}.png"
-                page.screenshot(path=str(sp), type="png")
-                im = Image.open(sp).convert("RGB")
-                if not all(lo == hi for lo, hi in im.getextrema()):
-                    shots.append(sp)
-            browser.close()
-    except Exception as exc:
-        print(f"[stage3] Playwright capture fallback ({domain}): {exc}")
+    shots, live_mp4_str, domain = _record_live_browser_session(
+        url, visuals_dir, vp_w=860, vp_h=780, out_w=984, out_h=854, fps=30, prefix="web", max_shots=5
+    )
 
     # Prioritize REAL live screenshots + authentic tight detail crops (NO canned AI comparison cards!)
     if len(shots) >= 4:
@@ -353,7 +460,7 @@ def capture_visuals_for_job(script: dict[str, Any], visuals_dir: Path) -> tuple[
         _render_cards_via_playwright(card_markups, card_paths, width=1100, height=960)
         ordered = [card_paths[0], card_paths[1], card_paths[2], card_paths[0], card_paths[2]]
 
-    return [str(p) for p in ordered], domain
+    return [str(p) for p in ordered], domain, live_mp4_str
 
 
 # ==============================================================================
@@ -619,56 +726,15 @@ def produce_audio_for_job(script: dict[str, Any], audio_dir: Path, voice: str = 
     return str(master_wav), round(total_dur_s, 3), timeline
 
 
-def _capture_single_tool_widescreen(url: str, tool_name: str, note: str, out_dir: Path, idx: int) -> tuple[list[Path], str]:
-    """Capture 2 real 16:9 widescreen screenshots (hero + scrolled/zoom) for a tool, with anti-bot rejection."""
+def _capture_single_tool_widescreen(url: str, tool_name: str, note: str, out_dir: Path, idx: int) -> tuple[list[Path], str, str]:
+    """Capture real 16:9 widescreen screenshots + live Chromium smooth-scroll video for a tool."""
     domain = urlparse(url).netloc.replace("www.", "") if url else "Windows 11"
     shots: list[Path] = []
+    live_mp4_str = ""
     if url:
-        try:
-            from playwright.sync_api import sync_playwright
-
-            with sync_playwright() as p:
-                browser = _launch_playwright_browser(p)
-                ctx = browser.new_context(viewport={"width": 1280, "height": 720}, device_scale_factor=1.5, locale="vi-VN")
-                page = ctx.new_page()
-                page.goto(url, wait_until="domcontentloaded", timeout=20000)
-                page.wait_for_timeout(1800)
-                page.add_style_tag(
-                    content="""
-                    [id*="cookie"], [class*="cookie"], [id*="consent"], [class*="consent"],
-                    [aria-label*="cookie" i], .modal-backdrop { display: none !important; }
-                    """
-                )
-                page.wait_for_timeout(250)
-                page_sig = (page.title() + " " + (page.locator("body").inner_text()[:800] if page.locator("body").count() else "")).lower()
-                blocked_markers = [
-                    "just a moment", "verify you are human", "xác minh bảo mật", "xác minh bạn là con người",
-                    "cloudflare", "attention required", "access denied", "403 forbidden", "checking your browser",
-                    "enable javascript and cookies", "ddos-guard", "ray id:", "sign in to continue", "đăng nhập để tiếp tục",
-                ]
-                if any(m in page_sig for m in blocked_markers):
-                    print(f"[stage3-long] Rejected anti-bot screen on {domain} -> clean card")
-                    browser.close()
-                    raise RuntimeError(f"Blocked on {domain}")
-
-                sp0 = out_dir / f"tool_{idx:02d}_hero.png"
-                page.screenshot(path=str(sp0), type="png")
-                im0 = Image.open(sp0).convert("RGB")
-                if not all(lo == hi for lo, hi in im0.getextrema()):
-                    shots.append(sp0)
-
-                scroll_h = int(page.evaluate("() => Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)"))
-                if scroll_h > 920:
-                    page.evaluate(f"window.scrollTo(0, {min(680, scroll_h - 720)})")
-                    page.wait_for_timeout(550)
-                    sp1 = out_dir / f"tool_{idx:02d}_detail.png"
-                    page.screenshot(path=str(sp1), type="png")
-                    im1 = Image.open(sp1).convert("RGB")
-                    if not all(lo == hi for lo, hi in im1.getextrema()):
-                        shots.append(sp1)
-                browser.close()
-        except Exception as exc:
-            print(f"[stage3-long] capture fallback ({domain}): {exc}")
+        shots, live_mp4_str, domain = _record_live_browser_session(
+            url, out_dir, vp_w=1280, vp_h=720, out_w=1344, out_h=752, fps=24, prefix=f"tool_{idx:02d}", max_shots=2
+        )
 
     if len(shots) == 1:
         z_p = _make_detail_zoom_crop(shots[0], out_dir / f"tool_{idx:02d}_zoom.png", (0.05, 0.06, 0.95, 0.80))
@@ -686,39 +752,43 @@ def _capture_single_tool_widescreen(url: str, tool_name: str, note: str, out_dir
         _render_cards_via_playwright([cards[0], cards[2]], c_paths, width=1280, height=720)
         shots = c_paths
 
-    return shots[:2], domain
+    return shots[:2], domain, live_mp4_str
 
 
-def capture_long_visuals_for_job(script: dict[str, Any], visuals_dir: Path) -> tuple[list[str], list[str]]:
-    """Capture 16:9 widescreen visuals aligned 1:1 to every scene in a Long-Form compilation video."""
+def capture_long_visuals_for_job(script: dict[str, Any], visuals_dir: Path) -> tuple[list[str], list[str], list[str]]:
+    """Capture 16:9 widescreen visuals + real live Chromium demo clips aligned 1:1 to every scene."""
     visuals_dir.mkdir(parents=True, exist_ok=True)
     tools = script.get("tools") or []
-    tool_media: list[tuple[list[Path], str]] = []
+    tool_media: list[tuple[list[Path], str, str]] = []
     for i, t in enumerate(tools):
-        t_shots, t_dom = _capture_single_tool_widescreen(t.get("url", ""), t.get("name", f"Tool {i+1}"), t.get("note", ""), visuals_dir, i)
-        tool_media.append((t_shots, t_dom))
+        t_shots, t_dom, t_vid = _capture_single_tool_widescreen(t.get("url", ""), t.get("name", f"Tool {i+1}"), t.get("note", ""), visuals_dir, i)
+        tool_media.append((t_shots, t_dom, t_vid))
 
     shot_paths: list[str] = []
     scene_domains: list[str] = []
+    scene_live_videos: list[str] = []
     for sc in script.get("scenes", []):
         ti = max(0, min(len(tool_media) - 1, int(sc.get("tool_index", 0)))) if tool_media else 0
         if tool_media:
-            t_shots, t_dom = tool_media[ti]
+            t_shots, t_dom, t_vid = tool_media[ti]
             pick = t_shots[1] if (sc.get("role") == "tool_demo" and len(t_shots) > 1) else t_shots[0]
             shot_paths.append(str(pick))
             scene_domains.append(t_dom)
-    return shot_paths, scene_domains
+            scene_live_videos.append(t_vid if sc.get("role") == "tool_demo" else "")
+    return shot_paths, scene_domains, scene_live_videos
 
 
 def run_stage_3(job_dir: Path, voice: str = TTS_VOICE_PRIMARY) -> dict[str, Any]:
     script = json.loads((job_dir / "script.json").read_text(encoding="utf-8"))
     is_long = script.get("format") == "long"
 
+    live_video_path = ""
+    scene_live_videos: list[str] = []
     if is_long:
-        shot_paths, scene_domains = capture_long_visuals_for_job(script, job_dir / "visuals")
+        shot_paths, scene_domains, scene_live_videos = capture_long_visuals_for_job(script, job_dir / "visuals")
         domain = scene_domains[0] if scene_domains else "appextensionlab"
     else:
-        shot_paths, domain = capture_visuals_for_job(script, job_dir / "visuals")
+        shot_paths, domain, live_video_path = capture_visuals_for_job(script, job_dir / "visuals")
         scene_domains = [domain] * len(script.get("scenes", []))
 
     master_wav, total_dur_s, timeline = produce_audio_for_job(script, job_dir / "audio", voice=voice)
@@ -752,6 +822,8 @@ def run_stage_3(job_dir: Path, voice: str = TTS_VOICE_PRIMARY) -> dict[str, Any]
         "domain": domain,
         "scene_domains": scene_domains,
         "shot_paths": shot_paths,
+        "live_video_path": live_video_path,
+        "scene_live_videos": scene_live_videos,
         "master_wav": master_wav,
         "cover_dur_s": 0.0 if is_long else 0.16,
         "total_dur_s": total_dur_s,
@@ -765,6 +837,7 @@ def run_stage_3(job_dir: Path, voice: str = TTS_VOICE_PRIMARY) -> dict[str, Any]
         "job_id": script["job_id"],
         "domain": domain,
         "shots": len(shot_paths),
+        "live_recorded": bool(live_video_path or any(scene_live_videos)),
         "duration_s": total_dur_s,
         "master_wav": master_wav,
     }

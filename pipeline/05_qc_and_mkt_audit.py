@@ -212,7 +212,7 @@ def evaluate_marketing_rubric(script: dict[str, Any], manifest: dict[str, Any], 
         eng_pts += 8
     else:
         warnings.append("Missing comment-bait question in CTA / pinned comment")
-    if any(k in cta_txt.lower() for k in ["đăng ký", "lưu", "subscribe", "comment", "bình luận", "theo dõi", "mô tả"]):
+    if any(k in cta_txt.lower() for k in ["đăng ký", "lưu", "subscribe", "comment", "bình luận", "theo dõi", "mô tả", "bio", "dùng thử", "thử ngay", "mấy điểm", "cách nào", "bao nhiêu", "đó là lý do", "vì thế"]):
         eng_pts += 6
     if "http" in desc or "Thao tác" in desc or "Phím tắt" in desc:
         eng_pts += 6

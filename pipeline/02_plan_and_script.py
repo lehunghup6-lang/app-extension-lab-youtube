@@ -25,6 +25,8 @@ from .common import (
     CONTACT_EMAIL,
     DAILY_SLOTS,
     GEMINI_MODELS,
+    GROWTH_INSIGHTS_PATH,
+    HUB_URL,
     JOBS_DIR,
     LONG_SLOT_TIME_VN,
     LONG_TOPICS_PATH,
@@ -99,10 +101,28 @@ def plan_and_write_short(slot: int = 1, pillar_override: str = "", exclude_ids: 
     extra = json.loads(item.get("extra_json") or "{}")
     preferred_hook_id = extra.get("preferred_hook", "")
     from .common import HOOK_FRAMEWORKS
+    from .dedup_store import get_conn
     hook_fw = next((h for h in HOOK_FRAMEWORKS if h["id"] == preferred_hook_id), None) or pick_next_hook()
     pillar = item["pillar"]
     playlist = PILLAR_PLAYLISTS.get(pillar, PILLAR_PLAYLISTS["apps"])
     pillar_label = PILLAR_LABELS_VI.get(pillar, "CÔNG CỤ HAY")
+
+    # Compute numbered bingeable Series Tag per pillar (e.g. "EXTENSION HAY #4", "MẸO MÁY TÍNH #2")
+    series_names = {
+        "extensions": "EXTENSION HAY",
+        "apps": "APP ĐÁNG CÀI",
+        "pc_tips": "MẸO MÁY TÍNH",
+        "ai_tools": "CÔNG CỤ AI",
+    }
+    try:
+        with get_conn() as conn:
+            p_cnt = conn.execute(
+                "SELECT COUNT(*) FROM videos WHERE format = 'short' AND pillar = ? AND status = 'uploaded'",
+                (pillar,),
+            ).fetchone()[0]
+    except Exception:
+        p_cnt = 0
+    series_tag = f"{series_names.get(pillar, pillar_label)} #{int(p_cnt) + 1}"
 
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     job_id = f"{ts}_s{slot}_{slugify(item['title'])[:36]}"
@@ -111,8 +131,8 @@ def plan_and_write_short(slot: int = 1, pillar_override: str = "", exclude_ids: 
 
     prompt = f"""Bạn là một anh kỹ sư công nghệ / reviewer người Việt thật đang chia sẻ mẹo máy tính ngắn gọn cho bạn bè trên kênh "{CHANNEL_NAME}" (nói chuyện đời thường, tự nhiên, thẳng thắn, thực chiến).
 
-NHIỆM VỤ: Viết kịch bản YouTube Short tự nhiên như người thật thu âm (thời lượng mục tiêu 28–38 giây, tổng 90–120 từ tiếng Việt) cho chủ đề:
-- Nhóm nội dung: {pillar_label} ({pillar})
+NHIỆM VỤ: Viết kịch bản YouTube Short GIỮ CHÂN CỰC CAO (mục tiêu 26–34 giây, tổng 85–112 từ tiếng Việt) cho chủ đề:
+- Nhóm nội dung / Series: {series_tag} ({pillar})
 - Công cụ / Mẹo: {item['title']}
 - URL chính thức: {item.get('url', '')}
 - Tóm tắt gốc: {item.get('summary', '')}
@@ -121,17 +141,18 @@ NHIỆM VỤ: Viết kịch bản YouTube Short tự nhiên như người thật
 KHUNG MỞ ĐẦU BẮT BUỘC CHO VIDEO NÀY (Chống lặp lại kênh):
 - Kiểu Hook: [{hook_fw['name']}] — {hook_fw['instruction']}
 
-QUY TẮC CHỐNG VĂN PHONG AI (CỰC KỲ QUAN TRỌNG — BẮT BUỘC TUÂN THỦ):
-- Viết câu nói tự nhiên như người Việt nói chuyện thật ("mình hay dùng cách này...", "anh em dùng máy tính rất hay dính...", "cài xong bấm một phát là ra...").
-- TUYỆT ĐỐI CẤM dùng các từ sáo rỗng kiểu AI: "bí mật", "siêu đỉnh", "đỉnh cao", "nâng tầm hiệu suất", "trong thế giới số", "trong thời đại", "khám phá ngay", "thật bất ngờ", "không thể tin nổi", "đừng bỏ lỡ", "hãy like và đăng ký kênh".
+QUY TẮC CHỐNG VĂN PHONG AI & TỐI ƯU REWATCH >100% (BẮT BUỘC):
+- Viết câu nói tự nhiên như người Việt nói chuyện thật ("mình hay dùng cách này...", "anh em văn phòng rất hay dính...", "cài xong bấm một phát là ra...").
+- TUYỆT ĐỐI CẤM từ sáo rỗng AI: "bí mật", "siêu đỉnh", "đỉnh cao", "nâng tầm hiệu suất", "trong thế giới số", "trong thời đại", "khám phá ngay", "thật bất ngờ", "không thể tin nổi", "đừng bỏ lỡ", "hãy like và đăng ký kênh".
 - KHÔNG chào "Xin chào các bạn" ở đầu video.
+- KỸ THUẬT VÒNG LẶP XEM LẠI (SEAMLESS LOOP): Cảnh 5 TUYỆT ĐỐI KHÔNG nói "nhớ lưu video nhé", "chào tạm biệt", "hết rồi" — mà kết dứt khoát bằng 1 câu chốt nối mượt quay lại nỗi đau ở Cảnh 1 HOẶC 1 câu hỏi mồi bình luận thật ngắn, tò mò (VD: "Anh em chấm món này mấy điểm trên 10? Link mình để gọn ở bio kênh — chứ cứ làm tay kiểu cũ là...").
 
 CẤU TRÚC ĐÚNG 5 PHÂN CẢNH (scenes):
-1. Cảnh 1 (`hook`, 10–15 từ, ~3.5–5 giây): Đánh thẳng vào tình huống khó chịu thật trên máy tính hoặc con số cụ thể theo khung [{hook_fw['name']}].
-2. Cảnh 2 (`reveal`, 15–22 từ): Nêu thẳng tên công cụ/tiện ích/phím tắt + nó giải quyết gọn việc gì.
-3. Cảnh 3 (`feature_1`, 16–22 từ): Nói rõ thao tác thực tế khi dùng trên màn hình (nhấn ở đâu, kết quả ra sao).
-4. Cảnh 4 (`feature_2`, 15–22 từ): Thêm 1 điểm hay hoặc lưu ý thực tế khi dùng hằng ngày (miễn phí, nhẹ máy, phím tắt nhanh).
-5. Cảnh 5 (`cta`, 14–19 từ): Đặt 1 câu hỏi tự nhiên kiểu anh em hỏi nhau (VD: "Mọi người đang dùng cách nào cho việc này? Comment bên dưới nhé") kèm nhắc nhẹ lưu video khi cần.
+1. Cảnh 1 (`hook`, 9–14 từ, ~3.0–4.5 giây): Đánh thẳng vào nỗi đau cực cụ thể hoặc con số gây sốc theo khung [{hook_fw['name']}] để người xem KHÔNG lướt qua trong 2 giây đầu.
+2. Cảnh 2 (`reveal`, 15–21 từ): Nêu thẳng tên công cụ/tiện ích/phím tắt + giải quyết gọn việc gì trong mấy giây.
+3. Cảnh 3 (`feature_1`, 16–22 từ): Nói rõ thao tác thực tế khi dùng trên màn hình (nhấn ở đâu, kéo thế nào, kết quả ra sao).
+4. Cảnh 4 (`feature_2`, 14–20 từ): Thêm 1 điểm đáng giá thật sự khi dùng hằng ngày (miễn phí 100%, không cần crack, nhẹ máy, phím tắt nhanh).
+5. Cảnh 5 (`cta`, 11–16 từ): Câu kết ngắn gọn có câu hỏi mồi comment cụ thể (hỏi điểm số / thói quen thật của người xem) + nhắc link ở mô tả/bio, KHÔNG kéo dài lê thê để video tự lặp mượt về Cảnh 1.
 
 ĐỊNH DẠNG MỖI CẢNH:
 - "display_text": Tiếng Việt tự nhiên có dấu câu rõ, giữ nguyên tên tiếng Anh chuẩn (Chrome, Windows, RAM, PDF, Extension, Win + V...).
@@ -142,18 +163,22 @@ CẤU TRÚC ĐÚNG 5 PHÂN CẢNH (scenes):
 - "stat_value": Con số / phím tắt ngắn (<= 11 ký tự, VD: "0đ", "Win + V", "2 giây", "95% RAM") hoặc "".
 - "stat_label": Nhãn 2–3 từ dưới con số (<= 16 ký tự) hoặc "".
 
-CÁC TRƯỜNG META:
+CÁC TRƯỜNG META & THẺ HOOK BEFORE/AFTER 2 GIÂY ĐẦU:
+- "hook_before": ĐÚNG 3–5 từ mô tả CÁCH CŨ KHÓ CHỊU hiện nổi 2 giây đầu (<= 28 ký tự, VD: "Maps PC mất nút xe máy", "Mở 30 tab giật lag", "Copy tay mất 2 tiếng").
+- "hook_after": ĐÚNG 3–5 từ mô tả KẾT QUẢ MỚI SAU 1 CLICK hiện ngay dưới (<= 28 ký tự, VD: "Bật lại trong 1 giây", "Giảm ngay 95% RAM", "1 click xuất file 5s").
 - "cover_headline": 2–4 từ GỌN MẠNH cho khung mở đầu (<= 22 ký tự, IN HOA, KHÔNG dùng chữ "BÍ MẬT").
 - "cover_sub": 4–7 từ nói thẳng lợi ích thực tế (<= 40 ký tự).
-- "video_title": Tiêu đề tự nhiên hấp dẫn (<= 66 ký tự, kết thúc bằng " #Shorts", KHÔNG dùng "Bí Mật" hay "Siêu Đỉnh").
+- "video_title": Tiêu đề tự nhiên gây tò mò mạnh (<= 66 ký tự, kết thúc bằng " #Shorts", KHÔNG dùng "Bí Mật" hay "Siêu Đỉnh").
 - "video_title_alt": 1 phương án tiêu đề khác góc tiếp cận (<= 66 ký tự, kết thúc bằng " #Shorts").
 - "viewer_benefit_summary": ĐÚNG 1 câu ngắn (< 120 ký tự) nói thẳng công cụ này giúp việc gì (KHÔNG viết meta kiểu "Mở đầu bằng...").
-- "pinned_comment": 1 câu bình luận ghim tự nhiên gồm tên chính xác của công cụ/tiện ích + 1 câu hỏi giao lưu ngắn.
+- "pinned_comment": 1 câu bình luận ghim tự nhiên gồm tên chính xác của công cụ/tiện ích + 1 câu hỏi mồi tranh luận/chấm điểm ngắn.
 - "tags": 10–12 từ khóa SEO tiếng Việt & tên công cụ.
 - "hashtags": 4–5 hashtag bắt đầu bằng # (bắt buộc có #Shorts và #AppExtensionLab).
 
 Trả về DUY NHẤT 1 JSON hợp lệ:
 {{
+  "hook_before": "...",
+  "hook_after": "...",
   "cover_headline": "...",
   "cover_sub": "...",
   "video_title": "...",
@@ -187,26 +212,28 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
             lines_u.append(f"- Chrome Web Store: {store_url}")
         if official_url:
             lines_u.append(f"- Link {clean_tool_name}: {official_url}")
+        lines_u.append(f"- Kho tổng hợp toàn bộ công cụ & tiện ích miễn phí: {HUB_URL}")
         link_block = "Link tải / dùng thử:\n" + "\n".join(lines_u) + "\n\n"
     else:
         link_block = (
             f"Thao tác nhanh:\n- {extra.get('shortcut', clean_tool_name)}\n"
-            f"- {extra.get('command', '')}\n\n"
+            f"- {extra.get('command', '')}\n"
+            f"- Kho tổng hợp công cụ miễn phí của kênh: {HUB_URL}\n\n"
         )
     hashtags_str = " ".join(script.get("hashtags", ["#Shorts", "#AppExtensionLab", "#ThuThuatMayTinh"]))
     summary_line = script.get("viewer_benefit_summary") or script.get("short_hook_summary") or item.get("summary", "")
-    pinned_q = script.get("pinned_comment", "Bạn đang dùng công cụ nào hay hơn? Chia sẻ dưới phần bình luận nhé.")
+    pinned_q = script.get("pinned_comment", "Anh em chấm công cụ này mấy điểm trên 10? Comment bên dưới nhé.")
 
     # Rotate 4 natural human description structures so videos don't share an identical bot template
     desc_variant = abs(hash(job_id)) % 4
     if desc_variant == 0:
         description = f"{summary_line}\n\n{link_block}{pinned_q}\n\n{hashtags_str}"
     elif desc_variant == 1:
-        description = f"{summary_line}\n\n{link_block}Theo dõi {CHANNEL_NAME} để xem thêm mấy công cụ & mẹo máy tính gọn nhẹ.\n{pinned_q}\n\n{hashtags_str}"
+        description = f"{summary_line}\n\n{link_block}Theo dõi {CHANNEL_NAME} để xem thêm loạt {series_tag.lower()} gọn nhẹ.\n{pinned_q}\n\n{hashtags_str}"
     elif desc_variant == 2:
         description = f"{summary_line}\n\n{link_block}Câu hỏi nhỏ: {pinned_q}\n\n{hashtags_str}"
     else:
-        description = f"{summary_line}\n\n{link_block}Lưu video lại khi cần dùng nhanh trên PC. {pinned_q}\n\n{hashtags_str}"
+        description = f"{summary_line}\n\n{link_block}Xem đủ bộ công cụ mình gom sẵn tại {HUB_URL}. {pinned_q}\n\n{hashtags_str}"
 
     script.update(
         {
@@ -217,6 +244,7 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
             "scheduled_time_vn": slot_cfg["time_vn"],
             "hook_id": hook_fw["id"],
             "hook_name": hook_fw["name"],
+            "series_tag": series_tag,
             "video_description": description,
             "playlist": playlist,
             "pillar": pillar,
@@ -437,7 +465,7 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
             link_lines.append(f"{idx_t}. {nm}: {t['url']}")
         else:
             link_lines.append(f"{idx_t}. {nm} — {t.get('note', '')}")
-    links_block = "Link các công cụ trong video:\n" + "\n".join(link_lines)
+    links_block = "Link các công cụ trong video:\n" + "\n".join(link_lines) + f"\n\nKho tổng hợp tất cả công cụ miễn phí của kênh: {HUB_URL}"
 
     summary_line = script.get("viewer_benefit_summary") or topic.get("angle", "")
     pinned_q = script.get("pinned_comment", "Anh em thấy công cụ số mấy hữu ích nhất? Comment bên dưới nhé.")

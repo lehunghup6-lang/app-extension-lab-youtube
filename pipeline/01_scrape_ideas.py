@@ -356,11 +356,38 @@ def scrape_competitor_youtube_rss(per_channel: int = 5) -> int:
     return added
 
 
+def load_vn_mass_pain_seeds() -> int:
+    """Seed high-CTR Vietnamese mass-appeal PC/Chrome/No-Crack topics from state/vn_mass_pain_seeds.json."""
+    seed_path = STATE_DIR / "vn_mass_pain_seeds.json"
+    if not seed_path.exists():
+        return 0
+    try:
+        rows = json.loads(seed_path.read_text(encoding="utf-8")).get("vn_mass_pain_ideas", [])
+    except Exception:
+        return 0
+    added = 0
+    for it in rows:
+        ok, _ = add_item_dedup(
+            title=it["title"],
+            pillar=it.get("pillar", "apps"),
+            source="vn_mass_pain",
+            url=it.get("url", ""),
+            summary=it.get("summary", ""),
+            extra=it.get("extra", {}),
+            priority=int(it.get("priority", 70)),
+            score=float(it.get("score", 98.0)),
+        )
+        if ok:
+            added += 1
+    return added
+
+
 def run_stage_1(refill_threshold: int = 8) -> dict[str, Any]:
     init_store()
     my_apps_res = expand_my_apps_to_store()
     counts = {
         "my_apps_angles": my_apps_res["angles_added"],
+        "vn_mass_pain": load_vn_mass_pain_seeds(),
         "priority_promos": load_priority_promos(),
         "curated_seed": seed_curated(),
         "competitor_youtube_rss": scrape_competitor_youtube_rss(),

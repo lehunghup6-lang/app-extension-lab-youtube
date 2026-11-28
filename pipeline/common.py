@@ -28,6 +28,8 @@ CHANNEL_NAME = os.environ.get("YT_CHANNEL_NAME", "App & Extension Lab")
 CHANNEL_HANDLE = os.environ.get("YT_CHANNEL_HANDLE", "@AppExtensionLab")
 CHANNEL_ID = os.environ.get("YT_CHANNEL_ID", "UCd0X8v7CIn812Tzb04xijkA")
 CONTACT_EMAIL = os.environ.get("YT_CONTACT_EMAIL", "")
+HUB_URL = os.environ.get("YT_HUB_URL", "https://appextensionlab.pages.dev")
+GROWTH_INSIGHTS_PATH = STATE_DIR / "growth_insights.json"
 STUDIO_CHANNEL_URL = f"https://studio.youtube.com/channel/{CHANNEL_ID}"
 
 # 4 Content Pillars -> Exact Live YouTube Playlists
@@ -108,8 +110,8 @@ DAILY_SLOTS = get_active_daily_plan()["short_slots"]
 HOOK_FRAMEWORKS = [
     {
         "id": "hidden_gem",
-        "name": "Bí mật ít người biết",
-        "instruction": "Mở đầu bằng cảm giác khám phá công cụ ẩn/tính năng ít người biết dù dùng máy tính mỗi ngày.",
+        "name": "Tính năng ít người để ý",
+        "instruction": "Mở đầu bằng tình huống thực tế ít người để ý dù dùng máy tính mỗi ngày (KHÔNG dùng chữ 'bí mật').",
     },
     {
         "id": "stop_doing_wrong",

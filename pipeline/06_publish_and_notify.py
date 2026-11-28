@@ -51,6 +51,7 @@ def compute_schedule_iso(time_vn: str = "11:30", fmt: str = "short") -> tuple[da
 
     now_vn = datetime.now(VN_TZ)
     booked: set[str] = set()
+    booked_by_day: dict[str, int] = {}
     reg_path = STATE_DIR / "registry_videos.json"
     if reg_path.exists():
         try:
@@ -58,19 +59,25 @@ def compute_schedule_iso(time_vn: str = "11:30", fmt: str = "short") -> tuple[da
                 if v.get("status") == "uploaded" and v.get("scheduled_for"):
                     v_fmt = v.get("format", "short")
                     if v_fmt == fmt:
-                        booked.add(v["scheduled_for"].replace(" GMT+7", "").strip())
+                        norm = v["scheduled_for"].replace(" GMT+7", "").strip()
+                        booked.add(norm)
+                        day_k = norm[:10]
+                        booked_by_day[day_k] = booked_by_day.get(day_k, 0) + 1
         except Exception:
             pass
 
     for day_offset in range(0, 90):
         base_day = now_vn + timedelta(days=day_offset)
         plan = get_active_daily_plan(base_day)
+        day_str = base_day.strftime("%Y-%m-%d")
         if fmt == "long":
             if base_day.weekday() not in plan["long_weekdays"]:
                 continue
             slot_times = [str(plan["long_time_vn"])]
         else:
             slot_times = sorted(set(s["time_vn"] for s in plan["short_slots"]))
+        if booked_by_day.get(day_str, 0) >= len(slot_times):
+            continue
 
         for st_str in slot_times:
             hh, mm = map(int, st_str.split(":"))

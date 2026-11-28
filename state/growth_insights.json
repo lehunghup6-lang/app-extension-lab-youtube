@@ -1,0 +1,83 @@
+{
+  "updated_at": "2026-11-28 17:59 GMT+7",
+  "channel_stats": {
+    "subscribers": 2,
+    "total_views": 217,
+    "public_videos": 2,
+    "total_views_tracked": 445
+  },
+  "top_hooks": [
+    {
+      "hook_id": "pro_vs_rookie",
+      "videos": 1,
+      "avg_views": 258.0,
+      "avg_eng": 0.78
+    },
+    {
+      "hook_id": "hidden_gem",
+      "videos": 1,
+      "avg_views": 187.0,
+      "avg_eng": 0.0
+    }
+  ],
+  "top_pillars": [
+    {
+      "pillar": "apps",
+      "videos": 2,
+      "avg_views": 222.5,
+      "total_views": 445
+    }
+  ],
+  "top_videos": [
+    {
+      "video_id": "BlrFXERIIlc",
+      "title": "Dân Công Nghệ Quét File Nghi Ngờ Bằng 70 Trình Diệt Virus #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "pro_vs_rookie",
+      "views": 258,
+      "likes": 2,
+      "comments": 0,
+      "eng_rate": 0.78,
+      "published_at": "2026-11-28T06:25:56Z"
+    },
+    {
+      "video_id": "KVbJe0XQN6o",
+      "title": "Biến Windows thành siêu máy tính với Microsoft PowerToys #shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "hidden_gem",
+      "views": 187,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-11-28T04:14:23Z"
+    }
+  ],
+  "all_public_metrics": [
+    {
+      "video_id": "BlrFXERIIlc",
+      "title": "Dân Công Nghệ Quét File Nghi Ngờ Bằng 70 Trình Diệt Virus #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "pro_vs_rookie",
+      "views": 258,
+      "likes": 2,
+      "comments": 0,
+      "eng_rate": 0.78,
+      "published_at": "2026-11-28T06:25:56Z"
+    },
+    {
+      "video_id": "KVbJe0XQN6o",
+      "title": "Biến Windows thành siêu máy tính với Microsoft PowerToys #shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "hidden_gem",
+      "views": 187,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-11-28T04:14:23Z"
+    }
+  ]
+}

@@ -4,6 +4,7 @@ CHANNEL_SETUP_GUIDE.md
 
 # Local legacy V1 prototype, rendered media & temp artifacts (do NOT publish to public Git repo)
 factory/
+hub/
 jobs/
 output/
 data/

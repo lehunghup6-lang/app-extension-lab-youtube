@@ -55,6 +55,126 @@ def ease_out_back(t: float) -> float:
     return 1.0 + c3 * ((t - 1.0) ** 3) + c1 * ((t - 1.0) ** 2)
 
 
+class FFmpegFrameReader:
+    """Zero-RAM-spike streaming RGB24 frame reader for Playwright live Chromium screen-recordings."""
+
+    def __init__(self, mp4_path: str, width: int, height: int) -> None:
+        self.width = width
+        self.height = height
+        self.frame_bytes = width * height * 3
+        self.proc: subprocess.Popen[bytes] | None = None
+        if mp4_path and Path(mp4_path).exists():
+            self.proc = subprocess.Popen(
+                [
+                    "ffmpeg", "-loglevel", "error",
+                    "-stream_loop", "-1",
+                    "-i", str(mp4_path),
+                    "-f", "rawvideo", "-pix_fmt", "rgb24",
+                    "-s", f"{width}x{height}", "-",
+                ],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+            )
+
+    def next_frame(self) -> Image.Image | None:
+        if not self.proc or not self.proc.stdout:
+            return None
+        buf = self.proc.stdout.read(self.frame_bytes)
+        if len(buf) != self.frame_bytes:
+            return None
+        return Image.frombytes("RGB", (self.width, self.height), buf)
+
+    def close(self) -> None:
+        if self.proc:
+            try:
+                if self.proc.stdout:
+                    self.proc.stdout.close()
+                self.proc.terminate()
+                self.proc.wait(timeout=3)
+            except Exception:
+                try:
+                    self.proc.kill()
+                except Exception:
+                    pass
+            self.proc = None
+
+
+def _build_before_after_hook_view(
+    hero_shot: Image.Image,
+    script: dict[str, Any],
+    scene_t: float,
+    theme: dict[str, tuple[int, int, int]],
+    view_w: int = 984,
+    view_h: int = 854,
+) -> Image.Image:
+    """Thumb-stopping 0–2.2s Before/After split visual hook inside the main stage (kills 0.8s swipe-away!)."""
+    before_txt = (script.get("hook_before") or "").strip()
+    after_txt = (script.get("hook_after") or "").strip()
+    if not before_txt or not after_txt:
+        return _prepare_stage_shot(hero_shot, view_w, view_h, min(1.0, scene_t / 2.2), "ui_top")
+
+    # Subtle dimmed live-UI backdrop so viewers instantly sense real tech software context
+    bg = ImageOps.fit(hero_shot, (view_w, view_h), method=Image.Resampling.BILINEAR, centering=(0.5, 0.0))
+    bg = bg.filter(ImageFilter.GaussianBlur(10))
+    dark_ov = Image.new("RGB", (view_w, view_h), (15, 23, 42))
+    canvas = Image.blend(bg, dark_ov, 0.84)
+    draw = ImageDraw.Draw(canvas)
+    accent = theme["accent"]
+
+    # Top Series / Hook micro-badge
+    series_lbl = (script.get("series_tag") or script.get("pillar_label") or "MẸO HAY").upper()[:26]
+    f_tag = _font("mono", 22)
+    tw = int(draw.textlength(series_lbl, font=f_tag)) + 44
+    tx0 = (view_w - tw) // 2
+    draw.rounded_rectangle((tx0, 56, tx0 + tw, 104), radius=24, fill=(30, 41, 59), outline=(71, 85, 105), width=2)
+    draw.text((tx0 + 22, 66), series_lbl, font=f_tag, fill=(203, 213, 225))
+
+    # BEFORE Card (Crimson pain point — visible right from frame 1!)
+    a_bef = ease_out_cubic(min(1.0, scene_t / 0.24))
+    by0 = 148 + int((1.0 - a_bef) * 28)
+    bx0, bx1, bh = 54, view_w - 54, 242
+    draw.rounded_rectangle((bx0, by0, bx1, by0 + bh), radius=28, fill=(43, 18, 28), outline=(239, 68, 68), width=4)
+    draw.rounded_rectangle((bx0 + 30, by0 + 26, bx0 + 242, by0 + 74), radius=14, fill=(220, 38, 38))
+    # Crisp vector X icon
+    ix, iy = bx0 + 50, by0 + 40
+    draw.line((ix, iy, ix + 18, iy + 18), fill=(255, 255, 255), width=4)
+    draw.line((ix + 18, iy, ix, iy + 18), fill=(255, 255, 255), width=4)
+    draw.text((bx0 + 82, by0 + 34), "CÁCH CŨ", font=_font("extrabold", 24), fill=(255, 255, 255))
+    f_big = _font("extrabold", 48)
+    b_lines = _wrap_text_lines(draw, before_txt, f_big, max_w=(bx1 - bx0 - 64), max_lines=2)
+    for li, ln in enumerate(b_lines):
+        draw.text((bx0 + 32, by0 + 96 + li * 60), ln, font=f_big, fill=(254, 226, 226))
+
+    # Animated Down Arrow popping in at t=0.25s
+    if scene_t >= 0.25:
+        a_arr = ease_out_back(min(1.0, (scene_t - 0.25) / 0.28))
+        ay = int(420 + (1.0 - a_arr) * 18)
+        cx = view_w // 2
+        draw.ellipse((cx - 38, ay - 8, cx + 38, ay + 68), fill=accent, outline=(255, 255, 255), width=3)
+        draw.polygon([(cx - 16, ay + 24), (cx + 16, ay + 24), (cx, ay + 48)], fill=(255, 255, 255))
+
+    # AFTER Card (Vibrant emerald/accent breakthrough — springs in at t=0.36s!)
+    a_aft = ease_out_back(min(1.0, max(0.0, (scene_t - 0.36) / 0.34)))
+    y_after = 516 + int((1.0 - a_aft) * 46)
+    draw.rounded_rectangle((bx0, y_after, bx1, y_after + bh), radius=28, fill=(6, 46, 36), outline=(16, 185, 129), width=5)
+    draw.rounded_rectangle((bx0 + 30, y_after + 26, bx0 + 276, y_after + 74), radius=14, fill=(16, 185, 129))
+    # Crisp vector Checkmark icon
+    cx0, cy0 = bx0 + 48, y_after + 50
+    draw.line((cx0, cy0, cx0 + 7, cy0 + 8, cx0 + 20, cy0 - 8), fill=(255, 255, 255), width=4)
+    draw.text((bx0 + 82, y_after + 34), "CHỈ 1 CLICK", font=_font("extrabold", 24), fill=(255, 255, 255))
+    a_lines = _wrap_text_lines(draw, after_txt, f_big, max_w=(bx1 - bx0 - 64), max_lines=2)
+    for li, ln in enumerate(a_lines):
+        draw.text((bx0 + 32, y_after + 96 + li * 60), ln, font=f_big, fill=(255, 255, 255))
+
+    # Subtle bottom teaser line
+    sub_hint = (script.get("cover_sub") or "")[:44]
+    if sub_hint:
+        f_h = _font("semibold", 24)
+        sw = int(draw.textlength(sub_hint, font=f_h))
+        draw.text(((view_w - sw) // 2, view_h - 54), sub_hint, font=f_h, fill=(148, 163, 184))
+    return canvas
+
+
 def _build_base_canvas(theme: dict[str, tuple[int, int, int]]) -> Image.Image:
     y = np.linspace(0.0, 1.0, H, dtype=np.float32)[:, None]
     top = np.array(theme["bg_top"], dtype=np.float32)
@@ -133,6 +253,7 @@ def _draw_browser_stage(
     cached_mask: Image.Image,
     prev_view: Image.Image | None = None,
     xfade_alpha: float = 1.0,
+    override_view: Image.Image | None = None,
 ) -> Image.Image:
     fx, fy, fw, fh = 48, 206, 984, 916
     bar_h = 62
@@ -152,7 +273,7 @@ def _draw_browser_stage(
     db = fd.textbbox((0, 0), dom, font=f_dom)
     fd.text(((ax0 + ax1 - (db[2] - db[0])) // 2, ay0 + 6), dom, font=f_dom, fill=PALETTE["ink_muted"])
 
-    view = _prepare_stage_shot(shot_img, fw, fh - bar_h, scene_progress, focus)
+    view = override_view if override_view is not None else _prepare_stage_shot(shot_img, fw, fh - bar_h, scene_progress, focus)
     if prev_view is not None and 0.0 <= xfade_alpha < 1.0:
         blended = Image.blend(prev_view, view, xfade_alpha)
         frame.paste(blended, (0, bar_h))
@@ -629,6 +750,11 @@ def _render_long_video_16x9(job_dir: Path, script: dict[str, Any], manifest: dic
         str(out_mp4),
     ]
 
+    scene_live_videos = manifest.get("scene_live_videos") or []
+    live_readers: dict[str, FFmpegFrameReader] = {}
+    for vp in set(v for v in scene_live_videos if v and Path(v).exists()):
+        live_readers[vp] = FFmpegFrameReader(vp, fw, fh - bar_h)
+
     prev_stage_views: dict[int, Image.Image] = {}
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     assert proc.stdin is not None
@@ -647,7 +773,7 @@ def _render_long_video_16x9(job_dir: Path, script: dict[str, Any], manifest: dic
             dom = scene_domains[active_idx % len(scene_domains)]
 
             frame = scene_shells[active_idx].copy()
-            # Draw 16:9 Browser Stage with smooth stage-only dissolve
+            # Draw 16:9 Browser Stage with REAL live Chromium recording during tool_demo & smooth stage-only dissolve
             s_frame = Image.new("RGBA", (fw, fh), (255, 255, 255, 255))
             fd = ImageDraw.Draw(s_frame)
             fd.rectangle((0, 0, fw, bar_h), fill=(248, 250, 252, 255))
@@ -659,8 +785,13 @@ def _render_long_video_16x9(job_dir: Path, script: dict[str, Any], manifest: dic
             db = fd.textbbox((0, 0), dom[:48], font=f_dom)
             fd.text(((fw - (db[2] - db[0])) // 2, 14), dom[:48], font=f_dom, fill=PALETTE["ink_muted"])
 
-            foc = "ui_zoom" if entry["meta"].get("role") == "tool_demo" else "ui_top"
-            cur_view = _prepare_stage_shot(shots[active_idx % len(shots)], fw, fh - bar_h, sc_prog, foc)
+            live_vp = scene_live_videos[active_idx] if active_idx < len(scene_live_videos) else ""
+            live_frame = live_readers[live_vp].next_frame() if live_vp in live_readers else None
+            if live_frame is not None:
+                cur_view = live_frame
+            else:
+                foc = "ui_zoom" if entry["meta"].get("role") == "tool_demo" else "ui_top"
+                cur_view = _prepare_stage_shot(shots[active_idx % len(shots)], fw, fh - bar_h, sc_prog, foc)
             if active_idx > 0 and scene_t < xfade_s and (active_idx - 1) in prev_stage_views:
                 alpha = ease_out_cubic(scene_t / xfade_s)
                 s_frame.paste(Image.blend(prev_stage_views[active_idx - 1], cur_view, alpha), (0, bar_h))
@@ -671,8 +802,8 @@ def _render_long_video_16x9(job_dir: Path, script: dict[str, Any], manifest: dic
             draw = ImageDraw.Draw(frame)
             draw.rounded_rectangle((fx, fy, fx + fw - 1, fy + fh - 1), radius=24, outline=(203, 213, 225), width=3)
 
-            # Live cursor during tool_demo scenes
-            if entry["meta"].get("role") == "tool_demo":
+            # Live cursor during tool_demo scenes (subtle even on live recordings to emphasize focal tap)
+            if entry["meta"].get("role") == "tool_demo" and live_frame is None:
                 _draw_desktop_cursor(frame, fx, fy, fw, fh, (active_idx % 3) + 1, sc_prog, accent)
 
             # Bottom Premiere-style Floating Captions (Y=888..1038)
@@ -710,6 +841,8 @@ def _render_long_video_16x9(job_dir: Path, script: dict[str, Any], manifest: dic
 
             proc.stdin.write(frame.tobytes())
     finally:
+        for rdr in live_readers.values():
+            rdr.close()
         proc.stdin.close()
         ret = proc.wait()
         if ret != 0:
@@ -746,10 +879,16 @@ def run_stage_4(job_dir: Path) -> dict[str, Any]:
 
     base_bg = _build_base_canvas(theme)
     logo_rgba = _load_mini_logo(44)
-    _draw_top_bar(base_bg, logo_rgba, script.get("pillar_label", "APP & EXTENSION"), theme)
+    top_pill = script.get("series_tag") or script.get("pillar_label", "APP & EXTENSION")
+    _draw_top_bar(base_bg, logo_rgba, top_pill, theme)
     cached_shadow = _build_stage_shadow(984, 916)
     cached_mask = Image.new("L", (984, 916), 0)
     ImageDraw.Draw(cached_mask).rounded_rectangle((0, 0, 983, 915), radius=28, fill=255)
+
+    live_video_path = manifest.get("live_video_path") or ""
+    live_reader = FFmpegFrameReader(live_video_path, 984, 854) if (live_video_path and Path(live_video_path).exists()) else None
+    has_ba_hook = bool((script.get("hook_before") or "").strip() and (script.get("hook_after") or "").strip())
+    hook_card_dur = min(2.35, float(timeline[0]["dur_s"]) * 0.68) if (has_ba_hook and timeline) else 0.0
 
     f_sub = _font("extrabold", 44)
     scene_pages = [_chunk_balanced_karaoke_pages(entry["words"], f_sub, max_w=790) for entry in timeline]
@@ -760,7 +899,7 @@ def run_stage_4(job_dir: Path) -> dict[str, Any]:
     out_mp4 = job_dir / f"{script['job_id']}.mp4"
     total_frames = int(math.ceil(total_dur_s * FPS))
     cover_frames = int(round(cover_dur_s * FPS))
-    xfade_s = 0.18
+    xfade_s = 0.20
 
     # Clean container metadata (-map_metadata -1 -fflags +bitexact) removes synthetic Lavf encoder signatures
     cmd = [
@@ -776,16 +915,40 @@ def run_stage_4(job_dir: Path) -> dict[str, Any]:
     ]
 
     prev_stage_views: dict[int, Image.Image] = {}
+    last_hook_view: Image.Image | None = None
 
     def _render_scene_frame(sc_idx: int, sc_t: float, prev_view: Image.Image | None = None, alpha: float = 1.0) -> tuple[Image.Image, Image.Image]:
+        nonlocal last_hook_view
         ent = timeline[sc_idx]
         sc_prog = min(1.0, max(0.0, sc_t / max(0.01, ent["dur_s"])))
         meta = ent["meta"]
         fr = base_bg.copy()
         s_img = shots[sc_idx % len(shots)]
         foc = meta.get("visual_focus") or (["ui_top", "ui_zoom", "ui_center", "ui_zoom", "hero_card"][sc_idx % 5])
-        cur_view = _draw_browser_stage(fr, s_img, domain, sc_prog, foc, cached_shadow, cached_mask, prev_view=prev_view, xfade_alpha=alpha)
-        if script.get("item_url"):
+
+        override_v: Image.Image | None = None
+        is_live_playing = False
+        if sc_idx == 0 and has_ba_hook and sc_t < hook_card_dur:
+            override_v = _build_before_after_hook_view(shots[0], script, sc_t, theme, 984, 854)
+            last_hook_view = override_v
+        elif live_reader is not None and (sc_idx >= 1 or (sc_idx == 0 and sc_t >= hook_card_dur)):
+            lv = live_reader.next_frame()
+            if lv is not None:
+                override_v = lv
+                is_live_playing = True
+                # Smooth dissolve coming OUT of the Before/After Hook Card right into real moving browser video!
+                if sc_idx == 0 and has_ba_hook and last_hook_view is not None and (sc_t - hook_card_dur) < xfade_s:
+                    prev_view = last_hook_view
+                    alpha = ease_out_cubic((sc_t - hook_card_dur) / xfade_s)
+        elif sc_idx == 0 and has_ba_hook and last_hook_view is not None and (sc_t - hook_card_dur) < xfade_s:
+            prev_view = last_hook_view
+            alpha = ease_out_cubic((sc_t - hook_card_dur) / xfade_s)
+
+        cur_view = _draw_browser_stage(
+            fr, s_img, domain, sc_prog, foc, cached_shadow, cached_mask,
+            prev_view=prev_view, xfade_alpha=alpha, override_view=override_v,
+        )
+        if script.get("item_url") and not is_live_playing and not (sc_idx == 0 and has_ba_hook and sc_t < hook_card_dur):
             _draw_desktop_cursor(fr, 48, 206, 984, 916, sc_idx, sc_prog, accent)
         _draw_callout_row(fr, meta, sc_t, theme)
         _draw_karaoke_subtitles(fr, scene_pages[sc_idx], sc_t, theme)
@@ -812,7 +975,7 @@ def run_stage_4(job_dir: Path) -> dict[str, Any]:
             entry = timeline[active_idx]
             scene_t = max(0.0, t_s - entry["start_s"])
 
-            # Smooth 0.18s dissolve ONLY on the Browser Stage (keeps subtitles & badges 100% razor-sharp!)
+            # Smooth 0.20s dissolve ONLY on the Browser Stage (keeps subtitles & badges 100% razor-sharp!)
             pv = None
             alpha = 1.0
             if active_idx > 0 and scene_t < xfade_s and (active_idx - 1) in prev_stage_views:
@@ -830,6 +993,8 @@ def run_stage_4(job_dir: Path) -> dict[str, Any]:
 
             proc.stdin.write(frame.tobytes())
     finally:
+        if live_reader is not None:
+            live_reader.close()
         proc.stdin.close()
         ret = proc.wait()
         if ret != 0:
