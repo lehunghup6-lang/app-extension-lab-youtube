@@ -40,13 +40,44 @@ VN_TZ = timezone(timedelta(hours=7))
 LOCAL_TELEGRAM_SCRIPT = Path.home() / ".gemini" / "config" / "telegram" / "send_telegram.py"
 
 
-def compute_schedule_iso(time_vn: str) -> tuple[datetime, str]:
-    """Compute next upcoming GMT+7 schedule datetime (>= 15 mins in future) in RFC3339."""
+def compute_schedule_iso(time_vn: str = "11:30") -> tuple[datetime, str]:
+    """
+    Pick the earliest FREE upcoming golden-hour slot (11:30 / 19:30 GMT+7, >= 30 mins ahead)
+    that is NOT already booked by an uploaded video in `state/registry_videos.json`.
+    Enables safe multi-day rolling buffer queues with zero slot collisions!
+    """
+    from .common import DAILY_SLOTS
+
     now_vn = datetime.now(VN_TZ)
+    booked: set[str] = set()
+    reg_path = STATE_DIR / "registry_videos.json"
+    if reg_path.exists():
+        try:
+            for v in json.loads(reg_path.read_text(encoding="utf-8")):
+                if v.get("status") == "uploaded" and v.get("scheduled_for"):
+                    booked.add(v["scheduled_for"].replace(" GMT+7", "").strip())
+        except Exception:
+            pass
+
+    slot_times = [s["time_vn"] for s in DAILY_SLOTS]
+    if time_vn in slot_times and len(slot_times) > 1:
+        # Check chronological slots across days (11:30 then 19:30 each day) so buffer fills cleanly in order
+        slot_times = sorted(set(slot_times))
+
+    for day_offset in range(0, 60):
+        base_day = now_vn + timedelta(days=day_offset)
+        for st_str in slot_times:
+            hh, mm = map(int, st_str.split(":"))
+            cand = base_day.replace(hour=hh, minute=mm, second=0, microsecond=0)
+            if cand <= now_vn + timedelta(minutes=30):
+                continue
+            key = cand.strftime("%Y-%m-%d %H:%M")
+            if key not in booked:
+                return cand, cand.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # Fallback if 60 days full
     hh, mm = map(int, time_vn.split(":"))
-    target = now_vn.replace(hour=hh, minute=mm, second=0, microsecond=0)
-    if target <= now_vn + timedelta(minutes=15):
-        target += timedelta(days=1)
+    target = (now_vn + timedelta(days=1)).replace(hour=hh, minute=mm, second=0, microsecond=0)
     return target, target.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 

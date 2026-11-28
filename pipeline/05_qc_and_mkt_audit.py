@@ -159,10 +159,10 @@ def evaluate_marketing_rubric(script: dict[str, Any], manifest: dict[str, Any], 
         warnings.append(f"Duration {dur_s}s far from Shorts sweet spot")
     total_words = sum(len(s.get("display_text", "").split()) for s in scenes)
     wpm = (total_words / max(1.0, dur_s)) * 60.0
-    if 145 <= wpm <= 265:
+    if 130 <= wpm <= 255:
         pace_pts += 5
     else:
-        warnings.append(f"Speaking cadence {wpm:.0f} WPM outside ideal 145-265 WPM")
+        warnings.append(f"Speaking cadence {wpm:.0f} WPM outside ideal 130-255 WPM")
     unique_shots = len(set(manifest.get("shot_paths", [])))
     if unique_shots >= 3:
         pace_pts += 5
@@ -170,7 +170,7 @@ def evaluate_marketing_rubric(script: dict[str, Any], manifest: dict[str, Any], 
         warnings.append(f"Only {unique_shots} unique visuals (recommend >= 3)")
     breakdown["pacing_visual_variety"] = {"score": pace_pts, "max": 20, "wpm": round(wpm, 1), "unique_visuals": unique_shots}
 
-    # 3. Readability & Brand Hygiene (15 pts)
+    # 3. Readability, Natural Human Tone & Brand Hygiene (15 pts)
     read_pts = 15
     if "[" in desc and "]" in desc:
         read_pts -= 8
@@ -181,6 +181,11 @@ def evaluate_marketing_rubric(script: dict[str, Any], manifest: dict[str, Any], 
     if any(meta_leak in desc.lower() for meta_leak in ["mở đầu bằng", "kịch bản", "cảnh 1", "khung hook"]):
         read_pts -= 8
         warnings.append("META-PROMPT LEAK: Scriptwriting meta-text leaked into description!")
+    all_spoken = " ".join(s.get("display_text", "") for s in scenes).lower()
+    ai_cliches = [c for c in ["nâng tầm hiệu suất", "trong thế giới số", "khám phá ngay", "siêu đỉnh", "không thể tin nổi"] if c in all_spoken or c in title.lower()]
+    if ai_cliches:
+        read_pts -= 3
+        warnings.append(f"AI-cliché phrasing detected: {ai_cliches}")
     if len(scenes) < 4:
         read_pts -= 5
         warnings.append("Fewer than 4 scenes")
@@ -194,9 +199,9 @@ def evaluate_marketing_rubric(script: dict[str, Any], manifest: dict[str, Any], 
         eng_pts += 8
     else:
         warnings.append("Missing comment-bait question in CTA / pinned comment")
-    if any(k in cta_txt.lower() for k in ["đăng ký", "lưu", "subscribe", "comment", "bình luận"]):
+    if any(k in cta_txt.lower() for k in ["đăng ký", "lưu", "subscribe", "comment", "bình luận", "theo dõi"]):
         eng_pts += 6
-    if "http" in desc or "Phím tắt" in desc:
+    if "http" in desc or "Thao tác" in desc or "Phím tắt" in desc:
         eng_pts += 6
     else:
         warnings.append("Missing official link or actionable shortcut in description")

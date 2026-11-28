@@ -106,41 +106,48 @@ def plan_and_write_short(slot: int = 1, pillar_override: str = "", exclude_ids: 
     job_dir = JOBS_DIR / job_id
     job_dir.mkdir(parents=True, exist_ok=True)
 
-    prompt = f"""Bạn là Giám đốc Tăng trưởng YouTube Shorts & Biên kịch cho kênh công nghệ tiếng Việt "{CHANNEL_NAME}" (phong cách Apple/Notion: thông minh, thực chiến, ngắn gọn đắt giá, KHÔNG nói sáo rỗng).
+    prompt = f"""Bạn là một anh kỹ sư công nghệ / reviewer người Việt thật đang chia sẻ mẹo máy tính ngắn gọn cho bạn bè trên kênh "{CHANNEL_NAME}" (nói chuyện đời thường, tự nhiên, thẳng thắn, thực chiến).
 
-NHIỆM VỤ: Viết kịch bản YouTube Short chuẩn Retention cao (thời lượng mục tiêu 30–38 giây, tổng 95–125 từ tiếng Việt) cho chủ đề:
+NHIỆM VỤ: Viết kịch bản YouTube Short tự nhiên như người thật thu âm (thời lượng mục tiêu 28–38 giây, tổng 90–120 từ tiếng Việt) cho chủ đề:
 - Nhóm nội dung: {pillar_label} ({pillar})
 - Công cụ / Mẹo: {item['title']}
 - URL chính thức: {item.get('url', '')}
 - Tóm tắt gốc: {item.get('summary', '')}
 - Dữ liệu bổ sung: {json.dumps(extra, ensure_ascii=False)}
 
-KHUNG HOOK BẮT BUỘC CHO VIDEO NÀY (Chống lặp lại kênh):
+KHUNG MỞ ĐẦU BẮT BUỘC CHO VIDEO NÀY (Chống lặp lại kênh):
 - Kiểu Hook: [{hook_fw['name']}] — {hook_fw['instruction']}
 
-QUY TẮC MARKETING & GIỮ CHÂN NGƯỜI XEM (BẮT BUỘC):
-1. ĐÚNG 5 phân cảnh (scenes):
-   - Cảnh 1 (`hook`): NGẮN GỌN SẮC BÉN **10–15 từ** (~3–4.5 giây vàng đầu tiên!) — đánh trúng nỗi đau hoặc con số gây tò mò theo đúng khung [{hook_fw['name']}]. CẤM chào "Xin chào các bạn".
-   - Cảnh 2 (`reveal`, 16–22 từ): Bật mí tên công cụ/extension/phím tắt + giá trị cốt lõi rõ ràng nhất.
-   - Cảnh 3 (`feature_1`, 16–22 từ): Demo lợi ích số 1 kèm con số hoặc tình huống thực tế trên máy tính.
-   - Cảnh 4 (`feature_2`, 16–22 từ): Mẹo dùng nâng cao hoặc bước kích hoạt nhanh 1-2 giây.
-   - Cảnh 5 (`cta`, 15–20 từ): Kết hợp **Comment Bait** tự nhiên (đặt 1 câu hỏi ngắn kích thích người xem bình luận tên app họ đang dùng hoặc chấm điểm) + kêu gọi Lưu video & Đăng ký `{CHANNEL_NAME}`.
-2. Định dạng mỗi cảnh:
-   - "display_text": Tiếng Việt chuẩn có dấu câu rõ ràng, giữ nguyên thuật ngữ tiếng Anh đúng chính tả (Chrome, RAM, Windows, Extension, OneTab, Win + V...).
-   - "tts_text": Tối ưu cho giọng đọc `vi-VN-NamMinhNeural`. Giữ nguyên từ phổ biến giọng đọc mượt (Windows, Chrome, Google, Microsoft, RAM, AI, Mac, PDF, App, YouTube); chỉ phiên âm nhẹ tên ghép lạ (VD: OneTab -> Oăn Táp, PowerToys -> Pao ơ Toi, LocalSend -> Lô cồ Sen, Extension -> Ích ten sần, Clipboard -> Cờ líp bo, Bitwarden -> Bít goa đần). Thay ký hiệu +, /, -> bằng chữ ("cộng", "hoặc", "vào").
-   - "badge_text": Nhãn siêu ngắn 2–4 từ IN HOA nổi bật (<= 22 ký tự).
-   - "highlight_word": 1 từ khóa đắt giá nằm trong `display_text`.
-   - "visual_focus": chọn trong ["hero_card", "ui_top", "ui_center", "ui_zoom", "shortcut_card"].
-   - "stat_value": Con số / phím tắt ngắn (<= 11 ký tự, VD: "95% RAM", "0đ", "Win + V", "0.1 giây") hoặc "".
-   - "stat_label": Nhãn 2–3 từ dưới con số (<= 16 ký tự) hoặc "".
-3. "cover_headline": 2–4 từ CỰC MẠNH cho bìa 0.4s đầu (<= 22 ký tự, IN HOA).
-4. "cover_sub": 4–7 từ giải thích lợi ích ngay lập tức (<= 40 ký tự).
-5. "video_title": Tiêu đề tối ưu CTR (<= 66 ký tự, kết thúc bằng " #Shorts").
-6. "video_title_alt": 1 phương án tiêu đề A/B test khác góc tiếp cận (<= 66 ký tự, kết thúc bằng " #Shorts").
-7. "viewer_benefit_summary": ĐÚNG 1 câu ngắn gọn (< 120 ký tự) giới thiệu công cụ/lợi ích dành trực tiếp cho NGƯỜI XEM đọc ở đầu mô tả (TUYỆT ĐỐI KHÔNG viết lời giải thích kịch bản kiểu "Mở đầu bằng...").
-8. "pinned_comment": 1 bình luận ghim sẵn kích thích tương tác (gồm tên chính xác của app/extension để người xem dễ copy tìm + 1 câu hỏi ngắn).
-9. "tags": 10–12 từ khóa SEO tiếng Việt & tên công cụ.
-10. "hashtags": 4–5 hashtag bắt đầu bằng # (bắt buộc có #Shorts và #AppExtensionLab).
+QUY TẮC CHỐNG VĂN PHONG AI (CỰC KỲ QUAN TRỌNG — BẮT BUỘC TUÂN THỦ):
+- Viết câu nói tự nhiên như người Việt nói chuyện thật ("mình hay dùng cách này...", "anh em dùng máy tính rất hay dính...", "cài xong bấm một phát là ra...").
+- TUYỆT ĐỐI CẤM dùng các từ sáo rỗng kiểu AI: "bí mật", "siêu đỉnh", "đỉnh cao", "nâng tầm hiệu suất", "trong thế giới số", "trong thời đại", "khám phá ngay", "thật bất ngờ", "không thể tin nổi", "đừng bỏ lỡ", "hãy like và đăng ký kênh".
+- KHÔNG chào "Xin chào các bạn" ở đầu video.
+
+CẤU TRÚC ĐÚNG 5 PHÂN CẢNH (scenes):
+1. Cảnh 1 (`hook`, 10–15 từ, ~3.5–5 giây): Đánh thẳng vào tình huống khó chịu thật trên máy tính hoặc con số cụ thể theo khung [{hook_fw['name']}].
+2. Cảnh 2 (`reveal`, 15–22 từ): Nêu thẳng tên công cụ/tiện ích/phím tắt + nó giải quyết gọn việc gì.
+3. Cảnh 3 (`feature_1`, 16–22 từ): Nói rõ thao tác thực tế khi dùng trên màn hình (nhấn ở đâu, kết quả ra sao).
+4. Cảnh 4 (`feature_2`, 15–22 từ): Thêm 1 điểm hay hoặc lưu ý thực tế khi dùng hằng ngày (miễn phí, nhẹ máy, phím tắt nhanh).
+5. Cảnh 5 (`cta`, 14–19 từ): Đặt 1 câu hỏi tự nhiên kiểu anh em hỏi nhau (VD: "Mọi người đang dùng cách nào cho việc này? Comment bên dưới nhé") kèm nhắc nhẹ lưu video khi cần.
+
+ĐỊNH DẠNG MỖI CẢNH:
+- "display_text": Tiếng Việt tự nhiên có dấu câu rõ, giữ nguyên tên tiếng Anh chuẩn (Chrome, Windows, RAM, PDF, Extension, Win + V...).
+- "tts_text": Viết sao cho giọng đọc tiếng Việt đọc lên nghe TỰ NHIÊN NHẤT NHƯ NGƯỜI THẬT. KHÔNG phiên âm gượng gạo kiểu "Ích ten sần" hay "Cờ líp bo" — hãy thay bằng từ Việt tự nhiên ("tiện ích Chrome", "lịch sử sao chép", "trình duyệt", "công cụ"). Giữ nguyên từ quen thuộc giọng đọc chuẩn (Windows, Chrome, Google, Microsoft, RAM, AI, Mac, PDF, YouTube, App, Maps). Thay ký hiệu +, /, -> bằng chữ ("cộng", "hoặc", "vào").
+- "badge_text": Nhãn ngắn 2–4 từ IN HOA thực tế (<= 22 ký tự).
+- "highlight_word": 1 từ khóa chính nằm trong `display_text`.
+- "visual_focus": chọn trong ["hero_card", "ui_top", "ui_center", "ui_zoom", "shortcut_card"].
+- "stat_value": Con số / phím tắt ngắn (<= 11 ký tự, VD: "0đ", "Win + V", "2 giây", "95% RAM") hoặc "".
+- "stat_label": Nhãn 2–3 từ dưới con số (<= 16 ký tự) hoặc "".
+
+CÁC TRƯỜNG META:
+- "cover_headline": 2–4 từ GỌN MẠNH cho khung mở đầu (<= 22 ký tự, IN HOA, KHÔNG dùng chữ "BÍ MẬT").
+- "cover_sub": 4–7 từ nói thẳng lợi ích thực tế (<= 40 ký tự).
+- "video_title": Tiêu đề tự nhiên hấp dẫn (<= 66 ký tự, kết thúc bằng " #Shorts", KHÔNG dùng "Bí Mật" hay "Siêu Đỉnh").
+- "video_title_alt": 1 phương án tiêu đề khác góc tiếp cận (<= 66 ký tự, kết thúc bằng " #Shorts").
+- "viewer_benefit_summary": ĐÚNG 1 câu ngắn (< 120 ký tự) nói thẳng công cụ này giúp việc gì (KHÔNG viết meta kiểu "Mở đầu bằng...").
+- "pinned_comment": 1 câu bình luận ghim tự nhiên gồm tên chính xác của công cụ/tiện ích + 1 câu hỏi giao lưu ngắn.
+- "tags": 10–12 từ khóa SEO tiếng Việt & tên công cụ.
+- "hashtags": 4–5 hashtag bắt đầu bằng # (bắt buộc có #Shorts và #AppExtensionLab).
 
 Trả về DUY NHẤT 1 JSON hợp lệ:
 {{
@@ -166,31 +173,37 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
   ]
 }}"""
 
-    script = call_gemini_json(prompt, temperature=0.74)
+    script = call_gemini_json(prompt, temperature=0.78)
 
     official_url = (item.get("url") or "").strip()
     store_url = (extra.get("store_url") or "").strip()
+    clean_tool_name = re.sub(r"\s*\([^)]*\)\s*$", "", item["title"].split("—")[0]).strip() or item["title"][:40]
     if official_url or store_url:
         lines_u = []
         if store_url and store_url != official_url:
-            lines_u.append(f"• Cài trên Chrome Web Store: {store_url}")
+            lines_u.append(f"- Chrome Web Store: {store_url}")
         if official_url:
-            lines_u.append(f"• Trang chủ / Hướng dẫn ({item['title'].split('—')[0].strip()}): {official_url}")
-        link_block = "🔗 Link tải chính thức:\n" + "\n".join(lines_u) + "\n\n"
+            lines_u.append(f"- Link {clean_tool_name}: {official_url}")
+        link_block = "Link tải / dùng thử:\n" + "\n".join(lines_u) + "\n\n"
     else:
         link_block = (
-            f"⌨️ Phím tắt / Thao tác:\n• {extra.get('shortcut', item['title'])}\n"
-            f"• {extra.get('command', '')}\n\n"
+            f"Thao tác nhanh:\n- {extra.get('shortcut', clean_tool_name)}\n"
+            f"- {extra.get('command', '')}\n\n"
         )
     hashtags_str = " ".join(script.get("hashtags", ["#Shorts", "#AppExtensionLab", "#ThuThuatMayTinh"]))
     summary_line = script.get("viewer_benefit_summary") or script.get("short_hook_summary") or item.get("summary", "")
-    description = (
-        f"🔎 {summary_line}\n\n"
-        f"{link_block}"
-        f"💬 {script.get('pinned_comment', 'Bạn đang dùng công cụ nào hay hơn? Bình luận bên dưới nhé!')}\n\n"
-        f"📌 Đăng ký kênh {CHANNEL_NAME} để cập nhật 2 video mẹo máy tính, app hay & extension mỗi ngày!\n\n"
-        f"{hashtags_str}"
-    )
+    pinned_q = script.get("pinned_comment", "Bạn đang dùng công cụ nào hay hơn? Chia sẻ dưới phần bình luận nhé.")
+
+    # Rotate 4 natural human description structures so videos don't share an identical bot template
+    desc_variant = abs(hash(job_id)) % 4
+    if desc_variant == 0:
+        description = f"{summary_line}\n\n{link_block}{pinned_q}\n\n{hashtags_str}"
+    elif desc_variant == 1:
+        description = f"{summary_line}\n\n{link_block}Theo dõi {CHANNEL_NAME} để xem thêm mấy công cụ & mẹo máy tính gọn nhẹ.\n{pinned_q}\n\n{hashtags_str}"
+    elif desc_variant == 2:
+        description = f"{summary_line}\n\n{link_block}Câu hỏi nhỏ: {pinned_q}\n\n{hashtags_str}"
+    else:
+        description = f"{summary_line}\n\n{link_block}Lưu video lại khi cần dùng nhanh trên PC. {pinned_q}\n\n{hashtags_str}"
 
     script.update(
         {
