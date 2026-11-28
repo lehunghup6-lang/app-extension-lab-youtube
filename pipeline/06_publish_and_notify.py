@@ -223,7 +223,6 @@ def publish_via_studio_storage(
             locale="vi-VN",
         )
         page = ctx.new_page()
-        debug_shot = mp4_path.parent / "studio_debug.png"
         try:
             page.goto(f"{STUDIO_CHANNEL_URL}/videos/upload?d=ud", wait_until="domcontentloaded", timeout=45000)
             try:
@@ -233,12 +232,11 @@ def publish_via_studio_storage(
             page.wait_for_timeout(3000)
             print(f"[stage6] Studio loaded (exe={exe or 'bundled-chromium'}): url={page.url} | title={page.title()}")
             if not page.url.startswith("https://studio.youtube.com"):
-                raise RuntimeError(f"Phiên Studio storage_state hết hạn/chuyển hướng tới: {page.url}")
+                raise RuntimeError(
+                    "Google yêu cầu xác minh danh tính lại trên IP máy chủ cloud (chuyển hướng sang accounts.google.com). "
+                    "Hãy cấu hình YT_OAUTH_TOKEN_B64 (YouTube Data API v3 chính chủ) để upload 24/7 không bao giờ bị chặn IP."
+                )
         except Exception:
-            try:
-                page.screenshot(path=str(debug_shot))
-            except Exception:
-                pass
             browser.close()
             raise
 
@@ -322,13 +320,9 @@ def publish_via_studio_storage(
         for dlg in overlays:
             low_txt = (dlg.get("txt") or "").lower()
             if any(k in low_txt for k in ["xác minh đó là bạn", "verify it's you", "xác minh danh tính", "confirm it's you", "đăng nhập lại", "sign in again"]):
-                try:
-                    page.screenshot(path=str(debug_shot))
-                except Exception:
-                    pass
                 browser.close()
                 raise RuntimeError(
-                    f"Google yêu cầu xác minh danh tính (Re-Auth) trên IP máy chủ cloud: {dlg.get('txt', '')[:160]}. "
+                    "Google yêu cầu xác minh danh tính (Re-Auth) trên IP máy chủ cloud. "
                     "Dùng YT_OAUTH_TOKEN_B64 (YouTube Data API v3 chính chủ) để upload cloud không bao giờ bị chặn IP."
                 )
 
@@ -466,11 +460,6 @@ def publish_via_studio_storage(
                 _safe_click(page.locator("tp-yt-paper-radio-button[name='UNLISTED']").first, "unlisted-radio", timeout_ms=10000)
         except Exception:
             _dump_overlays("visibility_error")
-            try:
-                page.screenshot(path=str(debug_shot))
-                print(f"[stage6] Saved diagnostic screenshot: {debug_shot}")
-            except Exception:
-                pass
             browser.close()
             raise
 
