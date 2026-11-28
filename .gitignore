@@ -1,3 +1,7 @@
+# Personal local docs (never publish intros/guides to public GitHub)
+docs/
+CHANNEL_SETUP_GUIDE.md
+
 # Local legacy V1 prototype, rendered media & temp artifacts (do NOT publish to public Git repo)
 factory/
 jobs/
