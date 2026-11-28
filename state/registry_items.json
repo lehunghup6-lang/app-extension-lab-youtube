@@ -8371,9 +8371,9 @@
     "summary": "Giải quyết ngay nỗi đau Cửa sổ xem video nổi thường có viền vướng màn hình, không tự ẩn khi cần tập trung hay có người đi qua chỉ bằng 1 công cụ gọn nhẹ: Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP). Xem video nổi không viền góc màn hình, tự ẩn trong suốt khi rời chuột và tự đi theo khi chuyển tab.",
     "priority": 190,
     "score": 99.0,
-    "status": "new",
+    "status": "rendered",
     "created_at": "2026-11-28 11:55:57",
-    "used_at": "",
+    "used_at": "2026-11-28 05:16:15",
     "extra": {
       "is_my_app": true,
       "app_id": "stealth_pip",
