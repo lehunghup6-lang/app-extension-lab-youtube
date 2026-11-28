@@ -10780,5 +10780,255 @@
     "created_at": "2026-11-28 11:01:16",
     "used_at": "",
     "extra": {}
+  },
+  {
+    "id": 528,
+    "slug": "dung-tai-unikey-o-link-quang-cao-dau-google-keo-dinh-ma-doc-tai-dung-trang-chu-nay",
+    "url_norm": "unikey.org",
+    "entity_key": "cao dau dinh doc keo",
+    "pillar": "apps",
+    "source": "vn_mass_pain",
+    "title": "Đừng tải Unikey ở link quảng cáo đầu Google kẻo dính mã độc — Tải đúng trang chủ này",
+    "url": "https://www.unikey.org/",
+    "summary": "Cảnh báo hàng loạt trang giả mạo Unikey cài phần mềm theo dõi; hướng dẫn nhận biết đúng trang unikey.org chính chủ duy nhất.",
+    "priority": 74,
+    "score": 99.5,
+    "status": "new",
+    "created_at": "2026-11-28 21:38:51",
+    "used_at": "",
+    "extra": {
+      "preferred_hook": "stop_doing_wrong",
+      "series": "Cảnh Báo An Toàn PC"
+    }
+  },
+  {
+    "id": 529,
+    "slug": "dung-bam-vao-link-la-hay-file-hoa-don-pdf-gui-qua-zalo-truoc-khi-quet-tren-web-nay",
+    "url_norm": "hybrid-analysis.com",
+    "entity_key": "bam don file gui hoa",
+    "pillar": "apps",
+    "source": "vn_mass_pain",
+    "title": "Đừng bấm vào link lạ hay file hóa đơn PDF gửi qua Zalo trước khi quét trên web này",
+    "url": "https://www.hybrid-analysis.com/",
+    "summary": "Phân tích hành vi file đáng ngờ trong môi trường máy ảo sandbox miễn phí giúp phát hiện mã độc ẩn giấu mà mắt thường không thấy.",
+    "priority": 73,
+    "score": 99.0,
+    "status": "new",
+    "created_at": "2026-11-28 21:38:51",
+    "used_at": "",
+    "extra": {
+      "preferred_hook": "stop_doing_wrong",
+      "series": "Cảnh Báo An Toàn PC"
+    }
+  },
+  {
+    "id": 530,
+    "slug": "chrome-vs-edge-vs-brave-trinh-duyet-nao-ngon-it-ram-nhat-tren-laptop-8gb-ram-2026",
+    "url_norm": "brave.com",
+    "entity_key": "vs",
+    "pillar": "apps",
+    "source": "vn_mass_pain",
+    "title": "Chrome vs Edge vs Brave: Trình duyệt nào ngốn ít RAM nhất trên laptop 8GB RAM 2026?",
+    "url": "https://brave.com/",
+    "summary": "So sánh thực tế mức ăn RAM, khả năng chặn quảng cáo mặc định và tương thích Chrome Extension giữa 3 trình duyệt phổ biến nhất.",
+    "priority": 73,
+    "score": 99.0,
+    "status": "new",
+    "created_at": "2026-11-28 21:38:52",
+    "used_at": "",
+    "extra": {
+      "preferred_hook": "pro_vs_rookie",
+      "series": "So Sánh Đối Đầu"
+    }
+  },
+  {
+    "id": 531,
+    "slug": "kiem-tra-ngay-may-tinh-windows-co-dang-bi-chay-ngam-dao-coin-hay-virus-bang-process-expl",
+    "url_norm": "learn.microsoft.com/en-us/sysinternals/downloads/process-explorer",
+    "entity_key": "bang bi chay co coin",
+    "pillar": "apps",
+    "source": "vn_mass_pain",
+    "title": "Kiểm tra ngay máy tính Windows có đang bị chạy ngầm đào coin hay virus bằng Process Explorer",
+    "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/process-explorer",
+    "summary": "Công cụ chính chủ Microsoft Sysinternals soi tận gốc từng tiến trình chạy ngầm và quét trực tiếp từng file bằng VirusTotal chỉ 1 click.",
+    "priority": 73,
+    "score": 99.0,
+    "status": "new",
+    "created_at": "2026-11-28 21:38:52",
+    "used_at": "",
+    "extra": {
+      "preferred_hook": "hidden_gem",
+      "series": "Cảnh Báo An Toàn PC"
+    }
+  },
+  {
+    "id": 532,
+    "slug": "tat-ngay-tinh-nang-ghi-lich-su-va-thu-thap-du-lieu-ngam-tren-windows-11-giup-may-nhe-hon",
+    "url_norm": "",
+    "entity_key": "du ghi hon lich lieu",
+    "pillar": "pc_tips",
+    "source": "vn_mass_pain",
+    "title": "Tắt ngay tính năng ghi lịch sử và thu thập dữ liệu ngầm trên Windows 11 giúp máy nhẹ hơn",
+    "url": "",
+    "summary": "Vào Settings -> Privacy & security -> Diagnostics & feedback tắt gửi dữ liệu tùy chọn để giảm tiến trình nền và bảo vệ quyền riêng tư.",
+    "priority": 73,
+    "score": 99.0,
+    "status": "new",
+    "created_at": "2026-11-28 21:38:53",
+    "used_at": "",
+    "extra": {
+      "preferred_hook": "stop_doing_wrong",
+      "shortcut": "Win + I",
+      "command": "Privacy & security -> Diagnostics -> Tắt dữ liệu tùy chọn",
+      "platform": "Windows 11"
+    }
+  },
+  {
+    "id": 533,
+    "slug": "phat-hien-trang-web-gia-mao-ngan-hang-va-lua-dao-truc-tuyen-tu-dong-voi-netcraft-extensi",
+    "url_norm": "netcraft.com/apps/browser-extension",
+    "entity_key": "dao dong gia hang hien",
+    "pillar": "extensions",
+    "source": "vn_mass_pain",
+    "title": "Phát hiện trang web giả mạo ngân hàng và lừa đảo trực tuyến tự động với Netcraft Extension",
+    "url": "https://www.netcraft.com/apps/browser-extension/",
+    "summary": "Tiện ích miễn phí tự động cảnh báo đỏ ngay khi bạn vô tình mở trang web phishing giả mạo giao diện ngân hàng hay sàn thương mại điện tử.",
+    "priority": 73,
+    "score": 99.0,
+    "status": "new",
+    "created_at": "2026-11-28 21:38:53",
+    "used_at": "",
+    "extra": {
+      "preferred_hook": "pain_point_agitation",
+      "series": "Cảnh Báo An Toàn PC"
+    }
+  },
+  {
+    "id": 534,
+    "slug": "kiem-tra-do-chai-pin-laptop-windows-chinh-xac-tung-phan-tram-khong-can-cai-app",
+    "url_norm": "",
+    "entity_key": "cai can chai chinh do",
+    "pillar": "pc_tips",
+    "source": "vn_mass_pain",
+    "title": "Kiểm tra độ chai pin laptop Windows chính xác từng phần trăm không cần cài app",
+    "url": "",
+    "summary": "Mở Command Prompt gõ 'powercfg /batteryreport' để Windows xuất file HTML thống kê dung lượng thiết kế vs dung lượng thực tế hiện tại.",
+    "priority": 74,
+    "score": 99.5,
+    "status": "new",
+    "created_at": "2026-11-28 21:38:53",
+    "used_at": "",
+    "extra": {
+      "preferred_hook": "hidden_gem",
+      "shortcut": "powercfg /batteryreport",
+      "command": "Xuất báo cáo độ chai pin laptop chính xác từ Windows",
+      "platform": "Windows 10/11"
+    }
+  },
+  {
+    "id": 535,
+    "slug": "dung-gui-anh-chup-giay-to-ca-nhan-ma-quen-xoa-vi-tri-gps-cach-xoa-sach-exif-bang-exifcle",
+    "url_norm": "exifcleaner.com",
+    "entity_key": "anh ca chup giay gps",
+    "pillar": "apps",
+    "source": "vn_mass_pain",
+    "title": "Đừng gửi ảnh chụp giấy tờ cá nhân mà quên xóa vị trí GPS — Cách xóa sạch EXIF bằng ExifCleaner",
+    "url": "https://exifcleaner.com/",
+    "summary": "Kéo thả ảnh vào ExifCleaner để xóa sạch tọa độ GPS, tên máy ảnh và ngày giờ chụp trước khi đăng lên mạng xã hội hay gửi người lạ.",
+    "priority": 72,
+    "score": 98.5,
+    "status": "new",
+    "created_at": "2026-11-28 21:38:54",
+    "used_at": "",
+    "extra": {
+      "preferred_hook": "stop_doing_wrong",
+      "series": "Cảnh Báo An Toàn PC"
+    }
+  },
+  {
+    "id": 536,
+    "slug": "go-1-dong-lenh-sua-sach-loi-file-he-thong-windows-hay-bi-man-hinh-xanh-khong-can-cai-lai",
+    "url_norm": "",
+    "entity_key": "bi cai can dong file",
+    "pillar": "pc_tips",
+    "source": "vn_mass_pain",
+    "title": "Gõ 1 dòng lệnh sửa sạch lỗi file hệ thống Windows hay bị màn hình xanh không cần cài lại Win",
+    "url": "",
+    "summary": "Chạy Terminal với quyền Admin và gõ 'sfc /scannow' để Windows tự động quét và khôi phục các tập tin hệ thống bị hỏng cực an toàn.",
+    "priority": 73,
+    "score": 99.0,
+    "status": "new",
+    "created_at": "2026-11-28 21:38:54",
+    "used_at": "",
+    "extra": {
+      "preferred_hook": "pain_point_agitation",
+      "shortcut": "sfc /scannow",
+      "command": "Quét và tự sửa lỗi file hệ thống Windows chính chủ",
+      "platform": "Windows Terminal"
+    }
+  },
+  {
+    "id": 537,
+    "slug": "dung-dung-trang-web-rut-gon-link-an-danh-mu-mo-giai-ma-xem-dich-that-cua-link-rut-gon-vo",
+    "url_norm": "checkshorturl.com",
+    "entity_key": "an danh gon link mo",
+    "pillar": "apps",
+    "source": "vn_mass_pain",
+    "title": "Đừng dùng trang web rút gọn link ẩn danh mù mờ — Giải mã xem đích thật của link rút gọn với CheckShortURL",
+    "url": "https://checkshorturl.com/",
+    "summary": "Dán link bit.ly hay tinyurl lạ vào để xem trước địa chỉ trang đích thật sự trước khi bấm, tránh bị lừa vào trang mã độc.",
+    "priority": 72,
+    "score": 98.5,
+    "status": "new",
+    "created_at": "2026-11-28 21:38:55",
+    "used_at": "",
+    "extra": {
+      "preferred_hook": "stop_doing_wrong",
+      "series": "Cảnh Báo An Toàn PC"
+    }
+  },
+  {
+    "id": 538,
+    "slug": "tat-sach-thong-bao-spam-goc-phai-man-hinh-chrome-chi-trong-10-giay-khong-can-cai-lai-tri",
+    "url_norm": "",
+    "entity_key": "bao cai can chi duyet",
+    "pillar": "pc_tips",
+    "source": "vn_mass_pain",
+    "title": "Tắt sạch thông báo spam góc phải màn hình Chrome chỉ trong 10 giây không cần cài lại trình duyệt",
+    "url": "",
+    "summary": "Gõ 'chrome://settings/content/notifications' vào thanh địa chỉ Chrome để xóa sạch các trang web quảng cáo bẩn đang gửi thông báo rác mỗi ngày.",
+    "priority": 74,
+    "score": 99.5,
+    "status": "new",
+    "created_at": "2026-11-28 21:38:55",
+    "used_at": "",
+    "extra": {
+      "preferred_hook": "pain_point_agitation",
+      "shortcut": "chrome://settings/content/notifications",
+      "command": "Chặn tận gốc các web spam thông báo góc màn hình",
+      "platform": "Chrome / Edge"
+    }
+  },
+  {
+    "id": 539,
+    "slug": "dung-chup-man-hinh-roi-go-lai-chu-bang-tay-bat-text-extractor-copy-chu-tu-moi-anh-va-vid",
+    "url_norm": "",
+    "entity_key": "bang chu chup go hinh",
+    "pillar": "pc_tips",
+    "source": "vn_mass_pain",
+    "title": "Đừng chụp màn hình rồi gõ lại chữ bằng tay — Bật Text Extractor copy chữ từ mọi ảnh và video",
+    "url": "",
+    "summary": "Dùng phím tắt Win + Shift + T trong Microsoft PowerToys để bôi đen và copy chữ trực tiếp từ ảnh scan, slide YouTube hay file PDF khóa copy.",
+    "priority": 73,
+    "score": 99.0,
+    "status": "new",
+    "created_at": "2026-11-28 21:38:55",
+    "used_at": "",
+    "extra": {
+      "preferred_hook": "stop_doing_wrong",
+      "shortcut": "Win + Shift + T",
+      "command": "PowerToys Text Extractor -> Copy chữ từ ảnh & video",
+      "platform": "Windows 10/11"
+    }
   }
 ]

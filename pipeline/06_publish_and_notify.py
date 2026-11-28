@@ -232,6 +232,21 @@ def publish_via_youtube_api(
         except Exception as exc:
             print(f"[stage6] custom thumbnail warn (non-fatal): {exc}")
 
+    # Auto-upload Vietnamese .srt captions via YouTube Data API v3 (boosts YouTube Search SEO; graceful catch if token lacks force-ssl)
+    srt_uploaded = False
+    srt_file = mp4_path.parent / "captions_vi.srt"
+    if srt_file.exists() and srt_file.stat().st_size > 20:
+        try:
+            yt.captions().insert(
+                part="snippet",
+                body={"snippet": {"videoId": vid_id, "language": "vi", "name": "Tiếng Việt", "isDraft": False}},
+                media_body=MediaFileUpload(str(srt_file), mimetype="application/octet-stream"),
+            ).execute()
+            srt_uploaded = True
+            print(f"[stage6] Uploaded Vietnamese SRT captions for {vid_id}")
+        except Exception as exc:
+            print(f"[stage6] SRT caption upload skipped (non-fatal): {exc}")
+
     url = f"https://youtube.com/shorts/{vid_id}" if fmt == "short" else f"https://youtu.be/{vid_id}"
     return {
         "ok": True,
@@ -242,6 +257,7 @@ def publish_via_youtube_api(
         "actual_privacy": actual_privacy,
         "playlist_assigned": playlist_assigned,
         "thumb_uploaded": thumb_uploaded,
+        "srt_uploaded": srt_uploaded,
         "scheduled_for": sched_str,
         "publish_mode": mode,
     }
@@ -623,17 +639,28 @@ def run_stage_6(job_dir: Path, backend: str = "dry-run", mode: str = "scheduled"
         sched_line = f"\n• Lịch tự công khai: {res['scheduled_for']}" if res.get("scheduled_for") else ""
         studio_line = f"\n• YouTube Studio: {res['studio_edit_url']} (Chế độ: {res.get('actual_privacy', mode)})" if res.get("studio_edit_url") else ""
         fmt_badge = "VIDEO DÀI 16:9" if script.get("format") == "long" else "SHORTS 9:16"
+        voice_short = (script.get("voice_id") or "NamMinh").replace("vi-VN-", "").replace("Neural", "")
+        srt_tag = " | SRT: ✅" if res.get("srt_uploaded") else ""
+        reels_cap = ""
+        if script.get("format", "short") == "short":
+            tags_line = " ".join(h for h in script.get("hashtags", ["#MeoMayTinh", "#AppExtensionLab"]) if h.lower() != "#shorts")
+            reels_cap = (
+                f"\n\n📱 Caption copy nhanh cho TikTok / FB Reels:\n"
+                f"{script['video_title'].replace('#Shorts', '').replace('#shorts', '').strip()}\n"
+                f"Link công cụ ở bio: https://appextensionlab.pages.dev\n{tags_line}"
+            )
         msg = (
             f"🎬 {CHANNEL_NAME} [{fmt_badge}] — {status_icon}\n"
             f"• Tiêu đề: {script['video_title']}\n"
-            f"• Trụ cột: {script['pillar']} | Điểm MKT/QC: {mkt_score}/100 (PASS)\n"
+            f"• Trụ cột: {script['pillar']} | Giọng: {voice_short} | MKT/QC: {mkt_score}/100{srt_tag}\n"
             f"• Playlist: {script.get('playlist', '')}\n"
-            f"• Link: {res.get('youtube_url') or mp4_path.name}{sched_line}{studio_line}{err_line}"
+            f"• Link: {res.get('youtube_url') or mp4_path.name}{sched_line}{studio_line}{err_line}{reels_cap}"
         )
         attach = [job_dir / "qc_sheet_3x3.png"]
         if (job_dir / "thumbnail_1280x720.jpg").exists():
             attach.append(job_dir / "thumbnail_1280x720.jpg")
-        if not uploaded_ok:
+        # Always attach clean vertical MP4 (<= 48MB) for Shorts so user can cross-post to TikTok/Reels in 10 seconds!
+        if (not uploaded_ok) or (script.get("format", "short") == "short" and mp4_path.exists() and mp4_path.stat().st_size <= 46 * 1024 * 1024):
             attach.append(mp4_path)
         send_telegram_alert(msg, files=[p for p in attach if p.exists()])
 
@@ -658,7 +685,11 @@ def main() -> None:
             raise FileNotFoundError(f"Đặt file OAuth client_secrets.json tại {secrets} rồi chạy lại.")
         flow = InstalledAppFlow.from_client_secrets_file(
             str(secrets),
-            ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube"],
+            [
+                "https://www.googleapis.com/auth/youtube.upload",
+                "https://www.googleapis.com/auth/youtube",
+                "https://www.googleapis.com/auth/youtube.force-ssl",
+            ],
         )
         creds = flow.run_local_server(port=0, access_type="offline", prompt="consent")
         tok_out = STATE_DIR / "yt_oauth_token.json"

@@ -33,6 +33,8 @@ from .common import (
     PILLAR_LABELS_VI,
     PILLAR_PLAYLISTS,
     STATE_DIR,
+    TTS_VOICE_PRIMARY,
+    TTS_VOICE_SECONDARY,
     load_gemini_keys,
 )
 from .dedup_store import (
@@ -88,6 +90,25 @@ def call_gemini_json(prompt: str, temperature: float = 0.72) -> dict[str, Any]:
             except Exception as e:
                 last_err = f"{model}/{kid}: {e}"
     raise RuntimeError(f"All Gemini keys/models failed. Last error: {last_err}")
+
+
+def _pick_ab_voice(pillar: str, slot: int, fmt: str = "short") -> str:
+    """Smart Voice A/B Test (NamMinhNeural vs HoaiMyNeural) with automatic winner lean once >=4 videos/voice."""
+    if fmt == "long":
+        return TTS_VOICE_PRIMARY
+    if GROWTH_INSIGHTS_PATH.exists():
+        try:
+            ins = json.loads(GROWTH_INSIGHTS_PATH.read_text(encoding="utf-8"))
+            vs = [v for v in ins.get("top_voices", []) if v.get("videos", 0) >= 4]
+            if len(vs) >= 2 and vs[0]["avg_views"] >= vs[1]["avg_views"] * 1.30:
+                # 70/30 exploitation of winning voice while keeping exploration alive
+                return vs[0]["voice_id"] if slot != 3 else vs[1]["voice_id"]
+        except Exception:
+            pass
+    # Clean 50/50 A/B split across pillars & slots
+    if pillar in ("ai_tools",) or (pillar == "extensions" and slot % 2 == 0):
+        return TTS_VOICE_SECONDARY
+    return TTS_VOICE_PRIMARY
 
 
 def plan_and_write_short(slot: int = 1, pillar_override: str = "", exclude_ids: set[int] | None = None) -> dict[str, Any]:
@@ -236,12 +257,14 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
     else:
         description = f"{summary_line}\n\n{link_block}Xem đủ bộ công cụ mình gom sẵn tại {HUB_URL}. {pinned_q}\n\n{hashtags_str}"
 
+    voice_id = _pick_ab_voice(pillar, slot, fmt="short")
     script.update(
         {
             "job_id": job_id,
             "item_id": item["id"],
             "format": "short",
             "slot": slot,
+            "voice_id": voice_id,
             "scheduled_time_vn": slot_cfg["time_vn"],
             "hook_id": hook_fw["id"],
             "hook_name": hook_fw["name"],
@@ -275,6 +298,7 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
             "format": "short",
             "pillar": pillar,
             "hook_id": hook_fw["id"],
+            "voice_id": voice_id,
             "title": script["video_title"],
             "description": description,
             "pinned_comment": script.get("pinned_comment", ""),
@@ -381,11 +405,19 @@ def plan_and_write_long() -> dict[str, Any]:
     job_dir = JOBS_DIR / job_id
     job_dir.mkdir(parents=True, exist_ok=True)
 
+    is_search_howto = topic.get("mode") == "search_howto"
+    mode_directive = (
+        "ĐỊNH DẠNG HƯỚNG DẪN TÌM KIẾM (SEARCH-FIRST SEO): Ngay Cảnh 0 (8 giây đầu), xác nhận đúng vấn đề người xem vừa gõ tìm trên Google/YouTube và hứa giải quyết triệt để trong 2 phút. Công cụ số 1 là giải pháp chính trọng tâm, 3 công cụ tiếp theo là bộ hỗ trợ thực chiến đi kèm giúp hoàn hảo quy trình."
+        if is_search_howto
+        else f"ĐỊNH DẠNG TỔNG HỢP: Mở đầu chạm thẳng tình huống thực tế trên máy tính + giới thiệu ngắn bộ {len(tools)} công cụ miễn phí trong video."
+    )
+
     prompt = f"""Bạn là một kỹ sư công nghệ người Việt đang làm video YouTube ngang 16:9 (dạng chia sẻ thực tế, tự nhiên như ngồi nói chuyện với anh em) cho kênh "{CHANNEL_NAME}".
 
-NHIỆM VỤ: Viết kịch bản Video Dài (thời lượng mục tiêu 2.5 – 3.8 phút, tổng 360–460 từ tiếng Việt) cho chủ đề tổng hợp:
+NHIỆM VỤ: Viết kịch bản Video Dài (thời lượng mục tiêu 2.5 – 3.8 phút, tổng 360–460 từ tiếng Việt) cho chủ đề:
 - Chủ đề: {topic['title']}
 - Góc tiếp cận: {topic.get('angle', '')}
+- {mode_directive}
 - Danh sách ĐÚNG {len(tools)} công cụ cần review theo thứ tự (tool_index 0..{len(tools)-1}):
 {json.dumps(tools, ensure_ascii=False, indent=2)}
 
@@ -485,6 +517,8 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
             "long_topic_id": topic["id"],
             "format": "long",
             "slot": 1,
+            "voice_id": _pick_ab_voice(pillar, 1, fmt="long"),
+            "long_mode": topic.get("mode", "listicle"),
             "scheduled_time_vn": LONG_SLOT_TIME_VN,
             "hook_id": "long_listicle",
             "hook_name": "Top Listicle Deep-Dive",

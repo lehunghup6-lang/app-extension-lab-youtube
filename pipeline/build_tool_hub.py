@@ -1,24 +1,22 @@
-"""Static Tool Hub Generator for Cloudflare Pages (`https://appextensionlab.pages.dev`).
+"""Static SEO Tool Hub Generator for Cloudflare Pages (`https://appextensionlab.pages.dev`).
 
 Standalone CLI:
     python -m pipeline.build_tool_hub
 
-Reads:
-  - `state/my_apps.json` (User's 6 featured Chrome Extensions pinned at the top!)
-  - `state/registry_videos.json` (Published YouTube videos linked straight to matching tools)
-  - `state/registry_items.json` (Curated searchable directory of free tools & PC tips)
-  - `assets/avatar_800x800.png` (Brand logo)
-
-Outputs:
-  - `hub/dist/index.html`, `hub/dist/logo.png`, `hub/dist/robots.txt`, `hub/dist/sitemap.xml`
-  Zero personal email, zero tokens, zero trackers — 100% static blazing-fast HTML/CSS/JS.
+Generates:
+  - `hub/dist/index.html` (Homepage: 6 featured Extensions + Latest YouTube Videos + 140+ Searchable Directory)
+  - `hub/dist/cong-cu/<slug>/index.html` (Dedicated SEO pages with embedded YouTube videos, JSON-LD SoftwareApplication schema, official links & install steps)
+  - `hub/dist/sitemap.xml` (Indexes homepage + every SEO tool page for Google organic search!)
+  - `hub/dist/robots.txt`, `hub/dist/logo.png`
 """
 from __future__ import annotations
 
 import html
 import json
+import re
 import shutil
 import sys
+import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -32,6 +30,13 @@ HUB_DIST = ROOT_DIR / "hub" / "dist"
 VN_TZ = timezone(timedelta(hours=7))
 
 
+def _slugify(text: str) -> str:
+    nfkd = unicodedata.normalize("NFKD", text.replace("đ", "d").replace("Đ", "D"))
+    s = "".join(ch for ch in nfkd if not unicodedata.combining(ch)).lower().strip()
+    s = re.sub(r"[^a-z0-9]+", "-", s)
+    return re.sub(r"-+", "-", s).strip("-")[:72] or "tool"
+
+
 def _load_json(path: Path, default: Any) -> Any:
     if not path.exists():
         return default
@@ -41,8 +46,165 @@ def _load_json(path: Path, default: Any) -> Any:
         return default
 
 
+def _match_video_for_tool(name: str, videos: list[dict[str, Any]]) -> dict[str, Any] | None:
+    tokens = [t for t in _slugify(name).split("-") if len(t) >= 3 and t not in ("chrome", "google", "tren", "may", "tinh", "cho", "voi", "tien", "ich")]
+    if not tokens:
+        return None
+    best, best_hits = None, 0
+    for v in videos:
+        vt = _slugify(v.get("title", "") + " " + v.get("job_id", ""))
+        hits = sum(1 for tok in tokens if tok in vt)
+        if hits > best_hits:
+            best_hits = hits
+            best = v
+    return best if best_hits >= 2 or (len(tokens) == 1 and best_hits == 1) else None
+
+
+def _render_detail_page(
+    *,
+    slug: str,
+    title: str,
+    tagline: str,
+    pillar_label: str,
+    url: str,
+    store_url: str,
+    features: list[str],
+    pain_point: str,
+    free_note: str,
+    video: dict[str, Any] | None,
+    is_own: bool,
+    updated_vn: str,
+    related_links: list[tuple[str, str]],
+) -> str:
+    canonical = f"{HUB_URL}/cong-cu/{slug}/"
+    yt_embed = ""
+    if video and video.get("youtube_video_id"):
+        vid_id = html.escape(video["youtube_video_id"])
+        is_short = video.get("format", "short") == "short"
+        ratio_cls = "yt-wrap yt-short" if is_short else "yt-wrap"
+        yt_embed = f"""
+        <section class="card" style="margin-top:20px;">
+          <h2>🎬 Video hướng dẫn thực tế</h2>
+          <p style="color:#475569;font-size:14.5px;margin-bottom:14px;">{html.escape(video.get('title', title))}</p>
+          <div class="{ratio_cls}">
+            <iframe src="https://www.youtube.com/embed/{vid_id}" title="{html.escape(title)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+        </section>
+        """
+
+    feats_html = "".join(f"<li>{html.escape(f)}</li>" for f in features if f)
+    pain_html = f'<div class="pain-box"><strong>Vấn đề giải quyết:</strong> {html.escape(pain_point)}</div>' if pain_point else ""
+    primary_href = html.escape(store_url or url or f"https://www.youtube.com/{CHANNEL_HANDLE}")
+    primary_lbl = "Cài miễn phí trên Chrome Web Store ↗" if "chromewebstore" in (store_url or url) else "Mở trang chủ chính thức ↗"
+    secondary_btn = (
+        f'<a class="btn-ghost" href="{html.escape(url)}" target="_blank" rel="noopener">Trang giới thiệu chi tiết</a>'
+        if url and store_url and url != store_url
+        else ""
+    )
+    rel_html = "".join(
+        f'<a class="rel-chip" href="/cong-cu/{html.escape(rs)}/">{html.escape(rt)}</a>'
+        for rs, rt in related_links[:6]
+        if rs != slug
+    )
+    ld_json = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": title,
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Windows, macOS, Chrome",
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"},
+            "description": tagline,
+            "url": canonical,
+        },
+        ensure_ascii=False,
+    )
+
+    return f"""<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{html.escape(title)} — Tải Miễn Phí &amp; Hướng Dẫn | {html.escape(CHANNEL_NAME)}</title>
+  <meta name="description" content="{html.escape(tagline[:155])}" />
+  <link rel="canonical" href="{canonical}" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <meta property="og:title" content="{html.escape(title)} | {html.escape(CHANNEL_NAME)}" />
+  <meta property="og:description" content="{html.escape(tagline[:155])}" />
+  <meta property="og:url" content="{canonical}" />
+  <meta property="og:type" content="article" />
+  <script type="application/ld+json">{ld_json}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+    body {{ font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: #F8FAFC; color: #0F172A; line-height: 1.6; }}
+    .wrap {{ max-width: 860px; margin: 0 auto; padding: 24px 18px 64px; }}
+    .nav {{ display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; gap:12px; flex-wrap:wrap; }}
+    .back {{ text-decoration:none; color:#2563EB; font-weight:700; font-size:14px; }}
+    .yt-pill {{ text-decoration:none; background:#0F172A; color:#FFF; padding:8px 16px; border-radius:999px; font-weight:700; font-size:13px; }}
+    .yt-pill:hover {{ background:#DC2626; }}
+    .card {{ background:#FFF; border:1.5px solid #E2E8F0; border-radius:20px; padding:26px; box-shadow:0 14px 36px -26px rgba(15,23,42,.25); }}
+    .badges {{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }}
+    .b-own {{ background:#ECFDF5; color:#047857; border:1px solid #A7F3D0; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:800; }}
+    .b-cat {{ background:#EFF6FF; color:#1D4ED8; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; }}
+    h1 {{ font-size:clamp(24px,3.6vw,34px); font-weight:800; line-height:1.22; margin-bottom:12px; }}
+    .lead {{ font-size:16px; color:#475569; margin-bottom:18px; }}
+    .pain-box {{ background:#FEF2F2; border-left:4px solid #EF4444; padding:12px 16px; border-radius:10px; font-size:14.5px; color:#7F1D1D; margin-bottom:18px; }}
+    ul.feats {{ padding-left:20px; display:flex; flex-direction:column; gap:8px; margin:14px 0 22px; color:#1E293B; }}
+    .cta-row {{ display:flex; gap:12px; flex-wrap:wrap; margin-top:16px; }}
+    .btn-primary {{ background:#2563EB; color:#FFF; text-decoration:none; padding:13px 22px; border-radius:12px; font-weight:800; font-size:15px; }}
+    .btn-primary:hover {{ background:#1D4ED8; }}
+    .btn-ghost {{ background:#F1F5F9; color:#0F172A; text-decoration:none; padding:13px 18px; border-radius:12px; font-weight:700; font-size:15px; }}
+    h2 {{ font-size:20px; font-weight:800; margin-bottom:10px; }}
+    .yt-wrap {{ position:relative; width:100%; padding-bottom:56.25%; border-radius:14px; overflow:hidden; background:#0F172A; }}
+    .yt-wrap.yt-short {{ max-width:340px; padding-bottom:0; height:600px; margin:0 auto; }}
+    .yt-wrap iframe {{ position:absolute; inset:0; width:100%; height:100%; }}
+    .rel-row {{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }}
+    .rel-chip {{ text-decoration:none; background:#F1F5F9; color:#0F172A; padding:8px 14px; border-radius:10px; font-size:13.5px; font-weight:600; border:1px solid #E2E8F0; }}
+    .rel-chip:hover {{ border-color:#93C5FD; color:#2563EB; }}
+    footer {{ margin-top:36px; text-align:center; font-size:13px; color:#64748B; }}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="back" href="/">← Quay lại Kho Công Cụ {html.escape(CHANNEL_NAME)}</a>
+      <a class="yt-pill" href="https://www.youtube.com/{html.escape(CHANNEL_HANDLE)}?sub_confirmation=1" target="_blank" rel="noopener">▶ Đăng ký kênh YouTube</a>
+    </nav>
+    <article class="card">
+      <div class="badges">
+        {'<span class="b-own">⭐ CHÍNH CHỦ · MIỄN PHÍ 100%</span>' if is_own else ''}
+        <span class="b-cat">{html.escape(pillar_label)}</span>
+      </div>
+      <h1>{html.escape(title)}</h1>
+      <p class="lead">{html.escape(tagline)}</p>
+      {pain_html}
+      {'<h2>Điểm nổi bật &amp; Cách dùng nhanh</h2><ul class="feats">' + feats_html + '</ul>' if feats_html else ''}
+      <p style="font-size:13.5px;color:#059669;font-weight:700;">✓ {html.escape(free_note or 'Miễn phí · Link tải chính thức an toàn')}</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="{primary_href}" target="_blank" rel="noopener">{primary_lbl}</a>
+        {secondary_btn}
+      </div>
+    </article>
+    {yt_embed}
+    <section class="card" style="margin-top:20px;">
+      <h2>🧰 Công cụ miễn phí đáng dùng khác</h2>
+      <div class="rel-row">{rel_html}</div>
+    </section>
+    <footer>Cập nhật {updated_vn} · {html.escape(CHANNEL_NAME)} ({html.escape(CHANNEL_HANDLE)})</footer>
+  </div>
+</body>
+</html>
+"""
+
+
 def build_tool_hub() -> dict[str, Any]:
     HUB_DIST.mkdir(parents=True, exist_ok=True)
+    detail_dir = HUB_DIST / "cong-cu"
+    if detail_dir.exists():
+        shutil.rmtree(detail_dir)
+    detail_dir.mkdir(parents=True, exist_ok=True)
+
     logo_src = ASSETS_DIR / "avatar_800x800.png"
     if logo_src.exists():
         shutil.copy2(logo_src, HUB_DIST / "logo.png")
@@ -58,7 +220,6 @@ def build_tool_hub() -> dict[str, Any]:
     public_videos.sort(key=lambda x: x.get("created_at", ""), reverse=True)
 
     items_raw = _load_json(REGISTRY_ITEMS_JSON, [])
-    # Deduplicated clean directory items (skip redundant promo variations of the 6 featured apps)
     seen_urls: set[str] = {a.get("url", "").rstrip("/").lower() for a in my_apps}
     directory: list[dict[str, Any]] = []
     for it in sorted(items_raw, key=lambda x: (-int(x.get("priority", 0)), -float(x.get("score", 0)))):
@@ -70,9 +231,11 @@ def build_tool_hub() -> dict[str, Any]:
         if url:
             seen_urls.add(url.rstrip("/").lower())
         extra = it.get("extra") or {}
+        t_clean = it.get("title", "").strip()
         directory.append(
             {
-                "title": it.get("title", "").strip(),
+                "slug": _slugify(t_clean),
+                "title": t_clean,
                 "pillar": it.get("pillar", "apps"),
                 "url": url,
                 "summary": (it.get("summary") or "").strip(),
@@ -81,7 +244,7 @@ def build_tool_hub() -> dict[str, Any]:
                 "used": it.get("status", "new") != "new",
             }
         )
-        if len(directory) >= 140:
+        if len(directory) >= 150:
             break
 
     pillar_meta = {
@@ -91,25 +254,87 @@ def build_tool_hub() -> dict[str, Any]:
         "pc_tips": {"label": "Mẹo máy tính", "color": "#D97706", "bg": "#FFFBEB"},
     }
 
+    updated_vn = datetime.now(VN_TZ).strftime("%d/%m/%Y")
+    lastmod_iso = datetime.now(VN_TZ).strftime("%Y-%m-%d")
+
+    # Build dedicated SEO detail pages for all 6 featured apps + top 30 high-priority tools/reviewed videos!
+    seo_pages_urls: list[str] = [f"{HUB_URL}/"]
+    related_pool: list[tuple[str, str]] = [(_slugify(a["name"]), a["name"].split("—")[0].strip()) for a in my_apps]
+    for it in directory[:24]:
+        related_pool.append((it["slug"], it["title"].split("—")[0].strip()[:44]))
+
+    seo_count = 0
+    for app in my_apps:
+        sl = _slugify(app["name"])
+        app["_slug"] = sl
+        vid_match = _match_video_for_tool(app["name"], public_videos)
+        d_html = _render_detail_page(
+            slug=sl,
+            title=app["name"],
+            tagline=app.get("tagline", ""),
+            pillar_label=pillar_meta.get(app.get("pillar", "extensions"), pillar_meta["extensions"])["label"],
+            url=app.get("url", ""),
+            store_url=app.get("store_url", ""),
+            features=app.get("key_features") or [],
+            pain_point=app.get("pain_point", ""),
+            free_note=app.get("free_tier_note", "Miễn phí 100%"),
+            video=vid_match,
+            is_own=True,
+            updated_vn=updated_vn,
+            related_links=related_pool,
+        )
+        pdir = detail_dir / sl
+        pdir.mkdir(parents=True, exist_ok=True)
+        (pdir / "index.html").write_text(d_html, encoding="utf-8")
+        seo_pages_urls.append(f"{HUB_URL}/cong-cu/{sl}/")
+        seo_count += 1
+
+    # Also build SEO detail pages for top 30 curated directory tools (prioritizing reviewed videos + high-CTR VN tools)
+    generated_slugs = {a["_slug"] for a in my_apps}
+    for it in directory[:36]:
+        sl = it["slug"]
+        if sl in generated_slugs:
+            continue
+        generated_slugs.add(sl)
+        it["detail_path"] = f"/cong-cu/{sl}/"
+        vid_match = _match_video_for_tool(it["title"], public_videos)
+        feats = [it["summary"]]
+        if it.get("shortcut"):
+            feats.append(f"Phím tắt / Thao tác nhanh: {it['shortcut']}")
+        if it.get("platform"):
+            feats.append(f"Hỗ trợ: {it['platform']}")
+        d_html = _render_detail_page(
+            slug=sl,
+            title=it["title"],
+            tagline=it["summary"],
+            pillar_label=pillar_meta.get(it["pillar"], pillar_meta["apps"])["label"],
+            url=it["url"],
+            store_url="",
+            features=feats,
+            pain_point="",
+            free_note="Miễn phí · Link chính thức kiểm duyệt an toàn",
+            video=vid_match,
+            is_own=False,
+            updated_vn=updated_vn,
+            related_links=related_pool,
+        )
+        pdir = detail_dir / sl
+        pdir.mkdir(parents=True, exist_ok=True)
+        (pdir / "index.html").write_text(d_html, encoding="utf-8")
+        seo_pages_urls.append(f"{HUB_URL}/cong-cu/{sl}/")
+        seo_count += 1
+
     # Build Featured 6 Own Extensions HTML
     featured_cards = []
     for app in my_apps:
         name = html.escape(app["name"])
         tagline = html.escape(app.get("tagline", ""))
         free_note = html.escape(app.get("free_tier_note", "Miễn phí 100%"))
-        url = html.escape(app.get("url", "#"))
         store_url = html.escape(app.get("store_url", "") or app.get("url", "#"))
+        detail_href = f"/cong-cu/{html.escape(app['_slug'])}/"
         feats = "".join(f"<li>{html.escape(f)}</li>" for f in (app.get("key_features") or [])[:3])
-        store_btn = (
-            f'<a class="btn-primary" href="{store_url}" target="_blank" rel="noopener">Cài miễn phí ↗</a>'
-            if store_url
-            else ""
-        )
-        web_btn = (
-            f'<a class="btn-ghost" href="{url}" target="_blank" rel="noopener">Xem chi tiết</a>'
-            if url and url != store_url
-            else ""
-        )
+        store_btn = f'<a class="btn-primary" href="{store_url}" target="_blank" rel="noopener">Cài miễn phí ↗</a>'
+        web_btn = f'<a class="btn-ghost" href="{detail_href}">Hướng dẫn &amp; Video</a>'
         featured_cards.append(
             f"""
             <article class="app-card">
@@ -117,7 +342,7 @@ def build_tool_hub() -> dict[str, Any]:
                 <span class="badge-own">CHÍNH CHỦ · MIỄN PHÍ</span>
                 <span class="badge-sub">{html.escape(pillar_meta.get(app.get('pillar', 'extensions'), pillar_meta['extensions'])['label'])}</span>
               </div>
-              <h3>{name}</h3>
+              <h3><a href="{detail_href}" style="color:inherit;text-decoration:none;">{name}</a></h3>
               <p class="app-tag">{tagline}</p>
               <ul class="feat-list">{feats}</ul>
               <div class="app-foot">
@@ -128,7 +353,6 @@ def build_tool_hub() -> dict[str, Any]:
             """
         )
 
-    # Build Recent YouTube Videos Strip
     video_cards = []
     for v in public_videos[:8]:
         v_url = html.escape(v.get("youtube_url") or f"https://youtu.be/{v['youtube_video_id']}")
@@ -146,7 +370,6 @@ def build_tool_hub() -> dict[str, Any]:
         )
 
     dir_json = json.dumps(directory, ensure_ascii=False).replace("</", "<\\/")
-    updated_vn = datetime.now(VN_TZ).strftime("%d/%m/%Y")
 
     page_html = f"""<!DOCTYPE html>
 <html lang="vi">
@@ -162,15 +385,8 @@ def build_tool_hub() -> dict[str, Any]:
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {{
-      --bg: #F8FAFC;
-      --surface: #FFFFFF;
-      --ink: #0F172A;
-      --muted: #475569;
-      --border: #E2E8F0;
-      --accent: #2563EB;
-      --accent-soft: #EFF6FF;
-      --emerald: #059669;
-      --radius: 20px;
+      --bg: #F8FAFC; --surface: #FFFFFF; --ink: #0F172A; --muted: #475569;
+      --border: #E2E8F0; --accent: #2563EB; --accent-soft: #EFF6FF; --emerald: #059669; --radius: 20px;
     }}
     * {{ box-sizing: border-box; margin: 0; padding: 0; }}
     body {{
@@ -179,9 +395,7 @@ def build_tool_hub() -> dict[str, Any]:
         radial-gradient(circle at 85% 8%, rgba(37, 99, 235, 0.08), transparent 42%),
         radial-gradient(circle at 12% 16%, rgba(16, 185, 129, 0.07), transparent 36%),
         var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
-      min-height: 100vh;
+      color: var(--ink); line-height: 1.55; min-height: 100vh;
     }}
     .wrap {{ max-width: 1140px; margin: 0 auto; padding: 24px 20px 72px; }}
     header {{
@@ -279,19 +493,15 @@ def build_tool_hub() -> dict[str, Any]:
     .p-badge {{ font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }}
     .tool-card h4 {{ font-size: 16px; font-weight: 700; line-height: 1.3; }}
     .tool-card p {{ font-size: 13.5px; color: var(--muted); }}
-    .tool-link {{
-      margin-top: auto; padding-top: 8px; display: inline-flex; align-items: center; gap: 6px;
-      color: var(--accent); font-weight: 700; font-size: 13.5px; text-decoration: none;
-    }}
+    .tool-foot {{ margin-top: auto; padding-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }}
+    .tool-link {{ color: var(--accent); font-weight: 700; font-size: 13.5px; text-decoration: none; }}
+    .tool-detail {{ color: var(--muted); font-weight: 600; font-size: 13px; text-decoration: none; }}
+    .tool-detail:hover {{ color: var(--ink); }}
     .shortcut-pill {{
-      margin-top: auto; align-self: flex-start; font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px; font-weight: 700; padding: 5px 10px; border-radius: 8px;
-      background: #F1F5F9; color: #0F172A; border: 1px solid #CBD5E1;
+      font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 700;
+      padding: 5px 10px; border-radius: 8px; background: #F1F5F9; color: #0F172A; border: 1px solid #CBD5E1;
     }}
-    footer {{
-      margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border);
-      text-align: center; font-size: 13.5px; color: var(--muted);
-    }}
+    footer {{ margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; font-size: 13.5px; color: var(--muted); }}
     @media (max-width: 600px) {{
       header {{ flex-direction: column; align-items: stretch; text-align: center; }}
       .brand {{ justify-content: center; }}
@@ -309,13 +519,13 @@ def build_tool_hub() -> dict[str, Any]:
           <div class="brand-sub">Kho công cụ &amp; tiện ích miễn phí</div>
         </div>
       </a>
-      <a class="yt-btn" href="https://www.youtube.com/{html.escape(CHANNEL_HANDLE)}" target="_blank" rel="noopener">
-        ▶ Kênh YouTube {html.escape(CHANNEL_HANDLE)}
+      <a class="yt-btn" href="https://www.youtube.com/{html.escape(CHANNEL_HANDLE)}?sub_confirmation=1" target="_blank" rel="noopener">
+        ▶ Đăng ký {html.escape(CHANNEL_HANDLE)}
       </a>
     </header>
 
     <section class="hero">
-      <div class="hero-pill">⚡ Cập nhật liên tục · 100% link chính thức &amp; miễn phí</div>
+      <div class="hero-pill">⚡ Tự động cập nhật mỗi ngày · 100% link chính thức &amp; miễn phí</div>
       <h1>Kho Tiện Ích Chrome, Phần Mềm PC &amp; Công Cụ AI Đáng Dùng Nhất</h1>
       <p>Gom gọn toàn bộ extension chính chủ và công cụ thực chiến xuất hiện trên kênh <strong>{html.escape(CHANNEL_NAME)}</strong> — tìm phát thấy ngay, không quảng cáo rác.</p>
     </section>
@@ -380,16 +590,17 @@ def build_tool_hub() -> dict[str, Any]:
       }}
       grid.innerHTML = rows.slice(0, 80).map((it) => {{
         const m = META[it.pillar] || META.apps;
-        const foot = it.url
+        const left = it.url
           ? `<a class="tool-link" href="${{esc(it.url)}}" target="_blank" rel="noopener">Mở trang chính thức ↗</a>`
           : (it.shortcut ? `<span class="shortcut-pill">${{esc(it.shortcut)}}</span>` : "");
+        const right = it.detail_path ? `<a class="tool-detail" href="${{esc(it.detail_path)}}">Hướng dẫn →</a>` : "";
         return `<article class="tool-card">
           <div class="tool-top">
             <span class="p-badge" style="background:${{m.bg}};color:${{m.color}};">${{m.label}}</span>
           </div>
           <h4>${{esc(it.title)}}</h4>
           <p>${{esc(it.summary)}}</p>
-          ${{foot}}
+          <div class="tool-foot">${{left}}${{right}}</div>
         </article>`;
       }}).join("");
     }}
@@ -410,15 +621,20 @@ def build_tool_hub() -> dict[str, Any]:
 """
     (HUB_DIST / "index.html").write_text(page_html, encoding="utf-8")
     (HUB_DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {HUB_URL}/sitemap.xml\n", encoding="utf-8")
+    sitemap_entries = "".join(
+        f"<url><loc>{html.escape(u)}</loc><lastmod>{lastmod_iso}</lastmod></url>"
+        for u in seo_pages_urls
+    )
     (HUB_DIST / "sitemap.xml").write_text(
-        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-        f'<url><loc>{HUB_URL}/</loc><lastmod>{datetime.now(VN_TZ).strftime("%Y-%m-%d")}</lastmod></url></urlset>\n',
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sitemap_entries}</urlset>\n',
         encoding="utf-8",
     )
     return {
         "dist_dir": str(HUB_DIST),
         "featured_apps": len(my_apps),
         "directory_tools": len(directory),
+        "seo_detail_pages": seo_count,
+        "sitemap_urls": len(seo_pages_urls),
         "videos_listed": len(public_videos[:8]),
         "hub_url": HUB_URL,
     }

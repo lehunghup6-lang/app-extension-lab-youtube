@@ -33,6 +33,256 @@
       "used_at": "2026-11-28 10:03:06"
     },
     {
+      "id": "search_01_gmaps_moto_pc",
+      "mode": "search_howto",
+      "pillar": "extensions",
+      "title": "Cách Bật Chỉ Đường Xe Máy Google Maps Trên Máy Tính (Cập Nhật 2026)",
+      "angle": "Hướng dẫn từng bước sửa lỗi Google Maps PC bị ẩn nút Xe máy, tránh đường cấm 2 bánh và tự tính tiền xăng chuẩn",
+      "featured_my_app": "gmaps_moto",
+      "tools": [
+        {
+          "name": "Chỉ Đường Xe Máy trên Máy Tính - Google Maps",
+          "url": "https://chiduongxemay.netlify.app",
+          "store_url": "https://chromewebstore.google.com/detail/oloiocnkignocghnmhaabaflikjfemee",
+          "note": "Mở khóa trực tiếp nút chỉ đường Xe máy nguyên bản ngay trên Google Maps máy tính & tự tính tiền xăng"
+        },
+        {
+          "name": "Google Maps Web (Mẹo tránh cao tốc)",
+          "url": "https://www.google.com/maps",
+          "note": "Bật tùy chọn tránh đường cao tốc, trạm thu phí và phà khi xem lộ trình xe 2 bánh trên laptop"
+        },
+        {
+          "name": "Windy.com",
+          "url": "https://www.windy.com/",
+          "note": "Kiểm tra radar mưa gió trực quan dọc tuyến đường trước khi xuất phát bằng xe máy"
+        },
+        {
+          "name": "PairDrop",
+          "url": "https://pairdrop.net/",
+          "note": "Gửi nhanh link lộ trình và ảnh bản đồ từ laptop sang điện thoại trong 2 giây"
+        }
+      ],
+      "status": "new"
+    },
+    {
+      "id": "search_02_clean_c_drive_win11",
+      "mode": "search_howto",
+      "pillar": "apps",
+      "title": "Cách Dọn Ổ C Bị Đầy Đỏ Trên Windows 11 Không Mất Dữ Liệu (An Toàn 100%)",
+      "angle": "Hướng dẫn thực chiến tìm đúng thư mục ngốn hàng chục GB ổ C và dọn sạch không cần phần mềm crack dính quảng cáo",
+      "featured_my_app": "",
+      "tools": [
+        {
+          "name": "WizTree",
+          "url": "https://diskanalyzer.com/",
+          "note": "Quét toàn bộ ổ C chỉ trong 3 giây hiển thị chính xác thư mục nào đang chiếm dung lượng lớn nhất"
+        },
+        {
+          "name": "Bulk Crap Uninstaller",
+          "url": "https://www.bcuninstaller.com/",
+          "note": "Gỡ sạch phần mềm cũ kèm toàn bộ file rác còn sót trong AppData và Registry"
+        },
+        {
+          "name": "BleachBit",
+          "url": "https://www.bleachbit.org/",
+          "note": "Dọn cache trình duyệt và file tạm hệ thống mã nguồn mở nhẹ máy an toàn"
+        },
+        {
+          "name": "Storage Sense Windows",
+          "url": "https://support.microsoft.com/en-us/windows/manage-drive-space-with-storage-sense-654f6ada-7bfc-45e5-966b-e24aded96ad5",
+          "note": "Bật tính năng tự động dọn thùng rác và file tạm định kỳ có sẵn trên Windows 11"
+        }
+      ],
+      "status": "new"
+    },
+    {
+      "id": "search_03_stealth_pip_excel",
+      "mode": "search_howto",
+      "pillar": "extensions",
+      "title": "Cách Xem YouTube Thu Nhỏ Khi Làm Excel & Word — Tự Ẩn Khi Rê Chuột",
+      "angle": "Hướng dẫn vừa làm bảng tính/văn bản vừa xem bài giảng hoặc YouTube ở góc màn hình không che chữ, tự ẩn trong suốt",
+      "featured_my_app": "stealth_pip",
+      "tools": [
+        {
+          "name": "Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP)",
+          "url": "https://xemvideonoi.netlify.app",
+          "store_url": "https://chromewebstore.google.com/detail/mlkiaffdkhbmjnabalggmdfffjkbgjhk",
+          "note": "Bật khung video nổi không viền bằng Alt+P, tự ẩn trong suốt khi rời chuột và bấm xuyên qua xuống Excel"
+        },
+        {
+          "name": "Đứng Dậy Thôi! (Stand Up Buddy)",
+          "url": "https://nhacdungday.pages.dev",
+          "note": "Nhắc giãn cơ 45 giây và nghỉ mắt 20-20-20 kèm phím tắt Sếp Tới ẩn ngay màn hình"
+        },
+        {
+          "name": "Microsoft PowerToys FancyZones",
+          "url": "https://learn.microsoft.com/en-us/windows/powertoys/fancyzones",
+          "note": "Chia bố cục cửa sổ Excel, Word và trình duyệt gọn gàng trên 1 màn hình laptop"
+        },
+        {
+          "name": "OneTab",
+          "url": "https://www.one-tab.com/",
+          "note": "Gom gọn các tab nghiên cứu vào 1 danh sách để Chrome không bị giật lag khi mở kèm Excel nặng"
+        }
+      ],
+      "status": "new"
+    },
+    {
+      "id": "search_04_compress_pdf_2mb",
+      "mode": "search_howto",
+      "pillar": "apps",
+      "title": "Cách Nén File PDF Dưới 2MB Nộp Hồ Sơ Online & Sửa PDF Miễn Phí Không Mờ",
+      "angle": "Giải quyết triệt để lỗi tải file hồ sơ quá dung lượng và chỉnh sửa chữ trong PDF miễn phí không dính watermark",
+      "featured_my_app": "",
+      "tools": [
+        {
+          "name": "iLovePDF",
+          "url": "https://www.ilovepdf.com/",
+          "note": "Nén dung lượng PDF xuống dưới 2MB cực nhanh ngay trên trình duyệt, giữ chữ rõ nét"
+        },
+        {
+          "name": "PDFgear",
+          "url": "https://www.pdfgear.com/",
+          "note": "Sửa trực tiếp chữ trong file PDF, chèn chữ ký và chuyển sang Word miễn phí 100% không watermark"
+        },
+        {
+          "name": "Stirling PDF",
+          "url": "https://www.stirlingpdf.com/",
+          "note": "Gộp tách trang, xoay chiều và nhận dạng chữ OCR tiếng Việt mã nguồn mở"
+        },
+        {
+          "name": "Squoosh",
+          "url": "https://squoosh.app/",
+          "note": "Nén trước ảnh chụp CCCD/giấy tờ nhẹ gấp 5 lần trước khi ghép vào file PDF"
+        }
+      ],
+      "status": "new"
+    },
+    {
+      "id": "search_05_yt_truyen_epub_kindle",
+      "mode": "search_howto",
+      "pillar": "extensions",
+      "title": "Cách Tải Truyện Dài Trên YouTube Thành File EPUB Đọc Trên Kindle & Điện Thoại",
+      "angle": "Hướng dẫn biến video truyện audio dài 12+ tiếng trên YouTube thành sách Ebook chuẩn EPUB 3.0 sạch dấu câu chỉ trong 2 giây",
+      "featured_my_app": "yt_truyen_epub",
+      "tools": [
+        {
+          "name": "YT Truyện EPUB",
+          "url": "https://taitruyentuyoutube.pages.dev",
+          "note": "Tải phụ đề truyện dài hơn 12 tiếng trong 2 giây, tự phục hồi dấu câu và xuất file EPUB 3.0 cho Kindle/Boox"
+        },
+        {
+          "name": "Calibre",
+          "url": "https://calibre-ebook.com/",
+          "note": "Chép sách EPUB sang Kindle/Kobo/Boox qua cáp hoặc email cực gọn và quản lý tủ sách offline"
+        },
+        {
+          "name": "SumatraPDF",
+          "url": "https://www.sumatrapdfreader.org/",
+          "note": "Đọc thử file EPUB và PDF trên Windows mở tức thì không tốn RAM"
+        },
+        {
+          "name": "LocalSend",
+          "url": "https://localsend.org/",
+          "note": "Bắn trực tiếp file sách EPUB vừa tạo từ laptop sang điện thoại hoặc máy đọc sách Boox qua Wi-Fi"
+        }
+      ],
+      "status": "new"
+    },
+    {
+      "id": "search_06_dich_manga_raw_chrome",
+      "mode": "search_howto",
+      "pillar": "ai_tools",
+      "title": "Cách Dịch Truyện Tranh Manga Bản Raw Tiếng Nhật Hàn Ngay Trên Chrome Miễn Phí",
+      "angle": "Đọc thẳng Manga, Manhwa, Webtoon bản gốc không cần đợi nhóm dịch bằng AI dịch ngay đè lên khung thoại",
+      "featured_my_app": "ai_manga_translator",
+      "tools": [
+        {
+          "name": "AI Manga Translator",
+          "url": "https://chromewebstore.google.com/detail/jphfnnjdaaekkgpgaghjjjpleealfljp",
+          "note": "Tự nhận diện và dịch toàn bộ khung thoại Manga/Manhwa trên web, tặng 100 trang/tuần hoặc gắn Gemini Key vô hạn"
+        },
+        {
+          "name": "Immersive Translate",
+          "url": "https://immersivetranslate.com/",
+          "note": "Dịch song ngữ phần bình luận, mô tả truyện và bài viết tiếng Nhật/Hàn/Anh ngay trên trình duyệt"
+        },
+        {
+          "name": "XamVoz Page Navigator",
+          "url": "https://xamvoz.netlify.app",
+          "note": "Chuyển chương/chuyển trang tự động bằng phím tắt và gom ảnh gọn vào Gallery khi lướt diễn đàn"
+        },
+        {
+          "name": "Dark Reader",
+          "url": "https://darkreader.org/",
+          "note": "Bật nền tối chống chói mắt khi cày truyện tranh vào ban đêm"
+        }
+      ],
+      "status": "new"
+    },
+    {
+      "id": "search_07_replace_idm_crack",
+      "mode": "search_howto",
+      "pillar": "apps",
+      "title": "Cách Tải Video & File Tốc Độ Cao Trên Windows Không Cần IDM Crack Dính Virus",
+      "angle": "Thay thế hoàn toàn IDM crack đầy rủi ro mã độc bằng 4 công cụ tăng tốc tải file miễn phí, sạch 100%",
+      "featured_my_app": "",
+      "tools": [
+        {
+          "name": "Neat Download Manager",
+          "url": "https://www.neatdownloadmanager.com/",
+          "note": "Nhẹ chưa tới 1MB, chia luồng tải nhanh tương đương IDM và có extension bắt link video Chrome"
+        },
+        {
+          "name": "Cobalt Tools",
+          "url": "https://cobalt.tools/",
+          "note": "Lưu video/âm thanh chất lượng gốc trực tiếp trên web sạch bóng quảng cáo pop-up"
+        },
+        {
+          "name": "VirusTotal",
+          "url": "https://www.virustotal.com/",
+          "note": "Kiểm tra nhanh mọi file cài đặt tải từ mạng bằng 70 bộ diệt virus trước khi bấm mở"
+        },
+        {
+          "name": "NanaZip",
+          "url": "https://github.com/M2Team/NanaZip",
+          "note": "Giải nén file ZIP/RAR/7Z tải về chuẩn giao diện Windows 11, miễn phí thay WinRAR"
+        }
+      ],
+      "status": "new"
+    },
+    {
+      "id": "search_08_giam_ram_chrome_lag",
+      "mode": "search_howto",
+      "pillar": "extensions",
+      "title": "Cách Giảm 95% RAM Chrome & Hết Giật Lag Trên Laptop 8GB RAM (2026)",
+      "angle": "Hướng dẫn thực tế xử lý Chrome ăn RAM nặng cho dân văn phòng mở hàng chục tab mỗi ngày",
+      "featured_my_app": "stand_up_buddy",
+      "tools": [
+        {
+          "name": "OneTab",
+          "url": "https://www.one-tab.com/",
+          "note": "Gom 30-50 tab đang mở thành 1 danh sách gọn gàng, giải phóng ngay tới 95% RAM"
+        },
+        {
+          "name": "uBlock Origin Lite",
+          "url": "https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh",
+          "note": "Chặn script quảng cáo nặng trang để trình duyệt tải nhanh và mát máy hơn"
+        },
+        {
+          "name": "Chrome Memory Saver",
+          "url": "https://www.google.com/chrome/",
+          "note": "Bật chế độ tiết kiệm bộ nhớ có sẵn trong Cài đặt Hiệu suất của Chrome"
+        },
+        {
+          "name": "Đứng Dậy Thôi! (Stand Up Buddy)",
+          "url": "https://nhacdungday.pages.dev",
+          "note": "Tiện ích siêu nhẹ nhắc nghỉ mắt 20-20-20 và giãn cơ 45 giây cho dân ngồi máy tính cả ngày"
+        }
+      ],
+      "status": "new"
+    },
+    {
       "id": "long_02_gmaps_travel_pack",
       "pillar": "extensions",
       "title": "Bộ 4 Công Cụ Lên Lịch Trình & Xem Bản Đồ Trên Máy Tính Chuẩn Như Dân Phượt",

@@ -269,6 +269,186 @@
       "priority": 70,
       "score": 98.0,
       "extra": {"preferred_hook": "hidden_gem", "shortcut": "Win + Z", "command": "Mở Snap Layouts chia 2-4 cửa sổ tự động", "platform": "Windows 11"}
+    },
+    {
+      "title": "Đừng tải Unikey ở link quảng cáo đầu Google kẻo dính mã độc — Tải đúng trang chủ này",
+      "pillar": "apps",
+      "url": "https://www.unikey.org/",
+      "summary": "Cảnh báo hàng loạt trang giả mạo Unikey cài phần mềm theo dõi; hướng dẫn nhận biết đúng trang unikey.org chính chủ duy nhất.",
+      "priority": 74,
+      "score": 99.5,
+      "extra": {"preferred_hook": "stop_doing_wrong", "series": "Cảnh Báo An Toàn PC"}
+    },
+    {
+      "title": "Đừng bấm vào link lạ hay file hóa đơn PDF gửi qua Zalo trước khi quét trên web này",
+      "pillar": "apps",
+      "url": "https://www.hybrid-analysis.com/",
+      "summary": "Phân tích hành vi file đáng ngờ trong môi trường máy ảo sandbox miễn phí giúp phát hiện mã độc ẩn giấu mà mắt thường không thấy.",
+      "priority": 73,
+      "score": 99.0,
+      "extra": {"preferred_hook": "stop_doing_wrong", "series": "Cảnh Báo An Toàn PC"}
+    },
+    {
+      "title": "Kiểm tra ngay xem Email và mật khẩu của bạn có từng bị rò rỉ dữ liệu không",
+      "pillar": "apps",
+      "url": "https://haveibeenpwned.com/",
+      "summary": "Nhập địa chỉ email để kiểm tra miễn phí trong 2 giây xem tài khoản có nằm trong danh sách lộ mật khẩu toàn cầu hay không.",
+      "priority": 74,
+      "score": 99.5,
+      "extra": {"preferred_hook": "pain_point_agitation", "series": "Cảnh Báo An Toàn PC"}
+    },
+    {
+      "title": "Chrome vs Edge vs Brave: Trình duyệt nào ngốn ít RAM nhất trên laptop 8GB RAM 2026?",
+      "pillar": "apps",
+      "url": "https://brave.com/",
+      "summary": "So sánh thực tế mức ăn RAM, khả năng chặn quảng cáo mặc định và tương thích Chrome Extension giữa 3 trình duyệt phổ biến nhất.",
+      "priority": 73,
+      "score": 99.0,
+      "extra": {"preferred_hook": "pro_vs_rookie", "series": "So Sánh Đối Đầu"}
+    },
+    {
+      "title": "Kiểm tra ngay máy tính Windows có đang bị chạy ngầm đào coin hay virus bằng Process Explorer",
+      "pillar": "apps",
+      "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/process-explorer",
+      "summary": "Công cụ chính chủ Microsoft Sysinternals soi tận gốc từng tiến trình chạy ngầm và quét trực tiếp từng file bằng VirusTotal chỉ 1 click.",
+      "priority": 73,
+      "score": 99.0,
+      "extra": {"preferred_hook": "hidden_gem", "series": "Cảnh Báo An Toàn PC"}
+    },
+    {
+      "title": "Tắt ngay tính năng ghi lịch sử và thu thập dữ liệu ngầm trên Windows 11 giúp máy nhẹ hơn",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Vào Settings -> Privacy & security -> Diagnostics & feedback tắt gửi dữ liệu tùy chọn để giảm tiến trình nền và bảo vệ quyền riêng tư.",
+      "priority": 73,
+      "score": 99.0,
+      "extra": {"preferred_hook": "stop_doing_wrong", "shortcut": "Win + I", "command": "Privacy & security -> Diagnostics -> Tắt dữ liệu tùy chọn", "platform": "Windows 11"}
+    },
+    {
+      "title": "So sánh uBlock Origin Lite vs AdBlock Plus: Cài nhầm cái nặng máy là Chrome lag ngay",
+      "pillar": "extensions",
+      "url": "https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh",
+      "summary": "So sánh trực tiếp mức chiếm RAM và tốc độ tải web: vì sao dân công nghệ bỏ AdBlock chuyển sang uBlock Origin Lite chuẩn Manifest V3.",
+      "priority": 73,
+      "score": 99.0,
+      "extra": {"preferred_hook": "pro_vs_rookie", "series": "So Sánh Đối Đầu"}
+    },
+    {
+      "title": "Đừng lưu mật khẩu mặc định trên trình duyệt không bảo vệ — So sánh Chrome Password vs Bitwarden",
+      "pillar": "extensions",
+      "url": "https://bitwarden.com/",
+      "summary": "Giải thích rủi ro khi người khác mượn máy hoặc dính mã độc đánh cắp cookie, và vì sao Bitwarden mã nguồn mở an toàn hơn hẳn.",
+      "priority": 72,
+      "score": 98.5,
+      "extra": {"preferred_hook": "stop_doing_wrong", "series": "Cảnh Báo An Toàn PC"}
+    },
+    {
+      "title": "Đừng tải phần mềm trên các trang web lậu nữa — Cài app sạch chính chủ bằng Ninite trong 1 click",
+      "pillar": "apps",
+      "url": "https://ninite.com/",
+      "summary": "Tích chọn Chrome, 7-Zip, VLC, Zoom, VS Code trên Ninite rồi tải 1 file duy nhất tự động cài sạch không dính phần mềm rác đi kèm.",
+      "priority": 74,
+      "score": 99.5,
+      "extra": {"preferred_hook": "free_killer", "series": "Cảnh Báo An Toàn PC"}
+    },
+    {
+      "title": "Phát hiện trang web giả mạo ngân hàng và lừa đảo trực tuyến tự động với Netcraft Extension",
+      "pillar": "extensions",
+      "url": "https://www.netcraft.com/apps/browser-extension/",
+      "summary": "Tiện ích miễn phí tự động cảnh báo đỏ ngay khi bạn vô tình mở trang web phishing giả mạo giao diện ngân hàng hay sàn thương mại điện tử.",
+      "priority": 73,
+      "score": 99.0,
+      "extra": {"preferred_hook": "pain_point_agitation", "series": "Cảnh Báo An Toàn PC"}
+    },
+    {
+      "title": "Kiểm tra độ chai pin laptop Windows chính xác từng phần trăm không cần cài app",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Mở Command Prompt gõ 'powercfg /batteryreport' để Windows xuất file HTML thống kê dung lượng thiết kế vs dung lượng thực tế hiện tại.",
+      "priority": 74,
+      "score": 99.5,
+      "extra": {"preferred_hook": "hidden_gem", "shortcut": "powercfg /batteryreport", "command": "Xuất báo cáo độ chai pin laptop chính xác từ Windows", "platform": "Windows 10/11"}
+    },
+    {
+      "title": "Đừng gửi ảnh chụp giấy tờ cá nhân mà quên xóa vị trí GPS — Cách xóa sạch EXIF bằng ExifCleaner",
+      "pillar": "apps",
+      "url": "https://exifcleaner.com/",
+      "summary": "Kéo thả ảnh vào ExifCleaner để xóa sạch tọa độ GPS, tên máy ảnh và ngày giờ chụp trước khi đăng lên mạng xã hội hay gửi người lạ.",
+      "priority": 72,
+      "score": 98.5,
+      "extra": {"preferred_hook": "stop_doing_wrong", "series": "Cảnh Báo An Toàn PC"}
+    },
+    {
+      "title": "Gõ 1 dòng lệnh sửa sạch lỗi file hệ thống Windows hay bị màn hình xanh không cần cài lại Win",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Chạy Terminal với quyền Admin và gõ 'sfc /scannow' để Windows tự động quét và khôi phục các tập tin hệ thống bị hỏng cực an toàn.",
+      "priority": 73,
+      "score": 99.0,
+      "extra": {"preferred_hook": "pain_point_agitation", "shortcut": "sfc /scannow", "command": "Quét và tự sửa lỗi file hệ thống Windows chính chủ", "platform": "Windows Terminal"}
+    },
+    {
+      "title": "So sánh Google Drive vs Syncthing: Cách đồng bộ file giữa 2 máy tính miễn phí không giới hạn dung lượng",
+      "pillar": "apps",
+      "url": "https://syncthing.net/",
+      "summary": "Hết 15GB Google Drive đừng vội mua gói — Syncthing đồng bộ trực tiếp thư mục giữa laptop và PC qua mạng mà không tốn 1 đồng phí mây.",
+      "priority": 72,
+      "score": 98.5,
+      "extra": {"preferred_hook": "free_killer", "series": "So Sánh Đối Đầu"}
+    },
+    {
+      "title": "Xem trước file Word, Excel, PDF và ảnh bằng phím Space trên Windows nhanh y hệt MacBook với QuickLook",
+      "pillar": "apps",
+      "url": "https://github.com/QL-Win/QuickLook",
+      "summary": "Bấm 1 phím Space để xem ngay nội dung file mà không phải chờ Word hay Acrobat khởi động mất 10 giây, miễn phí mã nguồn mở.",
+      "priority": 73,
+      "score": 99.0,
+      "extra": {"preferred_hook": "pro_vs_rookie", "series": "App Đáng Cài"}
+    },
+    {
+      "title": "Đừng dùng trang web rút gọn link ẩn danh mù mờ — Giải mã xem đích thật của link rút gọn với CheckShortURL",
+      "pillar": "apps",
+      "url": "https://checkshorturl.com/",
+      "summary": "Dán link bit.ly hay tinyurl lạ vào để xem trước địa chỉ trang đích thật sự trước khi bấm, tránh bị lừa vào trang mã độc.",
+      "priority": 72,
+      "score": 98.5,
+      "extra": {"preferred_hook": "stop_doing_wrong", "series": "Cảnh Báo An Toàn PC"}
+    },
+    {
+      "title": "So sánh Word/Excel crack vs LibreOffice & OnlyOffice: Chọn bộ nào cho máy văn phòng khỏi lo dính virus?",
+      "pillar": "apps",
+      "url": "https://www.libreoffice.org/",
+      "summary": "So sánh nhanh độ tương thích file DOCX/XLSX và dung lượng cài đặt giúp anh em văn phòng chọn bộ Office miễn phí sạch 100%.",
+      "priority": 72,
+      "score": 98.5,
+      "extra": {"preferred_hook": "pro_vs_rookie", "series": "So Sánh Đối Đầu"}
+    },
+    {
+      "title": "Tắt sạch thông báo spam góc phải màn hình Chrome chỉ trong 10 giây không cần cài lại trình duyệt",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Gõ 'chrome://settings/content/notifications' vào thanh địa chỉ Chrome để xóa sạch các trang web quảng cáo bẩn đang gửi thông báo rác mỗi ngày.",
+      "priority": 74,
+      "score": 99.5,
+      "extra": {"preferred_hook": "pain_point_agitation", "shortcut": "chrome://settings/content/notifications", "command": "Chặn tận gốc các web spam thông báo góc màn hình", "platform": "Chrome / Edge"}
+    },
+    {
+      "title": "Đừng chụp màn hình rồi gõ lại chữ bằng tay — Bật Text Extractor copy chữ từ mọi ảnh và video",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Dùng phím tắt Win + Shift + T trong Microsoft PowerToys để bôi đen và copy chữ trực tiếp từ ảnh scan, slide YouTube hay file PDF khóa copy.",
+      "priority": 73,
+      "score": 99.0,
+      "extra": {"preferred_hook": "stop_doing_wrong", "shortcut": "Win + Shift + T", "command": "PowerToys Text Extractor -> Copy chữ từ ảnh & video", "platform": "Windows 10/11"}
+    },
+    {
+      "title": "Cách kiểm tra Wi-Fi nhà bạn đang bị ai dùng chùa và đo tốc độ mạng thật bằng Fast.com",
+      "pillar": "apps",
+      "url": "https://fast.com/",
+      "summary": "Đo tốc độ tải thực tế của mạng internet trong 5 giây bằng công cụ không quảng cáo của Netflix để biết ngay mạng chậm do nhà mạng hay do máy.",
+      "priority": 72,
+      "score": 98.5,
+      "extra": {"preferred_hook": "instant_challenge", "series": "Mẹo Mạng & PC"}
     }
   ]
 }

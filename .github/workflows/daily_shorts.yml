@@ -92,16 +92,34 @@ jobs:
           path: |
             jobs/*/*.mp4
             jobs/*/thumbnail_1280x720.jpg
+            jobs/*/captions_vi.srt
             jobs/*/qc_sheet_3x3.png
             jobs/*/qc_report.json
             jobs/*/caption.txt
           retention-days: 7
 
+      - name: Check Golden-Hour New Comments & Sync Growth Metrics
+        if: always()
+        env:
+          YT_OAUTH_TOKEN_B64: ${{ secrets.YT_OAUTH_TOKEN_B64 }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m pipeline.07_analytics_feedback --check-comments || true
+
+      - name: Rebuild & Auto-Deploy SEO Tool Hub to Cloudflare Pages
+        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          python -m pipeline.build_tool_hub
+          npx --yes wrangler@latest pages deploy hub/dist --project-name=appextensionlab --branch=main || true
+
       - name: Commit updated Anti-Duplication State back to Shared Repo
         run: |
           git config user.name "AppExtensionLab Bot"
           git config user.email "bot@appextensionlab.local"
-          git add state/registry_items.json state/registry_videos.json state/master_idea_bank.csv state/content_hub.db state/long_topics.json
+          git add state/registry_items.json state/registry_videos.json state/master_idea_bank.csv state/content_hub.db state/long_topics.json state/growth_insights.json
           if ! git diff --staged --quiet; then
             git commit -m "chore(state): sync anti-dup registry after daily run [skip ci]"
             git pull --rebase origin main

@@ -128,6 +128,10 @@ def init_store() -> None:
             );
             """
         )
+        # Safe additive migration for voice_id A/B tracking
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(videos)").fetchall()}
+        if "voice_id" not in cols:
+            conn.execute("ALTER TABLE videos ADD COLUMN voice_id TEXT DEFAULT ''")
     # Hydrate from Git-tracked JSON if DB was freshly created on a clean GitHub runner
     _hydrate_from_json_if_empty()
 
@@ -199,6 +203,7 @@ def export_git_registries() -> None:
                 "format": r["format"],
                 "pillar": r["pillar"],
                 "hook_id": r["hook_id"],
+                "voice_id": r["voice_id"] if "voice_id" in r.keys() else "",
                 "title": r["title"],
                 "playlist": r["playlist"],
                 "duration_s": r["duration_s"],
@@ -406,11 +411,11 @@ def upsert_video_record(data: dict[str, Any]) -> None:
             conn.execute(
                 """
                 INSERT INTO videos (
-                    job_id, item_id, format, pillar, hook_id, title, description,
+                    job_id, item_id, format, pillar, hook_id, voice_id, title, description,
                     pinned_comment, tags_json, playlist, mp4_path, thumb_path,
                     duration_s, tech_qc_passed, mkt_score, qc_report_json,
                     youtube_video_id, youtube_url, publish_mode, scheduled_for, status, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     data["job_id"],
@@ -418,6 +423,7 @@ def upsert_video_record(data: dict[str, Any]) -> None:
                     data.get("format", "short"),
                     data.get("pillar", ""),
                     data.get("hook_id", ""),
+                    data.get("voice_id", ""),
                     data.get("title", ""),
                     data.get("description", ""),
                     data.get("pinned_comment", ""),

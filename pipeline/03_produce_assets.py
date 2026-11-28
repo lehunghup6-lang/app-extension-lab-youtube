@@ -779,9 +779,48 @@ def capture_long_visuals_for_job(script: dict[str, Any], visuals_dir: Path) -> t
     return shot_paths, scene_domains, scene_live_videos
 
 
+def _fmt_srt_ts(sec: float) -> str:
+    ms_total = max(0, int(round(sec * 1000)))
+    hh = ms_total // 3_600_000
+    mm = (ms_total % 3_600_000) // 60_000
+    ss = (ms_total % 60_000) // 1000
+    ms = ms_total % 1000
+    return f"{hh:02d}:{mm:02d}:{ss:02d},{ms:03d}"
+
+
+def export_vietnamese_srt(timeline: list[dict[str, Any]], out_srt: Path) -> Path:
+    """Export clean, exact-timestamp UTF-8 Vietnamese .srt subtitle file for YouTube Search SEO."""
+    blocks: list[str] = []
+    idx = 1
+    for entry in timeline:
+        words = entry.get("words") or []
+        base_s = float(entry["start_s"])
+        if not words:
+            txt = (entry.get("meta", {}).get("display_text") or "").strip()
+            if txt:
+                blocks.append(f"{idx}\n{_fmt_srt_ts(base_s)} --> {_fmt_srt_ts(float(entry['end_s']))}\n{txt}\n")
+                idx += 1
+            continue
+        # Chunk into crisp 6-9 word subtitle cues synced to real speech offsets
+        chunk_sz = 8
+        for i in range(0, len(words), chunk_sz):
+            sub_w = words[i : i + chunk_sz]
+            st = base_s + float(sub_w[0]["offset_s"])
+            en = base_s + float(sub_w[-1]["offset_s"]) + max(0.18, float(sub_w[-1]["duration_s"]))
+            if en <= st + 0.15:
+                en = st + 0.35
+            line_txt = " ".join(w["text"] for w in sub_w).strip()
+            if line_txt:
+                blocks.append(f"{idx}\n{_fmt_srt_ts(st)} --> {_fmt_srt_ts(en)}\n{line_txt}\n")
+                idx += 1
+    out_srt.write_text("\n".join(blocks), encoding="utf-8")
+    return out_srt
+
+
 def run_stage_3(job_dir: Path, voice: str = TTS_VOICE_PRIMARY) -> dict[str, Any]:
     script = json.loads((job_dir / "script.json").read_text(encoding="utf-8"))
     is_long = script.get("format") == "long"
+    active_voice = script.get("voice_id") or voice
 
     live_video_path = ""
     scene_live_videos: list[str] = []
@@ -792,7 +831,8 @@ def run_stage_3(job_dir: Path, voice: str = TTS_VOICE_PRIMARY) -> dict[str, Any]
         shot_paths, domain, live_video_path = capture_visuals_for_job(script, job_dir / "visuals")
         scene_domains = [domain] * len(script.get("scenes", []))
 
-    master_wav, total_dur_s, timeline = produce_audio_for_job(script, job_dir / "audio", voice=voice)
+    master_wav, total_dur_s, timeline = produce_audio_for_job(script, job_dir / "audio", voice=active_voice)
+    srt_path = export_vietnamese_srt(timeline, job_dir / "captions_vi.srt")
 
     # For Long-Form videos, inject EXACT YouTube Chapters (MM:SS) from the real audio clock into video_description!
     if is_long:
@@ -826,9 +866,10 @@ def run_stage_3(job_dir: Path, voice: str = TTS_VOICE_PRIMARY) -> dict[str, Any]
         "live_video_path": live_video_path,
         "scene_live_videos": scene_live_videos,
         "master_wav": master_wav,
+        "srt_path": str(srt_path),
         "cover_dur_s": 0.0 if is_long else 0.16,
         "total_dur_s": total_dur_s,
-        "voice": voice,
+        "voice": active_voice,
         "timeline": timeline,
     }
     (job_dir / "media_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")

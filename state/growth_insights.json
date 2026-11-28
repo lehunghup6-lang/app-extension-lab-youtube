@@ -1,22 +1,35 @@
 {
-  "updated_at": "2026-11-28 17:59 GMT+7",
+  "updated_at": "2026-11-28 21:39 GMT+7",
   "channel_stats": {
     "subscribers": 2,
     "total_views": 217,
-    "public_videos": 2,
-    "total_views_tracked": 445
+    "public_videos": 4,
+    "total_views_tracked": 559
   },
+  "last_comment_counts": {
+    "KVbJe0XQN6o": 0,
+    "BlrFXERIIlc": 2,
+    "sSzvpALjtJE": 0,
+    "798QNwayYSA": 0
+  },
+  "new_comments_detected": 1,
   "top_hooks": [
     {
       "hook_id": "pro_vs_rookie",
       "videos": 1,
-      "avg_views": 258.0,
-      "avg_eng": 0.78
+      "avg_views": 370.0,
+      "avg_eng": 2.43
     },
     {
       "hook_id": "hidden_gem",
       "videos": 1,
       "avg_views": 187.0,
+      "avg_eng": 0.0
+    },
+    {
+      "hook_id": "time_saved_metric",
+      "videos": 1,
+      "avg_views": 0.0,
       "avg_eng": 0.0
     }
   ],
@@ -24,10 +37,17 @@
     {
       "pillar": "apps",
       "videos": 2,
-      "avg_views": 222.5,
-      "total_views": 445
+      "avg_views": 278.5,
+      "total_views": 557
+    },
+    {
+      "pillar": "extensions",
+      "videos": 2,
+      "avg_views": 1.0,
+      "total_views": 2
     }
   ],
+  "top_voices": [],
   "top_videos": [
     {
       "video_id": "BlrFXERIIlc",
@@ -35,10 +55,11 @@
       "format": "short",
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
-      "views": 258,
-      "likes": 2,
-      "comments": 0,
-      "eng_rate": 0.78,
+      "voice_id": "",
+      "views": 370,
+      "likes": 3,
+      "comments": 2,
+      "eng_rate": 2.43,
       "published_at": "2026-11-28T06:25:56Z"
     },
     {
@@ -47,11 +68,38 @@
       "format": "short",
       "pillar": "apps",
       "hook_id": "hidden_gem",
+      "voice_id": "",
       "views": 187,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-28T04:14:23Z"
+    },
+    {
+      "video_id": "798QNwayYSA",
+      "title": "Top 4 Tiện Ích Chrome Cực Nhẹ Cho Dân Văn Phòng Làm Việc Nhanh Hơn",
+      "format": "long",
+      "pillar": "extensions",
+      "hook_id": "long_listicle",
+      "voice_id": "",
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-11-28T12:00:35Z"
+    },
+    {
+      "video_id": "sSzvpALjtJE",
+      "title": "Cách Tự Động Lấy Dữ Liệu Web Ra Excel Trong 5 Giây #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "time_saved_metric",
+      "voice_id": "",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-11-28T13:30:32Z"
     }
   ],
   "all_public_metrics": [
@@ -61,10 +109,11 @@
       "format": "short",
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
-      "views": 258,
-      "likes": 2,
-      "comments": 0,
-      "eng_rate": 0.78,
+      "voice_id": "",
+      "views": 370,
+      "likes": 3,
+      "comments": 2,
+      "eng_rate": 2.43,
       "published_at": "2026-11-28T06:25:56Z"
     },
     {
@@ -73,11 +122,38 @@
       "format": "short",
       "pillar": "apps",
       "hook_id": "hidden_gem",
+      "voice_id": "",
       "views": 187,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-28T04:14:23Z"
+    },
+    {
+      "video_id": "798QNwayYSA",
+      "title": "Top 4 Tiện Ích Chrome Cực Nhẹ Cho Dân Văn Phòng Làm Việc Nhanh Hơn",
+      "format": "long",
+      "pillar": "extensions",
+      "hook_id": "long_listicle",
+      "voice_id": "",
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-11-28T12:00:35Z"
+    },
+    {
+      "video_id": "sSzvpALjtJE",
+      "title": "Cách Tự Động Lấy Dữ Liệu Web Ra Excel Trong 5 Giây #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "time_saved_metric",
+      "voice_id": "",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-11-28T13:30:32Z"
     }
   ]
 }
