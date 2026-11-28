@@ -1,0 +1,89 @@
+name: Daily Auto Shorts (2 Videos/Day — App & Extension Lab)
+
+on:
+  # Triggered reliably on exact schedule via cron-job.org (07:00 GMT+7 daily)
+  # to avoid GitHub's 15-60 min schedule drift and 60-day auto-pause.
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 'Number of Shorts to produce'
+        required: false
+        default: '2'
+      backend:
+        description: 'Publish backend (api | studio | dry-run)'
+        required: false
+        default: 'api'
+      mode:
+        description: 'Visibility mode (scheduled | unlisted | public | private)'
+        required: false
+        default: 'scheduled'
+
+permissions:
+  contents: write
+
+jobs:
+  produce-and-publish-shorts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout shared repository & state
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install FFmpeg & Vietnamese-compatible system fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Install Python dependencies & Playwright Chromium
+        run: |
+          pip install -r requirements.txt
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Run 6-Stage Modular Pipeline (01 Scrape -> 06 Publish)
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          YT_OAUTH_TOKEN_B64: ${{ secrets.YT_OAUTH_TOKEN_B64 }}
+          YT_STUDIO_STORAGE_B64: ${{ secrets.YT_STUDIO_STORAGE_B64 }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          COUNT="${{ github.event.inputs.count || '2' }}"
+          BACKEND="${{ github.event.inputs.backend || 'api' }}"
+          MODE="${{ github.event.inputs.mode || 'scheduled' }}"
+          # Fallback gracefully to dry-run if no YouTube secret is configured yet
+          if [ "$BACKEND" = "api" ] && [ -z "$YT_OAUTH_TOKEN_B64" ]; then
+            echo "No YT_OAUTH_TOKEN_B64 configured yet -> switching to dry-run + Telegram/Artifact delivery"
+            BACKEND="dry-run"
+          fi
+          python -m pipeline.run_pipeline --count "$COUNT" --backend "$BACKEND" --mode "$MODE"
+
+      - name: Upload rendered Shorts & QC Audit Sheets as GitHub Artifacts (7 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-shorts-${{ github.run_id }}
+          path: |
+            jobs/*/*.mp4
+            jobs/*/qc_sheet_3x3.png
+            jobs/*/qc_report.json
+            jobs/*/caption.txt
+          retention-days: 7
+
+      - name: Commit updated Anti-Duplication State back to Shared Repo
+        run: |
+          git config user.name "AppExtensionLab Bot"
+          git config user.email "bot@appextensionlab.local"
+          git add state/registry_items.json state/registry_videos.json state/master_idea_bank.csv state/content_hub.db
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(state): sync anti-dup registry after daily run [skip ci]"
+            git pull --rebase origin main
+            git push
+          fi

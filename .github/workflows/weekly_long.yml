@@ -1,0 +1,35 @@
+name: Weekly Idea Refill & Health Check
+
+on:
+  # Triggered reliably via cron-job.org every Sunday 09:00 GMT+7
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refill-idea-bank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - run: pip install -r requirements.txt
+      - name: Run Stage 1 Scraper + Perpetual AI Idea Refill (threshold 12/pillar)
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+        run: python -m pipeline.01_scrape_ideas --refill-threshold 12
+      - name: Commit updated state registry
+        run: |
+          git config user.name "AppExtensionLab Bot"
+          git config user.email "bot@appextensionlab.local"
+          git add state/registry_items.json state/registry_videos.json state/master_idea_bank.csv state/content_hub.db
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(state): weekly perpetual idea bank refill [skip ci]"
+            git pull --rebase origin main
+            git push
+          fi

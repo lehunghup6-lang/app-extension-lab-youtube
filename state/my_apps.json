@@ -1,0 +1,31 @@
+{
+  "_huong_dan": [
+    "THEM CAC APP / PHAN MEM / CHROME EXTENSION CUA RIENG BAN VAO MANG 'my_apps' BEN DUOI.",
+    "Voi MOI app co 'enabled': true, he thong 'promo_multiplier.py' se TU DONG nhan ban thanh 15 GOC QUAY KHAC NHAU (Pain-point, So sanh Truoc/Sau, Tinh nang an, Demo toc do, Combo workflow, FAQ, Top 3...) de gioi thieu nhieu lan ma KHONG BAO GIO bi trung lap hay nham chan!",
+    "Ty le chen tu dong trong kenh: ~30-35% (tuong duong 4-5 Short/tuan quang ba app cua ban xen ke 9-10 Short gia tri chung keo view manh).",
+    "Moi lan ban them app moi (hoac sua tren web GitHub), Stage 1 se tu dong nhan dien va bom ngay 15 y tuong moi vao kho chung!"
+  ],
+  "promo_ratio_target": 0.35,
+  "min_gap_between_same_app_videos": 3,
+  "my_apps": [
+    {
+      "id": "demo_my_extension_1",
+      "enabled": false,
+      "pillar": "extensions",
+      "name": "Tên Chrome Extension Của Bạn",
+      "url": "https://chromewebstore.google.com/detail/your-extension-id",
+      "tagline": "Mô tả 1 câu cực gọn về giá trị lớn nhất của extension",
+      "target_audience": "Dân văn phòng, sinh viên, người làm nội dung",
+      "pain_point": "Làm thao tác X thủ công tốn 30 phút mỗi ngày, hay sai sót",
+      "key_features": [
+        "Tính năng nổi bật 1 (kèm con số nếu có)",
+        "Tính năng nổi bật 2 (tự động hóa 1 click)",
+        "Tính năng nổi bật 3 (miễn phí / gọn nhẹ không tốn RAM)"
+      ],
+      "speed_metric": "Xong trong 5 giây thay vì 30 phút",
+      "free_tier_note": "Cài miễn phí trực tiếp trên Chrome Web Store",
+      "cta_keyword": "Tên Extension + Link tải chính thức ở phần mô tả",
+      "priority": 180
+    }
+  ]
+}

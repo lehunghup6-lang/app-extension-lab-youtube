@@ -1,0 +1,22 @@
+# Local legacy V1 prototype, rendered media & temp artifacts (do NOT publish to public Git repo)
+factory/
+jobs/
+output/
+data/
+logs/
+__pycache__/
+*.pyc
+*.mp4
+*.wav
+*.mp3
+*.log
+assets/*.html
+
+# NEVER commit OAuth tokens, cookies, API keys, or Chrome profiles!
+*.b64
+state/client_secrets.json
+state/yt_oauth_token.json
+state/yt_studio_storage.json
+state/_export_tmp_profile/
+.env
+*.session

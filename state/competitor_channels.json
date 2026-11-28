@@ -1,0 +1,13 @@
+{
+  "_huong_dan": "Danh sach kenh YouTube tham khao (Quoc te & Viet Nam) de Stage 1 tu dong quet RSS cong khai lay xu huong app/extension/meo PC moi nhat (chi dung lam radar xu huong, viet moi 100% bang tieng Viet, khong bao gio copy).",
+  "channels": [
+    {"name": "Matty McTech (SetupSpawn)", "channel_id": "UC51UPs8iqgC6ugVROBcUQEQ", "region": "global", "focus": "Hidden websites, Chrome extensions, viral PC Shorts"},
+    {"name": "ThioJoe", "channel_id": "UCQSpnDG3YsFNf5-qHocF-WQ", "region": "global", "focus": "Windows hidden tricks, free PC tools, security tips"},
+    {"name": "Brett In Tech", "channel_id": "UCaSM4GqhbaVmRT7fmmFmR1w", "region": "global", "focus": "Free software, browser extensions, useful websites"},
+    {"name": "Kevin Stratvert", "channel_id": "UCfJT_eYDTmDE-ovKaxVE1ig", "region": "global", "focus": "Windows, Microsoft Office, AI & productivity apps"},
+    {"name": "Howfinity", "channel_id": "UCrSvDunJEc1CME4-KvhW_3Q", "region": "global", "focus": "Fast actionable AI tools & software tutorials"},
+    {"name": "Setapp", "channel_id": "UCZysXYIvNhkVnfiA5MMxD2g", "region": "global", "focus": "macOS productivity apps & workflows"},
+    {"name": "Vat Vo Studio", "channel_id": "UCpMejZD15gUl9WlOGirT5Jw", "region": "vn", "focus": "Vietnam tech trends, extensions, productivity tips"},
+    {"name": "Duy Luan De Thuong", "channel_id": "UCQ0jSGgYMLmRMeTE6UaPPXg", "region": "vn", "focus": "Vietnam practical tech tips, AI tools, Windows/Mac"}
+  ]
+}

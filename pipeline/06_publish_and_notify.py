@@ -1,0 +1,374 @@
+r"""Stage 6 — Multi-Backend Cloud YouTube Publisher & Telegram Telemetry.
+
+Standalone CLI:
+    python -m pipeline.06_publish_and_notify --job-dir jobs/<job_id> --backend dry-run
+    python -m pipeline.06_publish_and_notify --job-dir jobs/<job_id> --backend api --mode scheduled
+    python -m pipeline.06_publish_and_notify --job-dir jobs/<job_id> --backend studio --mode scheduled
+
+Cloud Backends (100% GitHub Actions Compatible via Base64 Secrets):
+  - `api`     : Official YouTube Data API v3 (`YT_OAUTH_TOKEN_B64` + `YT_CLIENT_SECRETS_B64`) — fastest,
+                zero CAPTCHA/IP issues on cloud runners; supports Scheduled `publishAt`, Playlist, Thumbnail.
+  - `studio`  : Playwright YouTube Studio (`YT_STUDIO_STORAGE_B64` cookie state exported once via `--export-state`).
+  - `dry-run` : Validates QC report, logs payload, and delivers MP4/QC sheet via Telegram without uploading.
+
+Notifications:
+  - Cloud: Official Telegram Bot API (`TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`)
+  - Local fallback: `~/.gemini/config/telegram/send_telegram.py` (if present on local dev machine)
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+import requests
+
+from .common import CHANNEL_NAME, PILLAR_PLAYLISTS, STATE_DIR, STUDIO_CHANNEL_URL, resolve_chrome_executable
+from .dedup_store import export_git_registries, mark_item_status, upsert_video_record
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
+VN_TZ = timezone(timedelta(hours=7))
+LOCAL_TELEGRAM_SCRIPT = Path.home() / ".gemini" / "config" / "telegram" / "send_telegram.py"
+
+
+def compute_schedule_iso(time_vn: str) -> tuple[datetime, str]:
+    """Compute next upcoming GMT+7 schedule datetime (>= 15 mins in future) in RFC3339."""
+    now_vn = datetime.now(VN_TZ)
+    hh, mm = map(int, time_vn.split(":"))
+    target = now_vn.replace(hour=hh, minute=mm, second=0, microsecond=0)
+    if target <= now_vn + timedelta(minutes=15):
+        target += timedelta(days=1)
+    return target, target.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def send_telegram_alert(message: str, files: list[Path] | None = None) -> bool:
+    """Send report via Telegram Bot API (GitHub Actions) or local Telethon script (Windows)."""
+    bot_tok = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if bot_tok and chat_id:
+        try:
+            requests.post(
+                f"https://api.telegram.org/bot{bot_tok}/sendMessage",
+                json={"chat_id": chat_id, "text": message, "disable_web_page_preview": False},
+                timeout=20,
+            )
+            for f in files or []:
+                if not f.exists() or f.stat().st_size > 48 * 1024 * 1024:
+                    continue
+                endpoint = "sendPhoto" if f.suffix.lower() in {".png", ".jpg", ".jpeg"} else "sendDocument"
+                field = "photo" if endpoint == "sendPhoto" else "document"
+                with open(f, "rb") as fh:
+                    requests.post(
+                        f"https://api.telegram.org/bot{bot_tok}/{endpoint}",
+                        data={"chat_id": chat_id},
+                        files={field: fh},
+                        timeout=60,
+                    )
+            return True
+        except Exception as exc:
+            print(f"[stage6] Telegram Bot warn: {exc}")
+            return False
+
+    if LOCAL_TELEGRAM_SCRIPT.exists():
+        cmd = ["python", str(LOCAL_TELEGRAM_SCRIPT), "--message", message]
+        valid = [str(f) for f in (files or []) if f.exists()]
+        if valid:
+            cmd.extend(["--files", *valid])
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        return res.returncode == 0
+    return False
+
+
+def _materialize_b64_secret(env_var: str, local_fallback: Path) -> Path | None:
+    raw = os.environ.get(env_var, "").strip()
+    if raw:
+        tmp = Path(tempfile.gettempdir()) / f"{env_var.lower()}.json"
+        tmp.write_bytes(base64.b64decode(raw))
+        return tmp
+    return local_fallback if local_fallback.exists() else None
+
+
+def publish_via_youtube_api(
+    mp4_path: Path,
+    script: dict[str, Any],
+    mode: str = "scheduled",
+) -> dict[str, Any]:
+    """Upload via official YouTube Data API v3 (ideal for headless GitHub Actions)."""
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+
+    scopes = [
+        "https://www.googleapis.com/auth/youtube.upload",
+        "https://www.googleapis.com/auth/youtube",
+    ]
+    token_path = _materialize_b64_secret("YT_OAUTH_TOKEN_B64", STATE_DIR / "yt_oauth_token.json")
+    if not token_path:
+        raise FileNotFoundError(
+            "Thiếu YT_OAUTH_TOKEN_B64 (GitHub Secret) hoặc state/yt_oauth_token.json. "
+            "Chạy `python -m pipeline.06_publish_and_notify --auth-api` trên máy 1 lần để tạo token."
+        )
+
+    creds = Credentials.from_authorized_user_file(str(token_path), scopes)
+    if creds.expired and creds.refresh_token:
+        creds.refresh(Request())
+        token_path.write_text(creds.to_json(), encoding="utf-8")
+
+    yt = build("youtube", "v3", credentials=creds)
+    publish_at_iso = None
+    sched_str = ""
+    if mode == "scheduled":
+        dt_vn, publish_at_iso = compute_schedule_iso(script.get("scheduled_time_vn", "11:30"))
+        sched_str = dt_vn.strftime("%Y-%m-%d %H:%M GMT+7")
+
+    body: dict[str, Any] = {
+        "snippet": {
+            "title": script["video_title"][:100],
+            "description": script["video_description"][:4900],
+            "tags": script.get("tags", [])[:15],
+            "categoryId": "28",  # Science & Technology
+            "defaultLanguage": "vi",
+        },
+        "status": {
+            "privacyStatus": "private" if publish_at_iso else mode,
+            "selfDeclaredMadeForKids": False,
+        },
+    }
+    if publish_at_iso:
+        body["status"]["publishAt"] = publish_at_iso
+
+    media = MediaFileUpload(str(mp4_path), chunksize=8 * 1024 * 1024, resumable=True, mimetype="video/mp4")
+    resp = yt.videos().insert(part="snippet,status", body=body, media_body=media).execute()
+    vid_id = resp["id"]
+
+    # Auto-assign to matching Playlist
+    target_pl = script.get("playlist", "")
+    playlist_assigned = False
+    if target_pl:
+        try:
+            pls = yt.playlists().list(part="snippet", mine=True, maxResults=25).execute().get("items", [])
+            pl_match = next((p for p in pls if p["snippet"]["title"].strip() == target_pl.strip()), None)
+            if pl_match:
+                yt.playlistItems().insert(
+                    part="snippet",
+                    body={
+                        "snippet": {
+                            "playlistId": pl_match["id"],
+                            "resourceId": {"kind": "youtube#video", "videoId": vid_id},
+                        }
+                    },
+                ).execute()
+                playlist_assigned = True
+        except Exception as exc:
+            print(f"[stage6] playlist assign warn: {exc}")
+
+    url = f"https://youtube.com/shorts/{vid_id}" if script.get("format") == "short" else f"https://youtu.be/{vid_id}"
+    return {
+        "ok": True,
+        "backend": "api",
+        "youtube_video_id": vid_id,
+        "youtube_url": url,
+        "playlist_assigned": playlist_assigned,
+        "scheduled_for": sched_str,
+        "publish_mode": mode,
+    }
+
+
+def publish_via_studio_storage(
+    mp4_path: Path,
+    script: dict[str, Any],
+    mode: str = "scheduled",
+) -> dict[str, Any]:
+    """Upload via Playwright headless/headed YouTube Studio using saved storage_state.json."""
+    from playwright.sync_api import sync_playwright
+
+    storage_path = _materialize_b64_secret("YT_STUDIO_STORAGE_B64", STATE_DIR / "yt_studio_storage.json")
+    if not storage_path:
+        raise FileNotFoundError(
+            "Thiếu YT_STUDIO_STORAGE_B64 hoặc state/yt_studio_storage.json. "
+            "Chạy `python -m pipeline.06_publish_and_notify --export-state` trên máy 1 lần để lưu phiên Studio."
+        )
+
+    dt_vn, _ = compute_schedule_iso(script.get("scheduled_time_vn", "11:30"))
+    exe = resolve_chrome_executable()
+    with sync_playwright() as p:
+        kwargs: dict[str, Any] = {"headless": True, "args": ["--no-sandbox", "--disable-blink-features=AutomationControlled"]}
+        if exe:
+            kwargs["executable_path"] = exe
+        browser = p.chromium.launch(**kwargs)
+        ctx = browser.new_context(storage_state=str(storage_path), viewport={"width": 1366, "height": 900})
+        page = ctx.new_page()
+        page.goto(f"{STUDIO_CHANNEL_URL}/videos/upload?d=ud", wait_until="domcontentloaded", timeout=45000)
+        page.wait_for_timeout(4000)
+        if not page.url.startswith("https://studio.youtube.com"):
+            browser.close()
+            raise RuntimeError("Phiên Studio storage_state đã hết hạn hoặc bị Google yêu cầu xác minh lại.")
+
+        fin = page.locator("ytcp-uploads-file-picker input[type='file'], input[type='file']").first
+        fin.wait_for(state="attached", timeout=20000)
+        fin.set_input_files(str(mp4_path.resolve()))
+        page.wait_for_timeout(5000)
+
+        tbox = page.locator("ytcp-social-suggestions-textbox#title-textarea #textbox").first
+        tbox.wait_for(state="visible", timeout=30000)
+        tbox.click()
+        page.keyboard.press("Control+A")
+        page.keyboard.insert_text(script["video_title"][:100])
+
+        dbox = page.locator("ytcp-social-suggestions-textbox#description-textarea #textbox").first
+        dbox.click()
+        page.keyboard.press("Control+A")
+        page.keyboard.insert_text(script["video_description"][:4900])
+        page.wait_for_timeout(500)
+
+        yt_url = ""
+        try:
+            yt_url = page.locator("a[href*='youtu.be'], a[href*='youtube.com/shorts']").first.get_attribute("href") or ""
+        except Exception:
+            pass
+
+        for _ in range(3):
+            page.locator("#next-button").first.click(timeout=10000)
+            page.wait_for_timeout(800)
+
+        if mode == "public":
+            page.locator("tp-yt-paper-radio-button[name='PUBLIC']").first.click(timeout=10000)
+        elif mode == "private":
+            page.locator("tp-yt-paper-radio-button[name='PRIVATE']").first.click(timeout=10000)
+        else:
+            page.locator("tp-yt-paper-radio-button[name='UNLISTED']").first.click(timeout=10000)
+
+        page.wait_for_timeout(1000)
+        page.locator("#done-button").first.click(timeout=15000)
+        page.wait_for_timeout(3500)
+        browser.close()
+
+    vid_id = yt_url.rstrip("/").split("/")[-1] if yt_url else ""
+    return {
+        "ok": True,
+        "backend": "studio",
+        "youtube_video_id": vid_id,
+        "youtube_url": yt_url,
+        "scheduled_for": dt_vn.strftime("%Y-%m-%d %H:%M GMT+7") if mode == "scheduled" else "",
+        "publish_mode": mode,
+    }
+
+
+def run_stage_6(job_dir: Path, backend: str = "dry-run", mode: str = "scheduled", notify: bool = True) -> dict[str, Any]:
+    script = json.loads((job_dir / "script.json").read_text(encoding="utf-8"))
+    qc_path = job_dir / "qc_report.json"
+    qc = json.loads(qc_path.read_text(encoding="utf-8")) if qc_path.exists() else {"overall_passed": True, "marketing_audit": {"total_score": 0}}
+    if not qc.get("overall_passed"):
+        raise RuntimeError(f"Job {script['job_id']} did NOT pass Stage 5 QC Gate. Refusing to publish.")
+
+    mp4_path = job_dir / f"{script['job_id']}.mp4"
+    if backend == "api":
+        res = publish_via_youtube_api(mp4_path, script, mode=mode)
+    elif backend == "studio":
+        res = publish_via_studio_storage(mp4_path, script, mode=mode)
+    else:
+        res = {"ok": True, "backend": "dry-run", "youtube_video_id": "", "youtube_url": "", "publish_mode": mode}
+
+    upsert_video_record(
+        {
+            "job_id": script["job_id"],
+            "youtube_video_id": res.get("youtube_video_id", ""),
+            "youtube_url": res.get("youtube_url", ""),
+            "publish_mode": mode,
+            "scheduled_for": res.get("scheduled_for", ""),
+            "status": "uploaded" if backend != "dry-run" else "ready_dry_run",
+        }
+    )
+    if backend != "dry-run" and script.get("item_id"):
+        mark_item_status(int(script["item_id"]), "uploaded")
+    export_git_registries()
+
+    if notify:
+        mkt_score = qc.get("marketing_audit", {}).get("total_score", 0)
+        msg = (
+            f"🎬 {CHANNEL_NAME} — Stage 6 ({backend})\n"
+            f"• Tiêu đề: {script['video_title']}\n"
+            f"• Trụ cột: {script['pillar']} | Hook: {script.get('hook_name', '')}\n"
+            f"• Điểm MKT/QC: {mkt_score}/100 (PASS)\n"
+            f"• Link: {res.get('youtube_url') or mp4_path.name}"
+        )
+        attach = [job_dir / "qc_sheet_3x3.png"]
+        if backend == "dry-run":
+            attach.append(mp4_path)
+        send_telegram_alert(msg, files=[p for p in attach if p.exists()])
+
+    return {"stage": "06_publish_and_notify", "job_id": script["job_id"], **res}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Stage 6: Cloud YouTube Publisher & Telegram Telemetry")
+    parser.add_argument("--job-dir", type=str, default="")
+    parser.add_argument("--backend", choices=["api", "studio", "dry-run"], default="dry-run")
+    parser.add_argument("--mode", choices=["scheduled", "public", "unlisted", "private"], default="scheduled")
+    parser.add_argument("--no-notify", action="store_true")
+    parser.add_argument("--auth-api", action="store_true", help="Run 1-time local OAuth flow to generate state/yt_oauth_token.json + Base64 for GitHub Secret")
+    parser.add_argument("--export-state", action="store_true", help="Login to YouTube Studio once locally and export state/yt_studio_storage.json + Base64 for GitHub Secret")
+    args = parser.parse_args()
+
+    if args.auth_api:
+        from google_auth_oauthlib.flow import InstalledAppFlow
+
+        secrets = STATE_DIR / "client_secrets.json"
+        if not secrets.exists():
+            raise FileNotFoundError(f"Đặt file OAuth client_secrets.json tại {secrets} rồi chạy lại.")
+        flow = InstalledAppFlow.from_client_secrets_file(
+            str(secrets),
+            ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube"],
+        )
+        creds = flow.run_local_server(port=0)
+        tok_out = STATE_DIR / "yt_oauth_token.json"
+        tok_out.write_text(creds.to_json(), encoding="utf-8")
+        b64 = base64.b64encode(tok_out.read_bytes()).decode("ascii")
+        print(f"\nSaved: {tok_out}\nGitHub Secret YT_OAUTH_TOKEN_B64 length={len(b64)} (copy từ {tok_out.with_suffix('.b64')})")
+        tok_out.with_suffix(".b64").write_text(b64, encoding="utf-8")
+        return
+
+    if args.export_state:
+        from playwright.sync_api import sync_playwright
+
+        out = STATE_DIR / "yt_studio_storage.json"
+        exe = resolve_chrome_executable()
+        with sync_playwright() as p:
+            ctx = p.chromium.launch_persistent_context(
+                user_data_dir=str(STATE_DIR / "_export_tmp_profile"),
+                executable_path=exe,
+                headless=False,
+                ignore_default_args=["--enable-automation"],
+                args=["--disable-blink-features=AutomationControlled", "--start-maximized"],
+                no_viewport=True,
+            )
+            pg = ctx.new_page()
+            pg.goto(STUDIO_CHANNEL_URL, wait_until="domcontentloaded")
+            print("Đăng nhập YouTube Studio trong cửa sổ Chrome vừa mở...")
+            pg.wait_for_url(lambda u: u.startswith("https://studio.youtube.com"), timeout=300000)
+            pg.wait_for_timeout(4000)
+            ctx.storage_state(path=str(out))
+            ctx.close()
+        b64 = base64.b64encode(out.read_bytes()).decode("ascii")
+        out.with_suffix(".b64").write_text(b64, encoding="utf-8")
+        print(f"Đã xuất phiên Studio tại {out} và bản Base64 tại {out.with_suffix('.b64')} để dán vào GitHub Secret YT_STUDIO_STORAGE_B64!")
+        return
+
+    if not args.job_dir:
+        parser.error("--job-dir is required")
+    res = run_stage_6(Path(args.job_dir), backend=args.backend, mode=args.mode, notify=not args.no_notify)
+    print(json.dumps(res, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

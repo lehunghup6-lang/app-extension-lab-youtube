@@ -1,0 +1,14 @@
+{
+  "_huong_dan": "Them bat ky App, Phan mem, hoac Chrome Extension nao ban muon uu tien quang ba vao 'promos' voi enabled: true. He thong se tu dong uu tien san xuat o khung gio ke tiep va luu vao kho chung state/.",
+  "promos": [
+    {
+      "enabled": false,
+      "pillar": "extensions",
+      "title": "Ten Extension Cua Ban",
+      "url": "https://chromewebstore.google.com/detail/your-extension-id",
+      "summary": "Mo ta ngan 2-3 cau ve cong dung chinh, diem manh noi bat va loi ich cho nguoi dung.",
+      "cta_note": "Link tai chinh thuc o phan mo ta va binh luan ghim.",
+      "priority": 200
+    }
+  ]
+}
