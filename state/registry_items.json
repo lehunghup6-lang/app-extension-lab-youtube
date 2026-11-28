@@ -8046,9 +8046,9 @@
     "summary": "Đi sâu vào điểm mạnh số 1 trên Chỉ Đường Xe Máy trên Máy Tính - Google Maps: Mở khóa trực tiếp nút chỉ đường Xe máy nguyên bản ngay trên Google Maps PC. Phù hợp cho Người đi xe máy, phượt thủ, shipper, dân văn phòng xem bản đồ trên laptop.",
     "priority": 193,
     "score": 98.6,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:55:55",
-    "used_at": "",
+    "used_at": "2026-11-28 11:02:47",
     "extra": {
       "is_my_app": true,
       "app_id": "gmaps_moto",
@@ -10746,5 +10746,39 @@
       "command": "Mở Snap Layouts chia 2-4 cửa sổ tự động",
       "platform": "Windows 11"
     }
+  },
+  {
+    "id": 526,
+    "slug": "gutcheck",
+    "url_norm": "producthunt.com/products/gutcheck-2",
+    "entity_key": "gutcheck",
+    "pillar": "ai_tools",
+    "source": "product_hunt",
+    "title": "gutcheck",
+    "url": "https://www.producthunt.com/products/gutcheck-2",
+    "summary": "Check your gut against the internet, inside Claude Code Discussion | Link",
+    "priority": 25,
+    "score": 83.0,
+    "status": "new",
+    "created_at": "2026-11-28 11:01:16",
+    "used_at": "",
+    "extra": {}
+  },
+  {
+    "id": 527,
+    "slug": "slopie",
+    "url_norm": "producthunt.com/products/slopie",
+    "entity_key": "slopie",
+    "pillar": "extensions",
+    "source": "product_hunt",
+    "title": "Slopie",
+    "url": "https://www.producthunt.com/products/slopie",
+    "summary": "A free 3D map of every ski resort, in your browser Discussion | Link",
+    "priority": 25,
+    "score": 83.0,
+    "status": "new",
+    "created_at": "2026-11-28 11:01:16",
+    "used_at": "",
+    "extra": {}
   }
 ]

@@ -287,5 +287,22 @@
     "scheduled_for": "2026-11-28 19:00 GMT+7",
     "status": "uploaded",
     "created_at": "2026-11-28 10:03:37"
+  },
+  {
+    "job_id": "20261128_110118_s1_tinh-nang-an-tien-nhat-cua-chi-duong",
+    "format": "short",
+    "pillar": "extensions",
+    "hook_id": "hidden_gem",
+    "title": "Cách Hiện Nút Chỉ Đường Xe Máy Trên Google Maps Máy Tính #Shorts",
+    "playlist": "Chrome Extension & Tiện Ích Trình Duyệt",
+    "duration_s": 23.767,
+    "tech_qc_passed": true,
+    "mkt_score": 96,
+    "youtube_video_id": "8yKftXyKxzg",
+    "youtube_url": "https://youtube.com/shorts/8yKftXyKxzg",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2026-11-29 17:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-11-28 11:01:38"
   }
 ]
