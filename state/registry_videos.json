@@ -168,5 +168,22 @@
     "scheduled_for": "",
     "status": "upload_fallback",
     "created_at": "2026-11-28 05:25:44"
+  },
+  {
+    "job_id": "20261128_055056_s1_virustotal-quet-file-link-nghi-ngo-b",
+    "format": "short",
+    "pillar": "apps",
+    "hook_id": "pro_vs_rookie",
+    "title": "Dân Công Nghệ Quét File Nghi Ngờ Bằng 70 Trình Diệt Virus #Shorts",
+    "playlist": "Phần Mềm & App Máy Tính Đáng Dùng",
+    "duration_s": 27.567,
+    "tech_qc_passed": true,
+    "mkt_score": 100,
+    "youtube_video_id": "BlrFXERIIlc",
+    "youtube_url": "https://youtube.com/shorts/BlrFXERIIlc",
+    "publish_mode": "unlisted",
+    "scheduled_for": "",
+    "status": "uploaded",
+    "created_at": "2026-11-28 05:51:25"
   }
 ]

@@ -4291,9 +4291,9 @@
     "summary": "Kiểm tra file tải về hoặc đường link lạ bằng hơn 70 hệ thống bảo mật hàng đầu trước khi bấm mở.",
     "priority": 35,
     "score": 97.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:38:22",
-    "used_at": "",
+    "used_at": "2026-11-28 05:52:35",
     "extra": {
       "series": "Hidden Websites"
     }
@@ -10248,6 +10248,23 @@
     "score": 83.0,
     "status": "new",
     "created_at": "2026-11-28 05:03:02",
+    "used_at": "",
+    "extra": {}
+  },
+  {
+    "id": 500,
+    "slug": "gpyou",
+    "url_norm": "producthunt.com/products/gpyou",
+    "entity_key": "gpyou",
+    "pillar": "apps",
+    "source": "product_hunt",
+    "title": "gpyou",
+    "url": "https://www.producthunt.com/products/gpyou",
+    "summary": "The OpenRouter for compute for the cheapest GPU in stock Discussion | Link",
+    "priority": 25,
+    "score": 83.0,
+    "status": "new",
+    "created_at": "2026-11-28 05:50:55",
     "used_at": "",
     "extra": {}
   }
