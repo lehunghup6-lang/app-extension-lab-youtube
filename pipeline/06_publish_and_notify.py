@@ -209,15 +209,67 @@ def publish_via_studio_storage(
         ctx = browser.new_context(storage_state=str(storage_path), viewport={"width": 1366, "height": 900})
         page = ctx.new_page()
         page.goto(f"{STUDIO_CHANNEL_URL}/videos/upload?d=ud", wait_until="domcontentloaded", timeout=45000)
-        page.wait_for_timeout(4000)
+        try:
+            page.locator("ytcp-uploads-file-picker, #select-files-button, #upload-icon, #create-icon, ytcp-welcome-dialog").first.wait_for(state="attached", timeout=15000)
+        except Exception:
+            pass
+        page.wait_for_timeout(3000)
+        print(f"[stage6] Studio loaded: url={page.url} | title={page.title()}")
         if not page.url.startswith("https://studio.youtube.com"):
             browser.close()
-            raise RuntimeError("Phiên Studio storage_state đã hết hạn hoặc bị Google yêu cầu xác minh lại.")
+            raise RuntimeError(f"Phiên Studio storage_state hết hạn/chuyển hướng tới: {page.url}")
 
-        fin = page.locator("ytcp-uploads-file-picker input[type='file'], input[type='file']").first
-        fin.wait_for(state="attached", timeout=20000)
-        fin.set_input_files(str(mp4_path.resolve()))
-        page.wait_for_timeout(5000)
+        # Dismiss any welcome/consent dialogs on fresh headless runner
+        for txt in ["Continue", "Tiếp tục", "Dismiss", "Bỏ qua", "Close", "Đóng", "Got it", "Đã hiểu"]:
+            try:
+                btn = page.locator(f"ytcp-welcome-dialog button:has-text('{txt}'), tp-yt-paper-dialog button:has-text('{txt}')").first
+                if btn.is_visible(timeout=800):
+                    btn.click()
+                    page.wait_for_timeout(800)
+            except Exception:
+                pass
+
+        # Ensure upload picker dialog is open; click Create/Upload if ?d=ud didn't auto-open it
+        fin = page.locator("ytcp-uploads-file-picker input[type='file'], input[name='Filedata'], input[type='file']").first
+        if fin.count() == 0:
+            for sel in [
+                "#upload-icon",
+                "#create-icon",
+                "ytcp-button#create-icon",
+                "button:has-text('Upload videos')",
+                "button:has-text('Tải video lên')",
+                "button:has-text('Create')",
+                "button:has-text('Tạo')",
+            ]:
+                try:
+                    loc = page.locator(sel).first
+                    if loc.count() > 0 and loc.is_visible(timeout=1200):
+                        loc.click(timeout=8000)
+                        page.wait_for_timeout(1200)
+                        up_mi = page.locator("tp-yt-paper-item:has-text('Upload videos'), tp-yt-paper-item:has-text('Tải video lên')").first
+                        if up_mi.count() > 0 and up_mi.is_visible(timeout=1500):
+                            up_mi.click(timeout=8000)
+                            page.wait_for_timeout(1800)
+                        break
+                except Exception:
+                    continue
+            fin = page.locator("ytcp-uploads-file-picker input[type='file'], input[name='Filedata'], input[type='file']").first
+
+        if fin.count() > 0:
+            fin.set_input_files(str(mp4_path.resolve()))
+        else:
+            # Use Playwright file chooser directly via Select files button (handles lazy shadow DOM inputs)
+            sel_btn = page.locator("#select-files-button, button:has-text('Select files'), button:has-text('Chọn tệp')").first
+            try:
+                sel_btn.wait_for(state="visible", timeout=15000)
+            except Exception as exc:
+                snippet = page.locator("body").inner_text()[:300].replace("\n", " ")
+                browser.close()
+                raise RuntimeError(f"Không thấy nút upload trên Studio ({page.url}): {snippet}") from exc
+            with page.expect_file_chooser(timeout=15000) as fc_info:
+                sel_btn.click()
+            fc_info.value.set_files(str(mp4_path.resolve()))
+        page.wait_for_timeout(6000)
 
         tbox = page.locator("ytcp-social-suggestions-textbox#title-textarea #textbox").first
         tbox.wait_for(state="visible", timeout=30000)
