@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-28 21:39 GMT+7",
+  "updated_at": "2026-11-28 21:48 GMT+7",
   "channel_stats": {
     "subscribers": 2,
     "total_views": 217,
     "public_videos": 4,
-    "total_views_tracked": 559
+    "total_views_tracked": 567
   },
   "last_comment_counts": {
     "KVbJe0XQN6o": 0,
@@ -12,13 +12,13 @@
     "sSzvpALjtJE": 0,
     "798QNwayYSA": 0
   },
-  "new_comments_detected": 1,
+  "new_comments_detected": 0,
   "top_hooks": [
     {
       "hook_id": "pro_vs_rookie",
       "videos": 1,
-      "avg_views": 370.0,
-      "avg_eng": 2.43
+      "avg_views": 378.0,
+      "avg_eng": 2.38
     },
     {
       "hook_id": "hidden_gem",
@@ -37,8 +37,8 @@
     {
       "pillar": "apps",
       "videos": 2,
-      "avg_views": 278.5,
-      "total_views": 557
+      "avg_views": 282.5,
+      "total_views": 565
     },
     {
       "pillar": "extensions",
@@ -56,10 +56,10 @@
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "",
-      "views": 370,
+      "views": 378,
       "likes": 3,
       "comments": 2,
-      "eng_rate": 2.43,
+      "eng_rate": 2.38,
       "published_at": "2026-11-28T06:25:56Z"
     },
     {
@@ -110,10 +110,10 @@
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "",
-      "views": 370,
+      "views": 378,
       "likes": 3,
       "comments": 2,
-      "eng_rate": 2.43,
+      "eng_rate": 2.38,
       "published_at": "2026-11-28T06:25:56Z"
     },
     {

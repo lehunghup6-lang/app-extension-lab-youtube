@@ -62,7 +62,8 @@
           "note": "Gửi nhanh link lộ trình và ảnh bản đồ từ laptop sang điện thoại trong 2 giây"
         }
       ],
-      "status": "new"
+      "status": "used",
+      "used_at": "2026-11-28 14:45:06"
     },
     {
       "id": "search_02_clean_c_drive_win11",

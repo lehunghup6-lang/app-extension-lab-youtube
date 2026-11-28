@@ -10793,9 +10793,9 @@
     "summary": "Cảnh báo hàng loạt trang giả mạo Unikey cài phần mềm theo dõi; hướng dẫn nhận biết đúng trang unikey.org chính chủ duy nhất.",
     "priority": 74,
     "score": 99.5,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 21:38:51",
-    "used_at": "",
+    "used_at": "2026-11-28 14:45:00",
     "extra": {
       "preferred_hook": "stop_doing_wrong",
       "series": "Cảnh Báo An Toàn PC"
@@ -11030,5 +11030,39 @@
       "command": "PowerToys Text Extractor -> Copy chữ từ ảnh & video",
       "platform": "Windows 10/11"
     }
+  },
+  {
+    "id": 540,
+    "slug": "bento",
+    "url_norm": "producthunt.com/products/bento-11",
+    "entity_key": "bento",
+    "pillar": "apps",
+    "source": "product_hunt",
+    "title": "Bento",
+    "url": "https://www.producthunt.com/products/bento-11",
+    "summary": "Runnable lessons and interactive maps of GitHub repos Discussion | Link",
+    "priority": 25,
+    "score": 83.0,
+    "status": "new",
+    "created_at": "2026-11-28 14:42:55",
+    "used_at": "",
+    "extra": {}
+  },
+  {
+    "id": 541,
+    "slug": "airoom",
+    "url_norm": "producthunt.com/products/airoom",
+    "entity_key": "airoom",
+    "pillar": "ai_tools",
+    "source": "product_hunt",
+    "title": "airoom",
+    "url": "https://www.producthunt.com/products/airoom",
+    "summary": "An open-source control room for your Claude Code agents Discussion | Link",
+    "priority": 25,
+    "score": 83.0,
+    "status": "new",
+    "created_at": "2026-11-28 14:42:55",
+    "used_at": "",
+    "extra": {}
   }
 ]
