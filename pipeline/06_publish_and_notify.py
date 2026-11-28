@@ -231,6 +231,31 @@ def publish_via_studio_storage(
         page.keyboard.insert_text(script["video_description"][:4900])
         page.wait_for_timeout(500)
 
+        # Assign matching Playlist (works on both Vietnamese & English Studio UI)
+        target_pl = script.get("playlist", "")
+        if target_pl:
+            try:
+                pl_trig = page.locator("ytcp-video-metadata-playlists ytcp-dropdown-trigger").first
+                pl_trig.scroll_into_view_if_needed()
+                pl_trig.click(timeout=6000)
+                page.wait_for_timeout(1000)
+                pl_lbl = page.locator(f"ytcp-playlist-dialog label:has-text('{target_pl}')").first
+                if pl_lbl.count() > 0:
+                    pl_lbl.click()
+                    page.wait_for_timeout(400)
+                page.locator("ytcp-playlist-dialog button:has-text('Xong'), ytcp-playlist-dialog button:has-text('Done')").first.click(timeout=5000)
+                page.wait_for_timeout(500)
+            except Exception as exc:
+                print(f"[stage6] studio playlist warn: {exc}")
+
+        # Ensure Not made for kids
+        try:
+            nfk = page.locator("tp-yt-paper-radio-button[name='VIDEO_MADE_FOR_KIDS_NOT_MFK']").first
+            nfk.scroll_into_view_if_needed()
+            nfk.click(timeout=5000)
+        except Exception:
+            pass
+
         yt_url = ""
         try:
             yt_url = page.locator("a[href*='youtu.be'], a[href*='youtube.com/shorts']").first.get_attribute("href") or ""
@@ -239,18 +264,38 @@ def publish_via_studio_storage(
 
         for _ in range(3):
             page.locator("#next-button").first.click(timeout=10000)
-            page.wait_for_timeout(800)
+            page.wait_for_timeout(900)
 
-        if mode == "public":
+        if mode == "scheduled":
+            try:
+                page.locator("#schedule-radio-button, tp-yt-paper-radio-button[name='SCHEDULE']").first.click(timeout=8000)
+                page.wait_for_timeout(800)
+                time_inp = page.locator("ytcp-datetime-picker #time-of-day-trigger input, input[aria-label*='Giờ'], input[aria-label*='Time']").first
+                if time_inp.count() > 0:
+                    time_inp.click()
+                    page.keyboard.press("Control+A")
+                    page.keyboard.type(dt_vn.strftime("%H:%M"))
+                    page.keyboard.press("Enter")
+                    page.wait_for_timeout(500)
+            except Exception as exc:
+                print(f"[stage6] schedule picker fallback -> PUBLIC: {exc}")
+                page.locator("tp-yt-paper-radio-button[name='PUBLIC']").first.click(timeout=8000)
+        elif mode == "public":
             page.locator("tp-yt-paper-radio-button[name='PUBLIC']").first.click(timeout=10000)
         elif mode == "private":
             page.locator("tp-yt-paper-radio-button[name='PRIVATE']").first.click(timeout=10000)
         else:
             page.locator("tp-yt-paper-radio-button[name='UNLISTED']").first.click(timeout=10000)
 
-        page.wait_for_timeout(1000)
+        # Wait briefly for upload & checks to finish transferring
+        for _ in range(35):
+            ptxt = page.locator("ytcp-video-upload-progress").inner_text() if page.locator("ytcp-video-upload-progress").count() else ""
+            if any(ok_w in ptxt for ok_w in ["100%", "Kiểm tra xong", "Checks complete", "Đã tải lên", "Finished processing"]):
+                break
+            page.wait_for_timeout(1500)
+
         page.locator("#done-button").first.click(timeout=15000)
-        page.wait_for_timeout(3500)
+        page.wait_for_timeout(4000)
         browser.close()
 
     vid_id = yt_url.rstrip("/").split("/")[-1] if yt_url else ""
@@ -272,13 +317,23 @@ def run_stage_6(job_dir: Path, backend: str = "dry-run", mode: str = "scheduled"
         raise RuntimeError(f"Job {script['job_id']} did NOT pass Stage 5 QC Gate. Refusing to publish.")
 
     mp4_path = job_dir / f"{script['job_id']}.mp4"
+    upload_err = ""
     if backend == "api":
-        res = publish_via_youtube_api(mp4_path, script, mode=mode)
+        try:
+            res = publish_via_youtube_api(mp4_path, script, mode=mode)
+        except Exception as exc:
+            upload_err = str(exc)
+            res = {"ok": False, "backend": "api_fallback_telegram", "error": upload_err, "youtube_video_id": "", "youtube_url": "", "publish_mode": mode}
     elif backend == "studio":
-        res = publish_via_studio_storage(mp4_path, script, mode=mode)
+        try:
+            res = publish_via_studio_storage(mp4_path, script, mode=mode)
+        except Exception as exc:
+            upload_err = str(exc)
+            res = {"ok": False, "backend": "studio_fallback_telegram", "error": upload_err, "youtube_video_id": "", "youtube_url": "", "publish_mode": mode}
     else:
         res = {"ok": True, "backend": "dry-run", "youtube_video_id": "", "youtube_url": "", "publish_mode": mode}
 
+    uploaded_ok = bool(res.get("ok")) and backend != "dry-run"
     upsert_video_record(
         {
             "job_id": script["job_id"],
@@ -286,24 +341,27 @@ def run_stage_6(job_dir: Path, backend: str = "dry-run", mode: str = "scheduled"
             "youtube_url": res.get("youtube_url", ""),
             "publish_mode": mode,
             "scheduled_for": res.get("scheduled_for", ""),
-            "status": "uploaded" if backend != "dry-run" else "ready_dry_run",
+            "status": "uploaded" if uploaded_ok else ("upload_fallback" if upload_err else "ready_dry_run"),
         }
     )
-    if backend != "dry-run" and script.get("item_id"):
+    if uploaded_ok and script.get("item_id"):
         mark_item_status(int(script["item_id"]), "uploaded")
     export_git_registries()
 
     if notify:
         mkt_score = qc.get("marketing_audit", {}).get("total_score", 0)
+        status_icon = "✅ ĐÃ TỰ ĐỘNG ĐĂNG" if uploaded_ok else ("⚠️ CẦN ĐĂNG THỦ CÔNG (Đã đính kèm MP4)" if upload_err else "🧪 CHẾ ĐỘ DRY-RUN")
+        err_line = f"\n• Ghi chú upload: {upload_err[:180]}" if upload_err else ""
         msg = (
-            f"🎬 {CHANNEL_NAME} — Stage 6 ({backend})\n"
+            f"🎬 {CHANNEL_NAME} — {status_icon}\n"
             f"• Tiêu đề: {script['video_title']}\n"
             f"• Trụ cột: {script['pillar']} | Hook: {script.get('hook_name', '')}\n"
             f"• Điểm MKT/QC: {mkt_score}/100 (PASS)\n"
-            f"• Link: {res.get('youtube_url') or mp4_path.name}"
+            f"• Playlist: {script.get('playlist', '')}\n"
+            f"• Link: {res.get('youtube_url') or mp4_path.name}{err_line}"
         )
         attach = [job_dir / "qc_sheet_3x3.png"]
-        if backend == "dry-run":
+        if not uploaded_ok:
             attach.append(mp4_path)
         send_telegram_alert(msg, files=[p for p in attach if p.exists()])
 

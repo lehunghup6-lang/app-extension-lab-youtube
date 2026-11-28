@@ -1,31 +1,130 @@
 {
   "_huong_dan": [
-    "THEM CAC APP / PHAN MEM / CHROME EXTENSION CUA RIENG BAN VAO MANG 'my_apps' BEN DUOI.",
-    "Voi MOI app co 'enabled': true, he thong 'promo_multiplier.py' se TU DONG nhan ban thanh 15 GOC QUAY KHAC NHAU (Pain-point, So sanh Truoc/Sau, Tinh nang an, Demo toc do, Combo workflow, FAQ, Top 3...) de gioi thieu nhieu lan ma KHONG BAO GIO bi trung lap hay nham chan!",
-    "Ty le chen tu dong trong kenh: ~30-35% (tuong duong 4-5 Short/tuan quang ba app cua ban xen ke 9-10 Short gia tri chung keo view manh).",
-    "Moi lan ban them app moi (hoac sua tren web GitHub), Stage 1 se tu dong nhan dien va bom ngay 15 y tuong moi vao kho chung!"
+    "Danh sach cac Chrome Extension / App chinh chu cua kenh App & Extension Lab.",
+    "Moi ung dung co enabled: true se tu dong duoc promo_multiplier.py nhan ban thanh 15 goc quay viral khac nhau (tong 90+ video quang ba doc ban), xen ke thong minh ~35% (4-5 Shorts/tuan) voi khoang nghi 3 video giua 2 lan nhac cung 1 app."
   ],
   "promo_ratio_target": 0.35,
   "min_gap_between_same_app_videos": 3,
   "my_apps": [
     {
-      "id": "demo_my_extension_1",
-      "enabled": false,
+      "id": "gmaps_moto",
+      "enabled": true,
       "pillar": "extensions",
-      "name": "Tên Chrome Extension Của Bạn",
-      "url": "https://chromewebstore.google.com/detail/your-extension-id",
-      "tagline": "Mô tả 1 câu cực gọn về giá trị lớn nhất của extension",
-      "target_audience": "Dân văn phòng, sinh viên, người làm nội dung",
-      "pain_point": "Làm thao tác X thủ công tốn 30 phút mỗi ngày, hay sai sót",
+      "name": "Chỉ Đường Xe Máy trên Máy Tính - Google Maps",
+      "url": "https://chiduongxemay.netlify.app",
+      "store_url": "https://chromewebstore.google.com/detail/oloiocnkignocghnmhaabaflikjfemee",
+      "tagline": "Mở khóa chế độ chỉ đường Xe máy (Two-Wheeler) nguyên bản trên Google Maps máy tính & tự tính tiền xăng",
+      "target_audience": "Người đi xe máy, phượt thủ, shipper, dân văn phòng xem bản đồ trên laptop",
+      "pain_point": "Google Maps trên máy tính bị ẩn nút Xe máy, dễ dẫn nhầm vào đường cao tốc cấm 2 bánh",
       "key_features": [
-        "Tính năng nổi bật 1 (kèm con số nếu có)",
-        "Tính năng nổi bật 2 (tự động hóa 1 click)",
-        "Tính năng nổi bật 3 (miễn phí / gọn nhẹ không tốn RAM)"
+        "Mở khóa trực tiếp nút chỉ đường Xe máy nguyên bản ngay trên Google Maps PC",
+        "Tự động tính chính xác tiền xăng theo bảng giá xăng thực tế cập nhật mới nhất",
+        "Tùy chọn tránh đường cao tốc, tránh phà và trạm thu phí cực an toàn"
       ],
-      "speed_metric": "Xong trong 5 giây thay vì 30 phút",
+      "speed_metric": "Bật nút Xe máy trong 1 giây ngay trên laptop",
+      "free_tier_note": "Cài miễn phí 100% trên Chrome Web Store",
+      "cta_keyword": "Tìm 'Chỉ Đường Xe Máy Google Maps' trên Chrome Web Store hoặc xem link tại chiduongxemay.netlify.app",
+      "priority": 195
+    },
+    {
+      "id": "stealth_pip",
+      "enabled": true,
+      "pillar": "extensions",
+      "name": "Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP)",
+      "url": "https://xemvideonoi.netlify.app",
+      "store_url": "https://chromewebstore.google.com/detail/mlkiaffdkhbmjnabalggmdfffjkbgjhk",
+      "tagline": "Xem video nổi không viền góc màn hình, tự ẩn trong suốt khi rời chuột và tự đi theo khi chuyển tab",
+      "target_audience": "Dân văn phòng, lập trình viên, sinh viên vừa làm việc vừa xem bài giảng hoặc giải trí",
+      "pain_point": "Cửa sổ xem video nổi thường có viền vướng màn hình, không tự ẩn khi cần tập trung hay có người đi qua",
+      "key_features": [
+        "Bật video nổi không viền bằng 1 click hoặc phím tắt Alt + P cực gọn",
+        "Tự động ẩn trong suốt 100% khi di chuột ra ngoài và hiện lại tức thì khi đưa chuột vào",
+        "Tự động đi theo xuyên suốt mọi tab trình duyệt mà không bị ngắt quãng video"
+      ],
+      "speed_metric": "Ẩn hiện siêu mượt trong 0.1 giây theo vị trí chuột",
       "free_tier_note": "Cài miễn phí trực tiếp trên Chrome Web Store",
-      "cta_keyword": "Tên Extension + Link tải chính thức ở phần mô tả",
+      "cta_keyword": "Tìm 'Xem Video Nổi Ẩn Hiện Theo Chuột' trên Chrome Web Store hoặc xem tại xemvideonoi.netlify.app",
+      "priority": 190
+    },
+    {
+      "id": "stand_up_buddy",
+      "enabled": true,
+      "pillar": "extensions",
+      "name": "Đứng Dậy Thôi! (Stand Up Buddy)",
+      "url": "https://nhacdungday.pages.dev",
+      "store_url": "https://nhacdungday.pages.dev",
+      "tagline": "Tiện ích nhắc đứng dậy giãn cơ 45 giây, uống nước và nghỉ mắt chuẩn 20-20-20 kèm phím tắt Sếp Tới",
+      "target_audience": "Dân văn phòng, coder, designer ngồi máy tính 8 tiếng mỗi ngày",
+      "pain_point": "Ngồi lì trước màn hình nhiều giờ gây đau lưng, mỏi cổ vai gáy, khô mắt và quên uống nước",
+      "key_features": [
+        "Nhắc đứng dậy giãn cơ 45 giây, uống nước và nghỉ mắt chuẩn y khoa 20-20-20",
+        "Chế độ Phạt Mờ màn hình kèm nhân vật Bé Cột Sống cực vui chống bệnh ngồi lì",
+        "Phím tắt Sếp Tới (Esc hoặc Alt+Shift+H) ẩn sạch màn hình nhắc nhở trong tích tắc"
+      ],
+      "speed_metric": "45 giây giãn cơ cứu cột sống ngay tại bàn làm việc",
+      "free_tier_note": "Miễn phí hoàn toàn cho trình duyệt Chrome và Edge",
+      "cta_keyword": "Truy cập nhacdungday.pages.dev để cài ngay tiện ích Đứng Dậy Thôi!",
+      "priority": 185
+    },
+    {
+      "id": "yt_truyen_epub",
+      "enabled": true,
+      "pillar": "extensions",
+      "name": "YT Truyện EPUB — Tạo Sách Ebook Từ YouTube",
+      "url": "https://taitruyentuyoutube.pages.dev",
+      "store_url": "https://taitruyentuyoutube.pages.dev",
+      "tagline": "Chuyển video truyện dài 12+ tiếng trên YouTube thành sách EPUB 3.0 cho Kindle, Boox và điện thoại trong 2 giây",
+      "target_audience": "Người mê đọc truyện tiên hiệp, kiếm hiệp, sách nói YouTube và dùng máy đọc sách Kindle/Boox",
+      "pain_point": "Nghe truyện audio trên YouTube tốn pin, không có dấu câu để đọc nhanh hay chép sang máy đọc sách offline",
+      "key_features": [
+        "Tải phụ đề video dài hơn 12 tiếng (180.000 chữ) chỉ trong 2 giây siêu ổn định",
+        "Tự động khôi phục dấu câu, ngắt đoạn tự nhiên và chia chương thông minh theo timestamp",
+        "Xuất sách chuẩn EPUB 3.0 (Kindle/Boox/Kobo/Apple Books), TXT, Markdown và SRT sạch"
+      ],
+      "speed_metric": "Đóng gói cả bộ truyện 12 tiếng thành sách EPUB trong 2 giây",
+      "free_tier_note": "Miễn phí hoàn toàn tại taitruyentuyoutube.pages.dev",
+      "cta_keyword": "Vào ngay taitruyentuyoutube.pages.dev để tải YT Truyện EPUB",
+      "priority": 182
+    },
+    {
+      "id": "ai_manga_translator",
+      "enabled": true,
+      "pillar": "ai_tools",
+      "name": "AI Manga Translator — Dịch Truyện Tranh Không Giới Hạn",
+      "url": "https://chromewebstore.google.com/detail/jphfnnjdaaekkgpgaghjjjpleealfljp",
+      "store_url": "https://chromewebstore.google.com/detail/jphfnnjdaaekkgpgaghjjjpleealfljp",
+      "tagline": "Dịch trực tiếp Manga, Manhwa, Webtoon bằng AI ngay trên trang web — tặng 100 trang/tuần hoặc gắn Gemini Key không giới hạn",
+      "target_audience": "Độc giả Manga, Manhwa, Webtoon và người đọc tài liệu tranh ảnh tiếng Nhật/Hàn/Trung/Anh",
+      "pain_point": "Đọc truyện bản raw tiếng Nhật/Hàn/Anh phải chụp từng trang sang Google Dịch mất thời gian và mất cảm xúc",
+      "key_features": [
+        "Tự động dịch toàn bộ khung thoại Manga/Manhwa/Webtoon trực tiếp ngay trên trang web",
+        "Tính năng khoanh vùng màn hình dịch tức thì bất kỳ khung chữ khó nào",
+        "Tặng sẵn 100 trang AI miễn phí mỗi tuần và hỗ trợ gắn Gemini API Key cá nhân dịch vô hạn"
+      ],
+      "speed_metric": "Dịch trọn trang truyện bản raw chỉ trong 2 giây",
+      "free_tier_note": "Miễn phí 100 trang/tuần trên Chrome Web Store, gắn Gemini Key dịch không giới hạn",
+      "cta_keyword": "Tìm 'AI Manga Translator' trên Chrome Web Store để cài miễn phí",
       "priority": 180
+    },
+    {
+      "id": "xamvoz_navigator",
+      "enabled": true,
+      "pillar": "extensions",
+      "name": "XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc",
+      "url": "https://xamvoz.netlify.app",
+      "store_url": "https://xamvoz.netlify.app",
+      "tagline": "Chuyển trang tự động bằng phím tắt, gom toàn bộ ảnh/video vào Gallery và Radar lọc bài theo thành viên trên Voz & XenForo",
+      "target_audience": "Người hay đọc bài review, tin công nghệ và thảo luận dài trên Voz và các diễn đàn XenForo",
+      "pain_point": "Đọc bài thảo luận hàng trăm trang trên diễn đàn bấm chuyển trang mỏi tay và rất khó lọc lại ảnh hay bài chủ thớt",
+      "key_features": [
+        "Tự động chuyển trang thông minh kết hợp điều hướng bằng phím tắt siêu mượt",
+        "Chế độ Gallery gom toàn bộ ảnh và video trong bài vào 1 màn hình xem cực đã",
+        "Radar lọc nhanh toàn bộ bài viết của từng thành viên trên Voz và mọi diễn đàn XenForo"
+      ],
+      "speed_metric": "Lọc sạch ảnh và bài viết trong thớt 100 trang chỉ 1 click",
+      "free_tier_note": "Miễn phí hoàn toàn tại xamvoz.netlify.app",
+      "cta_keyword": "Truy cập xamvoz.netlify.app để tải tiện ích XamVoz Page Navigator",
+      "priority": 175
     }
   ]
 }

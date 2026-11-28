@@ -169,11 +169,19 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
     script = call_gemini_json(prompt, temperature=0.74)
 
     official_url = (item.get("url") or "").strip()
-    link_block = (
-        f"🔗 Link chính thức:\n• {item['title']}: {official_url}\n\n"
-        if official_url
-        else f"⌨️ Phím tắt / Thao tác:\n• {extra.get('shortcut', item['title'])}\n• {extra.get('command', '')}\n\n"
-    )
+    store_url = (extra.get("store_url") or "").strip()
+    if official_url or store_url:
+        lines_u = []
+        if store_url and store_url != official_url:
+            lines_u.append(f"• Cài trên Chrome Web Store: {store_url}")
+        if official_url:
+            lines_u.append(f"• Trang chủ / Hướng dẫn ({item['title'].split('—')[0].strip()}): {official_url}")
+        link_block = "🔗 Link tải chính thức:\n" + "\n".join(lines_u) + "\n\n"
+    else:
+        link_block = (
+            f"⌨️ Phím tắt / Thao tác:\n• {extra.get('shortcut', item['title'])}\n"
+            f"• {extra.get('command', '')}\n\n"
+        )
     hashtags_str = " ".join(script.get("hashtags", ["#Shorts", "#AppExtensionLab", "#ThuThuatMayTinh"]))
     summary_line = script.get("viewer_benefit_summary") or script.get("short_hook_summary") or item.get("summary", "")
     description = (

@@ -10,9 +10,9 @@ on:
         required: false
         default: '2'
       backend:
-        description: 'Publish backend (api | studio | dry-run)'
+        description: 'Publish backend (auto | studio | api | dry-run)'
         required: false
-        default: 'api'
+        default: 'auto'
       mode:
         description: 'Visibility mode (scheduled | unlisted | public | private)'
         required: false
@@ -56,13 +56,18 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           COUNT="${{ github.event.inputs.count || '2' }}"
-          BACKEND="${{ github.event.inputs.backend || 'api' }}"
+          BACKEND="${{ github.event.inputs.backend || 'auto' }}"
           MODE="${{ github.event.inputs.mode || 'scheduled' }}"
-          # Fallback gracefully to dry-run if no YouTube secret is configured yet
-          if [ "$BACKEND" = "api" ] && [ -z "$YT_OAUTH_TOKEN_B64" ]; then
-            echo "No YT_OAUTH_TOKEN_B64 configured yet -> switching to dry-run + Telegram/Artifact delivery"
-            BACKEND="dry-run"
+          if [ "$BACKEND" = "auto" ]; then
+            if [ -n "$YT_OAUTH_TOKEN_B64" ]; then
+              BACKEND="api"
+            elif [ -n "$YT_STUDIO_STORAGE_B64" ]; then
+              BACKEND="studio"
+            else
+              BACKEND="dry-run"
+            fi
           fi
+          echo "Selected publish backend: $BACKEND (mode=$MODE, count=$COUNT)"
           python -m pipeline.run_pipeline --count "$COUNT" --backend "$BACKEND" --mode "$MODE"
 
       - name: Upload rendered Shorts & QC Audit Sheets as GitHub Artifacts (7 days)

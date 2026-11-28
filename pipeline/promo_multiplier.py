@@ -163,6 +163,7 @@ def expand_my_apps_to_store(apps_path: Path = MY_APPS_PATH) -> dict[str, Any]:
                     "is_my_app": True,
                     "app_id": app_id,
                     "app_name": app["name"],
+                    "store_url": app.get("store_url", ""),
                     "angle_id": ang["angle_id"],
                     "preferred_hook": ang["hook_hint"],
                     "cta_keyword": app.get("cta_keyword", app["name"]),
