@@ -83,5 +83,22 @@
     "scheduled_for": "",
     "status": "ready_dry_run",
     "created_at": "2026-11-28 04:45:00"
+  },
+  {
+    "job_id": "20261128_045732_s1_chi-duong-xe-may-tren-may-tinh-googl",
+    "format": "short",
+    "pillar": "extensions",
+    "hook_id": "pain_point_agitation",
+    "title": "Sửa Lỗi Google Maps Trên PC Bị Mất Chỉ Đường Xe Máy #Shorts",
+    "playlist": "Chrome Extension & Tiện Ích Trình Duyệt",
+    "duration_s": 23.176,
+    "tech_qc_passed": true,
+    "mkt_score": 91,
+    "youtube_video_id": "",
+    "youtube_url": "",
+    "publish_mode": "unlisted",
+    "scheduled_for": "",
+    "status": "upload_fallback",
+    "created_at": "2026-11-28 04:57:58"
   }
 ]

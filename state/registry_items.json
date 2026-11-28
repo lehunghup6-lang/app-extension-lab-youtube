@@ -7996,9 +7996,9 @@
     "summary": "Giải quyết ngay nỗi đau Google Maps trên máy tính bị ẩn nút Xe máy, dễ dẫn nhầm vào đường cao tốc cấm 2 bánh chỉ bằng 1 công cụ gọn nhẹ: Chỉ Đường Xe Máy trên Máy Tính - Google Maps. Mở khóa chế độ chỉ đường Xe máy (Two-Wheeler) nguyên bản trên Google Maps máy tính & tự tính tiền xăng.",
     "priority": 195,
     "score": 99.0,
-    "status": "new",
+    "status": "rendered",
     "created_at": "2026-11-28 11:55:54",
-    "used_at": "",
+    "used_at": "2026-11-28 04:59:04",
     "extra": {
       "is_my_app": true,
       "app_id": "gmaps_moto",
