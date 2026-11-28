@@ -3113,9 +3113,9 @@
     "summary": "Chỉnh sửa chữ trực tiếp trong file PDF, chuyển PDF sang Word, ký tên và hỏi đáp PDF bằng AI miễn phí 100%.",
     "priority": 35,
     "score": 97.0,
-    "status": "new",
+    "status": "rendered",
     "created_at": "2026-11-28 11:38:12",
-    "used_at": "",
+    "used_at": "2026-11-28 05:05:05",
     "extra": {
       "series": "Desktop Apps"
     }
@@ -10233,5 +10233,22 @@
       "preferred_hook": "hidden_gem",
       "cta_keyword": "Truy cập xamvoz.netlify.app để tải tiện ích XamVoz Page Navigator"
     }
+  },
+  {
+    "id": 499,
+    "slug": "woomool",
+    "url_norm": "producthunt.com/products/woomool",
+    "entity_key": "woomool",
+    "pillar": "ai_tools",
+    "source": "product_hunt",
+    "title": "Woomool",
+    "url": "https://www.producthunt.com/products/woomool",
+    "summary": "AI Canvas where thinking becomes tangible Discussion | Link",
+    "priority": 25,
+    "score": 83.0,
+    "status": "new",
+    "created_at": "2026-11-28 05:03:02",
+    "used_at": "",
+    "extra": {}
   }
 ]

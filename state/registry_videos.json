@@ -100,5 +100,22 @@
     "scheduled_for": "",
     "status": "upload_fallback",
     "created_at": "2026-11-28 04:57:58"
+  },
+  {
+    "job_id": "20261128_050303_s1_pdfgear",
+    "format": "short",
+    "pillar": "apps",
+    "hook_id": "hidden_gem",
+    "title": "Bí Mật Sửa File PDF Trực Tiếp Miễn Phí 100% #Shorts",
+    "playlist": "Phần Mềm & App Máy Tính Đáng Dùng",
+    "duration_s": 26.239,
+    "tech_qc_passed": true,
+    "mkt_score": 100,
+    "youtube_video_id": "",
+    "youtube_url": "",
+    "publish_mode": "unlisted",
+    "scheduled_for": "",
+    "status": "upload_fallback",
+    "created_at": "2026-11-28 05:03:36"
   }
 ]
