@@ -205,7 +205,8 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
 
     official_url = (item.get("url") or "").strip()
     store_url = (extra.get("store_url") or "").strip()
-    clean_tool_name = re.sub(r"\s*\([^)]*\)\s*$", "", item["title"].split("—")[0]).strip() or item["title"][:40]
+    raw_name_src = extra.get("app_name") or item["title"].split("—")[0].split(":")[0]
+    clean_tool_name = re.sub(r"\s*\([^)]*\)\s*$", "", raw_name_src).strip()[:44] or item["title"][:40]
     if official_url or store_url:
         lines_u = []
         if store_url and store_url != official_url:

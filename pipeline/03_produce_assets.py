@@ -352,7 +352,8 @@ def _record_live_browser_session(
 
                 scroll_h = int(page.evaluate("() => Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)"))
                 max_y = max(0, scroll_h - vp_h)
-                raw_offsets = [int(max_y * f) for f in (0.28, 0.56, 0.84, 1.0)] if max_y > 160 else []
+                # Stay in the top 0%..62% hero & core features zone (skip bottom footers/donate/legal sections!)
+                raw_offsets = [int(max_y * f) for f in (0.22, 0.44, 0.62)] if max_y > 160 else []
                 targets: list[int] = []
                 for y in raw_offsets:
                     if y > 0 and (not targets or abs(y - targets[-1]) >= 180):
