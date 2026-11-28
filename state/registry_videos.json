@@ -213,11 +213,11 @@
     "duration_s": 26.388,
     "tech_qc_passed": true,
     "mkt_score": 100,
-    "youtube_video_id": "7Y1WejYZ3_s",
-    "youtube_url": "https://youtube.com/shorts/7Y1WejYZ3_s",
+    "youtube_video_id": "",
+    "youtube_url": "",
     "publish_mode": "scheduled",
-    "scheduled_for": "2026-11-28 19:30 GMT+7",
-    "status": "uploaded",
+    "scheduled_for": "",
+    "status": "deleted_qc_reject",
     "created_at": "2026-11-28 06:32:14"
   },
   {

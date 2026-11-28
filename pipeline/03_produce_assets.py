@@ -69,13 +69,21 @@ def _render_cards_via_playwright(html_list: list[str], out_paths: list[Path], wi
     return out_paths
 
 
+def _smart_trunc(text: str, max_len: int) -> str:
+    s = re.sub(r"\s+", " ", (text or "")).strip()
+    if len(s) <= max_len:
+        return s
+    cut = s[:max_len].rsplit(" ", 1)[0].strip(" ,.;:-—–")
+    return cut if len(cut) >= max_len // 2 else s[:max_len].strip()
+
+
 def _build_card_markups(script: dict[str, Any]) -> list[str]:
     """Generate 3 ultra-crisp, mobile-readable Minimal Clean Pro Apple/Notion cards."""
     title = script.get("item_title", "Tech Tip")
     extra = script.get("extra") or {}
     scenes = script.get("scenes") or []
-    shortcut = extra.get("shortcut") or title.split("—")[0].strip()[:20]
-    command = extra.get("command") or script.get("cover_sub") or title[:56]
+    shortcut = extra.get("shortcut") or _smart_trunc(title.split("—")[0].strip(), 28)
+    command = extra.get("command") or script.get("cover_sub") or _smart_trunc(title, 56)
     platform = extra.get("platform") or script.get("pillar_label", "APP & EXTENSION LAB")
 
     raw_keys = [k.strip() for k in shortcut.split("/")[0].replace("->", "+").split("+") if k.strip()][:4]
@@ -146,14 +154,14 @@ def _build_card_markups(script: dict[str, Any]) -> list[str]:
       </div>
     </body></html>"""
 
-    # Card 1: Clean Feature Breakdown (uses ACTUAL script scenes, zero generic boilerplate!)
+    # Card 1: Clean Feature Breakdown (uses ACTUAL script scenes, zero mid-word cuts or generic boilerplate!)
     s_bullets = [
-        (scenes[i].get("display_text") or "").strip()[:76]
+        _smart_trunc(scenes[i].get("display_text") or "", 84)
         for i in range(1, min(4, len(scenes)))
         if (scenes[i].get("display_text") or "").strip()
     ]
     while len(s_bullets) < 3:
-        s_bullets.append(command[:64])
+        s_bullets.append(_smart_trunc(command, 68))
     c1 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
       * {{ margin:0; padding:0; box-sizing:border-box; }}
       body {{
@@ -186,10 +194,10 @@ def _build_card_markups(script: dict[str, Any]) -> list[str]:
     <body>
       <div class="term">
         <div class="bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
-          <div class="bt">{html.escape(shortcut[:34])}</div>
+          <div class="bt">{html.escape(_smart_trunc(shortcut, 34))}</div>
         </div>
         <div class="bd">
-          <div class="cmd"><span>$</span> {html.escape(command[:56])}</div>
+          <div class="cmd"><span>$</span> {html.escape(_smart_trunc(command, 56))}</div>
           <div class="step">1. {html.escape(s_bullets[0])}</div>
           <div class="step">2. {html.escape(s_bullets[1])}</div>
           <div class="step">3. {html.escape(s_bullets[2])}</div>
@@ -198,7 +206,7 @@ def _build_card_markups(script: dict[str, Any]) -> list[str]:
     </body></html>"""
 
     # Card 2: Practical Action Summary Card (actual tool command + real scene stat, zero boilerplate)
-    cta_line = (scenes[3].get("display_text") if len(scenes) > 3 else command)[:82]
+    cta_line = _smart_trunc(scenes[3].get("display_text") if len(scenes) > 3 else command, 86)
     c2 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{base_css}
       .rows {{ display: flex; flex-direction: column; gap: 18px; }}
       .row {{ display: flex; align-items: center; gap: 18px; padding: 22px 24px; border-radius: 20px; border: 1.5px solid #E2E8F0; background: #F8FAFC; }}
@@ -218,7 +226,7 @@ def _build_card_markups(script: dict[str, Any]) -> list[str]:
         <div class="rows">
           <div class="row">
             <div class="ico">1</div>
-            <div><div class="rt">{html.escape(shortcut[:42])}</div><div class="rs">{html.escape(command[:72])}</div></div>
+            <div><div class="rt">{html.escape(_smart_trunc(shortcut, 42))}</div><div class="rs">{html.escape(_smart_trunc(command, 74))}</div></div>
           </div>
           <div class="row good">
             <div class="ico">2</div>
@@ -278,6 +286,29 @@ def capture_visuals_for_job(script: dict[str, Any], visuals_dir: Path) -> tuple[
                 """
             )
             page.wait_for_timeout(350)
+
+            # Reject Cloudflare Turnstile / CAPTCHA / 403 / login walls cleanly (NEVER render bot-check screens!)
+            page_sig = (page.title() + " " + (page.locator("body").inner_text()[:800] if page.locator("body").count() else "")).lower()
+            blocked_markers = [
+                "just a moment",
+                "verify you are human",
+                "xác minh bảo mật",
+                "xác minh bạn là con người",
+                "cloudflare",
+                "attention required",
+                "access denied",
+                "403 forbidden",
+                "checking your browser",
+                "enable javascript and cookies",
+                "ddos-guard",
+                "ray id:",
+                "sign in to continue",
+                "đăng nhập để tiếp tục",
+            ]
+            if any(m in page_sig for m in blocked_markers):
+                print(f"[stage3] Rejected anti-bot/error screen on {domain} -> using clean content cards")
+                browser.close()
+                raise RuntimeError(f"Blocked/challenge screen on {domain}")
 
             scroll_h = int(page.evaluate("() => Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)"))
             max_y = max(0, scroll_h - 780)

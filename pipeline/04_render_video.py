@@ -131,7 +131,9 @@ def _draw_browser_stage(
     focus: str,
     cached_shadow: Image.Image,
     cached_mask: Image.Image,
-) -> None:
+    prev_view: Image.Image | None = None,
+    xfade_alpha: float = 1.0,
+) -> Image.Image:
     fx, fy, fw, fh = 48, 206, 984, 916
     bar_h = 62
     canvas.paste(cached_shadow, (fx - 18, fy - 14), cached_shadow)
@@ -151,9 +153,14 @@ def _draw_browser_stage(
     fd.text(((ax0 + ax1 - (db[2] - db[0])) // 2, ay0 + 6), dom, font=f_dom, fill=PALETTE["ink_muted"])
 
     view = _prepare_stage_shot(shot_img, fw, fh - bar_h, scene_progress, focus)
-    frame.paste(view, (0, bar_h))
+    if prev_view is not None and 0.0 <= xfade_alpha < 1.0:
+        blended = Image.blend(prev_view, view, xfade_alpha)
+        frame.paste(blended, (0, bar_h))
+    else:
+        frame.paste(view, (0, bar_h))
     canvas.paste(frame, (fx, fy), cached_mask)
     ImageDraw.Draw(canvas).rounded_rectangle((fx, fy, fx + fw - 1, fy + fh - 1), radius=28, outline=(203, 213, 225), width=3)
+    return view
 
 
 def _draw_desktop_cursor(canvas: Image.Image, fx: int, fy: int, fw: int, fh: int, scene_idx: int, scene_prog: float, accent: tuple[int, int, int]) -> None:
@@ -426,19 +433,21 @@ def run_stage_4(job_dir: Path) -> dict[str, Any]:
         str(out_mp4),
     ]
 
-    def _render_scene_frame(sc_idx: int, sc_t: float) -> Image.Image:
+    prev_stage_views: dict[int, Image.Image] = {}
+
+    def _render_scene_frame(sc_idx: int, sc_t: float, prev_view: Image.Image | None = None, alpha: float = 1.0) -> tuple[Image.Image, Image.Image]:
         ent = timeline[sc_idx]
         sc_prog = min(1.0, max(0.0, sc_t / max(0.01, ent["dur_s"])))
         meta = ent["meta"]
         fr = base_bg.copy()
         s_img = shots[sc_idx % len(shots)]
         foc = meta.get("visual_focus") or (["ui_top", "ui_zoom", "ui_center", "ui_zoom", "hero_card"][sc_idx % 5])
-        _draw_browser_stage(fr, s_img, domain, sc_prog, foc, cached_shadow, cached_mask)
+        cur_view = _draw_browser_stage(fr, s_img, domain, sc_prog, foc, cached_shadow, cached_mask, prev_view=prev_view, xfade_alpha=alpha)
         if script.get("item_url"):
             _draw_desktop_cursor(fr, 48, 206, 984, 916, sc_idx, sc_prog, accent)
         _draw_callout_row(fr, meta, sc_t, theme)
         _draw_karaoke_subtitles(fr, scene_pages[sc_idx], sc_t, theme)
-        return fr
+        return fr, cur_view
 
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     assert proc.stdin is not None
@@ -460,14 +469,16 @@ def run_stage_4(job_dir: Path) -> dict[str, Any]:
 
             entry = timeline[active_idx]
             scene_t = max(0.0, t_s - entry["start_s"])
-            frame = _render_scene_frame(active_idx, scene_t)
 
-            # Smooth 0.18s editorial crossfade between scenes (human CapCut/Premiere pacing)
-            if active_idx > 0 and scene_t < xfade_s:
+            # Smooth 0.18s dissolve ONLY on the Browser Stage (keeps subtitles & badges 100% razor-sharp!)
+            pv = None
+            alpha = 1.0
+            if active_idx > 0 and scene_t < xfade_s and (active_idx - 1) in prev_stage_views:
+                pv = prev_stage_views[active_idx - 1]
                 alpha = ease_out_cubic(scene_t / xfade_s)
-                prev_ent = timeline[active_idx - 1]
-                prev_fr = _render_scene_frame(active_idx - 1, prev_ent["dur_s"])
-                frame = Image.blend(prev_fr, frame, alpha)
+
+            frame, cur_view = _render_scene_frame(active_idx, scene_t, prev_view=pv, alpha=alpha)
+            prev_stage_views[active_idx] = cur_view
 
             # Thin subtle progress bar
             draw = ImageDraw.Draw(frame)
