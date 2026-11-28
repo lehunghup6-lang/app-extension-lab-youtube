@@ -150,6 +150,8 @@ def publish_via_youtube_api(
     media = MediaFileUpload(str(mp4_path), chunksize=8 * 1024 * 1024, resumable=True, mimetype="video/mp4")
     resp = yt.videos().insert(part="snippet,status", body=body, media_body=media).execute()
     vid_id = resp["id"]
+    actual_privacy = resp.get("status", {}).get("privacyStatus", mode)
+    print(f"[stage6] YouTube Data API v3 upload OK: vid_id={vid_id} | actual_privacy={actual_privacy}")
 
     # Auto-assign to matching Playlist
     target_pl = script.get("playlist", "")
@@ -178,6 +180,8 @@ def publish_via_youtube_api(
         "backend": "api",
         "youtube_video_id": vid_id,
         "youtube_url": url,
+        "studio_edit_url": f"https://studio.youtube.com/video/{vid_id}/edit",
+        "actual_privacy": actual_privacy,
         "playlist_assigned": playlist_assigned,
         "scheduled_for": sched_str,
         "publish_mode": mode,
@@ -557,13 +561,14 @@ def run_stage_6(job_dir: Path, backend: str = "dry-run", mode: str = "scheduled"
         mkt_score = qc.get("marketing_audit", {}).get("total_score", 0)
         status_icon = "✅ ĐÃ TỰ ĐỘNG ĐĂNG" if uploaded_ok else ("⚠️ CẦN ĐĂNG THỦ CÔNG (Đã đính kèm MP4)" if upload_err else "🧪 CHẾ ĐỘ DRY-RUN")
         err_line = f"\n• Ghi chú upload: {upload_err[:180]}" if upload_err else ""
+        studio_line = f"\n• YouTube Studio: {res['studio_edit_url']} (Chế độ: {res.get('actual_privacy', mode)})" if res.get("studio_edit_url") else ""
         msg = (
             f"🎬 {CHANNEL_NAME} — {status_icon}\n"
             f"• Tiêu đề: {script['video_title']}\n"
             f"• Trụ cột: {script['pillar']} | Hook: {script.get('hook_name', '')}\n"
             f"• Điểm MKT/QC: {mkt_score}/100 (PASS)\n"
             f"• Playlist: {script.get('playlist', '')}\n"
-            f"• Link: {res.get('youtube_url') or mp4_path.name}{err_line}"
+            f"• Link: {res.get('youtube_url') or mp4_path.name}{studio_line}{err_line}"
         )
         attach = [job_dir / "qc_sheet_3x3.png"]
         if not uploaded_ok:
@@ -593,7 +598,7 @@ def main() -> None:
             str(secrets),
             ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube"],
         )
-        creds = flow.run_local_server(port=0)
+        creds = flow.run_local_server(port=0, access_type="offline", prompt="consent")
         tok_out = STATE_DIR / "yt_oauth_token.json"
         tok_out.write_text(creds.to_json(), encoding="utf-8")
         b64 = base64.b64encode(tok_out.read_bytes()).decode("ascii")
