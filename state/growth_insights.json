@@ -1,35 +1,35 @@
 {
-  "updated_at": "2026-11-28 21:48 GMT+7",
+  "updated_at": "2026-11-29 07:12 GMT+7",
   "channel_stats": {
     "subscribers": 2,
-    "total_views": 217,
+    "total_views": 456,
     "public_videos": 4,
-    "total_views_tracked": 567
+    "total_views_tracked": 581
   },
   "last_comment_counts": {
     "KVbJe0XQN6o": 0,
-    "BlrFXERIIlc": 2,
+    "BlrFXERIIlc": 3,
     "sSzvpALjtJE": 0,
     "798QNwayYSA": 0
   },
-  "new_comments_detected": 0,
+  "new_comments_detected": 1,
   "top_hooks": [
     {
       "hook_id": "pro_vs_rookie",
       "videos": 1,
-      "avg_views": 378.0,
-      "avg_eng": 2.38
+      "avg_views": 392.0,
+      "avg_eng": 3.06
     },
     {
       "hook_id": "hidden_gem",
       "videos": 1,
-      "avg_views": 187.0,
+      "avg_views": 183.0,
       "avg_eng": 0.0
     },
     {
       "hook_id": "time_saved_metric",
       "videos": 1,
-      "avg_views": 0.0,
+      "avg_views": 4.0,
       "avg_eng": 0.0
     }
   ],
@@ -37,14 +37,14 @@
     {
       "pillar": "apps",
       "videos": 2,
-      "avg_views": 282.5,
-      "total_views": 565
+      "avg_views": 287.5,
+      "total_views": 575
     },
     {
       "pillar": "extensions",
       "videos": 2,
-      "avg_views": 1.0,
-      "total_views": 2
+      "avg_views": 3.0,
+      "total_views": 6
     }
   ],
   "top_voices": [],
@@ -56,10 +56,10 @@
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "",
-      "views": 378,
+      "views": 392,
       "likes": 3,
-      "comments": 2,
-      "eng_rate": 2.38,
+      "comments": 3,
+      "eng_rate": 3.06,
       "published_at": "2026-11-28T06:25:56Z"
     },
     {
@@ -69,11 +69,24 @@
       "pillar": "apps",
       "hook_id": "hidden_gem",
       "voice_id": "",
-      "views": 187,
+      "views": 183,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-28T04:14:23Z"
+    },
+    {
+      "video_id": "sSzvpALjtJE",
+      "title": "Cách Tự Động Lấy Dữ Liệu Web Ra Excel Trong 5 Giây #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "time_saved_metric",
+      "voice_id": "",
+      "views": 4,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-11-28T13:30:32Z"
     },
     {
       "video_id": "798QNwayYSA",
@@ -87,19 +100,6 @@
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-28T12:00:35Z"
-    },
-    {
-      "video_id": "sSzvpALjtJE",
-      "title": "Cách Tự Động Lấy Dữ Liệu Web Ra Excel Trong 5 Giây #Shorts",
-      "format": "short",
-      "pillar": "extensions",
-      "hook_id": "time_saved_metric",
-      "voice_id": "",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-11-28T13:30:32Z"
     }
   ],
   "all_public_metrics": [
@@ -110,10 +110,10 @@
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "",
-      "views": 378,
+      "views": 392,
       "likes": 3,
-      "comments": 2,
-      "eng_rate": 2.38,
+      "comments": 3,
+      "eng_rate": 3.06,
       "published_at": "2026-11-28T06:25:56Z"
     },
     {
@@ -123,11 +123,24 @@
       "pillar": "apps",
       "hook_id": "hidden_gem",
       "voice_id": "",
-      "views": 187,
+      "views": 183,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-28T04:14:23Z"
+    },
+    {
+      "video_id": "sSzvpALjtJE",
+      "title": "Cách Tự Động Lấy Dữ Liệu Web Ra Excel Trong 5 Giây #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "time_saved_metric",
+      "voice_id": "",
+      "views": 4,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-11-28T13:30:32Z"
     },
     {
       "video_id": "798QNwayYSA",
@@ -141,19 +154,6 @@
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-28T12:00:35Z"
-    },
-    {
-      "video_id": "sSzvpALjtJE",
-      "title": "Cách Tự Động Lấy Dữ Liệu Web Ra Excel Trong 5 Giây #Shorts",
-      "format": "short",
-      "pillar": "extensions",
-      "hook_id": "time_saved_metric",
-      "voice_id": "",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-11-28T13:30:32Z"
     }
   ]
 }

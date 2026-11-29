@@ -8421,9 +8421,9 @@
     "summary": "Đi sâu vào điểm mạnh số 1 trên Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP): Bật video nổi không viền bằng 1 click hoặc phím tắt Alt + P cực gọn. Phù hợp cho Dân văn phòng, lập trình viên, sinh viên vừa làm việc vừa xem bài giảng hoặc giải trí.",
     "priority": 188,
     "score": 98.6,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:55:58",
-    "used_at": "",
+    "used_at": "2026-11-29 00:06:09",
     "extra": {
       "is_my_app": true,
       "app_id": "stealth_pip",
@@ -10813,9 +10813,9 @@
     "summary": "Phân tích hành vi file đáng ngờ trong môi trường máy ảo sandbox miễn phí giúp phát hiện mã độc ẩn giấu mà mắt thường không thấy.",
     "priority": 73,
     "score": 99.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 21:38:51",
-    "used_at": "",
+    "used_at": "2026-11-29 00:08:51",
     "extra": {
       "preferred_hook": "stop_doing_wrong",
       "series": "Cảnh Báo An Toàn PC"
@@ -10915,9 +10915,9 @@
     "summary": "Mở Command Prompt gõ 'powercfg /batteryreport' để Windows xuất file HTML thống kê dung lượng thiết kế vs dung lượng thực tế hiện tại.",
     "priority": 74,
     "score": 99.5,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 21:38:53",
-    "used_at": "",
+    "used_at": "2026-11-29 00:07:23",
     "extra": {
       "preferred_hook": "hidden_gem",
       "shortcut": "powercfg /batteryreport",

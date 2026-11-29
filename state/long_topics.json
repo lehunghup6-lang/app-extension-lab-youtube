@@ -94,7 +94,8 @@
           "note": "Bật tính năng tự động dọn thùng rác và file tạm định kỳ có sẵn trên Windows 11"
         }
       ],
-      "status": "new"
+      "status": "used",
+      "used_at": "2026-11-29 00:08:55"
     },
     {
       "id": "search_03_stealth_pip_excel",
