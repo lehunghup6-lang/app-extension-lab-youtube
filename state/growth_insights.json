@@ -1,35 +1,51 @@
 {
-  "updated_at": "2026-11-29 07:12 GMT+7",
+  "updated_at": "2026-11-30 04:37 GMT+7",
   "channel_stats": {
     "subscribers": 2,
-    "total_views": 456,
-    "public_videos": 4,
-    "total_views_tracked": 581
+    "total_views": 862,
+    "public_videos": 8,
+    "total_views_tracked": 1598
   },
   "last_comment_counts": {
     "KVbJe0XQN6o": 0,
     "BlrFXERIIlc": 3,
     "sSzvpALjtJE": 0,
-    "798QNwayYSA": 0
+    "798QNwayYSA": 0,
+    "Oqe4ga-tpzw": 0,
+    "Ysss1zugv2k": 0,
+    "8yKftXyKxzg": 0,
+    "ccu_4vR5qJA": 0
   },
-  "new_comments_detected": 1,
+  "new_comments_detected": 0,
   "top_hooks": [
     {
       "hook_id": "pro_vs_rookie",
       "videos": 1,
-      "avg_views": 392.0,
-      "avg_eng": 3.06
+      "avg_views": 684.0,
+      "avg_eng": 2.05
     },
     {
       "hook_id": "hidden_gem",
-      "videos": 1,
-      "avg_views": 183.0,
-      "avg_eng": 0.0
+      "videos": 2,
+      "avg_views": 330.0,
+      "avg_eng": 0.21
     },
     {
       "hook_id": "time_saved_metric",
       "videos": 1,
-      "avg_views": 4.0,
+      "avg_views": 113.0,
+      "avg_eng": 0.0
+    },
+    {
+      "hook_id": "pain_point_agitation",
+      "videos": 1,
+      "avg_views": 75.0,
+      "avg_eng": 0.0
+    },
+    {
+      "hook_id": "stop_doing_wrong",
+      "videos": 1,
+      "avg_views": 62.0,
       "avg_eng": 0.0
     }
   ],
@@ -37,14 +53,20 @@
     {
       "pillar": "apps",
       "videos": 2,
-      "avg_views": 287.5,
-      "total_views": 575
+      "avg_views": 433.5,
+      "total_views": 867
     },
     {
       "pillar": "extensions",
-      "videos": 2,
-      "avg_views": 3.0,
-      "total_views": 6
+      "videos": 5,
+      "avg_views": 131.2,
+      "total_views": 656
+    },
+    {
+      "pillar": "ai_tools",
+      "videos": 1,
+      "avg_views": 75.0,
+      "total_views": 75
     }
   ],
   "top_voices": [],
@@ -56,11 +78,24 @@
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "",
-      "views": 392,
-      "likes": 3,
+      "views": 684,
+      "likes": 5,
       "comments": 3,
-      "eng_rate": 3.06,
+      "eng_rate": 2.05,
       "published_at": "2026-11-28T06:25:56Z"
+    },
+    {
+      "video_id": "8yKftXyKxzg",
+      "title": "Cách Hiện Nút Chỉ Đường Xe Máy Trên Google Maps Máy Tính #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "hidden_gem",
+      "voice_id": "",
+      "views": 477,
+      "likes": 2,
+      "comments": 0,
+      "eng_rate": 0.42,
+      "published_at": "2026-11-29T10:30:01Z"
     },
     {
       "video_id": "KVbJe0XQN6o",
@@ -82,11 +117,37 @@
       "pillar": "extensions",
       "hook_id": "time_saved_metric",
       "voice_id": "",
-      "views": 4,
+      "views": 113,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-28T13:30:32Z"
+    },
+    {
+      "video_id": "Ysss1zugv2k",
+      "title": "Lọc Tạp Âm Audio Cực Sạch Bằng Adobe Podcast Enhance #Shorts",
+      "format": "short",
+      "pillar": "ai_tools",
+      "hook_id": "pain_point_agitation",
+      "voice_id": "",
+      "views": 75,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-11-29T12:30:24Z"
+    },
+    {
+      "video_id": "Oqe4ga-tpzw",
+      "title": "Cách Bật Nút Chỉ Đường Xe Máy Google Maps Trên Máy Tính #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "stop_doing_wrong",
+      "voice_id": "",
+      "views": 62,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-11-29T04:30:06Z"
     },
     {
       "video_id": "798QNwayYSA",
@@ -100,6 +161,19 @@
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-28T12:00:35Z"
+    },
+    {
+      "video_id": "ccu_4vR5qJA",
+      "title": "Cách Bật Chỉ Đường Xe Máy Google Maps Trên Máy Tính (Cập Nhật 2026)",
+      "format": "long",
+      "pillar": "extensions",
+      "hook_id": "long_listicle",
+      "voice_id": "",
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-11-29T02:59:55Z"
     }
   ],
   "all_public_metrics": [
@@ -110,11 +184,24 @@
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "",
-      "views": 392,
-      "likes": 3,
+      "views": 684,
+      "likes": 5,
       "comments": 3,
-      "eng_rate": 3.06,
+      "eng_rate": 2.05,
       "published_at": "2026-11-28T06:25:56Z"
+    },
+    {
+      "video_id": "8yKftXyKxzg",
+      "title": "Cách Hiện Nút Chỉ Đường Xe Máy Trên Google Maps Máy Tính #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "hidden_gem",
+      "voice_id": "",
+      "views": 477,
+      "likes": 2,
+      "comments": 0,
+      "eng_rate": 0.42,
+      "published_at": "2026-11-29T10:30:01Z"
     },
     {
       "video_id": "KVbJe0XQN6o",
@@ -136,11 +223,37 @@
       "pillar": "extensions",
       "hook_id": "time_saved_metric",
       "voice_id": "",
-      "views": 4,
+      "views": 113,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-28T13:30:32Z"
+    },
+    {
+      "video_id": "Ysss1zugv2k",
+      "title": "Lọc Tạp Âm Audio Cực Sạch Bằng Adobe Podcast Enhance #Shorts",
+      "format": "short",
+      "pillar": "ai_tools",
+      "hook_id": "pain_point_agitation",
+      "voice_id": "",
+      "views": 75,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-11-29T12:30:24Z"
+    },
+    {
+      "video_id": "Oqe4ga-tpzw",
+      "title": "Cách Bật Nút Chỉ Đường Xe Máy Google Maps Trên Máy Tính #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "stop_doing_wrong",
+      "voice_id": "",
+      "views": 62,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-11-29T04:30:06Z"
     },
     {
       "video_id": "798QNwayYSA",
@@ -154,6 +267,19 @@
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-28T12:00:35Z"
+    },
+    {
+      "video_id": "ccu_4vR5qJA",
+      "title": "Cách Bật Chỉ Đường Xe Máy Google Maps Trên Máy Tính (Cập Nhật 2026)",
+      "format": "long",
+      "pillar": "extensions",
+      "hook_id": "long_listicle",
+      "voice_id": "",
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-11-29T02:59:55Z"
     }
   ]
 }
