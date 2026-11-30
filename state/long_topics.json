@@ -127,7 +127,8 @@
           "note": "Gom gọn các tab nghiên cứu vào 1 danh sách để Chrome không bị giật lag khi mở kèm Excel nặng"
         }
       ],
-      "status": "new"
+      "status": "used",
+      "used_at": "2026-11-30 00:06:09"
     },
     {
       "id": "search_04_compress_pdf_2mb",
