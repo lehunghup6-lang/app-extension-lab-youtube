@@ -183,7 +183,10 @@ CẤU TRÚC ĐÚNG 5 PHÂN CẢNH (scenes):
 - "stat_value": Con số / phím tắt ngắn (<= 11 ký tự, VD: "0đ", "Win + V", "2 giây", "95% RAM") hoặc "".
 - "stat_label": Nhãn 2–3 từ dưới con số (<= 16 ký tự) hoặc "".
 
-CÁC TRƯỜNG META & THẺ HOOK BEFORE/AFTER 2 GIÂY ĐẦU (CHỮ TO CỰC SẮC NÉT TRÊN ĐIỆN THOẠI):
+CÁC TRƯỜNG META, ẢNH BÌA SHOCK ĐẦU VIDEO (0:00 ĐỂ CHỌN THUMBNAIL TRÊN ĐIỆN THOẠI) & HOOK 2 GIÂY ĐẦU:
+- "thumb_badge": 2–3 từ IN HOA gây chú ý tức thì cho tem đỏ trên cùng thumbnail (<= 16 ký tự, VD: "99% CHƯA BIẾT", "CẢNH BÁO GẤP!", "SỰ THẬT SỐC!", "ĐỪNG BỎ QUA!", "MẸO ĐỈNH 0Đ").
+- "thumb_line1": ĐÚNG 2–3 từ IN HOA dòng 1 chữ KHỔNG LỒ màu TRẮNG trên thumbnail (<= 15 ký tự, VD: "WINDOWS CẤM", "MAPS MÁY TÍNH", "TẢI UNIKEY", "Ổ CỨNG 1TB", "DÙNG IDM CRACK").
+- "thumb_line2": ĐÚNG 2–4 từ IN HOA dòng 2 chữ KHỔNG LỒ màu VÀNG NEON gây tò mò/cú twist (<= 18 ký tự, VD: "TÊN THƯ MỤC CON?!", "ẨN NÚT XE MÁY?!", "DÍNH VIRUS NGẦM!", "MẤT TIÊU 69GB?!", "BỎ NGAY ĐI!").
 - "hook_before": ĐÚNG 3–5 từ NGẮN GỌN, ĐÁNH THẲNG NỖI ĐAU hoặc CÂU HỎI TÒ MÒ (<= 24 ký tự, VD: "Maps PC thiếu xe máy?", "Tải Unikey dính virus!", "Windows cấm tên CON?").
 - "hook_after": ĐÚNG 3–5 từ NGẮN GỌN, KẾT QUẢ BÙNG NỔ / CÚ TWIST (<= 24 ký tự, VD: "Hiện nút xe máy 1s!", "Tải đúng bản gốc 0đ", "Sự thật từ năm 1981!").
 - "cover_headline": 2–4 từ GỌN MẠNH cho khung mở đầu (<= 22 ký tự, IN HOA, KHÔNG dùng chữ "BÍ MẬT").
@@ -197,6 +200,9 @@ CÁC TRƯỜNG META & THẺ HOOK BEFORE/AFTER 2 GIÂY ĐẦU (CHỮ TO CỰC S�
 
 Trả về DUY NHẤT 1 JSON hợp lệ:
 {{
+  "thumb_badge": "...",
+  "thumb_line1": "...",
+  "thumb_line2": "...",
   "hook_before": "...",
   "hook_after": "...",
   "cover_headline": "...",

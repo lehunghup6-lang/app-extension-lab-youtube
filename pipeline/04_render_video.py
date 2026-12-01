@@ -425,6 +425,169 @@ def _draw_karaoke_subtitles(
             x += tw + gap
 
 
+def _fit_giant_lines(
+    draw: ImageDraw.ImageDraw,
+    text: str,
+    max_w: int,
+    start_size: int = 132,
+    min_size: int = 72,
+    max_lines: int = 2,
+) -> tuple[ImageFont.FreeTypeFont, list[str]]:
+    """Find the LARGEST ExtraBold font size that fits text cleanly into <= max_lines within max_w."""
+    clean = " ".join(text.strip().split()).upper()
+    if not clean:
+        return _font("extrabold", min_size), []
+    for sz in range(start_size, min_size - 1, -4):
+        fnt = _font("extrabold", sz)
+        lines = _wrap_text_lines(draw, clean, fnt, max_w=max_w, max_lines=max_lines)
+        # Ensure no words were dropped and every line fits cleanly inside max_w
+        if " ".join(lines).split() == clean.split() and all(draw.textlength(ln, font=fnt) <= max_w for ln in lines):
+            return fnt, lines
+    fnt = _font("extrabold", min_size)
+    return fnt, _wrap_text_lines(draw, clean, fnt, max_w=max_w, max_lines=max_lines)
+
+
+def _render_shock_thumbnail_frame(
+    hero_shot: Image.Image,
+    script: dict[str, Any],
+    domain: str,
+    theme: dict[str, tuple[int, int, int]],
+) -> Image.Image:
+    """ULTRA-HIGH-CTR 1080x1920 SHOCK THUMBNAIL COVER at 0.00s-0.40s (Frames 0..11 @30fps).
+    Designed so the user can effortlessly pick Frame 0:00 on the YouTube Mobile App as a giant-text Shorts cover!"""
+    # 1. Deep dark cinematic backdrop with real-UI subtle texture + dual red/amber studio spotlights
+    bg = ImageOps.fit(hero_shot, (W, H), method=Image.Resampling.BILINEAR, centering=(0.5, 0.25))
+    bg = bg.filter(ImageFilter.GaussianBlur(22))
+    base_arr = np.array(bg, dtype=np.float32) * 0.14 + np.array((8, 11, 20), dtype=np.float32) * 0.86
+
+    yy, xx = np.ogrid[:H, :W]
+    d_red = np.sqrt(((xx - W * 0.50) / 640.0) ** 2 + ((yy - H * 0.28) / 500.0) ** 2)
+    g_red = np.clip(1.0 - d_red, 0.0, 1.0) ** 1.8 * 0.44
+    d_gold = np.sqrt(((xx - W * 0.50) / 580.0) ** 2 + ((yy - H * 0.68) / 480.0) ** 2)
+    g_gold = np.clip(1.0 - d_gold, 0.0, 1.0) ** 2 * 0.22
+
+    red_col = np.array((239, 68, 68), dtype=np.float32)
+    gold_col = np.array((250, 204, 21), dtype=np.float32)
+    arr = base_arr * (1.0 - g_red[..., None]) + red_col * g_red[..., None]
+    arr = arr * (1.0 - g_gold[..., None]) + gold_col * g_gold[..., None]
+    canvas = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), mode="RGB")
+    draw = ImageDraw.Draw(canvas)
+
+    # 2. TOP SHOCK ALERT RIBBON (Y=150..248) — High-contrast Crimson Red pill + crisp vector warning icon
+    badge = (script.get("thumb_badge") or script.get("series_tag") or "99% CHƯA BIẾT").strip().upper()[:18]
+    f_badge = _font("extrabold", 48)
+    b_txt_w = int(draw.textlength(badge, font=f_badge))
+    icon_d = 50
+    pill_w = min(W - 72, b_txt_w + icon_d + 100)
+    px0 = (W - pill_w) // 2
+    py0, py1 = 150, 248
+    # Hard drop shadow
+    draw.rounded_rectangle((px0, py0 + 9, px0 + pill_w, py1 + 9), radius=26, fill=(5, 7, 14))
+    draw.rounded_rectangle((px0, py0, px0 + pill_w, py1), radius=26, fill=(220, 38, 38), outline=(255, 255, 255), width=5)
+    # Crisp vector yellow exclamation circle (zero missing-emoji squares on Linux!)
+    icx, icy = px0 + 32 + icon_d // 2, (py0 + py1) // 2
+    draw.ellipse((icx - 24, icy - 24, icx + 24, icy + 24), fill=(250, 204, 21))
+    draw.rounded_rectangle((icx - 4, icy - 15, icx + 4, icy + 4), radius=3, fill=(15, 23, 42))
+    draw.ellipse((icx - 4, icy + 9, icx + 4, icy + 17), fill=(15, 23, 42))
+    tb = draw.textbbox((0, 0), badge, font=f_badge)
+    draw.text((px0 + 32 + icon_d + 18, py0 + (py1 - py0 - (tb[3] - tb[1])) // 2 - tb[1]), badge, font=f_badge, fill=(255, 255, 255))
+
+    # 3. GIANT 2-TONE SHOCK HEADLINE (Y=276..948, edge-to-edge 996px wide — ultra-readable on 1.5cm mobile cards!)
+    line1_raw = (script.get("thumb_line1") or script.get("hook_before") or script.get("cover_headline") or "MẸO MÁY TÍNH").strip()
+    line2_raw = (script.get("thumb_line2") or script.get("hook_after") or script.get("cover_sub") or "XEM NGAY 30 GIÂY!").strip()
+
+    max_hw = W - 76
+    f1, l1_list = _fit_giant_lines(draw, line1_raw, max_w=max_hw, start_size=148, min_size=82, max_lines=2)
+    f2, l2_list = _fit_giant_lines(draw, line2_raw, max_w=max_hw, start_size=156, min_size=84, max_lines=2)
+    # Keep total lines <= 3 so Vietnamese diacritics always have massive breathing room
+    if len(l1_list) + len(l2_list) > 3:
+        f1, l1_list = _fit_giant_lines(draw, line1_raw, max_w=max_hw, start_size=118, min_size=72, max_lines=1)
+        f2, l2_list = _fit_giant_lines(draw, line2_raw, max_w=max_hw, start_size=136, min_size=76, max_lines=2)
+
+    items: list[tuple[str, ImageFont.FreeTypeFont, tuple[int, int, int], bool]] = []
+    for ln in l1_list:
+        items.append((ln, f1, (255, 255, 255), False))
+    for ln in l2_list:
+        items.append((ln, f2, (250, 204, 21), True))
+
+    # Compute exact ink height per line so Vietnamese ascenders/descenders never touch
+    line_metrics: list[tuple[str, ImageFont.FreeTypeFont, tuple[int, int, int], bool, int, int, int]] = []
+    gap_y = 30
+    for ln, fnt, col, is_accent in items:
+        bb = draw.textbbox((0, 0), ln, font=fnt, stroke_width=11)
+        lw_px = bb[2] - bb[0]
+        lh_px = bb[3] - bb[1]
+        line_metrics.append((ln, fnt, col, is_accent, lw_px, lh_px, bb[1]))
+
+    total_h = sum(m[5] for m in line_metrics) + gap_y * max(0, len(line_metrics) - 1)
+    band_top, band_bot = 276, 944
+    if total_h > (band_bot - band_top):
+        gap_y = 14
+        total_h = sum(m[5] for m in line_metrics) + gap_y * max(0, len(line_metrics) - 1)
+    cur_y = band_top + max(0, ((band_bot - band_top) - total_h) // 2)
+
+    for ln, fnt, col, is_accent, lw_px, lh_px, y_off in line_metrics:
+        tx = (W - lw_px) // 2
+        ty = cur_y - y_off
+        # Heavy 3D drop shadow first, then thick black stroke + razor-sharp fill
+        draw.text((tx, ty + 12), ln, font=fnt, fill=(4, 6, 12), stroke_width=13, stroke_fill=(4, 6, 12))
+        draw.text((tx, ty), ln, font=fnt, fill=col, stroke_width=11, stroke_fill=(8, 11, 20))
+        cur_y += lh_px + gap_y
+
+    # 4. BRIGHT REAL UI PROOF STAGE (Y=984..1590, X=54..1026) — Proves real app/OS demo immediately!
+    fx, fy, fw, fh, bar_h = 54, 984, W - 108, 606, 36
+    # Outer soft yellow-amber glow
+    glow_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(glow_layer).rounded_rectangle((fx - 8, fy - 8, fx + fw + 8, fy + fh + 8), radius=34, fill=(250, 204, 21, 105))
+    glow_layer = glow_layer.filter(ImageFilter.GaussianBlur(18))
+    canvas = Image.alpha_composite(canvas.convert("RGBA"), glow_layer).convert("RGB")
+    draw = ImageDraw.Draw(canvas)
+
+    frame = Image.new("RGBA", (fw, fh), (15, 23, 42, 255))
+    fd = ImageDraw.Draw(frame)
+    fd.rectangle((0, 0, fw, bar_h), fill=(22, 30, 46, 255))
+    for i, col in enumerate([(239, 68, 68), (245, 158, 11), (16, 185, 129)]):
+        fd.ellipse((22 + i * 20 - 5, 13, 22 + i * 20 + 5, 23), fill=col)
+    # Place domain cleanly on right side so top-center down-arrow NEVER covers any text!
+    f_dom = _font("mono", 17)
+    dom_s = domain[:28]
+    db = fd.textbbox((0, 0), dom_s, font=f_dom)
+    fd.text((fw - (db[2] - db[0]) - 24, 9), dom_s, font=f_dom, fill=(148, 163, 184))
+    view = _prepare_stage_shot(hero_shot, fw, fh - bar_h, 0.0, "ui_top")
+    frame.paste(view, (0, bar_h))
+
+    mask = Image.new("L", (fw, fh), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, fw - 1, fh - 1), radius=28, fill=255)
+    canvas.paste(frame, (fx, fy), mask)
+    draw.rounded_rectangle((fx, fy, fx + fw - 1, fy + fh - 1), radius=28, outline=(250, 204, 21), width=7)
+
+    # Bold 3D Red/Yellow Down Pointer Badge bridging Headline -> Real UI Proof Frame!
+    acx, acy = W // 2, fy - 4
+    draw.ellipse((acx - 44, acy - 44, acx + 44, acy + 44), fill=(220, 38, 38), outline=(255, 255, 255), width=5)
+    draw.polygon([(acx - 20, acy - 10), (acx + 20, acy - 10), (acx, acy + 22)], fill=(250, 204, 21))
+
+    # 5. HIGH-CONTRAST SOLID EMERALD/YELLOW BOTTOM PAYOFF STAMP (Y=1624..1722 — pops even on 180px mobile shelf!)
+    scenes = script.get("scenes") or []
+    st_val = next(((s.get("stat_value") or "").strip() for s in scenes if (s.get("stat_value") or "").strip()), "")
+    sub_cand = (script.get("hook_after") or script.get("cover_sub") or "").strip()
+    if sub_cand and sub_cand.upper() != line2_raw.upper() and len(sub_cand) <= 28:
+        stamp = sub_cand.upper()
+    elif st_val:
+        stamp = f"XEM NGAY  •  {st_val.upper()}"
+    else:
+        stamp = "MIỄN PHÍ 100%  •  XEM NGAY"
+    f_st = _font("extrabold", 42)
+    while draw.textlength(stamp, font=f_st) > W - 160 and len(stamp) > 14:
+        stamp = stamp.rsplit(" ", 1)[0]
+    sw = min(W - 84, int(draw.textlength(stamp, font=f_st)) + 96)
+    sx0, sy0, sy1 = (W - sw) // 2, 1624, 1722
+    draw.rounded_rectangle((sx0, sy0 + 7, sx0 + sw, sy1 + 7), radius=26, fill=(4, 6, 12))
+    draw.rounded_rectangle((sx0, sy0, sx0 + sw, sy1), radius=26, fill=(16, 185, 129), outline=(255, 255, 255), width=4)
+    sb = draw.textbbox((0, 0), stamp, font=f_st)
+    draw.text(((W - (sb[2] - sb[0])) // 2, sy0 + (sy1 - sy0 - (sb[3] - sb[1])) // 2 - sb[1]), stamp, font=f_st, fill=(9, 14, 26))
+    return canvas
+
+
 def _render_cover_frame(
     base_bg: Image.Image,
     logo_rgba: Image.Image,
@@ -842,7 +1005,7 @@ def run_stage_4(job_dir: Path) -> dict[str, Any]:
 
     timeline = manifest["timeline"]
     total_dur_s = float(manifest["total_dur_s"])
-    cover_dur_s = float(manifest.get("cover_dur_s", 0.16))
+    cover_dur_s = float(manifest.get("cover_dur_s", 0.40))
     master_wav = Path(manifest["master_wav"])
     domain = manifest["domain"]
     shots = [Image.open(p).convert("RGB") for p in manifest["shot_paths"]]
@@ -860,17 +1023,19 @@ def run_stage_4(job_dir: Path) -> dict[str, Any]:
     live_video_path = manifest.get("live_video_path") or ""
     live_reader = FFmpegFrameReader(live_video_path, 1024, 934) if (live_video_path and Path(live_video_path).exists()) else None
     has_ba_hook = bool((script.get("hook_before") or "").strip() and (script.get("hook_after") or "").strip())
-    hook_card_dur = min(2.45, float(timeline[0]["dur_s"]) * 0.72) if (has_ba_hook and timeline) else 0.0
+    hook_card_dur = min(2.35, float(timeline[0]["dur_s"]) * 0.70) if (has_ba_hook and timeline) else 0.0
 
     f_sub = _font("extrabold", 64)
     scene_pages = [_chunk_balanced_karaoke_pages(entry["words"], f_sub, max_w=830, max_words_per_line=3) for entry in timeline]
-    cover_preview = _render_fullbleed_hook_frame(shots[0], script, 0.45, theme, scene_pages[0] if scene_pages else [], progress_frac=0.02) if has_ba_hook else _render_cover_frame(_build_base_canvas(theme), logo_rgba, shots[0], script, domain, theme, zoom_prog=0.0)
+    # ALWAYS render dedicated giant-text Shock Cover Thumbnail at Frame 0..11 (0.00s-0.40s) for mobile Shorts thumbnail picker!
+    shock_cover_img = _render_shock_thumbnail_frame(shots[0], script, domain, theme)
     cover_png = job_dir / "cover_preview.png"
-    cover_preview.save(cover_png)
+    shock_cover_img.save(cover_png)
+    shock_cover_bytes = shock_cover_img.tobytes()
 
     out_mp4 = job_dir / f"{script['job_id']}.mp4"
     total_frames = int(math.ceil(total_dur_s * FPS))
-    cover_frames = 0 if has_ba_hook else int(round(cover_dur_s * FPS))
+    cover_frames = max(1, int(round(cover_dur_s * FPS)))
     xfade_s = 0.22
 
     # Clean container metadata (-map_metadata -1 -fflags +bitexact) removes synthetic Lavf encoder signatures
@@ -937,14 +1102,11 @@ def run_stage_4(job_dir: Path) -> dict[str, Any]:
 
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     assert proc.stdin is not None
-    raw_cover_bg = _build_base_canvas(theme)
     try:
         for fidx in range(total_frames):
             t_s = fidx / FPS
             if fidx < cover_frames:
-                zp = fidx / max(1, cover_frames)
-                cfr = _render_cover_frame(raw_cover_bg, logo_rgba, shots[0], script, domain, theme, zoom_prog=zp * 0.25)
-                proc.stdin.write(cfr.tobytes())
+                proc.stdin.write(shock_cover_bytes)
                 continue
 
             active_idx = len(timeline) - 1

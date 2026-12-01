@@ -616,7 +616,8 @@ def _gen_bgm(total_n: int, seed_idx: int = 0) -> np.ndarray:
 def produce_audio_for_job(script: dict[str, Any], audio_dir: Path, voice: str = TTS_VOICE_PRIMARY) -> tuple[str, float, list[dict[str, Any]]]:
     audio_dir.mkdir(parents=True, exist_ok=True)
     is_long = script.get("format") == "long"
-    cover_s = 0.0 if is_long else 0.16
+    # 0.40s (12 crisp frames @30fps) at 0:00 holds the Shock Cover Thumbnail cleanly for YouTube Mobile frame picker!
+    cover_s = 0.0 if is_long else 0.40
     job_seed = abs(hash(script.get("job_id", "seed"))) % 100_000
     rng = np.random.default_rng(job_seed)
 
@@ -708,6 +709,9 @@ def produce_audio_for_job(script: dict[str, Any], audio_dir: Path, voice: str = 
             elif role == "tool_demo":
                 _add_wave(mix, _gen_soft_click(rng), st + min(entry["dur_s"] * 0.42, 2.4), 0.13)
         else:
+            if idx == 0:
+                # Crisp subtle flash whoosh at 0.02s gives the 0.40s Shock Cover Thumbnail instant pattern-interrupt punch!
+                _add_wave(mix, _gen_whoosh(0.22, rng), 0.02, 0.085)
             if idx in (1, 3):
                 _add_wave(mix, _gen_whoosh(0.18, rng), max(0.0, st - 0.05), 0.055)
             if idx in (1, 2, 3):
@@ -870,7 +874,7 @@ def run_stage_3(job_dir: Path, voice: str = TTS_VOICE_PRIMARY) -> dict[str, Any]
         "scene_live_videos": scene_live_videos,
         "master_wav": master_wav,
         "srt_path": str(srt_path),
-        "cover_dur_s": 0.0 if is_long else 0.16,
+        "cover_dur_s": 0.0 if is_long else 0.40,
         "total_dur_s": total_dur_s,
         "voice": active_voice,
         "timeline": timeline,

@@ -645,6 +645,7 @@ def run_stage_6(job_dir: Path, backend: str = "dry-run", mode: str = "scheduled"
         if script.get("format", "short") == "short":
             tags_line = " ".join(h for h in script.get("hashtags", ["#MeoMayTinh", "#AppExtensionLab"]) if h.lower() != "#shorts")
             reels_cap = (
+                f"\n• 🖼️ Thumbnail Shock nằm sẵn ở đầu video (0:00–0:00.40) -> mở app YouTube kéo thanh chọn ảnh bìa về sát bên trái!"
                 f"\n\n📱 Caption copy nhanh cho TikTok / FB Reels:\n"
                 f"{script['video_title'].replace('#Shorts', '').replace('#shorts', '').strip()}\n"
                 f"Link công cụ ở bio: https://appextensionlab.pages.dev\n{tags_line}"
@@ -657,6 +658,8 @@ def run_stage_6(job_dir: Path, backend: str = "dry-run", mode: str = "scheduled"
             f"• Link: {res.get('youtube_url') or mp4_path.name}{sched_line}{studio_line}{err_line}{reels_cap}"
         )
         attach = [job_dir / "qc_sheet_3x3.png"]
+        if script.get("format", "short") == "short" and (job_dir / "cover_preview.png").exists():
+            attach.insert(0, job_dir / "cover_preview.png")
         if (job_dir / "thumbnail_1280x720.jpg").exists():
             attach.append(job_dir / "thumbnail_1280x720.jpg")
         # Always attach clean vertical MP4 (<= 48MB) for Shorts so user can cross-post to TikTok/Reels in 10 seconds!
