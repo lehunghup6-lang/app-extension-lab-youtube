@@ -382,6 +382,58 @@ def load_vn_mass_pain_seeds() -> int:
     return added
 
 
+def scrape_reddit_viral_tech(limit_per_sub: int = 5) -> int:
+    """Harvest HIGH-UPVOTE (>=300) consumer PC/Chrome/Software gems from curated Reddit communities."""
+    subs = [
+        ("software", "apps"),
+        ("Windows11", "pc_tips"),
+        ("chrome", "extensions"),
+        ("internetisbeautiful", "apps"),
+    ]
+    dev_noise = ["docker", "kubernetes", "rust ", "golang", "compiler", "linux kernel", "self-hosted", "homelab", "cli ", "sdk", "api ", "graphql"]
+    added = 0
+    for sub, default_pillar in subs:
+        try:
+            resp = requests.get(
+                f"https://www.reddit.com/r/{sub}/top.json?t=month&limit=15",
+                headers={"User-Agent": "AppExtensionLabCurator/2.0 (research)"},
+                timeout=14,
+            )
+            if resp.status_code != 200:
+                continue
+            for child in resp.json().get("data", {}).get("children", []):
+                d = child.get("data") or {}
+                if d.get("over_18") or int(d.get("ups", 0)) < 250:
+                    continue
+                raw_title = (d.get("title") or "").strip()
+                if len(raw_title) < 16 or raw_title.endswith("?"):
+                    continue
+                low = raw_title.lower()
+                if any(bad in low for bad in dev_noise):
+                    continue
+                ext_url = (d.get("url") or "").strip()
+                if "reddit.com" in ext_url or "redd.it" in ext_url:
+                    ext_url = ""
+                pillar = default_pillar if not ext_url else _classify_pillar(raw_title)
+                ok, _ = add_item_dedup(
+                    title=f"[Top Reddit] {raw_title[:84]}",
+                    pillar=pillar,
+                    source=f"reddit_{sub.lower()}",
+                    url=ext_url,
+                    summary=f"Chủ đề đạt {d.get('ups', 250)}+ upvote trên r/{sub}: {raw_title}. Chuyển hóa thành video tiếng Việt thực chiến dễ hiểu.",
+                    extra={"reddit_sub": sub, "reddit_ups": int(d.get("ups", 0))},
+                    priority=28,
+                    score=84.0,
+                )
+                if ok:
+                    added += 1
+                    if added >= limit_per_sub * len(subs):
+                        return added
+        except Exception as exc:
+            print(f"[stage1] reddit r/{sub} warn: {exc}")
+    return added
+
+
 def run_stage_1(refill_threshold: int = 8) -> dict[str, Any]:
     init_store()
     my_apps_res = expand_my_apps_to_store()
@@ -390,10 +442,8 @@ def run_stage_1(refill_threshold: int = 8) -> dict[str, Any]:
         "vn_mass_pain": load_vn_mass_pain_seeds(),
         "priority_promos": load_priority_promos(),
         "curated_seed": seed_curated(),
+        "reddit_viral_tech": scrape_reddit_viral_tech(),
         "competitor_youtube_rss": scrape_competitor_youtube_rss(),
-        "product_hunt": scrape_product_hunt(),
-        "github_trending": scrape_github_trending(),
-        "show_hn": scrape_show_hn(),
         "ai_refill": {},
     }
     stats = get_store_stats()
@@ -401,6 +451,14 @@ def run_stage_1(refill_threshold: int = 8) -> dict[str, Any]:
         avail = stats["available_by_pillar"].get(pillar, 0)
         if avail < refill_threshold:
             counts["ai_refill"][pillar] = ai_perpetual_refill(pillar, count=8)
+
+    # Strict AI Viral Gatekeeper: evaluate all unscored scraped ideas & auto-reject boring low-viral topics (<82/100)
+    try:
+        import importlib
+        s1b = importlib.import_module("pipeline.01b_viral_idea_scorer")
+        counts["viral_gate"] = s1b.score_ideas(audit_all=False, min_score=82, max_items=100)
+    except Exception as exc:
+        print(f"[stage1] viral gate warn (non-fatal): {exc}")
 
     export_git_registries()
     export_master_csv(STATE_DIR / "master_idea_bank.csv")

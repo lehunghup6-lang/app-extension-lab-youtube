@@ -103,125 +103,128 @@ def _build_card_markups(script: dict[str, Any]) -> list[str]:
         width: 100vw; height: 100vh; overflow: hidden;
         font-family: 'Be Vietnam Pro', 'Segoe UI', 'DejaVu Sans', sans-serif;
         background:
-          radial-gradient(circle at 76% 24%, rgba(37,99,235,0.16), transparent 55%),
-          linear-gradient(155deg, #FFFFFF 0%, #F8FAFC 55%, #EFF6FF 100%);
+          radial-gradient(circle at 80% 18%, rgba(59,130,246,0.28), transparent 52%),
+          radial-gradient(circle at 18% 82%, rgba(16,185,129,0.20), transparent 50%),
+          linear-gradient(155deg, #090E1A 0%, #0F172A 55%, #111827 100%);
         display: flex; align-items: center; justify-content: center;
-        color: #0F172A;
+        color: #F8FAFC;
       }
       .grid {
         position: fixed; inset: 0;
-        background-image: radial-gradient(rgba(15,23,42,0.09) 1.5px, transparent 1.5px);
-        background-size: 30px 30px;
+        background-image: radial-gradient(rgba(148,163,184,0.16) 1.5px, transparent 1.5px);
+        background-size: 32px 32px;
       }
       .card {
         position: relative; z-index: 2;
-        width: 78%; padding: 48px 44px; border-radius: 34px;
-        background: rgba(255,255,255,0.96); border: 2px solid #E2E8F0;
-        box-shadow: 0 28px 64px -18px rgba(15,23,42,0.18);
-        display: flex; flex-direction: column; gap: 26px;
+        width: 92%; padding: 54px 48px; border-radius: 36px;
+        background: rgba(15,23,42,0.88); border: 2.5px solid rgba(148,163,184,0.28);
+        box-shadow: 0 32px 72px rgba(0,0,0,0.55);
+        display: flex; flex-direction: column; gap: 32px;
       }
       .chip {
-        align-self: flex-start; padding: 9px 20px; border-radius: 999px;
-        background: #EFF6FF; border: 1.5px solid #BFDBFE;
-        color: #1D4ED8; font-weight: 800; font-size: 20px; letter-spacing: 0.05em;
+        align-self: flex-start; padding: 12px 26px; border-radius: 999px;
+        background: rgba(37,99,235,0.22); border: 2px solid #60A5FA;
+        color: #93C5FD; font-weight: 800; font-size: 26px; letter-spacing: 0.05em;
       }
-      .keys { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 18px 0; flex-wrap: wrap; }
+      .keys { display: flex; align-items: center; justify-content: center; gap: 20px; padding: 24px 0; flex-wrap: wrap; }
       .keycap {
-        min-width: 112px; padding: 24px 30px; text-align: center; border-radius: 22px;
-        background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
-        color: #FFF; font-size: 42px; font-weight: 800; border: 2px solid #334155;
-        box-shadow: 0 10px 0 #020617, 0 20px 34px rgba(15,23,42,0.28);
+        min-width: 138px; padding: 30px 38px; text-align: center; border-radius: 26px;
+        background: linear-gradient(180deg, #334155 0%, #1E293B 100%);
+        color: #FFF; font-size: 56px; font-weight: 800; border: 3px solid #64748B;
+        box-shadow: 0 12px 0 #020617, 0 24px 42px rgba(0,0,0,0.45);
       }
       .keycap:last-child {
-        background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%);
-        border-color: #60A5FA; box-shadow: 0 10px 0 #1E40AF, 0 22px 40px rgba(37,99,235,0.4);
+        background: linear-gradient(180deg, #FACC15 0%, #EAB308 100%);
+        color: #090E1A; border-color: #FEF08A; box-shadow: 0 12px 0 #A16207, 0 24px 46px rgba(250,204,21,0.38);
       }
-      .plus { font-size: 40px; font-weight: 800; color: #94A3B8; }
-      .title { font-size: 36px; font-weight: 800; line-height: 1.25; color: #0F172A; text-align: center; }
+      .plus { font-size: 52px; font-weight: 800; color: #94A3B8; }
+      .title { font-size: 48px; font-weight: 800; line-height: 1.24; color: #FFFFFF; text-align: center; }
       .cmd-pill {
-        align-self: center; padding: 12px 24px; border-radius: 14px;
-        background: #F1F5F9; border: 1.5px solid #CBD5E1;
+        align-self: center; padding: 18px 30px; border-radius: 18px;
+        background: rgba(16,185,129,0.16); border: 2px solid #34D399;
         font-family: 'JetBrains Mono', Consolas, monospace;
-        font-size: 22px; font-weight: 700; color: #1E293B; text-align: center;
+        font-size: 29px; font-weight: 800; color: #6EE7B7; text-align: center;
       }
     """
 
-    # Card 0: Tactile 3D Keycap / Hero Tool Badge
+    # Card 0: Giant High-Contrast 3D Keycap / Hero Tool Badge
     c0 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{base_css}</style></head>
     <body><div class="grid"></div>
       <div class="card">
         <div class="chip">{html.escape(platform)}</div>
         <div class="keys">{keycaps_html}</div>
-        <div class="title">{html.escape(title)}</div>
-        <div class="cmd-pill">{html.escape(command)}</div>
+        <div class="title">{html.escape(_smart_trunc(title, 66))}</div>
+        <div class="cmd-pill">{html.escape(_smart_trunc(command, 52))}</div>
       </div>
     </body></html>"""
 
-    # Card 1: Clean Feature Breakdown (uses ACTUAL script scenes, zero mid-word cuts or generic boilerplate!)
+    # Card 1: Full-Bleed Dark Bold Step Terminal (big 34px readable steps on phone!)
     s_bullets = [
-        _smart_trunc(scenes[i].get("display_text") or "", 84)
+        _smart_trunc(scenes[i].get("display_text") or "", 64)
         for i in range(1, min(4, len(scenes)))
         if (scenes[i].get("display_text") or "").strip()
     ]
     while len(s_bullets) < 3:
-        s_bullets.append(_smart_trunc(command, 68))
+        s_bullets.append(_smart_trunc(command, 56))
     c1 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
       * {{ margin:0; padding:0; box-sizing:border-box; }}
       body {{
         width: 100vw; height: 100vh; overflow: hidden;
         font-family: 'Be Vietnam Pro', 'Segoe UI', 'DejaVu Sans', sans-serif;
-        background: linear-gradient(155deg, #0F172A 0%, #111827 60%, #1E293B 100%);
+        background: linear-gradient(155deg, #090E1A 0%, #0F172A 60%, #1E293B 100%);
         display: flex; align-items: center; justify-content: center;
       }}
       .term {{
-        width: 82%; border-radius: 26px; overflow: hidden;
-        background: #0B0F19; border: 1.5px solid rgba(148,163,184,0.22);
-        box-shadow: 0 34px 74px rgba(0,0,0,0.55);
+        width: 92%; border-radius: 30px; overflow: hidden;
+        background: #0B1120; border: 2.5px solid rgba(96,165,250,0.35);
+        box-shadow: 0 34px 74px rgba(0,0,0,0.65);
       }}
       .bar {{
-        padding: 18px 26px; background: #161D2F; display: flex; align-items: center; gap: 10px;
-        border-bottom: 1px solid rgba(148,163,184,0.14);
+        padding: 20px 28px; background: #162033; display: flex; align-items: center; gap: 12px;
+        border-bottom: 1.5px solid rgba(148,163,184,0.18);
       }}
-      .dot {{ width: 13px; height: 13px; border-radius: 50%; }}
+      .dot {{ width: 16px; height: 16px; border-radius: 50%; }}
       .r {{ background:#EF4444; }} .y {{ background:#F59E0B; }} .g {{ background:#10B981; }}
-      .bt {{ margin-left: 12px; color: #94A3B8; font-family: Consolas, monospace; font-size: 19px; }}
-      .bd {{ padding: 34px 32px; display: flex; flex-direction: column; gap: 18px; }}
-      .cmd {{ color: #93C5FD; font-family: Consolas, monospace; font-size: 25px; font-weight: 700; line-height: 1.35; }}
+      .bt {{ margin-left: 14px; color: #E2E8F0; font-family: Consolas, monospace; font-size: 26px; font-weight: 700; }}
+      .bd {{ padding: 38px 34px; display: flex; flex-direction: column; gap: 22px; }}
+      .cmd {{ color: #FACC15; font-family: Consolas, monospace; font-size: 34px; font-weight: 800; line-height: 1.3; }}
       .cmd span {{ color: #34D399; }}
       .step {{
-        padding: 16px 22px; border-radius: 14px;
-        background: rgba(255,255,255,0.05); border: 1px solid rgba(148,163,184,0.22);
-        color: #F1F5F9; font-size: 22px; font-weight: 600; line-height: 1.35;
+        padding: 22px 26px; border-radius: 18px;
+        background: rgba(30,41,59,0.88); border: 2px solid rgba(148,163,184,0.28);
+        color: #FFFFFF; font-size: 32px; font-weight: 700; line-height: 1.32;
       }}
+      .step b {{ color: #34D399; margin-right: 10px; }}
     </style></head>
     <body>
       <div class="term">
         <div class="bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
-          <div class="bt">{html.escape(_smart_trunc(shortcut, 34))}</div>
+          <div class="bt">{html.escape(_smart_trunc(shortcut, 30))}</div>
         </div>
         <div class="bd">
-          <div class="cmd"><span>$</span> {html.escape(_smart_trunc(command, 56))}</div>
-          <div class="step">1. {html.escape(s_bullets[0])}</div>
-          <div class="step">2. {html.escape(s_bullets[1])}</div>
-          <div class="step">3. {html.escape(s_bullets[2])}</div>
+          <div class="cmd"><span>$</span> {html.escape(_smart_trunc(command, 44))}</div>
+          <div class="step"><b>01</b>{html.escape(s_bullets[0])}</div>
+          <div class="step"><b>02</b>{html.escape(s_bullets[1])}</div>
+          <div class="step"><b>03</b>{html.escape(s_bullets[2])}</div>
         </div>
       </div>
     </body></html>"""
 
-    # Card 2: Practical Action Summary Card (actual tool command + real scene stat, zero boilerplate)
-    cta_line = _smart_trunc(scenes[3].get("display_text") if len(scenes) > 3 else command, 86)
+    # Card 2: Giant Bold Result Summary Card (zero tiny fonts!)
+    cta_line = _smart_trunc(scenes[3].get("display_text") if len(scenes) > 3 else command, 68)
     c2 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{base_css}
-      .rows {{ display: flex; flex-direction: column; gap: 18px; }}
-      .row {{ display: flex; align-items: center; gap: 18px; padding: 22px 24px; border-radius: 20px; border: 1.5px solid #E2E8F0; background: #F8FAFC; }}
-      .row.good {{ background: #EFF6FF; border-color: #2563EB; }}
+      .rows {{ display: flex; flex-direction: column; gap: 24px; }}
+      .row {{ display: flex; align-items: center; gap: 22px; padding: 28px 30px; border-radius: 24px; border: 2px solid rgba(148,163,184,0.28); background: rgba(30,41,59,0.75); }}
+      .row.good {{ background: rgba(6,78,59,0.45); border-color: #10B981; border-width: 3px; }}
       .ico {{
-        width: 50px; height: 50px; border-radius: 14px; flex-shrink: 0;
+        width: 68px; height: 68px; border-radius: 18px; flex-shrink: 0;
         display: flex; align-items: center; justify-content: center;
-        font-size: 24px; font-weight: 800; color: #FFF; background: #475569;
+        font-size: 34px; font-weight: 800; color: #FFF; background: #2563EB;
       }}
-      .row.good .ico {{ background: #2563EB; }}
-      .rt {{ font-size: 24px; font-weight: 800; color: #0F172A; line-height: 1.3; }}
-      .rs {{ font-size: 19px; font-weight: 500; color: #475569; margin-top: 4px; line-height: 1.35; }}
+      .row.good .ico {{ background: #10B981; color: #052E16; }}
+      .rt {{ font-size: 36px; font-weight: 800; color: #FFFFFF; line-height: 1.25; }}
+      .row.good .rt {{ color: #FACC15; }}
+      .rs {{ font-size: 27px; font-weight: 600; color: #CBD5E1; margin-top: 8px; line-height: 1.32; }}
     </style></head>
     <body><div class="grid"></div>
       <div class="card">
@@ -229,10 +232,10 @@ def _build_card_markups(script: dict[str, Any]) -> list[str]:
         <div class="rows">
           <div class="row">
             <div class="ico">1</div>
-            <div><div class="rt">{html.escape(_smart_trunc(shortcut, 42))}</div><div class="rs">{html.escape(_smart_trunc(command, 74))}</div></div>
+            <div><div class="rt">{html.escape(_smart_trunc(shortcut, 34))}</div><div class="rs">{html.escape(_smart_trunc(command, 56))}</div></div>
           </div>
           <div class="row good">
-            <div class="ico">2</div>
+            <div class="ico">✓</div>
             <div><div class="rt">{html.escape(b2)}</div><div class="rs">{html.escape(cta_line)}</div></div>
           </div>
         </div>
@@ -439,7 +442,7 @@ def capture_visuals_for_job(script: dict[str, Any], visuals_dir: Path) -> tuple[
         return [str(p) for p in [card_paths[0], card_paths[1], card_paths[2], card_paths[0], card_paths[2]]], extra.get("platform", "Windows 11"), ""
 
     shots, live_mp4_str, domain = _record_live_browser_session(
-        url, visuals_dir, vp_w=860, vp_h=780, out_w=984, out_h=854, fps=30, prefix="web", max_shots=5
+        url, visuals_dir, vp_w=760, vp_h=700, out_w=1024, out_h=934, fps=30, prefix="web", max_shots=5
     )
 
     # Prioritize REAL live screenshots + authentic tight detail crops (NO canned AI comparison cards!)

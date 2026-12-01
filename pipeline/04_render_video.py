@@ -99,91 +99,98 @@ class FFmpegFrameReader:
             self.proc = None
 
 
-def _build_before_after_hook_view(
+def _render_fullbleed_hook_frame(
     hero_shot: Image.Image,
     script: dict[str, Any],
     scene_t: float,
     theme: dict[str, tuple[int, int, int]],
-    view_w: int = 984,
-    view_h: int = 854,
+    pages: list[list[list[dict[str, Any]]]],
+    progress_frac: float = 0.0,
 ) -> Image.Image:
-    """Thumb-stopping 0–2.2s Before/After split visual hook inside the main stage (kills 0.8s swipe-away!)."""
-    before_txt = (script.get("hook_before") or "").strip()
-    after_txt = (script.get("hook_after") or "").strip()
-    if not before_txt or not after_txt:
-        return _prepare_stage_shot(hero_shot, view_w, view_h, min(1.0, scene_t / 2.2), "ui_top")
+    """FULL-BLEED 1080x1920 Dark Cinema Impact Hook (0.0s -> 2.3s).
+    Zero browser chrome, zero duplicate boxes — massive 76-82px mobile-first contrast typography!"""
+    before_txt = (script.get("hook_before") or script.get("cover_headline") or "LÀM THỦ CÔNG MẤT GIỜ").strip()
+    after_txt = (script.get("hook_after") or script.get("cover_sub") or "XONG TRONG 1 CLICK").strip()
 
-    # Subtle dimmed live-UI backdrop so viewers instantly sense real tech software context
-    bg = ImageOps.fit(hero_shot, (view_w, view_h), method=Image.Resampling.BILINEAR, centering=(0.5, 0.0))
-    bg = bg.filter(ImageFilter.GaussianBlur(10))
-    dark_ov = Image.new("RGB", (view_w, view_h), (15, 23, 42))
-    canvas = Image.blend(bg, dark_ov, 0.84)
+    # Deep obsidian backdrop with subtle blurred real-UI texture so tech authenticity stays palpable
+    bg = ImageOps.fit(hero_shot, (W, H), method=Image.Resampling.BILINEAR, centering=(0.5, 0.2))
+    bg = bg.filter(ImageFilter.GaussianBlur(18))
+    dark_ov = Image.new("RGB", (W, H), (9, 14, 26))
+    canvas = Image.blend(bg, dark_ov, 0.88)
     draw = ImageDraw.Draw(canvas)
     accent = theme["accent"]
 
-    # Top Series / Hook micro-badge
-    series_lbl = (script.get("series_tag") or script.get("pillar_label") or "MẸO HAY").upper()[:26]
-    f_tag = _font("mono", 22)
-    tw = int(draw.textlength(series_lbl, font=f_tag)) + 44
-    tx0 = (view_w - tw) // 2
-    draw.rounded_rectangle((tx0, 56, tx0 + tw, 104), radius=24, fill=(30, 41, 59), outline=(71, 85, 105), width=2)
-    draw.text((tx0 + 22, 66), series_lbl, font=f_tag, fill=(203, 213, 225))
+    # Top Series / Alert Pill cleanly below Shorts top danger zone (Y=180..244)
+    series_lbl = (script.get("series_tag") or script.get("pillar_label") or "MẸO HAY").upper()[:24]
+    f_tag = _font("extrabold", 30)
+    tw = int(draw.textlength(series_lbl, font=f_tag)) + 64
+    tx0 = (W - tw) // 2
+    draw.rounded_rectangle((tx0, 180, tx0 + tw, 244), radius=32, fill=accent, outline=(255, 255, 255), width=2)
+    draw.text((tx0 + 32, 193), series_lbl, font=f_tag, fill=(255, 255, 255))
 
-    # BEFORE Card (Crimson pain point — visible right from frame 1!)
-    a_bef = ease_out_cubic(min(1.0, scene_t / 0.24))
-    by0 = 148 + int((1.0 - a_bef) * 28)
-    bx0, bx1, bh = 54, view_w - 54, 242
-    draw.rounded_rectangle((bx0, by0, bx1, by0 + bh), radius=28, fill=(43, 18, 28), outline=(239, 68, 68), width=4)
-    draw.rounded_rectangle((bx0 + 30, by0 + 26, bx0 + 242, by0 + 74), radius=14, fill=(220, 38, 38))
-    # Crisp vector X icon
-    ix, iy = bx0 + 50, by0 + 40
-    draw.line((ix, iy, ix + 18, iy + 18), fill=(255, 255, 255), width=4)
-    draw.line((ix + 18, iy, ix, iy + 18), fill=(255, 255, 255), width=4)
-    draw.text((bx0 + 82, by0 + 34), "CÁCH CŨ", font=_font("extrabold", 24), fill=(255, 255, 255))
-    f_big = _font("extrabold", 48)
-    b_lines = _wrap_text_lines(draw, before_txt, f_big, max_w=(bx1 - bx0 - 64), max_lines=2)
+    # GIANT BEFORE / PAIN CARD (Y=292..670, X=52..1028) — INSTANTLY VISIBLE AT t=0.0s!
+    a_bef = ease_out_cubic(min(1.0, (scene_t + 0.08) / 0.24))
+    by0 = 292 + int((1.0 - a_bef) * 22)
+    bx0, bx1, bh = 52, W - 52, 370
+    draw.rounded_rectangle((bx0, by0, bx1, by0 + bh), radius=34, fill=(45, 16, 26), outline=(239, 68, 68), width=5)
+    draw.rounded_rectangle((bx0 + 34, by0 + 32, bx0 + 278, by0 + 90), radius=16, fill=(220, 38, 38))
+    ix, iy = bx0 + 58, by0 + 49
+    draw.line((ix, iy, ix + 22, iy + 22), fill=(255, 255, 255), width=5)
+    draw.line((ix + 22, iy, ix, iy + 22), fill=(255, 255, 255), width=5)
+    draw.text((bx0 + 96, by0 + 42), "CÁCH CŨ", font=_font("extrabold", 28), fill=(255, 255, 255))
+
+    f_bef = _font("extrabold", 76)
+    b_lines = _wrap_text_lines(draw, before_txt, f_bef, max_w=(bx1 - bx0 - 72), max_lines=2)
+    if any(draw.textlength(ln, font=f_bef) > (bx1 - bx0 - 72) for ln in b_lines):
+        f_bef = _font("extrabold", 64)
+        b_lines = _wrap_text_lines(draw, before_txt, f_bef, max_w=(bx1 - bx0 - 72), max_lines=2)
+    b_start_y = by0 + (152 if len(b_lines) == 1 else 118)
     for li, ln in enumerate(b_lines):
-        draw.text((bx0 + 32, by0 + 96 + li * 60), ln, font=f_big, fill=(254, 226, 226))
+        draw.text((bx0 + 36, b_start_y + li * 96), ln, font=f_bef, fill=(255, 241, 242), stroke_width=3, stroke_fill=(24, 8, 14))
 
-    # Animated Down Arrow popping in at t=0.25s
-    if scene_t >= 0.25:
-        a_arr = ease_out_back(min(1.0, (scene_t - 0.25) / 0.28))
-        ay = int(420 + (1.0 - a_arr) * 18)
-        cx = view_w // 2
-        draw.ellipse((cx - 38, ay - 8, cx + 38, ay + 68), fill=accent, outline=(255, 255, 255), width=3)
-        draw.polygon([(cx - 16, ay + 24), (cx + 16, ay + 24), (cx, ay + 48)], fill=(255, 255, 255))
+    # GLOWING DOWN ARROW (Y=686..776) — visible immediately on frame 1 with punch-in!
+    a_arr = ease_out_back(min(1.0, (scene_t + 0.06) / 0.30))
+    ay = int(686 + (1.0 - a_arr) * 16)
+    cx = W // 2
+    draw.ellipse((cx - 46, ay, cx + 46, ay + 92), fill=(250, 204, 21), outline=(255, 255, 255), width=4)
+    draw.polygon([(cx - 20, ay + 34), (cx + 20, ay + 34), (cx, ay + 66)], fill=(9, 14, 26))
 
-    # AFTER Card (Vibrant emerald/accent breakthrough — springs in at t=0.36s!)
-    a_aft = ease_out_back(min(1.0, max(0.0, (scene_t - 0.36) / 0.34)))
-    y_after = 516 + int((1.0 - a_aft) * 46)
-    draw.rounded_rectangle((bx0, y_after, bx1, y_after + bh), radius=28, fill=(6, 46, 36), outline=(16, 185, 129), width=5)
-    draw.rounded_rectangle((bx0 + 30, y_after + 26, bx0 + 276, y_after + 74), radius=14, fill=(16, 185, 129))
-    # Crisp vector Checkmark icon
-    cx0, cy0 = bx0 + 48, y_after + 50
-    draw.line((cx0, cy0, cx0 + 7, cy0 + 8, cx0 + 20, cy0 - 8), fill=(255, 255, 255), width=4)
-    draw.text((bx0 + 82, y_after + 34), "CHỈ 1 CLICK", font=_font("extrabold", 24), fill=(255, 255, 255))
-    a_lines = _wrap_text_lines(draw, after_txt, f_big, max_w=(bx1 - bx0 - 64), max_lines=2)
+    # GIANT AFTER / PAYOFF CARD (Y=804..1190, X=52..1028) — ELECTRIC NEON YELLOW ON EMERALD!
+    a_aft = ease_out_back(min(1.0, (scene_t + 0.04) / 0.36))
+    y_after = 804 + int((1.0 - a_aft) * 32)
+    draw.rounded_rectangle((bx0, y_after, bx1, y_after + 382), radius=34, fill=(6, 48, 36), outline=(16, 185, 129), width=6)
+    draw.rounded_rectangle((bx0 + 34, y_after + 32, bx0 + 328, y_after + 90), radius=16, fill=(16, 185, 129))
+    cx0, cy0 = bx0 + 56, y_after + 62
+    draw.line((cx0, cy0, cx0 + 9, cy0 + 10, cx0 + 26, cy0 - 10), fill=(9, 14, 26), width=5)
+    draw.text((bx0 + 98, y_after + 42), "CHỈ 1 CLICK", font=_font("extrabold", 28), fill=(9, 14, 26))
+
+    f_aft = _font("extrabold", 80)
+    a_lines = _wrap_text_lines(draw, after_txt, f_aft, max_w=(bx1 - bx0 - 72), max_lines=2)
+    if any(draw.textlength(ln, font=f_aft) > (bx1 - bx0 - 72) for ln in a_lines):
+        f_aft = _font("extrabold", 66)
+        a_lines = _wrap_text_lines(draw, after_txt, f_aft, max_w=(bx1 - bx0 - 72), max_lines=2)
+    a_start_y = y_after + (156 if len(a_lines) == 1 else 120)
     for li, ln in enumerate(a_lines):
-        draw.text((bx0 + 32, y_after + 96 + li * 60), ln, font=f_big, fill=(255, 255, 255))
+        draw.text((bx0 + 36, a_start_y + li * 98), ln, font=f_aft, fill=(250, 204, 21), stroke_width=4, stroke_fill=(5, 24, 18))
 
-    # Subtle bottom teaser line
-    sub_hint = (script.get("cover_sub") or "")[:44]
-    if sub_hint:
-        f_h = _font("semibold", 24)
-        sw = int(draw.textlength(sub_hint, font=f_h))
-        draw.text(((view_w - sw) // 2, view_h - 54), sub_hint, font=f_h, fill=(148, 163, 184))
+    # Giant 66px Kinetic Captions synced cleanly inside Shorts Safe Zone
+    _draw_karaoke_subtitles(canvas, pages, scene_t, theme)
+    # Thin glowing progress bar
+    draw.rounded_rectangle((48, 1564, 916, 1572), radius=4, fill=(30, 41, 59))
+    draw.rounded_rectangle((48, 1564, 48 + max(16, int(868 * min(1.0, progress_frac))), 1572), radius=4, fill=(250, 204, 21))
     return canvas
 
 
 def _build_base_canvas(theme: dict[str, tuple[int, int, int]]) -> Image.Image:
+    """Deep Obsidian Studio Canvas for Shorts (3x higher contrast & focus on mobile screens)."""
     y = np.linspace(0.0, 1.0, H, dtype=np.float32)[:, None]
-    top = np.array(theme["bg_top"], dtype=np.float32)
-    bot = np.array(theme["bg_bot"], dtype=np.float32)
+    top = np.array((9, 14, 26), dtype=np.float32)
+    bot = np.array((17, 24, 39), dtype=np.float32)
     arr = np.broadcast_to((top * (1.0 - y) + bot * y)[:, None, :], (H, W, 3)).astype(np.uint8).copy()
 
     yy, xx = np.ogrid[:H, :W]
-    dist = np.sqrt(((xx - W * 0.80) / 580.0) ** 2 + ((yy - H * 0.24) / 640.0) ** 2)
-    glow = np.clip(1.0 - dist, 0.0, 1.0) ** 2 * 0.075
+    dist = np.sqrt(((xx - W * 0.50) / 620.0) ** 2 + ((yy - H * 0.36) / 680.0) ** 2)
+    glow = np.clip(1.0 - dist, 0.0, 1.0) ** 2 * 0.16
     acc = np.array(theme["accent"], dtype=np.float32)
     arr = np.clip(arr.astype(np.float32) * (1.0 - glow[..., None]) + acc * glow[..., None], 0, 255).astype(np.uint8)
     return Image.fromarray(arr, mode="RGB")
@@ -202,25 +209,17 @@ def _load_mini_logo(size: int = 44) -> Image.Image:
 
 
 def _draw_top_bar(canvas: Image.Image, logo_rgba: Image.Image, pillar_label: str, theme: dict[str, tuple[int, int, int]]) -> None:
+    """Minimal ultra-clean header strictly below YouTube Shorts top danger zone (Y=166..226) — zero clutter!"""
     draw = ImageDraw.Draw(canvas)
-    bx, by, bw, bh = 48, 108, 408, 66
-    draw.rounded_rectangle((bx, by, bx + bw, by + bh), radius=20, fill=(255, 255, 255), outline=PALETTE["border"], width=2)
-    canvas.paste(logo_rgba, (bx + 12, by + 11), logo_rgba)
-    draw.text((bx + 68, by + 18), CHANNEL_NAME, font=_font("bold", 24), fill=PALETTE["ink_dark"])
-
-    f_pill = _font("mono", 20)
-    bbox = draw.textbbox((0, 0), pillar_label, font=f_pill)
-    pw = (bbox[2] - bbox[0]) + 46
-    px = W - 48 - pw
-    draw.rounded_rectangle((px, by + 6, px + pw, by + bh - 6), radius=27, fill=theme["accent_soft"], outline=theme["accent_border"], width=2)
-    draw.ellipse((px + 18, by + 27, px + 30, by + 39), fill=theme["accent"])
-    draw.text((px + 38, by + 20), pillar_label, font=f_pill, fill=theme["accent"])
+    logo_sm = logo_rgba.resize((36, 36), Image.Resampling.LANCZOS)
+    canvas.paste(logo_sm, (36, 178), logo_sm)
+    draw.text((84, 182), "@AppExtensionLab", font=_font("bold", 23), fill=(148, 163, 184))
 
 
-def _build_stage_shadow(fw: int = 984, fh: int = 916) -> Image.Image:
+def _build_stage_shadow(fw: int = 1024, fh: int = 974) -> Image.Image:
     shadow = Image.new("RGBA", (fw + 36, fh + 36), (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).rounded_rectangle((18, 22, fw + 18, fh + 22), radius=30, fill=(15, 23, 42, 34))
-    return shadow.filter(ImageFilter.GaussianBlur(14))
+    ImageDraw.Draw(shadow).rounded_rectangle((18, 22, fw + 18, fh + 22), radius=32, fill=(0, 0, 0, 95))
+    return shadow.filter(ImageFilter.GaussianBlur(16))
 
 
 def _prepare_stage_shot(src_img: Image.Image, stage_w: int, stage_h: int, progress: float, focus: str) -> Image.Image:
@@ -228,13 +227,13 @@ def _prepare_stage_shot(src_img: Image.Image, stage_w: int, stage_h: int, progre
     base_scale = max(stage_w / sw, stage_h / sh)
     t = ease_out_cubic(progress)
     if focus == "ui_zoom":
-        zoom, cx, cy = 1.03 + 0.10 * t, 0.50, 0.45 + 0.05 * t
+        zoom, cx, cy = 1.06 + 0.12 * t, 0.50, 0.44 + 0.06 * t
     elif focus == "ui_top":
-        zoom, cx, cy = 1.01 + 0.07 * t, 0.50, 0.38 + 0.10 * t
+        zoom, cx, cy = 1.03 + 0.08 * t, 0.50, 0.36 + 0.10 * t
     elif focus == "ui_center":
-        zoom, cx, cy = 1.06 - 0.05 * t, 0.49 + 0.02 * t, 0.50
+        zoom, cx, cy = 1.10 - 0.06 * t, 0.50, 0.50
     else:
-        zoom, cx, cy = 1.00 + 0.05 * t, 0.50, 0.50
+        zoom, cx, cy = 1.02 + 0.07 * t, 0.50, 0.48
 
     cw = min(sw, max(64, int(stage_w / (base_scale * zoom))))
     ch = min(sh, max(64, int(stage_h / (base_scale * zoom))))
@@ -255,23 +254,21 @@ def _draw_browser_stage(
     xfade_alpha: float = 1.0,
     override_view: Image.Image | None = None,
 ) -> Image.Image:
-    fx, fy, fw, fh = 48, 206, 984, 916
-    bar_h = 62
+    """Bigger, brighter edge-to-edge stage (1024x974) with slim dark 40px address bar so UI pops on 6-inch phones."""
+    fx, fy, fw, fh = 28, 244, 1024, 974
+    bar_h = 40
     canvas.paste(cached_shadow, (fx - 18, fy - 14), cached_shadow)
 
-    frame = Image.new("RGBA", (fw, fh), (255, 255, 255, 255))
+    frame = Image.new("RGBA", (fw, fh), (15, 23, 42, 255))
     fd = ImageDraw.Draw(frame)
-    fd.rectangle((0, 0, fw, bar_h), fill=(248, 250, 252, 255))
-    fd.line((0, bar_h - 1, fw, bar_h - 1), fill=(226, 232, 240, 255), width=2)
+    fd.rectangle((0, 0, fw, bar_h), fill=(22, 30, 46, 255))
     for i, col in enumerate([(239, 68, 68), (245, 158, 11), (16, 185, 129)]):
-        fd.ellipse((28 + i * 24 - 7, 24, 28 + i * 24 + 7, 38), fill=col)
+        fd.ellipse((24 + i * 20 - 5, 15, 24 + i * 20 + 5, 25), fill=col)
 
-    ax0, ay0, ax1, ay1 = 128, 13, fw - 128, bar_h - 13
-    fd.rounded_rectangle((ax0, ay0, ax1, ay1), radius=12, fill=(255, 255, 255, 255), outline=(226, 232, 240, 255), width=2)
-    f_dom = _font("mono", 20)
-    dom = domain[:40]
+    f_dom = _font("mono", 18)
+    dom = domain[:42]
     db = fd.textbbox((0, 0), dom, font=f_dom)
-    fd.text(((ax0 + ax1 - (db[2] - db[0])) // 2, ay0 + 6), dom, font=f_dom, fill=PALETTE["ink_muted"])
+    fd.text(((fw - (db[2] - db[0])) // 2, 10), dom, font=f_dom, fill=(148, 163, 184))
 
     view = override_view if override_view is not None else _prepare_stage_shot(shot_img, fw, fh - bar_h, scene_progress, focus)
     if prev_view is not None and 0.0 <= xfade_alpha < 1.0:
@@ -280,7 +277,7 @@ def _draw_browser_stage(
     else:
         frame.paste(view, (0, bar_h))
     canvas.paste(frame, (fx, fy), cached_mask)
-    ImageDraw.Draw(canvas).rounded_rectangle((fx, fy, fx + fw - 1, fy + fh - 1), radius=28, outline=(203, 213, 225), width=3)
+    ImageDraw.Draw(canvas).rounded_rectangle((fx, fy, fx + fw - 1, fy + fh - 1), radius=30, outline=(71, 85, 105), width=3)
     return view
 
 
@@ -322,53 +319,31 @@ def _draw_desktop_cursor(canvas: Image.Image, fx: int, fy: int, fw: int, fh: int
 
 
 def _draw_callout_row(canvas: Image.Image, meta: dict[str, Any], scene_t: float, theme: dict[str, tuple[int, int, int]]) -> None:
-    badge_text = (meta.get("badge_text") or "").strip().upper()[:24]
-    stat_val = (meta.get("stat_value") or "").strip()[:11]
-    stat_lbl = (meta.get("stat_label") or "").strip()[:16]
-    if not badge_text and not stat_val:
+    """Single ultra-focused top-right pill (eliminates distracting twin bottom boxes competing with captions!)."""
+    badge_text = (meta.get("badge_text") or "").strip().upper()[:20]
+    stat_val = (meta.get("stat_value") or "").strip()[:10]
+    combined = f"{badge_text} · {stat_val}" if (badge_text and stat_val and stat_val.lower() not in badge_text.lower()) else (badge_text or stat_val)
+    if not combined:
         return
 
-    anim = ease_out_back(min(1.0, max(0.0, (scene_t - 0.04) / 0.28)))
-    y0 = 1152 + int((1.0 - anim) * 24)
-    h_box = 88
-    x0, max_right = 48, 916
+    anim = ease_out_back(min(1.0, max(0.0, scene_t / 0.25)))
+    y0 = 166 + int((1.0 - anim) * 14)
+    h_box = 58
     accent = theme["accent"]
 
     draw = ImageDraw.Draw(canvas)
-    f_badge = _font("bold", 30)
-    f_stat = _font("extrabold", 28)
-    f_slbl = _font("semibold", 16)
+    f_badge = _font("extrabold", 26)
+    while draw.textlength(combined, font=f_badge) > 540 and len(combined) > 12:
+        combined = combined.rsplit(" ", 1)[0]
+    bw = min(620, int(draw.textlength(combined, font=f_badge)) + 52)
+    x0 = W - 32 - bw
 
-    stat_w = 0
-    if stat_val:
-        sb = draw.textbbox((0, 0), stat_val, font=f_stat)
-        lb = draw.textbbox((0, 0), stat_lbl, font=f_slbl) if stat_lbl else (0, 0, 0, 0)
-        stat_w = max(sb[2] - sb[0], lb[2] - lb[0]) + 48
-
-    badge_max_w = (max_right - x0) - (stat_w + 14 if stat_w else 0)
-    bb = draw.textbbox((0, 0), badge_text, font=f_badge)
-    badge_w = min(badge_max_w, max(230, (bb[2] - bb[0]) + 68))
-
-    # Clean editorial pill without repetitive "+" icon box
-    draw.rounded_rectangle((x0, y0, x0 + badge_w, y0 + h_box), radius=22, fill=PALETTE["card_dark"])
-    draw.rounded_rectangle((x0 + 18, y0 + 24, x0 + 28, y0 + h_box - 24), radius=5, fill=accent)
-    draw.text((x0 + 44, y0 + 24), badge_text, font=f_badge, fill=(255, 255, 255))
-
-    if stat_val and (x0 + badge_w + 14 + stat_w) <= max_right + 12:
-        sx0 = x0 + badge_w + 14
-        draw.rounded_rectangle((sx0, y0, sx0 + stat_w, y0 + h_box), radius=22, fill=(255, 255, 255), outline=accent, width=3)
-        sb = draw.textbbox((0, 0), stat_val, font=f_stat)
-        tx = sx0 + (stat_w - (sb[2] - sb[0])) // 2
-        if stat_lbl:
-            draw.text((tx, y0 + 12), stat_val, font=f_stat, fill=accent)
-            lb = draw.textbbox((0, 0), stat_lbl, font=f_slbl)
-            draw.text((sx0 + (stat_w - (lb[2] - lb[0])) // 2, y0 + 54), stat_lbl, font=f_slbl, fill=PALETTE["ink_muted"])
-        else:
-            draw.text((tx, y0 + 25), stat_val, font=f_stat, fill=accent)
+    draw.rounded_rectangle((x0, y0, x0 + bw, y0 + h_box), radius=29, fill=accent, outline=(255, 255, 255), width=2)
+    draw.text((x0 + 26, y0 + 13), combined, font=f_badge, fill=(255, 255, 255))
 
 
-def _chunk_balanced_karaoke_pages(words: list[dict[str, Any]], font: ImageFont.FreeTypeFont, max_w: int = 790) -> list[list[list[dict[str, Any]]]]:
-    """Zero-Orphan Balanced Karaoke Wrapper: max 2 lines/page, NEVER leaves 1-2 lonely orphan words."""
+def _chunk_balanced_karaoke_pages(words: list[dict[str, Any]], font: ImageFont.FreeTypeFont, max_w: int = 830, max_words_per_line: int = 3) -> list[list[list[dict[str, Any]]]]:
+    """Fast-paced 2-3 word Kinetic Caption chunker: max 2 bold lines/page, ZERO orphan words!"""
     if not words:
         return []
     dummy = ImageDraw.Draw(Image.new("RGB", (10, 10)))
@@ -377,10 +352,10 @@ def _chunk_balanced_karaoke_pages(words: list[dict[str, Any]], font: ImageFont.F
         lines: list[list[dict[str, Any]]] = []
         cur: list[dict[str, Any]] = []
         cur_w = 0
-        sp_w = int(dummy.textlength(" ", font=font)) + 12
+        sp_w = int(dummy.textlength(" ", font=font)) + 16
         for w in word_list:
-            tw = int(dummy.textlength(w["text"], font=font)) + 14
-            if cur and (cur_w + sp_w + tw > max_w or len(cur) >= 5):
+            tw = int(dummy.textlength(w["text"], font=font)) + 18
+            if cur and (cur_w + sp_w + tw > max_w or len(cur) >= max_words_per_line):
                 lines.append(cur)
                 cur, cur_w = [w], tw
             else:
@@ -395,7 +370,7 @@ def _chunk_balanced_karaoke_pages(words: list[dict[str, Any]], font: ImageFont.F
 
     if len(pages) >= 2:
         last_words = [w for ln in pages[-1] for w in ln]
-        if len(last_words) <= 2:
+        if len(last_words) <= 1:
             combined = [w for ln in pages[-2] for w in ln] + last_words
             mid = len(combined) // 2
             pages[-2] = _pack_lines(combined[:mid])[:2]
@@ -409,47 +384,44 @@ def _draw_karaoke_subtitles(
     scene_t: float,
     theme: dict[str, tuple[int, int, int]],
 ) -> None:
-    """Modern Premiere/CapCut floating per-line pill captions inside YouTube Shorts Safe Zone (no stiff giant box)."""
+    """GIANT 66px Bold Kinetic Captions (Pure White + 5px Obsidian Stroke + Neon Yellow active pop!).
+    Strictly inside YouTube Shorts Safe Zone (X=44..912, Y=1262..1536) — 55% larger & 3x cleaner on mobile!"""
     if not pages:
         return
     active_page = pages[0]
     for pg in pages:
         first_w, last_w = pg[0][0], pg[-1][-1]
-        if scene_t >= first_w["offset_s"] - 0.12:
+        if scene_t >= first_w["offset_s"] - 0.10:
             active_page = pg
-        if first_w["offset_s"] - 0.12 <= scene_t <= last_w["offset_s"] + last_w["duration_s"] + 0.25:
+        if first_w["offset_s"] - 0.10 <= scene_t <= last_w["offset_s"] + last_w["duration_s"] + 0.22:
             active_page = pg
             break
 
-    f_sub = _font("extrabold", 44)
+    f_sub = _font("extrabold", 64)
     draw = ImageDraw.Draw(canvas)
-    bx0, by0, bx1, by1 = 48, 1296, 916, 1528
-    accent = theme["accent"]
+    bx0, by0, bx1, by1 = 44, 1262, 912, 1534
 
-    line_h = 84
+    line_h = 104
     total_h = len(active_page) * line_h
     start_y = by0 + ((by1 - by0) - total_h) // 2 + 4
     center_x = (bx0 + bx1) // 2
-    gap = 16
+    gap = 20
 
     for li, line in enumerate(active_page):
         widths = [int(draw.textlength(w["text"], font=f_sub)) for w in line]
         total_w = sum(widths) + gap * (len(line) - 1)
-        x = center_x - total_w // 2
+        x = max(bx0 + 6, center_x - total_w // 2)
         y = start_y + li * line_h
-
-        # Tightly-fitted floating dark/light pill per line (looks like real CapCut/Premiere editing!)
-        px0 = max(bx0, x - 24)
-        px1 = min(bx1, x + total_w + 24)
-        draw.rounded_rectangle((px0, y - 10, px1, y + 60), radius=18, fill=(255, 255, 255), outline=(226, 232, 240), width=2)
 
         for w, tw in zip(line, widths):
             ws, we = w["offset_s"], w["offset_s"] + max(0.12, w["duration_s"])
             if ws - 0.04 <= scene_t <= we + 0.06:
-                draw.rounded_rectangle((x - 10, y - 6, x + tw + 10, y + 56), radius=13, fill=accent)
-                draw.text((x, y), w["text"], font=f_sub, fill=(255, 255, 255))
+                # High-contrast Neon Yellow active pop pill (instant mobile eye anchor!)
+                draw.rounded_rectangle((x - 14, y - 6, x + tw + 14, y + 78), radius=18, fill=(250, 204, 21))
+                draw.text((x, y), w["text"], font=f_sub, fill=(9, 14, 26))
             else:
-                draw.text((x, y), w["text"], font=f_sub, fill=PALETTE["ink_dark"] if scene_t >= ws else (71, 85, 105))
+                col = (255, 255, 255) if scene_t >= ws else (203, 213, 225)
+                draw.text((x, y), w["text"], font=f_sub, fill=col, stroke_width=5, stroke_fill=(9, 14, 26))
             x += tw + gap
 
 
@@ -732,7 +704,7 @@ def _render_long_video_16x9(job_dir: Path, script: dict[str, Any], manifest: dic
             list_y += 68
 
         scene_shells.append(shell)
-        scene_pages.append(_chunk_balanced_karaoke_pages(entry["words"], f_sub, max_w=1620))
+        scene_pages.append(_chunk_balanced_karaoke_pages(entry["words"], f_sub, max_w=1620, max_words_per_line=7))
 
     out_mp4 = job_dir / f"{script['job_id']}.mp4"
     total_frames = int(math.ceil(total_dur_s * lfps))
@@ -881,25 +853,25 @@ def run_stage_4(job_dir: Path) -> dict[str, Any]:
     logo_rgba = _load_mini_logo(44)
     top_pill = script.get("series_tag") or script.get("pillar_label", "APP & EXTENSION")
     _draw_top_bar(base_bg, logo_rgba, top_pill, theme)
-    cached_shadow = _build_stage_shadow(984, 916)
-    cached_mask = Image.new("L", (984, 916), 0)
-    ImageDraw.Draw(cached_mask).rounded_rectangle((0, 0, 983, 915), radius=28, fill=255)
+    cached_shadow = _build_stage_shadow(1024, 974)
+    cached_mask = Image.new("L", (1024, 974), 0)
+    ImageDraw.Draw(cached_mask).rounded_rectangle((0, 0, 1023, 973), radius=30, fill=255)
 
     live_video_path = manifest.get("live_video_path") or ""
-    live_reader = FFmpegFrameReader(live_video_path, 984, 854) if (live_video_path and Path(live_video_path).exists()) else None
+    live_reader = FFmpegFrameReader(live_video_path, 1024, 934) if (live_video_path and Path(live_video_path).exists()) else None
     has_ba_hook = bool((script.get("hook_before") or "").strip() and (script.get("hook_after") or "").strip())
-    hook_card_dur = min(2.35, float(timeline[0]["dur_s"]) * 0.68) if (has_ba_hook and timeline) else 0.0
+    hook_card_dur = min(2.45, float(timeline[0]["dur_s"]) * 0.72) if (has_ba_hook and timeline) else 0.0
 
-    f_sub = _font("extrabold", 44)
-    scene_pages = [_chunk_balanced_karaoke_pages(entry["words"], f_sub, max_w=790) for entry in timeline]
-    cover_preview = _render_cover_frame(_build_base_canvas(theme), logo_rgba, shots[0], script, domain, theme, zoom_prog=0.0)
+    f_sub = _font("extrabold", 64)
+    scene_pages = [_chunk_balanced_karaoke_pages(entry["words"], f_sub, max_w=830, max_words_per_line=3) for entry in timeline]
+    cover_preview = _render_fullbleed_hook_frame(shots[0], script, 0.45, theme, scene_pages[0] if scene_pages else [], progress_frac=0.02) if has_ba_hook else _render_cover_frame(_build_base_canvas(theme), logo_rgba, shots[0], script, domain, theme, zoom_prog=0.0)
     cover_png = job_dir / "cover_preview.png"
     cover_preview.save(cover_png)
 
     out_mp4 = job_dir / f"{script['job_id']}.mp4"
     total_frames = int(math.ceil(total_dur_s * FPS))
-    cover_frames = int(round(cover_dur_s * FPS))
-    xfade_s = 0.20
+    cover_frames = 0 if has_ba_hook else int(round(cover_dur_s * FPS))
+    xfade_s = 0.22
 
     # Clean container metadata (-map_metadata -1 -fflags +bitexact) removes synthetic Lavf encoder signatures
     cmd = [
@@ -915,43 +887,52 @@ def run_stage_4(job_dir: Path) -> dict[str, Any]:
     ]
 
     prev_stage_views: dict[int, Image.Image] = {}
-    last_hook_view: Image.Image | None = None
+    last_full_hook_frame: Image.Image | None = None
 
-    def _render_scene_frame(sc_idx: int, sc_t: float, prev_view: Image.Image | None = None, alpha: float = 1.0) -> tuple[Image.Image, Image.Image]:
-        nonlocal last_hook_view
+    def _render_scene_frame(sc_idx: int, sc_t: float, prev_view: Image.Image | None = None, alpha: float = 1.0, prog_frac: float = 0.0) -> tuple[Image.Image, Image.Image | None]:
+        nonlocal last_full_hook_frame
         ent = timeline[sc_idx]
         sc_prog = min(1.0, max(0.0, sc_t / max(0.01, ent["dur_s"])))
         meta = ent["meta"]
+
+        # FULL-BLEED CINEMATIC HOOK SCREEN (0.0s -> 2.45s): zero chrome, giant 76-80px hook typography!
+        if sc_idx == 0 and has_ba_hook and sc_t < hook_card_dur:
+            hk_fr = _render_fullbleed_hook_frame(shots[0], script, sc_t, theme, scene_pages[0], progress_frac=prog_frac)
+            last_full_hook_frame = hk_fr
+            return hk_fr, None
+
         fr = base_bg.copy()
         s_img = shots[sc_idx % len(shots)]
         foc = meta.get("visual_focus") or (["ui_top", "ui_zoom", "ui_center", "ui_zoom", "hero_card"][sc_idx % 5])
 
         override_v: Image.Image | None = None
         is_live_playing = False
-        if sc_idx == 0 and has_ba_hook and sc_t < hook_card_dur:
-            override_v = _build_before_after_hook_view(shots[0], script, sc_t, theme, 984, 854)
-            last_hook_view = override_v
-        elif live_reader is not None and (sc_idx >= 1 or (sc_idx == 0 and sc_t >= hook_card_dur)):
+        if live_reader is not None:
             lv = live_reader.next_frame()
             if lv is not None:
                 override_v = lv
                 is_live_playing = True
-                # Smooth dissolve coming OUT of the Before/After Hook Card right into real moving browser video!
-                if sc_idx == 0 and has_ba_hook and last_hook_view is not None and (sc_t - hook_card_dur) < xfade_s:
-                    prev_view = last_hook_view
-                    alpha = ease_out_cubic((sc_t - hook_card_dur) / xfade_s)
-        elif sc_idx == 0 and has_ba_hook and last_hook_view is not None and (sc_t - hook_card_dur) < xfade_s:
-            prev_view = last_hook_view
-            alpha = ease_out_cubic((sc_t - hook_card_dur) / xfade_s)
 
         cur_view = _draw_browser_stage(
             fr, s_img, domain, sc_prog, foc, cached_shadow, cached_mask,
             prev_view=prev_view, xfade_alpha=alpha, override_view=override_v,
         )
-        if script.get("item_url") and not is_live_playing and not (sc_idx == 0 and has_ba_hook and sc_t < hook_card_dur):
-            _draw_desktop_cursor(fr, 48, 206, 984, 916, sc_idx, sc_prog, accent)
+        if script.get("item_url") and not is_live_playing:
+            _draw_desktop_cursor(fr, 28, 244, 1024, 974, sc_idx, sc_prog, accent)
         _draw_callout_row(fr, meta, sc_t, theme)
         _draw_karaoke_subtitles(fr, scene_pages[sc_idx], sc_t, theme)
+
+        # Thin glowing progress bar
+        draw = ImageDraw.Draw(fr)
+        draw.rounded_rectangle((48, 1564, 916, 1572), radius=4, fill=(30, 41, 59))
+        fw_bar = max(14, int(868 * min(1.0, prog_frac)))
+        draw.rounded_rectangle((48, 1564, 48 + fw_bar, 1572), radius=4, fill=(250, 204, 21))
+
+        # Smooth 0.22s whole-frame dissolve coming OUT of Full-Bleed Hook into Live Stage!
+        if sc_idx == 0 and has_ba_hook and last_full_hook_frame is not None and (sc_t - hook_card_dur) < xfade_s:
+            blend_a = ease_out_cubic((sc_t - hook_card_dur) / xfade_s)
+            fr = Image.blend(last_full_hook_frame, fr, blend_a)
+
         return fr, cur_view
 
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
@@ -975,21 +956,16 @@ def run_stage_4(job_dir: Path) -> dict[str, Any]:
             entry = timeline[active_idx]
             scene_t = max(0.0, t_s - entry["start_s"])
 
-            # Smooth 0.20s dissolve ONLY on the Browser Stage (keeps subtitles & badges 100% razor-sharp!)
+            # Smooth 0.22s dissolve ONLY on the Browser Stage (keeps subtitles & top pill 100% razor-sharp!)
             pv = None
             alpha = 1.0
-            if active_idx > 0 and scene_t < xfade_s and (active_idx - 1) in prev_stage_views:
+            if active_idx > 0 and scene_t < xfade_s and (active_idx - 1) in prev_stage_views and prev_stage_views[active_idx - 1] is not None:
                 pv = prev_stage_views[active_idx - 1]
                 alpha = ease_out_cubic(scene_t / xfade_s)
 
-            frame, cur_view = _render_scene_frame(active_idx, scene_t, prev_view=pv, alpha=alpha)
-            prev_stage_views[active_idx] = cur_view
-
-            # Thin subtle progress bar
-            draw = ImageDraw.Draw(frame)
-            draw.rounded_rectangle((48, 1556, 916, 1564), radius=4, fill=(226, 232, 240))
-            fw_bar = max(14, int(868 * min(1.0, t_s / max(0.1, total_dur_s))))
-            draw.rounded_rectangle((48, 1556, 48 + fw_bar, 1564), radius=4, fill=accent)
+            frame, cur_view = _render_scene_frame(active_idx, scene_t, prev_view=pv, alpha=alpha, prog_frac=t_s / max(0.1, total_dur_s))
+            if cur_view is not None:
+                prev_stage_views[active_idx] = cur_view
 
             proc.stdin.write(frame.tobytes())
     finally:

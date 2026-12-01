@@ -93,7 +93,7 @@ def call_gemini_json(prompt: str, temperature: float = 0.72) -> dict[str, Any]:
 
 
 def _pick_ab_voice(pillar: str, slot: int, fmt: str = "short") -> str:
-    """Smart Voice A/B Test (NamMinhNeural vs HoaiMyNeural) with automatic winner lean once >=4 videos/voice."""
+    """True 50/50 Voice A/B Test (NamMinhNeural vs HoaiMyNeural) with automatic winner lean once >=4 videos/voice."""
     if fmt == "long":
         return TTS_VOICE_PRIMARY
     if GROWTH_INSIGHTS_PATH.exists():
@@ -101,12 +101,11 @@ def _pick_ab_voice(pillar: str, slot: int, fmt: str = "short") -> str:
             ins = json.loads(GROWTH_INSIGHTS_PATH.read_text(encoding="utf-8"))
             vs = [v for v in ins.get("top_voices", []) if v.get("videos", 0) >= 4]
             if len(vs) >= 2 and vs[0]["avg_views"] >= vs[1]["avg_views"] * 1.30:
-                # 70/30 exploitation of winning voice while keeping exploration alive
                 return vs[0]["voice_id"] if slot != 3 else vs[1]["voice_id"]
         except Exception:
             pass
-    # Clean 50/50 A/B split across pillars & slots
-    if pillar in ("ai_tools",) or (pillar == "extensions" and slot % 2 == 0):
+    # Guaranteed clean alternation: even slots / ai_tools -> HoaiMy (Female), odd slots -> NamMinh (Male)
+    if slot % 2 == 0 or pillar == "ai_tools":
         return TTS_VOICE_SECONDARY
     return TTS_VOICE_PRIMARY
 
@@ -184,9 +183,9 @@ CẤU TRÚC ĐÚNG 5 PHÂN CẢNH (scenes):
 - "stat_value": Con số / phím tắt ngắn (<= 11 ký tự, VD: "0đ", "Win + V", "2 giây", "95% RAM") hoặc "".
 - "stat_label": Nhãn 2–3 từ dưới con số (<= 16 ký tự) hoặc "".
 
-CÁC TRƯỜNG META & THẺ HOOK BEFORE/AFTER 2 GIÂY ĐẦU:
-- "hook_before": ĐÚNG 3–5 từ mô tả CÁCH CŨ KHÓ CHỊU hiện nổi 2 giây đầu (<= 28 ký tự, VD: "Maps PC mất nút xe máy", "Mở 30 tab giật lag", "Copy tay mất 2 tiếng").
-- "hook_after": ĐÚNG 3–5 từ mô tả KẾT QUẢ MỚI SAU 1 CLICK hiện ngay dưới (<= 28 ký tự, VD: "Bật lại trong 1 giây", "Giảm ngay 95% RAM", "1 click xuất file 5s").
+CÁC TRƯỜNG META & THẺ HOOK BEFORE/AFTER 2 GIÂY ĐẦU (CHỮ TO CỰC SẮC NÉT TRÊN ĐIỆN THOẠI):
+- "hook_before": ĐÚNG 3–5 từ NGẮN GỌN, ĐÁNH THẲNG NỖI ĐAU hoặc CÂU HỎI TÒ MÒ (<= 24 ký tự, VD: "Maps PC thiếu xe máy?", "Tải Unikey dính virus!", "Windows cấm tên CON?").
+- "hook_after": ĐÚNG 3–5 từ NGẮN GỌN, KẾT QUẢ BÙNG NỔ / CÚ TWIST (<= 24 ký tự, VD: "Hiện nút xe máy 1s!", "Tải đúng bản gốc 0đ", "Sự thật từ năm 1981!").
 - "cover_headline": 2–4 từ GỌN MẠNH cho khung mở đầu (<= 22 ký tự, IN HOA, KHÔNG dùng chữ "BÍ MẬT").
 - "cover_sub": 4–7 từ nói thẳng lợi ích thực tế (<= 40 ký tự).
 - "video_title": Tiêu đề tự nhiên gây tò mò mạnh (<= 66 ký tự, kết thúc bằng " #Shorts", KHÔNG dùng "Bí Mật" hay "Siêu Đỉnh").
@@ -510,6 +509,7 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
         f"{' '.join(script['hashtags'])}"
     )
 
+    long_voice = _pick_ab_voice(pillar, 1, fmt="long")
     script.update(
         {
             "job_id": job_id,
@@ -517,7 +517,7 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
             "long_topic_id": topic["id"],
             "format": "long",
             "slot": 1,
-            "voice_id": _pick_ab_voice(pillar, 1, fmt="long"),
+            "voice_id": long_voice,
             "long_mode": topic.get("mode", "listicle"),
             "scheduled_time_vn": LONG_SLOT_TIME_VN,
             "hook_id": "long_listicle",
@@ -545,6 +545,7 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
             "format": "long",
             "pillar": pillar,
             "hook_id": "long_listicle",
+            "voice_id": long_voice,
             "title": script["video_title"],
             "description": description,
             "pinned_comment": pinned_q,

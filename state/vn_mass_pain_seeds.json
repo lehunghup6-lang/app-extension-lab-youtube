@@ -449,6 +449,186 @@
       "priority": 72,
       "score": 98.5,
       "extra": {"preferred_hook": "instant_challenge", "series": "Mẹo Mạng & PC"}
+    },
+    {
+      "title": "Sự thật cực dị: Tại sao trên Windows bạn KHÔNG BAO GIỜ tạo được thư mục tên CON hay PRN?",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Thử đặt tên thư mục là CON trên Windows 11 sẽ bị từ chối ngay lập tức vì di sản hệ điều hành MS-DOS từ năm 1981 vẫn còn sống nguyên bên trong Windows.",
+      "priority": 78,
+      "score": 99.8,
+      "extra": {"preferred_hook": "instant_challenge", "shortcut": "Thư mục CON / PRN", "command": "Di sản MS-DOS năm 1981 bên trong Windows 11", "platform": "Fun Fact Windows"}
+    },
+    {
+      "title": "Mua ổ cứng 1TB cắm vào máy chỉ hiện 931GB — Có phải hãng đang ăn gian dung lượng?",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Hãng sản xuất tính 1KB bằng 1000 byte còn Windows tính theo hệ nhị phân 1024 byte, khiến ổ 1TB thật sự hiển thị đúng 931 GiB chứ không hề thiếu.",
+      "priority": 78,
+      "score": 99.8,
+      "extra": {"preferred_hook": "pain_point_agitation", "shortcut": "1 TB = 931 GiB", "command": "Hệ thập phân 1000 vs Hệ nhị phân 1024 của Windows", "platform": "Fun Fact Máy Tính"}
+    },
+    {
+      "title": "Tại sao bấm Shut Down trên Windows 11 thực ra máy tính KHÔNG hề tắt hẳn?",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Nhờ tính năng Fast Startup, Shut Down thực chất chỉ đưa nhân Windows vào ngủ đông; mở Task Manager xem mục Up Time sẽ thấy máy đã chạy liên tục hàng chục ngày.",
+      "priority": 78,
+      "score": 99.8,
+      "extra": {"preferred_hook": "hidden_gem", "shortcut": "Task Manager -> CPU", "command": "Kiểm tra Up Time: Restart mới thật sự làm sạch máy", "platform": "Fun Fact Windows"}
+    },
+    {
+      "title": "Tại sao chế độ Ẩn Danh (Incognito) trên Chrome KHÔNG hề ẩn danh như bạn tưởng?",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Chế độ Ẩn Danh chỉ không lưu lịch sử trên máy bạn, còn nhà mạng, cục phát Wi-Fi công ty và trang web đích vẫn thấy rõ địa chỉ IP và trang bạn đang mở.",
+      "priority": 78,
+      "score": 99.8,
+      "extra": {"preferred_hook": "stop_doing_wrong", "shortcut": "Ctrl + Shift + N", "command": "Ẩn lịch sử máy — KHÔNG ẩn khỏi Wi-Fi & nhà mạng", "platform": "Fun Fact Chrome"}
+    },
+    {
+      "title": "Đang xem YouTube trên máy tính gõ thẳng chữ 'awesome' — Điều kỳ lạ xảy ra ngay trên màn hình!",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Gõ trực tiếp từ awesome khi đang mở bất kỳ video YouTube nào trên PC (không cần gõ vào ô tìm kiếm) sẽ làm thanh tiến trình đỏ nhấp nháy bảy sắc cầu vồng.",
+      "priority": 77,
+      "score": 99.6,
+      "extra": {"preferred_hook": "instant_challenge", "shortcut": "Gõ: awesome", "command": "Trò ẩn YouTube đổi màu cầu vồng thanh tiến trình", "platform": "Trò Ẩn YouTube"}
+    },
+    {
+      "title": "Tại sao Windows bắt đầu từ ổ đĩa C: mà biến mất ổ A: và B: suốt 40 năm qua?",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Hai chữ cái A và B được dành riêng cho ổ đĩa mềm cổ điển từ thập niên 1980; khi ổ cứng ra đời nó buộc phải nhận chữ C và giữ nguyên tới tận Windows 11.",
+      "priority": 77,
+      "score": 99.5,
+      "extra": {"preferred_hook": "hidden_gem", "shortcut": "A: / B: -> C:", "command": "Ổ A & B dành cho đĩa mềm Floppy thời 1980", "platform": "Fun Fact Windows"}
+    },
+    {
+      "title": "Tại sao bấm Shift + Delete xóa vĩnh viễn mà file trên máy tính thực ra CHƯA HỀ BIẾN MẤT?",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Windows chỉ xóa tên mục lục trỏ tới file chứ dữ liệu gốc vẫn nằm nguyên trên ổ cứng cho đến khi có file mới ghi đè lên — cực nguy hiểm nếu bán laptop cũ.",
+      "priority": 78,
+      "score": 99.8,
+      "extra": {"preferred_hook": "stop_doing_wrong", "shortcut": "Shift + Delete", "command": "Dữ liệu gốc vẫn còn nằm trên ổ cho đến khi bị ghi đè", "platform": "Cảnh Báo Bảo Mật"}
+    },
+    {
+      "title": "Màu sắc 4 loại cổng USB trên laptop (Đen, Xanh dương, Đỏ, Vàng) khác nhau một trời một vực!",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Cổng Đen là USB 2.0 chậm cho chuột phím, Xanh dương là USB 3.0 nhanh gấp 10 lần, Đỏ/Xanh ngọc là USB 3.2 siêu tốc còn Vàng/Đỏ có biểu tượng sét sạc được cả khi tắt máy.",
+      "priority": 78,
+      "score": 99.8,
+      "extra": {"preferred_hook": "pro_vs_rookie", "shortcut": "USB Đen / Xanh / Đỏ", "command": "Đen: 480Mbps | Xanh: 5Gbps | Đỏ: 10Gbps + Sạc tắt máy", "platform": "Fun Fact Phần Cứng"}
+    },
+    {
+      "title": "Bật chế độ 'God Mode' bí mật gom hơn 200 cài đặt ẩn của Windows vào đúng 1 thư mục!",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Tạo thư mục mới trên Desktop và đặt tên chính xác là GodMode.{ED7BA470-8E54-465E-825C-99712043E01C} để mở khóa bảng điều khiển 200 thiết lập hệ thống ẩn.",
+      "priority": 77,
+      "score": 99.6,
+      "extra": {"preferred_hook": "hidden_gem", "shortcut": "GodMode.{ED7BA470...}", "command": "Đổi tên thư mục mới mở khóa 200 cài đặt ẩn Windows", "platform": "Mẹo Ẩn Windows"}
+    },
+    {
+      "title": "Cắm sạc laptop 24/7 khi ngồi bàn làm việc có thật sự làm chai pin như lời đồn không?",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Laptop đời mới tự ngắt sạc khi đầy 100% và chạy điện trực tiếp, thứ giết pin thật sự là nhiệt độ cao và để pin cạn về 0% — chỉ cần bật giới hạn sạc 80% trong app hãng.",
+      "priority": 78,
+      "score": 99.7,
+      "extra": {"preferred_hook": "stop_doing_wrong", "shortcut": "Limit Charge 80%", "command": "Bật giới hạn sạc 80% giúp pin laptop bền gấp đôi", "platform": "Fun Fact Laptop"}
+    },
+    {
+      "title": "Tại sao thanh tải (Loading) trên máy tính luôn chạy vèo đến 99% rồi đứng im cực ức chế?",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Thanh phần trăm chỉ ước lượng các bước tải file, còn 1% cuối cùng mới là lúc máy giải nén, kiểm tra chữ ký bảo mật và ghi hàng nghìn file vào ổ cứng.",
+      "priority": 76,
+      "score": 99.2,
+      "extra": {"preferred_hook": "pain_point_agitation", "shortcut": "Loading 99%", "command": "1% cuối là lúc giải nén, quét virus & xác thực file", "platform": "Fun Fact Công Nghệ"}
+    },
+    {
+      "title": "Wi-Fi 2.4GHz và 5GHz ở nhà: Chọn nhầm sóng là tốc độ mạng giảm đi hơn một nửa!",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Sóng 5GHz nhanh gấp 3–4 lần và ít nhiễu khi ngồi cùng phòng cục phát, còn 2.4GHz tuy chậm hơn nhưng xuyên tường xa hơn — chọn đúng sóng mạng mượt hẳn.",
+      "priority": 77,
+      "score": 99.5,
+      "extra": {"preferred_hook": "pro_vs_rookie", "shortcut": "2.4GHz vs 5GHz", "command": "Gần router chọn 5GHz (siêu nhanh) | Xa xuyên tường chọn 2.4GHz", "platform": "Mẹo Mạng & PC"}
+    },
+    {
+      "title": "Cách xem lại mật khẩu Wi-Fi đang kết nối trên laptop Windows 11 trong đúng 10 giây!",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Nhấn Win + R gõ ncpa.cpl, bấm đúp vào Wi-Fi chọn Wireless Properties -> Security -> tích Show characters là hiện rõ mật khẩu Wi-Fi ngay lập tức.",
+      "priority": 77,
+      "score": 99.6,
+      "extra": {"preferred_hook": "time_saved_metric", "shortcut": "Win + R -> ncpa.cpl", "command": "Wi-Fi -> Wireless Properties -> Security -> Show characters", "platform": "Windows 10/11"}
+    },
+    {
+      "title": "Cách đăng nhập 2 đến 3 tài khoản Zalo chạy song song trên 1 máy tính không bao giờ bị văng!",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Dùng 1 bản Zalo PC chính và mở chat.zalo.me trên Chrome rồi chọn Cài đặt trang như ứng dụng (Install app) để có icon Zalo thứ 2 độc lập dưới Taskbar.",
+      "priority": 77,
+      "score": 99.6,
+      "extra": {"preferred_hook": "pain_point_agitation", "shortcut": "chat.zalo.me -> Install App", "command": "Biến Zalo Web thành App độc lập dùng song song 2 nick", "platform": "Mẹo Văn Phòng"}
+    },
+    {
+      "title": "Sửa triệt để lỗi gõ Tiếng Việt bị đúp chữ mất dấu trên thanh địa chỉ Chrome và Excel!",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Nhấn Win + Space tắt bộ gõ VIE mặc định của Windows về ENG để tránh xung đột, hoặc bật tính năng sửa lỗi thanh địa chỉ trên EVKey là gõ mượt vĩnh viễn.",
+      "priority": 77,
+      "score": 99.5,
+      "extra": {"preferred_hook": "pain_point_agitation", "shortcut": "Win + Space -> ENG", "command": "Tắt bộ gõ VIE mặc định của Windows tránh đụng UniKey", "platform": "Mẹo Windows"}
+    },
+    {
+      "title": "Tại sao Google Maps ở Việt Nam có nút Xe Máy trên điện thoại mà lại giấu biến trên máy tính?",
+      "pillar": "extensions",
+      "url": "https://chiduongxemay.netlify.app",
+      "summary": "Google Maps bản web mặc định ẩn cờ giao diện xe 2 bánh trên máy tính dù máy chủ vẫn có dữ liệu định tuyến xe máy; cài tiện ích miễn phí 1 click là mở khóa lại ngay.",
+      "priority": 79,
+      "score": 99.9,
+      "extra": {"preferred_hook": "hidden_gem", "app_name": "Chỉ Đường Xe Máy Google Maps", "store_url": "https://chromewebstore.google.com/detail/oloiocnkignocghnmhaabaflikjfemee", "series": "Fun Fact Công Nghệ"}
+    },
+    {
+      "title": "Lắc nhẹ 1 cửa sổ Windows (Aero Shake) để thu gọn sạch 10 cửa sổ rác phía sau trong 1 giây!",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Nắm thanh tiêu đề cửa sổ đang làm việc rồi lắc nhẹ sang trái phải 2 cái để lập tức ẩn toàn bộ các cửa sổ còn lại, lắc lại lần nữa để khôi phục nguyên vị trí.",
+      "priority": 76,
+      "score": 99.2,
+      "extra": {"preferred_hook": "instant_challenge", "shortcut": "Aero Shake (Lắc cửa sổ)", "command": "Nắm thanh tiêu đề lắc nhẹ -> Ẩn sạch cửa sổ nền", "platform": "Windows 10/11"}
+    },
+    {
+      "title": "3 từ khóa ẩn Google giấu suốt 15 năm làm nghiêng và xoay tròn cả màn hình trình duyệt!",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Gõ askew làm lệch cả trang Google, gõ do a barrel roll xoay màn hình 360 độ và gõ google gravity để toàn bộ nút bấm rơi tự do cực vui.",
+      "priority": 76,
+      "score": 99.1,
+      "extra": {"preferred_hook": "instant_challenge", "shortcut": "askew / do a barrel roll", "command": "Gõ trực tiếp lên Google để xem hiệu ứng ẩn kinh điển", "platform": "Trò Ẩn Google"}
+    },
+    {
+      "title": "Khôi phục ngay file Word quên bấm Ctrl + S khi laptop đột ngột sập nguồn mất điện!",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Mở lại Word vào File -> Info -> Manage Document -> Recover Unsaved Documents để lấy lại bản nháp tự động lưu mỗi 10 phút mà không phải gõ lại từ đầu.",
+      "priority": 78,
+      "score": 99.7,
+      "extra": {"preferred_hook": "pain_point_agitation", "shortcut": "Recover Unsaved Docs", "command": "File -> Info -> Manage Document -> Recover Unsaved", "platform": "Mẹo Văn Phòng"}
+    },
+    {
+      "title": "Tại sao bàn phím máy tính xếp chữ Q-W-E-R-T-Y lộn xộn thay vì xếp theo thứ tự A-B-C?",
+      "pillar": "pc_tips",
+      "url": "",
+      "summary": "Bố cục QWERTY được thiết kế từ năm 1873 để tách rời các cặp chữ hay đi liền nhau, ngăn thanh gõ kim loại trên máy đánh chữ cơ bị kẹt dính khi gõ nhanh.",
+      "priority": 76,
+      "score": 99.2,
+      "extra": {"preferred_hook": "hidden_gem", "shortcut": "Q-W-E-R-T-Y (1873)", "command": "Tách cặp phím hay gõ liền để chống kẹt thanh đánh chữ cơ", "platform": "Fun Fact Công Nghệ"}
     }
   ]
 }
