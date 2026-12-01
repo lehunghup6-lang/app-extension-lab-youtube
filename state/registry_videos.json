@@ -574,5 +574,41 @@
     "scheduled_for": "2026-12-02 19:00 GMT+7",
     "status": "uploaded",
     "created_at": "2026-12-01 00:07:25"
+  },
+  {
+    "job_id": "20261201_033436_s1_thu-thach-10-giay-voi-chi-duong-xe-m",
+    "format": "short",
+    "pillar": "extensions",
+    "hook_id": "time_saved_metric",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "Cách Bật Nút Chỉ Đường Xe Máy Google Maps Trên Máy Tính #Shorts",
+    "playlist": "Chrome Extension & Tiện Ích Trình Duyệt",
+    "duration_s": 22.849,
+    "tech_qc_passed": true,
+    "mkt_score": 96,
+    "youtube_video_id": "mz9KdvgmFA8",
+    "youtube_url": "https://youtube.com/shorts/mz9KdvgmFA8",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2026-12-03 17:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-12-01 03:34:56"
+  },
+  {
+    "job_id": "20261201_033617_s2_tai-sao-google-maps-o-viet-nam-co-nu",
+    "format": "short",
+    "pillar": "extensions",
+    "hook_id": "hidden_gem",
+    "voice_id": "vi-VN-HoaiMyNeural",
+    "title": "Mẹo mở lại nút Chỉ Đường Xe Máy trên Google Maps máy tính #Shorts",
+    "playlist": "Chrome Extension & Tiện Ích Trình Duyệt",
+    "duration_s": 26.347,
+    "tech_qc_passed": true,
+    "mkt_score": 100,
+    "youtube_video_id": "L6j_K3MPbT4",
+    "youtube_url": "https://youtube.com/shorts/L6j_K3MPbT4",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2026-12-03 20:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-12-01 03:36:52"
   }
 ]
