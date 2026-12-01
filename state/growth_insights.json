@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-11-30 07:10 GMT+7",
+  "updated_at": "2026-12-01 07:10 GMT+7",
   "channel_stats": {
-    "subscribers": 3,
-    "total_views": 862,
-    "public_videos": 8,
-    "total_views_tracked": 1606
+    "subscribers": 4,
+    "total_views": 1704,
+    "public_videos": 12,
+    "total_views_tracked": 2177
   },
   "last_comment_counts": {
     "KVbJe0XQN6o": 0,
@@ -14,62 +14,73 @@
     "Oqe4ga-tpzw": 0,
     "Ysss1zugv2k": 0,
     "8yKftXyKxzg": 0,
-    "ccu_4vR5qJA": 0
+    "ccu_4vR5qJA": 0,
+    "UconqXRHWHE": 0,
+    "kdmEBZ90XGA": 0,
+    "rU5_gvsDeoM": 0,
+    "aWmA0xvxclc": 0
   },
   "new_comments_detected": 0,
   "top_hooks": [
     {
       "hook_id": "pro_vs_rookie",
       "videos": 1,
-      "avg_views": 685.0,
-      "avg_eng": 2.19
+      "avg_views": 692.0,
+      "avg_eng": 2.17
     },
     {
       "hook_id": "hidden_gem",
-      "videos": 2,
-      "avg_views": 333.5,
-      "avg_eng": 0.2
+      "videos": 3,
+      "avg_views": 272.7,
+      "avg_eng": 0.87
+    },
+    {
+      "hook_id": "stop_doing_wrong",
+      "videos": 3,
+      "avg_views": 143.7,
+      "avg_eng": 0.82
     },
     {
       "hook_id": "time_saved_metric",
       "videos": 1,
-      "avg_views": 113.0,
+      "avg_views": 121.0,
       "avg_eng": 0.0
     },
     {
       "hook_id": "pain_point_agitation",
       "videos": 1,
-      "avg_views": 75.0,
-      "avg_eng": 0.0
-    },
-    {
-      "hook_id": "stop_doing_wrong",
-      "videos": 1,
-      "avg_views": 62.0,
-      "avg_eng": 0.0
+      "avg_views": 110.0,
+      "avg_eng": 0.91
     }
   ],
   "top_pillars": [
     {
       "pillar": "apps",
-      "videos": 2,
-      "avg_views": 434.0,
-      "total_views": 868
+      "videos": 4,
+      "avg_views": 278.5,
+      "total_views": 1114
     },
     {
       "pillar": "extensions",
-      "videos": 5,
-      "avg_views": 132.6,
-      "total_views": 663
+      "videos": 7,
+      "avg_views": 136.1,
+      "total_views": 953
     },
     {
       "pillar": "ai_tools",
       "videos": 1,
-      "avg_views": 75.0,
-      "total_views": 75
+      "avg_views": 110.0,
+      "total_views": 110
     }
   ],
-  "top_voices": [],
+  "top_voices": [
+    {
+      "voice_id": "vi-VN-NamMinhNeural",
+      "videos": 2,
+      "avg_views": 164.0,
+      "avg_eng": 1.96
+    }
+  ],
   "top_videos": [
     {
       "video_id": "BlrFXERIIlc",
@@ -78,10 +89,10 @@
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "",
-      "views": 685,
+      "views": 692,
       "likes": 6,
       "comments": 3,
-      "eng_rate": 2.19,
+      "eng_rate": 2.17,
       "published_at": "2026-11-28T06:25:56Z"
     },
     {
@@ -91,11 +102,24 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "",
-      "views": 484,
+      "views": 546,
       "likes": 2,
       "comments": 0,
-      "eng_rate": 0.41,
+      "eng_rate": 0.37,
       "published_at": "2026-11-29T10:30:01Z"
+    },
+    {
+      "video_id": "kdmEBZ90XGA",
+      "title": "Đừng Tải UniKey Trên Google Kẻo Dính Virus Theo Dõi! #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "stop_doing_wrong",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 239,
+      "likes": 4,
+      "comments": 0,
+      "eng_rate": 1.67,
+      "published_at": "2026-11-30T10:30:32Z"
     },
     {
       "video_id": "KVbJe0XQN6o",
@@ -111,13 +135,26 @@
       "published_at": "2026-11-28T04:14:23Z"
     },
     {
+      "video_id": "UconqXRHWHE",
+      "title": "Cách Xem Video Nổi Tự Động Ẩn Khi Rê Chuột Siêu Tiện #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "stop_doing_wrong",
+      "voice_id": "",
+      "views": 128,
+      "likes": 1,
+      "comments": 0,
+      "eng_rate": 0.78,
+      "published_at": "2026-11-30T04:30:37Z"
+    },
+    {
       "video_id": "sSzvpALjtJE",
       "title": "Cách Tự Động Lấy Dữ Liệu Web Ra Excel Trong 5 Giây #Shorts",
       "format": "short",
       "pillar": "extensions",
       "hook_id": "time_saved_metric",
       "voice_id": "",
-      "views": 113,
+      "views": 121,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -130,11 +167,24 @@
       "pillar": "ai_tools",
       "hook_id": "pain_point_agitation",
       "voice_id": "",
-      "views": 75,
-      "likes": 0,
+      "views": 110,
+      "likes": 1,
       "comments": 0,
-      "eng_rate": 0.0,
+      "eng_rate": 0.91,
       "published_at": "2026-11-29T12:30:24Z"
+    },
+    {
+      "video_id": "rU5_gvsDeoM",
+      "title": "Cách xem video nổi không viền trên Chrome #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "hidden_gem",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 89,
+      "likes": 2,
+      "comments": 0,
+      "eng_rate": 2.25,
+      "published_at": "2026-11-30T13:30:12Z"
     },
     {
       "video_id": "Oqe4ga-tpzw",
@@ -143,24 +193,11 @@
       "pillar": "extensions",
       "hook_id": "stop_doing_wrong",
       "voice_id": "",
-      "views": 62,
+      "views": 64,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-29T04:30:06Z"
-    },
-    {
-      "video_id": "798QNwayYSA",
-      "title": "Top 4 Tiện Ích Chrome Cực Nhẹ Cho Dân Văn Phòng Làm Việc Nhanh Hơn",
-      "format": "long",
-      "pillar": "extensions",
-      "hook_id": "long_listicle",
-      "voice_id": "",
-      "views": 2,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-11-28T12:00:35Z"
     },
     {
       "video_id": "ccu_4vR5qJA",
@@ -169,7 +206,7 @@
       "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "",
-      "views": 2,
+      "views": 3,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -184,10 +221,10 @@
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "",
-      "views": 685,
+      "views": 692,
       "likes": 6,
       "comments": 3,
-      "eng_rate": 2.19,
+      "eng_rate": 2.17,
       "published_at": "2026-11-28T06:25:56Z"
     },
     {
@@ -197,11 +234,24 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "",
-      "views": 484,
+      "views": 546,
       "likes": 2,
       "comments": 0,
-      "eng_rate": 0.41,
+      "eng_rate": 0.37,
       "published_at": "2026-11-29T10:30:01Z"
+    },
+    {
+      "video_id": "kdmEBZ90XGA",
+      "title": "Đừng Tải UniKey Trên Google Kẻo Dính Virus Theo Dõi! #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "stop_doing_wrong",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 239,
+      "likes": 4,
+      "comments": 0,
+      "eng_rate": 1.67,
+      "published_at": "2026-11-30T10:30:32Z"
     },
     {
       "video_id": "KVbJe0XQN6o",
@@ -217,13 +267,26 @@
       "published_at": "2026-11-28T04:14:23Z"
     },
     {
+      "video_id": "UconqXRHWHE",
+      "title": "Cách Xem Video Nổi Tự Động Ẩn Khi Rê Chuột Siêu Tiện #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "stop_doing_wrong",
+      "voice_id": "",
+      "views": 128,
+      "likes": 1,
+      "comments": 0,
+      "eng_rate": 0.78,
+      "published_at": "2026-11-30T04:30:37Z"
+    },
+    {
       "video_id": "sSzvpALjtJE",
       "title": "Cách Tự Động Lấy Dữ Liệu Web Ra Excel Trong 5 Giây #Shorts",
       "format": "short",
       "pillar": "extensions",
       "hook_id": "time_saved_metric",
       "voice_id": "",
-      "views": 113,
+      "views": 121,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -236,11 +299,24 @@
       "pillar": "ai_tools",
       "hook_id": "pain_point_agitation",
       "voice_id": "",
-      "views": 75,
-      "likes": 0,
+      "views": 110,
+      "likes": 1,
       "comments": 0,
-      "eng_rate": 0.0,
+      "eng_rate": 0.91,
       "published_at": "2026-11-29T12:30:24Z"
+    },
+    {
+      "video_id": "rU5_gvsDeoM",
+      "title": "Cách xem video nổi không viền trên Chrome #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "hidden_gem",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 89,
+      "likes": 2,
+      "comments": 0,
+      "eng_rate": 2.25,
+      "published_at": "2026-11-30T13:30:12Z"
     },
     {
       "video_id": "Oqe4ga-tpzw",
@@ -249,11 +325,24 @@
       "pillar": "extensions",
       "hook_id": "stop_doing_wrong",
       "voice_id": "",
-      "views": 62,
+      "views": 64,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-29T04:30:06Z"
+    },
+    {
+      "video_id": "ccu_4vR5qJA",
+      "title": "Cách Bật Chỉ Đường Xe Máy Google Maps Trên Máy Tính (Cập Nhật 2026)",
+      "format": "long",
+      "pillar": "extensions",
+      "hook_id": "long_listicle",
+      "voice_id": "",
+      "views": 3,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-11-29T02:59:55Z"
     },
     {
       "video_id": "798QNwayYSA",
@@ -269,17 +358,17 @@
       "published_at": "2026-11-28T12:00:35Z"
     },
     {
-      "video_id": "ccu_4vR5qJA",
-      "title": "Cách Bật Chỉ Đường Xe Máy Google Maps Trên Máy Tính (Cập Nhật 2026)",
+      "video_id": "aWmA0xvxclc",
+      "title": "Cách Dọn Ổ C Bị Đầy Đỏ Trên Windows 11 An Toàn Không Mất Dữ Liệu",
       "format": "long",
-      "pillar": "extensions",
+      "pillar": "apps",
       "hook_id": "long_listicle",
       "voice_id": "",
-      "views": 2,
+      "views": 0,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
-      "published_at": "2026-11-29T02:59:55Z"
+      "published_at": "2026-11-30T12:00:14Z"
     }
   ]
 }

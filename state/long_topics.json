@@ -159,7 +159,8 @@
           "note": "Nén trước ảnh chụp CCCD/giấy tờ nhẹ gấp 5 lần trước khi ghép vào file PDF"
         }
       ],
-      "status": "new"
+      "status": "used",
+      "used_at": "2026-12-01 00:06:52"
     },
     {
       "id": "search_05_yt_truyen_epub_kindle",
