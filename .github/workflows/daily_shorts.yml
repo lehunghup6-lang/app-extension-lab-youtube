@@ -59,6 +59,8 @@ jobs:
           YT_STUDIO_STORAGE_B64: ${{ secrets.YT_STUDIO_STORAGE_B64 }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           RAW_COUNT="${{ github.event.inputs.count }}"
           RAW_LONG="${{ github.event.inputs.long_count }}"
@@ -91,6 +93,7 @@ jobs:
           name: daily-production-${{ github.run_id }}
           path: |
             jobs/*/*.mp4
+            jobs/*/cover_preview.png
             jobs/*/thumbnail_1280x720.jpg
             jobs/*/captions_vi.srt
             jobs/*/qc_sheet_3x3.png

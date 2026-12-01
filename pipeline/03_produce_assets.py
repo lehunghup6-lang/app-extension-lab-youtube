@@ -10,14 +10,20 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import base64
 import html
+import io
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
+import urllib.parse
+import urllib.request
 import wave
 from pathlib import Path
 from typing import Any
@@ -25,7 +31,7 @@ from urllib.parse import urlparse
 
 import edge_tts
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
 from .common import (
     CHANNEL_NAME,
@@ -429,23 +435,155 @@ def _record_live_browser_session(
     return shots, live_mp4_str, domain
 
 
-def capture_visuals_for_job(script: dict[str, Any], visuals_dir: Path) -> tuple[list[str], str, str]:
-    """Capture REAL live Chromium screen-recording video + crisp UI screenshots & detail crops."""
+def _load_cloudflare_ai_creds() -> tuple[str, str]:
+    acct = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
+    tok = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
+    if acct and tok:
+        return acct, tok
+    cred_p = Path.home() / ".gemini" / "config" / "cloudflare" / "credentials.json"
+    if cred_p.exists():
+        try:
+            d = json.loads(cred_p.read_text(encoding="utf-8"))
+            return str(d.get("account_id") or "").strip(), str(d.get("api_token") or "").strip()
+        except Exception:
+            pass
+    return "", ""
+
+
+def _build_safe_visual_prompt(raw_prompt: str, *, for_cover: bool = True) -> str:
+    p = re.sub(r"\s+", " ", (raw_prompt or "").strip())
+    if for_cover and "negative space" not in p.lower() and "upper" not in p.lower():
+        p += ", main visual focal subject positioned cleanly in the middle and lower half of a vertical 9:16 frame, darker atmospheric moody space at the top third for poster title"
+    if "zero text" not in p.lower() and "no text" not in p.lower():
+        p += ", photorealistic dramatic cinema lighting, ultra sharp 8k editorial photography, strictly zero text, no words, no letters, no watermark"
+    return p[:680]
+
+
+def _fallback_cover_prompt(script: dict[str, Any]) -> str:
+    title = (script.get("item_title") or script.get("video_title") or "modern computer tech").strip()
+    pillar = script.get("pillar", "pc_tips")
+    hint = {
+        "extensions": "sleek modern glowing laptop screen displaying luminous browser magic icons and neon light beams on a moody dark studio desk",
+        "apps": "dramatic close-up of a high-tech transparent computer workstation glowing with electric blue and gold energy rays on a dark desk",
+        "ai_tools": "futuristic glowing golden AI neural hologram emerging cleanly above a sleek dark laptop keyboard in a moody studio",
+        "pc_tips": "dramatic macro photography of a glowing Windows laptop keyboard and illuminated cyber tech symbol emerging in crimson and cyan studio rim lighting",
+    }.get(pillar, "dramatic close-up of a glowing sleek computer workstation with electric neon rim lighting on a dark moody studio desk")
+    return _build_safe_visual_prompt(f"vertical 9:16 editorial tech visual illustrating {title[:110]}, {hint}", for_cover=True)
+
+
+def generate_ai_illustration(prompt: str, out_path: Path, width: int = 768, height: int = 1344, *, for_cover: bool = True) -> Path | None:
+    """Generate a real, dramatic 9:16 photorealistic topic illustration via Cloudflare Workers AI (free daily neurons!)
+    with automatic fallback chain: Leonardo Lucid Origin (native 9:16) -> FLUX.1-schnell -> Pollinations."""
+    full_prompt = _build_safe_visual_prompt(prompt, for_cover=for_cover)
+    acct, tok = _load_cloudflare_ai_creds()
+
+    def _save_validated(raw_bytes: bytes) -> Path | None:
+        try:
+            im = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
+            if im.width < 320 or im.height < 320:
+                return None
+            if all(lo == hi for lo, hi in im.getextrema()):
+                return None
+            if im.size != (width, height):
+                im = ImageOps.fit(im, (width, height), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
+            im.save(out_path, format="PNG")
+            return out_path
+        except Exception:
+            return None
+
+    # 1. Primary: Cloudflare Workers AI Leonardo Lucid Origin (native crisp 9:16 vertical 768x1344!)
+    if acct and tok:
+        cf_models = [
+            ("@cf/leonardo/lucid-origin", {"prompt": full_prompt, "width": width, "height": height, "steps": 8}),
+            ("@cf/black-forest-labs/flux-1-schnell", {"prompt": full_prompt, "steps": 4}),
+        ]
+        for model, payload in cf_models:
+            try:
+                url = f"https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/{model}"
+                req = urllib.request.Request(
+                    url,
+                    data=json.dumps(payload).encode("utf-8"),
+                    headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=50) as resp:
+                    ctype = resp.headers.get("Content-Type", "")
+                    raw = resp.read()
+                if "json" in ctype:
+                    j = json.loads(raw.decode("utf-8"))
+                    b64 = (j.get("result") or {}).get("image")
+                    if b64:
+                        saved = _save_validated(base64.b64decode(b64))
+                        if saved:
+                            print(f"[stage3] AI illustration OK ({model.split('/')[-1]}): {out_path.name}")
+                            return saved
+                else:
+                    saved = _save_validated(raw)
+                    if saved:
+                        print(f"[stage3] AI illustration OK ({model.split('/')[-1]}): {out_path.name}")
+                        return saved
+            except Exception as exc:
+                print(f"[stage3] CF AI {model.split('/')[-1]} skipped: {str(exc)[:140]}")
+
+    # 2. Zero-key fallback: Pollinations.ai
+    try:
+        q = urllib.parse.quote(full_prompt[:420])
+        seed = abs(hash(full_prompt)) % 999999
+        req = urllib.request.Request(
+            f"https://image.pollinations.ai/prompt/{q}?width={width}&height={height}&nologo=true&seed={seed}",
+            headers={"User-Agent": "Mozilla/5.0"},
+        )
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            saved = _save_validated(resp.read())
+            if saved:
+                print(f"[stage3] AI illustration OK (pollinations): {out_path.name}")
+                return saved
+    except Exception as exc:
+        print(f"[stage3] Pollinations fallback skipped: {str(exc)[:120]}")
+    return None
+
+
+def capture_visuals_for_job(script: dict[str, Any], visuals_dir: Path) -> tuple[list[str], str, str, str, bool]:
+    """Generate bespoke full-bleed 9:16 photorealistic cover art + capture real live edge-to-edge web demos
+    (or full-bleed photorealistic scene illustrations for Fun Facts / PC Tips without URLs!)."""
     visuals_dir.mkdir(parents=True, exist_ok=True)
     url = (script.get("item_url") or "").strip()
     extra = script.get("extra") or {}
     card_markups = _build_card_markups(script)
 
-    if not url:
-        card_paths = [visuals_dir / f"card_{i}.png" for i in range(3)]
-        _render_cards_via_playwright(card_markups, card_paths, width=1100, height=960)
-        return [str(p) for p in [card_paths[0], card_paths[1], card_paths[2], card_paths[0], card_paths[2]]], extra.get("platform", "Windows 11"), ""
+    # 1. ALWAYS generate a real, dramatic 9:16 photorealistic cover illustration for the 0:00 Shock Thumbnail & Hook!
+    thumb_prompt = (script.get("thumb_image_prompt") or "").strip() or _fallback_cover_prompt(script)
+    thumb_art = generate_ai_illustration(thumb_prompt, visuals_dir / "thumb_art.png", width=768, height=1344, for_cover=True)
+    thumb_art_path = str(thumb_art) if thumb_art else ""
 
+    def _build_fullbleed_story_arts() -> list[Path]:
+        arts: list[Path] = []
+        if thumb_art:
+            arts.append(thumb_art)
+        s_prompts = [p.strip() for p in (script.get("scene_image_prompts") or []) if isinstance(p, str) and p.strip()]
+        for idx, sp in enumerate(s_prompts[:3]):
+            ap = generate_ai_illustration(sp, visuals_dir / f"scene_art_{idx}.png", width=768, height=1344, for_cover=False)
+            if ap:
+                arts.append(ap)
+        if not arts:
+            return []
+        while len(arts) < 5:
+            arts.append(arts[len(arts) % len(arts)])
+        return arts[:5]
+
+    if not url:
+        story_arts = _build_fullbleed_story_arts()
+        if story_arts:
+            return [str(p) for p in story_arts], extra.get("platform", "Windows 11"), "", thumb_art_path, True
+        card_paths = [visuals_dir / f"card_{i}.png" for i in range(3)]
+        _render_cards_via_playwright(card_markups, card_paths, width=1080, height=1040)
+        return [str(p) for p in [card_paths[0], card_paths[1], card_paths[2], card_paths[0], card_paths[2]]], extra.get("platform", "Windows 11"), "", thumb_art_path, False
+
+    # Edge-to-edge full-width 1080x1040 live browser walkthrough (ZERO clunky side borders or fake macOS frames!)
     shots, live_mp4_str, domain = _record_live_browser_session(
-        url, visuals_dir, vp_w=760, vp_h=700, out_w=1024, out_h=934, fps=30, prefix="web", max_shots=5
+        url, visuals_dir, vp_w=720, vp_h=700, out_w=1080, out_h=1040, fps=30, prefix="web", max_shots=5
     )
 
-    # Prioritize REAL live screenshots + authentic tight detail crops (NO canned AI comparison cards!)
     if len(shots) >= 4:
         zoom_crop = _make_detail_zoom_crop(shots[0], visuals_dir / "web_zoom_hero.png", (0.06, 0.08, 0.94, 0.82))
         ordered = [shots[0], zoom_crop, shots[1], shots[2], shots[-1]]
@@ -456,15 +594,16 @@ def capture_visuals_for_job(script: dict[str, Any], visuals_dir: Path) -> tuple[
     elif len(shots) == 1:
         zoom_a = _make_detail_zoom_crop(shots[0], visuals_dir / "web_zoom_a.png", (0.04, 0.04, 0.92, 0.72))
         zoom_b = _make_detail_zoom_crop(shots[0], visuals_dir / "web_zoom_b.png", (0.08, 0.22, 0.96, 0.94))
-        sp_card = visuals_dir / "card_spotlight.png"
-        _render_cards_via_playwright([card_markups[1]], [sp_card], width=1100, height=960)
-        ordered = [shots[0], zoom_a, zoom_b, sp_card, shots[0]]
+        ordered = [shots[0], zoom_a, zoom_b, shots[0], zoom_a]
     else:
+        story_arts = _build_fullbleed_story_arts()
+        if story_arts:
+            return [str(p) for p in story_arts], domain, "", thumb_art_path, True
         card_paths = [visuals_dir / f"card_{i}.png" for i in range(3)]
-        _render_cards_via_playwright(card_markups, card_paths, width=1100, height=960)
+        _render_cards_via_playwright(card_markups, card_paths, width=1080, height=1040)
         ordered = [card_paths[0], card_paths[1], card_paths[2], card_paths[0], card_paths[2]]
 
-    return [str(p) for p in ordered], domain, live_mp4_str
+    return [str(p) for p in ordered], domain, live_mp4_str, thumb_art_path, False
 
 
 # ==============================================================================
@@ -831,11 +970,13 @@ def run_stage_3(job_dir: Path, voice: str = TTS_VOICE_PRIMARY) -> dict[str, Any]
 
     live_video_path = ""
     scene_live_videos: list[str] = []
+    thumb_art_path = ""
+    is_fullbleed_art = False
     if is_long:
         shot_paths, scene_domains, scene_live_videos = capture_long_visuals_for_job(script, job_dir / "visuals")
         domain = scene_domains[0] if scene_domains else "appextensionlab"
     else:
-        shot_paths, domain, live_video_path = capture_visuals_for_job(script, job_dir / "visuals")
+        shot_paths, domain, live_video_path, thumb_art_path, is_fullbleed_art = capture_visuals_for_job(script, job_dir / "visuals")
         scene_domains = [domain] * len(script.get("scenes", []))
 
     master_wav, total_dur_s, timeline = produce_audio_for_job(script, job_dir / "audio", voice=active_voice)
@@ -870,6 +1011,8 @@ def run_stage_3(job_dir: Path, voice: str = TTS_VOICE_PRIMARY) -> dict[str, Any]
         "domain": domain,
         "scene_domains": scene_domains,
         "shot_paths": shot_paths,
+        "thumb_art_path": thumb_art_path,
+        "is_fullbleed_art": is_fullbleed_art,
         "live_video_path": live_video_path,
         "scene_live_videos": scene_live_videos,
         "master_wav": master_wav,

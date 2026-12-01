@@ -183,10 +183,12 @@ CẤU TRÚC ĐÚNG 5 PHÂN CẢNH (scenes):
 - "stat_value": Con số / phím tắt ngắn (<= 11 ký tự, VD: "0đ", "Win + V", "2 giây", "95% RAM") hoặc "".
 - "stat_label": Nhãn 2–3 từ dưới con số (<= 16 ký tự) hoặc "".
 
-CÁC TRƯỜNG META, ẢNH BÌA SHOCK ĐẦU VIDEO (0:00 ĐỂ CHỌN THUMBNAIL TRÊN ĐIỆN THOẠI) & HOOK 2 GIÂY ĐẦU:
-- "thumb_badge": 2–3 từ IN HOA gây chú ý tức thì cho tem đỏ trên cùng thumbnail (<= 16 ký tự, VD: "99% CHƯA BIẾT", "CẢNH BÁO GẤP!", "SỰ THẬT SỐC!", "ĐỪNG BỎ QUA!", "MẸO ĐỈNH 0Đ").
+CÁC TRƯỜNG META, ẢNH BÌA SHOCK ĐẦU VIDEO (0:00 ĐỂ CHỌN THUMBNAIL TRÊN ĐIỆN THOẠI) & ẢNH MINH HỌA THỰC TẾ:
+- "thumb_badge": 2–3 từ IN HOA gây chú ý tức thì trên cùng thumbnail (<= 16 ký tự, VD: "99% CHƯA BIẾT", "CẢNH BÁO GẤP!", "SỰ THẬT SỐC!", "ĐỪNG BỎ QUA!", "MẸO ĐỈNH 0Đ").
 - "thumb_line1": ĐÚNG 2–3 từ IN HOA dòng 1 chữ KHỔNG LỒ màu TRẮNG trên thumbnail (<= 15 ký tự, VD: "WINDOWS CẤM", "MAPS MÁY TÍNH", "TẢI UNIKEY", "Ổ CỨNG 1TB", "DÙNG IDM CRACK").
-- "thumb_line2": ĐÚNG 2–4 từ IN HOA dòng 2 chữ KHỔNG LỒ màu VÀNG NEON gây tò mò/cú twist (<= 18 ký tự, VD: "TÊN THƯ MỤC CON?!", "ẨN NÚT XE MÁY?!", "DÍNH VIRUS NGẦM!", "MẤT TIÊU 69GB?!", "BỎ NGAY ĐI!").
+- "thumb_line2": ĐÚNG 2–4 từ IN HOA dòng 2 chữ KHỔNG LỒ màu VÀNG NEON gây tò mò/cú twist (<= 18 ký tự, VD: "TẠO THƯ MỤC CON?!", "ẨN NÚT XE MÁY?!", "DÍNH VIRUS NGẦM!", "MẤT TIÊU 69GB?!", "BỎ NGAY ĐI!").
+- "thumb_image_prompt": Mô tả BẰNG TIẾNG ANH (30–50 từ) cho 1 bức ảnh minh họa điện ảnh SIÊU THỰC, ĐÚNG CHỦ ĐỀ, cực kỳ thu hút (tỉ lệ dọc 9:16). Đặt chủ thể nổi bật ở NỬA GIỮA VÀ DƯỚI bức ảnh, phía trên cùng có không gian tối thoáng để đặt tiêu đề chữ to. BẮT BUỘC kết thúc bằng ", photorealistic cinematic dramatic lighting, 8k, strictly zero text, no words, no letters, no watermark".
+- "scene_image_prompts": Mảng ĐÚNG 3 câu mô tả TIẾNG ANH ngắn gọn (25–40 từ/câu) cho 3 cảnh minh họa điện ảnh siêu thực theo diễn biến nội dung video (chủ thể rõ nét, góc chụp cận cảnh sống động, KHÔNG chữ trên ảnh, kết thúc bằng ", photorealistic cinematic lighting, strictly zero text, no letters").
 - "hook_before": ĐÚNG 3–5 từ NGẮN GỌN, ĐÁNH THẲNG NỖI ĐAU hoặc CÂU HỎI TÒ MÒ (<= 24 ký tự, VD: "Maps PC thiếu xe máy?", "Tải Unikey dính virus!", "Windows cấm tên CON?").
 - "hook_after": ĐÚNG 3–5 từ NGẮN GỌN, KẾT QUẢ BÙNG NỔ / CÚ TWIST (<= 24 ký tự, VD: "Hiện nút xe máy 1s!", "Tải đúng bản gốc 0đ", "Sự thật từ năm 1981!").
 - "cover_headline": 2–4 từ GỌN MẠNH cho khung mở đầu (<= 22 ký tự, IN HOA, KHÔNG dùng chữ "BÍ MẬT").
@@ -203,6 +205,8 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
   "thumb_badge": "...",
   "thumb_line1": "...",
   "thumb_line2": "...",
+  "thumb_image_prompt": "...",
+  "scene_image_prompts": ["...", "...", "..."],
   "hook_before": "...",
   "hook_after": "...",
   "cover_headline": "...",
