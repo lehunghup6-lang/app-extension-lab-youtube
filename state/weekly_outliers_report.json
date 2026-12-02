@@ -1,0 +1,355 @@
+{
+  "updated_at": "2026-12-02T08:38:32Z",
+  "watchlist_size": 25,
+  "watchlist_outliers_detected": 73,
+  "global_unknown_breakouts": 3,
+  "newly_promoted_channels": [
+    {
+      "channel_id": "UCT6AJiTYspOILBK3hMWEq2g",
+      "name": "Switch and Click",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "seed_outlier_title": "3D Printing Just Got a LOT Better (and Cheaper).",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCK4znDX1piQ8lg4bH16E9pA",
+      "name": "Luv Sankhla",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "seed_outlier_title": "How I Use ALL Paid AI For FREE (Legally)",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCKesxxNSzg_zOEjQrcec5Og",
+      "name": "Tech Based",
+      "pillar_hint": "pc_tips",
+      "format_focus": "long",
+      "seed_outlier_title": "New Windows 11 NVIDIA Drivers Destroy your SSD (Big Problem)",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    }
+  ],
+  "pre_youtube_leads_harvested": 21,
+  "top_live_outliers": [
+    {
+      "video_id": "1Ey2I4AZkj4",
+      "title": "New Windows 11 NVIDIA Drivers Destroy your SSD (Big Problem)",
+      "views": 982059,
+      "published": "2026-11-19T16:18:35+00:00",
+      "age_days": 12.7,
+      "channel_id": "UCKesxxNSzg_zOEjQrcec5Og",
+      "channel_name": "Tech Based",
+      "pillar_hint": "pc_tips",
+      "format_focus": "long",
+      "channel_median_views": 28054,
+      "outlier_ratio": 35.01,
+      "breakout_score": 209.78,
+      "newly_discovered_channel": true
+    },
+    {
+      "video_id": "2eIFLcLc0iY",
+      "title": "3D Printing Just Got a LOT Better (and Cheaper).",
+      "views": 740184,
+      "published": "2026-11-25T15:00:21+00:00",
+      "age_days": 6.7,
+      "channel_id": "UCT6AJiTYspOILBK3hMWEq2g",
+      "channel_name": "Switch and Click",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "channel_median_views": 38249,
+      "outlier_ratio": 19.35,
+      "breakout_score": 113.57,
+      "newly_discovered_channel": true
+    },
+    {
+      "video_id": "u3HCV2Pm4cw",
+      "title": "How I Use ALL Paid AI For FREE (Legally)",
+      "views": 101450,
+      "published": "2026-11-28T08:42:03+00:00",
+      "age_days": 4.0,
+      "channel_id": "UCK4znDX1piQ8lg4bH16E9pA",
+      "channel_name": "Luv Sankhla",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "channel_median_views": 28617,
+      "outlier_ratio": 3.55,
+      "breakout_score": 17.77,
+      "newly_discovered_channel": true
+    },
+    {
+      "video_id": "QIbUVOYI2B8",
+      "title": "What Happens When You Open a Zip Bomb",
+      "views": 2068707,
+      "published": "2026-11-26T13:30:18+00:00",
+      "age_days": 5.8,
+      "channel_id": "UCEdbf7TDRD-118Y1XF6SrSg",
+      "channel_name": "Dinjik",
+      "pillar_hint": "extensions",
+      "format_focus": "long",
+      "channel_median_views": 2244,
+      "outlier_ratio": 921.88,
+      "breakout_score": 505.26
+    },
+    {
+      "video_id": "wJ1ogS7bBLw",
+      "title": "INSANE Websites People Are Building to get Hired",
+      "views": 124001,
+      "published": "2026-11-30T02:41:47+00:00",
+      "age_days": 2.2,
+      "channel_id": "UCa9FBCj_ZcKU6OBtLsQJXpg",
+      "channel_name": "NextWork",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "channel_median_views": 1500,
+      "outlier_ratio": 82.67,
+      "breakout_score": 407.47
+    },
+    {
+      "video_id": "K7WH4H4flvM",
+      "title": "VLC Is Taking Over Windows — And Microsoft Can’t Stop It",
+      "views": 471125,
+      "published": "2026-11-04T15:00:01+00:00",
+      "age_days": 27.7,
+      "channel_id": "UCV4WgO-RWalz8izSKaHJrqg",
+      "channel_name": "Money Legends",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "channel_median_views": 12326,
+      "outlier_ratio": 38.22,
+      "breakout_score": 216.83
+    },
+    {
+      "video_id": "dS7DcMkzR2I",
+      "title": "8 Free Websites That Feel Illegal to Know",
+      "views": 91273,
+      "published": "2026-11-30T13:30:39+00:00",
+      "age_days": 1.8,
+      "channel_id": "UCEdbf7TDRD-118Y1XF6SrSg",
+      "channel_name": "Dinjik",
+      "pillar_hint": "extensions",
+      "format_focus": "long",
+      "channel_median_views": 2244,
+      "outlier_ratio": 40.67,
+      "breakout_score": 201.74
+    },
+    {
+      "video_id": "eSMtCGS6_dg",
+      "title": "Microsoft Ruined Office. People Found a Better Way.",
+      "views": 316077,
+      "published": "2026-10-26T17:09:02+00:00",
+      "age_days": 36.6,
+      "channel_id": "UCV4WgO-RWalz8izSKaHJrqg",
+      "channel_name": "Money Legends",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "channel_median_views": 12326,
+      "outlier_ratio": 25.64,
+      "breakout_score": 141.01
+    },
+    {
+      "video_id": "mn0agTT8lG8",
+      "title": "Here's the AI Roadmap You Actually Need",
+      "views": 584950,
+      "published": "2026-10-19T12:59:11+00:00",
+      "age_days": 43.8,
+      "channel_id": "UC2UXDak6o7rBm23k3Vv5dww",
+      "channel_name": "Tina Huang / Tech",
+      "pillar_hint": "ai_tools",
+      "format_focus": "long",
+      "channel_median_views": 24120,
+      "outlier_ratio": 24.25,
+      "breakout_score": 139.85
+    },
+    {
+      "video_id": "QFX0RoUbHbQ",
+      "title": "Autodesk Turned AutoCAD Into a Subscription. People Found a Better Way.",
+      "views": 248349,
+      "published": "2026-11-10T15:00:31+00:00",
+      "age_days": 21.7,
+      "channel_id": "UCV4WgO-RWalz8izSKaHJrqg",
+      "channel_name": "Money Legends",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "channel_median_views": 12326,
+      "outlier_ratio": 20.15,
+      "breakout_score": 108.71
+    },
+    {
+      "video_id": "slVERuaVcY8",
+      "title": "Turn your television into the 90s",
+      "views": 2296501,
+      "published": "2026-11-11T23:47:09+00:00",
+      "age_days": 20.4,
+      "channel_id": "UC51UPs8iqgC6ugVROBcUQEQ",
+      "channel_name": "Matty McTech (SetupSpawn)",
+      "pillar_hint": "extensions",
+      "format_focus": "shorts",
+      "channel_median_views": 172164,
+      "outlier_ratio": 13.34,
+      "breakout_score": 84.86
+    },
+    {
+      "video_id": "GhIdVJbIx80",
+      "title": "This Smart TV trick is Insane",
+      "views": 1742563,
+      "published": "2026-11-06T20:28:30+00:00",
+      "age_days": 25.5,
+      "channel_id": "UC51UPs8iqgC6ugVROBcUQEQ",
+      "channel_name": "Matty McTech (SetupSpawn)",
+      "pillar_hint": "extensions",
+      "format_focus": "shorts",
+      "channel_median_views": 172164,
+      "outlier_ratio": 10.12,
+      "breakout_score": 63.16
+    },
+    {
+      "video_id": "ihElfZhR-eI",
+      "title": "DeepSeek + REA Cloned Claude Code for FREE (Full Build)",
+      "views": 417287,
+      "published": "2026-11-11T14:45:16+00:00",
+      "age_days": 20.7,
+      "channel_id": "UCNssyoLJiA2oB5xM7XjxmJA",
+      "channel_name": "Outskill",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "channel_median_views": 39945,
+      "outlier_ratio": 10.45,
+      "breakout_score": 58.73
+    }
+  ],
+  "sample_pre_youtube_leads": [
+    {
+      "source": "ArsTechnica",
+      "pillar_hint": "apps",
+      "title": "Forget the hyperbole. Here's what Anthropic's encryption paper really means.",
+      "summary": "New algorithm is wildly impractical. Here's why it matters anyway."
+    },
+    {
+      "source": "ArsTechnica",
+      "pillar_hint": "apps",
+      "title": "VMware migration reduces Romanoff Renovations' IT costs by 40 percent",
+      "summary": "\"We made our accounting folks extremely ecstatic.\""
+    },
+    {
+      "source": "ArsTechnica",
+      "pillar_hint": "apps",
+      "title": "Amazon takes another shot at productivity software, this time with AI agents",
+      "summary": "AI agents can make edits, leave comments on documents, spreadsheets, presentations."
+    },
+    {
+      "source": "ArsTechnica",
+      "pillar_hint": "apps",
+      "title": "Backblaze explains why it's sharing customer information with advertisers",
+      "summary": "Backblaze tells Ars it won't share users' backup, storage files with advertisers."
+    },
+    {
+      "source": "ArsTechnica",
+      "pillar_hint": "apps",
+      "title": "Amazon says hackers' AI agents found and exploited 0-day with little human input",
+      "summary": "The Cairn AI framework is proving to be a boon for defenders and attackers."
+    },
+    {
+      "source": "ArsTechnica",
+      "pillar_hint": "apps",
+      "title": "Researcher plants 2m canaries into the AI supply chain. A privacy disaster surfaced.",
+      "summary": "Test using prompts with unique, trackable secrets proves that data doesn't stay private."
+    },
+    {
+      "source": "ArsTechnica",
+      "pillar_hint": "apps",
+      "title": "Man hired by Russia spied on Silicon Valley tech and defense company, feds say",
+      "summary": "25-year-old accused of stalking employees at coffee shop and in an \"aggressive\" car pursuit."
+    },
+    {
+      "source": "Lifehacker",
+      "pillar_hint": "pc_tips",
+      "title": "Seven Things That Surprised Me About Apple's New Health App",
+      "summary": "Here's when we'll get the new Health app, and what's actually in the Longevity tab."
+    },
+    {
+      "source": "Lifehacker",
+      "pillar_hint": "pc_tips",
+      "title": "These M5 MacBook Air Laptops Are Still up to $400 Off After Cyber Monday",
+      "summary": "These Cyber Monday deals are still live."
+    },
+    {
+      "source": "Lifehacker",
+      "pillar_hint": "pc_tips",
+      "title": "The Best Last-Minute Tech Deals From Amazon’s Cyber Monday Sale",
+      "summary": "These Cyber Monday deals on headphones, TVs, laptops, and more are still active."
+    },
+    {
+      "source": "Lifehacker",
+      "pillar_hint": "pc_tips",
+      "title": "These Are the Best Smartwatches and Fitness Trackers Still on Sale After Cyber Monday",
+      "summary": "Watches and trackers from Apple, Oura, and Garmin are still up to $200 off after Cyber Monday."
+    },
+    {
+      "source": "Lifehacker",
+      "pillar_hint": "pc_tips",
+      "title": "Amazon Prime Members Can Get Two Free E-Books in December",
+      "summary": "Choose from a list of titles hand-picked by Amazon editors."
+    }
+  ],
+  "ai_synthesized_inserted": 7,
+  "skipped_duplicates": 3,
+  "new_topics": [
+    {
+      "slug": "canh-bao-dung-dung-windows-shut-down-theo-cach-cu",
+      "pillar": "apps",
+      "title": "Cảnh báo: Đừng dùng Windows Shut Down theo cách cũ!",
+      "inspired_by": "Stream3: ArsTechnica"
+    },
+    {
+      "slug": "thay-the-microsoft-office-bang-ai-native-tu-amazon",
+      "pillar": "ai_tools",
+      "title": "Thay thế Microsoft Office bằng AI-Native từ Amazon",
+      "inspired_by": "Stream3: Ghacks"
+    },
+    {
+      "slug": "chan-google-dung-lich-su-tim-kiem-de-dao-tao-ai",
+      "pillar": "extensions",
+      "title": "Chặn Google dùng lịch sử tìm kiếm để đào tạo AI",
+      "inspired_by": "Stream3: Ghacks"
+    },
+    {
+      "slug": "tai-sao-o-cung-1tb-moi-mua-chi-nhan-931gb",
+      "pillar": "pc_tips",
+      "title": "Tại sao ổ cứng 1TB mới mua chỉ nhận 931GB?",
+      "inspired_by": "Stream1: Money Legends"
+    },
+    {
+      "slug": "go-bo-vien-den-kho-chiu-khi-xem-video-noi-pip",
+      "pillar": "extensions",
+      "title": "Gỡ bỏ viền đen khó chịu khi xem video nổi (PiP)",
+      "inspired_by": "Stream1: Matty McTech"
+    },
+    {
+      "slug": "bat-god-mode-mo-khoa-200-cai-dat-an-cua-windows",
+      "pillar": "pc_tips",
+      "title": "Bật God Mode: Mở khóa 200 cài đặt ẩn của Windows",
+      "inspired_by": "Stream1: Money Legends"
+    },
+    {
+      "slug": "lay-lai-quyen-kiem-soat-may-tinh-khi-bi-ai-tan-cong",
+      "pillar": "ai_tools",
+      "title": "Lấy lại quyền kiểm soát máy tính khi bị AI tấn công",
+      "inspired_by": "Stream3: BleepingComputer"
+    }
+  ],
+  "viral_gate_summary": {
+    "stage": "01b_viral_idea_scorer",
+    "evaluated": 7,
+    "kept_high_viral": 3,
+    "rejected_low_viral": 4,
+    "protected_kept": 113,
+    "min_viral_score": 82,
+    "failed_batches": 0
+  }
+}

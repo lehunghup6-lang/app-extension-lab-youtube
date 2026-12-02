@@ -1,0 +1,255 @@
+{
+  "updated_at": "2026-12-02",
+  "source": "App & Extension Lab — Zero-Quota Weekly Outlier Radar v2 (Shorts + Long-form)",
+  "title_patterns": {
+    "shorts": [
+      "Cảnh báo cá nhân / Đừng làm kiểu cũ ('Đừng dùng IDM crack nữa...', 'Đừng tải Unikey từ link này...')",
+      "Sự thật công nghệ ngược trực giác ('Tại sao Windows CẤM tạo thư mục tên CON?', 'Mua ổ 1TB tại sao mất 69GB?')",
+      "Thay thế app trả phí / 0đ ('Thay thế phần mềm 500k/tháng bằng công cụ miễn phí 100% này')",
+      "Phím tắt / Tính năng ẩn ít người biết ('99% người dùng Windows bỏ phí phím tắt cứu máy này')",
+      "Thử thách tốc độ / Trước-Sau ('Từ 40 tab Chrome giật lag xuống gọn 1 click trong 3 giây')"
+    ],
+    "long": [
+      "Cách [Giải quyết nỗi đau cụ thể trên PC/Chrome/Win11] Miễn Phí 100% (Cập Nhật 2026)",
+      "Top 4–5 [Công cụ / Extension miễn phí] Thay Thế Hoàn Toàn Phần Mềm Trả Phí",
+      "Sự Thật Về [Hiện tượng máy tính/Internet] Mà 95% Người Dùng Hiểu Sai"
+    ]
+  },
+  "channels": [
+    {
+      "channel_id": "UC51UPs8iqgC6ugVROBcUQEQ",
+      "name": "Matty McTech (SetupSpawn)",
+      "pillar_hint": "extensions",
+      "format_focus": "shorts",
+      "region": "global",
+      "seed_outlier_title": "Websites That Feel Illegal to Know",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCQSpnDG3YsFNf5-qHocF-WQ",
+      "name": "ThioJoe",
+      "pillar_hint": "pc_tips",
+      "format_focus": "long",
+      "region": "global",
+      "seed_outlier_title": "Hidden Windows Settings You Should Change",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCaSM4GqhbaVmRT7fmmFmR1w",
+      "name": "Brett In Tech",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "region": "global",
+      "seed_outlier_title": "Best Free Software & Extensions",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCfJT_eYDTmDE-ovKaxVE1ig",
+      "name": "Kevin Stratvert",
+      "pillar_hint": "ai_tools",
+      "format_focus": "long",
+      "region": "global",
+      "seed_outlier_title": "Top Free AI & Productivity Apps",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCrSvDunJEc1CME4-KvhW_3Q",
+      "name": "Howfinity",
+      "pillar_hint": "ai_tools",
+      "format_focus": "shorts",
+      "region": "global",
+      "seed_outlier_title": "Fast Actionable AI & Software Tricks"
+    },
+    {
+      "channel_id": "UCZysXYIvNhkVnfiA5MMxD2g",
+      "name": "Setapp",
+      "pillar_hint": "apps",
+      "format_focus": "shorts",
+      "region": "global",
+      "seed_outlier_title": "Productivity Apps & Workflows"
+    },
+    {
+      "channel_id": "UCpMejZD15gUl9WlOGirT5Jw",
+      "name": "Vat Vo Studio",
+      "pillar_hint": "pc_tips",
+      "format_focus": "shorts",
+      "region": "vn",
+      "seed_outlier_title": "Vietnam Tech & Practical Tips"
+    },
+    {
+      "channel_id": "UCQ0jSGgYMLmRMeTE6UaPPXg",
+      "name": "Duy Luan De Thuong",
+      "pillar_hint": "ai_tools",
+      "format_focus": "long",
+      "region": "vn",
+      "seed_outlier_title": "Vietnam AI Tools, Windows & Mac Tips",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UC2UXDak6o7rBm23k3Vv5dww",
+      "name": "Tina Huang / Tech",
+      "pillar_hint": "ai_tools",
+      "format_focus": "long",
+      "region": "global",
+      "seed_outlier_title": "AI Productivity Workflows",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCJ24N4O0bP7LGLBDvye7oCA",
+      "name": "Matt D'Avella / Productivity",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "region": "global",
+      "seed_outlier_title": "Digital Minimalism & Tools",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCXuqSBlHAE6Xw-yeJA0Tunw",
+      "name": "Linus Tech Tips",
+      "pillar_hint": "pc_tips",
+      "format_focus": "long",
+      "region": "global",
+      "seed_outlier_title": "PC Myths & Hardware Facts",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCBJycsmduvYEL83R_U4JriQ",
+      "name": "MKBHD",
+      "pillar_hint": "apps",
+      "format_focus": "shorts",
+      "region": "global",
+      "seed_outlier_title": "Consumer Tech & Hidden Features",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCa8MNaxyYOo7Z--L6STLWLw",
+      "name": "Brooke Wright - AI Strategist + Educator",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "seed_outlier_title": "Claude Skills Are INSANE When You Set Them Up Right",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCV4WgO-RWalz8izSKaHJrqg",
+      "name": "Money Legends",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "seed_outlier_title": "VLC Is Taking Over Windows — And Microsoft Can’t Stop It",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCa9FBCj_ZcKU6OBtLsQJXpg",
+      "name": "NextWork",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "seed_outlier_title": "INSANE Websites People Are Building to get Hired",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCM9q2pslWxAGA2MBg8TggWw",
+      "name": "Gex RTX",
+      "pillar_hint": "apps",
+      "format_focus": "shorts",
+      "seed_outlier_title": "EVERYONE Is Switching To Windows 7!! 🤯",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCNssyoLJiA2oB5xM7XjxmJA",
+      "name": "Outskill",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "seed_outlier_title": "DeepSeek + REA Cloned Claude Code for FREE (Full Build)",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCEdbf7TDRD-118Y1XF6SrSg",
+      "name": "Dinjik",
+      "pillar_hint": "extensions",
+      "format_focus": "long",
+      "seed_outlier_title": "What Happens When You Open a Zip Bomb",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCY6N8zZhs2V7gNTUxPuKWoQ",
+      "name": "Ishan Sharma",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "seed_outlier_title": "Stop Paying for Claude Code(Use it for FREE!)",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UC7YOGHUfC1Tb6E4pudI9STA",
+      "name": "Mental Outlaw",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "seed_outlier_title": "The Dark Webs Most Popular Forum Got Hacked",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCvZpyt2fRQcLmGNUKPph3yg",
+      "name": "Tim Fairley",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "seed_outlier_title": "I Built a Complete Electrical Design using Claude",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCKGe7fZ_S788Jaspxg-_5Sg",
+      "name": "PC Security Channel",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "seed_outlier_title": "Steam Malware Accounts: How Hackers use Usernames",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCT6AJiTYspOILBK3hMWEq2g",
+      "name": "Switch and Click",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "seed_outlier_title": "3D Printing Just Got a LOT Better (and Cheaper).",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCK4znDX1piQ8lg4bH16E9pA",
+      "name": "Luv Sankhla",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "seed_outlier_title": "How I Use ALL Paid AI For FREE (Legally)",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCKesxxNSzg_zOEjQrcec5Og",
+      "name": "Tech Based",
+      "pillar_hint": "pc_tips",
+      "format_focus": "long",
+      "seed_outlier_title": "New Windows 11 NVIDIA Drivers Destroy your SSD (Big Problem)",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    }
+  ]
+}
