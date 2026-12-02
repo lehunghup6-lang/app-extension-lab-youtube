@@ -288,6 +288,37 @@
       "status": "new"
     },
     {
+      "id": "search_09_nghe_truyen_offline_khong_quang_cao",
+      "mode": "search_howto",
+      "pillar": "extensions",
+      "title": "Cách Nghe Truyện Nền Tắt Màn Hình Mất 4G Vẫn Chạy & Tải EPUB Từ 211 Web Truyện (2026)",
+      "angle": "Hướng dẫn đọc truyện web sạch quảng cáo, tải sẵn 30–60 phút audio TTS offline khi đi đường, hẹn giờ ngủ tự lặp, giữ tai nghe Bluetooth 30p và gộp cả Playlist YouTube thành sách EPUB 3.0 miễn phí 100% (sắp có Chrome Extension)",
+      "featured_my_app": "yt_truyen_epub",
+      "tools": [
+        {
+          "name": "Tải Truyện Chữ Từ YouTube (YT Story EPUB) — Trình đọc /doc",
+          "url": "https://taitruyentuyoutube.pages.dev/doc",
+          "note": "Nghe truyện TTS tắt màn hình tải sẵn 30–60p offline, giữ tai nghe Bluetooth 30p, hẹn giờ tự lặp, 8 font Việt, nền Giấy/AMOLED và phím S cuộn mượt trên PC"
+        },
+        {
+          "name": "Tải Truyện Chữ Từ YouTube — Nhập 211 Web Truyện (/nhap-truyen)",
+          "url": "https://taitruyentuyoutube.pages.dev/nhap-truyen",
+          "note": "Dán link từ 211 nguồn web truyện phổ biến hoặc kéo thả file EPUB/TXT từ máy để đọc sạch bóng popup quảng cáo và lưu offline miễn phí"
+        },
+        {
+          "name": "Tải Truyện Chữ Từ YouTube — Gộp Playlist & Link Giờ Ẩn",
+          "url": "https://taitruyentuyoutube.pages.dev",
+          "note": "Gộp cả Playlist YouTube thành 1 cuốn EPUB 3.0 có ảnh bìa dọc 600×900, lọc rác kênh, chuẩn hóa Tiên Hiệp và Link giờ ẩn đầu mỗi chương (Chrome Extension sắp lên Store)"
+        },
+        {
+          "name": "Calibre",
+          "url": "https://calibre-ebook.com/",
+          "note": "Quản lý thư viện Ebook cá nhân và chuyển nhanh file EPUB vừa tạo sang máy đọc sách Kindle, Onyx Boox hoặc Kobo"
+        }
+      ],
+      "status": "new"
+    },
+    {
       "id": "long_02_gmaps_travel_pack",
       "pillar": "extensions",
       "title": "Bộ 4 Công Cụ Lên Lịch Trình & Xem Bản Đồ Trên Máy Tính Chuẩn Như Dân Phượt",
@@ -326,9 +357,9 @@
       "featured_my_app": "yt_truyen_epub",
       "tools": [
         {
-          "name": "YT Truyện EPUB",
+          "name": "Tải Truyện Chữ Từ YouTube (YT Story EPUB)",
           "url": "https://taitruyentuyoutube.pages.dev",
-          "note": "Biến video truyện dài hơn 12 tiếng trên YouTube thành sách EPUB 3.0 cho Kindle/Boox chỉ trong 2 giây"
+          "note": "Biến video/playlist truyện YouTube 12+ tiếng & 211+ web truyện thành sách EPUB 3.0 kèm bìa 600×900, Link giờ ẩn đầu chương, tự lọc rác Like/Sub và nghe TTS nền tải sẵn 30–60p offline không quảng cáo (sắp ra mắt Chrome Extension)"
         },
         {
           "name": "AI Manga Translator",
@@ -543,9 +574,9 @@
           "note": "Chỉnh sửa chữ, ký tên, chuyển đổi PDF sang Word hoàn toàn miễn phí không giới hạn"
         },
         {
-          "name": "YT Truyện EPUB",
+          "name": "Tải Truyện Chữ Từ YouTube (YT Story EPUB)",
           "url": "https://taitruyentuyoutube.pages.dev",
-          "note": "Tải phụ đề video truyện dài trên YouTube, tự phục hồi dấu câu và xuất sách EPUB 3.0 trong 2 giây"
+          "note": "Biến video/playlist truyện YouTube 12+ tiếng & 211+ web truyện thành sách EPUB 3.0 kèm bìa 600×900, Link giờ ẩn đầu chương, tự lọc rác Like/Sub và nghe TTS nền tải sẵn 30–60p offline không quảng cáo (sắp ra mắt Chrome Extension)"
         },
         {
           "name": "Stirling PDF",
@@ -707,9 +738,9 @@
           "note": "Nhắc giãn cơ 45 giây chống đau lưng cổ vai gáy kèm phím tắt Sếp Tới"
         },
         {
-          "name": "YT Truyện EPUB",
+          "name": "Tải Truyện Chữ Từ YouTube (YT Story EPUB)",
           "url": "https://taitruyentuyoutube.pages.dev",
-          "note": "Đóng gói truyện dài trên YouTube thành file sách EPUB đọc offline trên Kindle/Boox"
+          "note": "Biến video/playlist truyện YouTube 12+ tiếng & 211+ web truyện thành sách EPUB 3.0 kèm bìa 600×900, Link giờ ẩn đầu chương, tự lọc rác Like/Sub và nghe TTS nền tải sẵn 30–60p offline không quảng cáo (sắp ra mắt Chrome Extension)"
         }
       ],
       "status": "new"
@@ -757,9 +788,9 @@
           "note": "Dịch trực tiếp khung thoại Manga/Manhwa ngay trên trang web, gắn Gemini Key dịch không giới hạn"
         },
         {
-          "name": "YT Truyện EPUB",
+          "name": "Tải Truyện Chữ Từ YouTube (YT Story EPUB)",
           "url": "https://taitruyentuyoutube.pages.dev",
-          "note": "Chuyển truyện audio YouTube 12+ tiếng thành file EPUB sạch dấu câu để đọc trên máy đọc sách"
+          "note": "Biến video/playlist truyện YouTube 12+ tiếng & 211+ web truyện thành sách EPUB 3.0 kèm bìa 600×900, Link giờ ẩn đầu chương, tự lọc rác Like/Sub và nghe TTS nền tải sẵn 30–60p offline không quảng cáo (sắp ra mắt Chrome Extension)"
         },
         {
           "name": "XamVoz Page Navigator",

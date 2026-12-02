@@ -148,40 +148,89 @@ def expand_my_apps_to_store(apps_path: Path = MY_APPS_PATH) -> dict[str, Any]:
         }
 
         app_added = 0
-        for idx, ang in enumerate(PROMO_ANGLES):
-            title = ang["title_tpl"].format(**ctx)
-            summary = ang["summary_tpl"].format(**ctx)
-            # Note: use unique slug per angle (`my_app_{app_id}_{angle_id}`) bypassing brand-token collision
-            # ONLY for explicitly authored multi-angle promos of the user's own apps!
-            ok = _insert_promo_angle(
-                slug=f"myapp-{app_id}-{ang['angle_id']}",
+        app_updated = 0
+        custom_angles = app.get("custom_angles") or []
+        angle_specs: list[dict[str, str]] = []
+        if custom_angles:
+            for ca in custom_angles:
+                angle_specs.append(
+                    {
+                        "angle_id": ca["angle_id"],
+                        "title": ca["title"],
+                        "summary": ca["summary"],
+                        "hook_hint": ca.get("hook_hint", "pain_point_agitation"),
+                    }
+                )
+        else:
+            for ang in PROMO_ANGLES:
+                angle_specs.append(
+                    {
+                        "angle_id": ang["angle_id"],
+                        "title": ang["title_tpl"].format(**ctx),
+                        "summary": ang["summary_tpl"].format(**ctx),
+                        "hook_hint": ang["hook_hint"],
+                    }
+                )
+
+        active_slugs: set[str] = set()
+        for idx, ang in enumerate(angle_specs):
+            slug = f"myapp-{app_id}-{ang['angle_id']}"
+            active_slugs.add(slug)
+            ex_payload: dict[str, Any] = {
+                "is_my_app": True,
+                "app_id": app_id,
+                "app_name": app["name"],
+                "store_url": app.get("store_url", ""),
+                "angle_id": ang["angle_id"],
+                "preferred_hook": ang["hook_hint"],
+                "cta_keyword": app.get("cta_keyword", app["name"]),
+            }
+            if app.get("extension_status"):
+                ex_payload["extension_status"] = app["extension_status"]
+            if app.get("marketing_guidelines"):
+                ex_payload["marketing_guidelines"] = app["marketing_guidelines"]
+            res_mode = _upsert_promo_angle(
+                slug=slug,
                 pillar=app.get("pillar", "apps"),
-                title=title,
+                title=ang["title"],
                 url=app.get("url", ""),
-                summary=summary,
-                extra={
-                    "is_my_app": True,
-                    "app_id": app_id,
-                    "app_name": app["name"],
-                    "store_url": app.get("store_url", ""),
-                    "angle_id": ang["angle_id"],
-                    "preferred_hook": ang["hook_hint"],
-                    "cta_keyword": app.get("cta_keyword", app["name"]),
-                },
-                priority=int(app.get("priority", 180)) - idx,  # Spread angles cleanly in order
+                summary=ang["summary"],
+                extra=ex_payload,
+                priority=int(app.get("priority", 180)) - idx,
                 score=99.0 - idx * 0.2,
             )
-            if ok:
+            if res_mode == "inserted":
                 app_added += 1
                 total_added += 1
-        details.append({"app_id": app_id, "name": app["name"], "angles_added": app_added})
+            elif res_mode == "updated":
+                app_updated += 1
 
-    if total_added > 0:
-        export_git_registries()
+        pruned = _prune_obsolete_new_angles(app_id, active_slugs)
+        details.append(
+            {"app_id": app_id, "name": app["name"], "angles_added": app_added, "angles_updated": app_updated, "obsolete_pruned": pruned}
+        )
+
+    export_git_registries()
     return {"enabled_apps": len(enabled_apps), "angles_added": total_added, "details": details}
 
 
-def _insert_promo_angle(
+def _prune_obsolete_new_angles(app_id: str, active_slugs: set[str]) -> int:
+    """Remove outdated unused (status='new') promo angles for app_id when replaced by custom_angles (never touches used/uploaded!)."""
+    from .dedup_store import get_conn
+
+    prefix = f"myapp-{app_id}-"
+    with get_conn() as conn:
+        rows = conn.execute(
+            "SELECT id, slug FROM items WHERE source = 'my_app_promo' AND status = 'new' AND slug LIKE ?",
+            (f"{prefix}%",),
+        ).fetchall()
+        del_ids = [r["id"] for r in rows if r["slug"] not in active_slugs]
+        if del_ids:
+            conn.execute(f"DELETE FROM items WHERE id IN ({','.join('?' for _ in del_ids)})", del_ids)
+        return len(del_ids)
+
+
+def _upsert_promo_angle(
     *,
     slug: str,
     pillar: str,
@@ -191,35 +240,54 @@ def _insert_promo_angle(
     extra: dict[str, Any],
     priority: int,
     score: float,
-) -> bool:
-    """Insert a unique angle for a user-owned app (deduped by angle slug so 15 distinct angles coexist)."""
+) -> str:
+    """Insert or refresh an unused (`status='new'`) promo angle for a user-owned app."""
     from datetime import datetime
-    from .dedup_store import get_conn
+    from .dedup_store import canonical_url, get_conn
 
+    url_norm = canonical_url(url)
+    extra_str = json.dumps(extra, ensure_ascii=False)
     with get_conn() as conn:
-        if conn.execute("SELECT 1 FROM items WHERE slug = ?", (slug,)).fetchone():
-            return False
+        existing = conn.execute("SELECT id, status, title, summary, extra_json, priority FROM items WHERE slug = ?", (slug,)).fetchone()
+        if existing:
+            if existing["status"] == "new" and (
+                existing["title"] != title.strip()
+                or existing["summary"] != summary.strip()
+                or existing["extra_json"] != extra_str
+                or int(existing["priority"]) != int(priority)
+            ):
+                conn.execute(
+                    """
+                    UPDATE items
+                    SET url_norm = ?, pillar = ?, title = ?, url = ?, summary = ?, extra_json = ?, priority = ?, score = ?
+                    WHERE id = ?
+                    """,
+                    (url_norm, pillar, title.strip(), url.strip(), summary.strip(), extra_str, priority, score, existing["id"]),
+                )
+                return "updated"
+            return "unchanged"
         now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         conn.execute(
             """
             INSERT INTO items (
                 slug, url_norm, entity_key, pillar, source, title, url, summary,
                 extra_json, priority, score, status, created_at
-            ) VALUES (?, '', '', ?, 'my_app_promo', ?, ?, ?, ?, ?, ?, 'new', ?)
+            ) VALUES (?, ?, '', ?, 'my_app_promo', ?, ?, ?, ?, ?, ?, 'new', ?)
             """,
             (
                 slug,
+                url_norm,
                 pillar,
                 title.strip(),
                 url.strip(),
                 summary.strip(),
-                json.dumps(extra, ensure_ascii=False),
+                extra_str,
                 priority,
                 score,
                 now,
             ),
         )
-        return True
+        return "inserted"
 
 
 if __name__ == "__main__":

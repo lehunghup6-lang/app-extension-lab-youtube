@@ -70,21 +70,117 @@
       "id": "yt_truyen_epub",
       "enabled": true,
       "pillar": "extensions",
-      "name": "YT Truyện EPUB — Tạo Sách Ebook Từ YouTube",
+      "name": "Tải Truyện Chữ Từ YouTube (YT Story EPUB)",
       "url": "https://taitruyentuyoutube.pages.dev",
       "store_url": "https://taitruyentuyoutube.pages.dev",
-      "tagline": "Chuyển video truyện dài 12+ tiếng trên YouTube thành sách EPUB 3.0 cho Kindle, Boox và điện thoại trong 2 giây",
-      "target_audience": "Người mê đọc truyện tiên hiệp, kiếm hiệp, sách nói YouTube và dùng máy đọc sách Kindle/Boox",
-      "pain_point": "Nghe truyện audio trên YouTube tốn pin, không có dấu câu để đọc nhanh hay chép sang máy đọc sách offline",
+      "tagline": "Biến video/playlist truyện audio YouTube 12+ tiếng & 211 web truyện thành sách EPUB 3.0 cho Kindle/Boox hoặc đọc & nghe TTS nền offline 30–60 phút miễn phí 100%, không quảng cáo (sắp ra mắt Chrome Extension)",
+      "target_audience": "Người mê nghe truyện audio Tiên Hiệp/Kiếm Hiệp trên YouTube, dân chơi Kindle/Onyx Boox/Kobo, người hay nghe truyện khi lái xe/trước khi ngủ và dân cày truyện chữ web ghét quảng cáo",
+      "pain_point": "Nghe truyện audio trên YouTube tốn pin, dính quảng cáo & rác kênh, muốn đọc chữ nhanh hay chép sang Kindle thì không có file; đi đường rớt 4G là đứt quãng; web truyện thường dày đặc popup",
       "key_features": [
-        "Tải phụ đề video dài hơn 12 tiếng (180.000 chữ) chỉ trong 2 giây siêu ổn định",
-        "Tự động khôi phục dấu câu, ngắt đoạn tự nhiên và chia chương thông minh theo timestamp",
-        "Xuất sách chuẩn EPUB 3.0 (Kindle/Boox/Kobo/Apple Books), TXT, Markdown và SRT sạch"
+        "Dán link video 12+ tiếng hoặc trọn bộ Playlist YouTube → tự lọc rác Like/Sub, chuẩn hóa thuật ngữ Tiên Hiệp, xuất sách EPUB 3.0 + bìa dọc 600×900 & mục lục 2 cấp Quyển/Chương cho Kindle/Boox/Kobo",
+        "Độc quyền Link giờ ẩn đầu mỗi chương + nhảy mốc giờ YouTube (?t=01:25:30): chạm tên chương mở lại đúng giây trên YouTube, hoặc nhập phút đang nghe để nhảy thẳng tới đúng dòng chữ",
+        "Trình đọc /doc & nghe TTS nền tắt màn hình: tải sẵn 30–60 phút audio offline (mất 4G vẫn nghe mượt, tự dọn cache nhẹ máy), giữ tai nghe Bluetooth/AirPods 30 phút khi tạm dừng, hẹn giờ ngủ tự lặp",
+        "Đọc sạch quảng cáo & đóng gói EPUB/TXT từ 211+ web truyện chữ (/nhap-truyen) hoặc mở file EPUB/TXT từ máy; 8 font Việt, 8 màu nền (Giấy/AMOLED) và phím tắt PC rảnh tay (S giữ cuộn mượt, C nhảy đoạn, R tự cuộn, F toàn màn hình)",
+        "Sắp ra mắt tiện ích Chrome Extension (đang chờ duyệt Chrome Web Store): gắn nút Tạo EPUB trực tiếp dưới trình phát YouTube, Studio biên tập 3 cột và hỗ trợ lấy phụ đề tập hội viên khi đã đăng nhập"
       ],
-      "speed_metric": "Đóng gói cả bộ truyện 12 tiếng thành sách EPUB trong 2 giây",
-      "free_tier_note": "Miễn phí hoàn toàn tại taitruyentuyoutube.pages.dev",
-      "cta_keyword": "Vào ngay taitruyentuyoutube.pages.dev để tải YT Truyện EPUB",
-      "priority": 182
+      "speed_metric": "30 giây có ngay sách EPUB 3.0 sạch rác hoặc nghe nền offline 60 phút không quảng cáo",
+      "free_tier_note": "Miễn phí 100%, không quảng cáo, không cần đăng ký hay cài app tại taitruyentuyoutube.pages.dev (Chrome Extension sắp ra mắt)",
+      "cta_keyword": "Vào ngay taitruyentuyoutube.pages.dev dùng miễn phí (bản Chrome Extension sắp lên Chrome Web Store!)",
+      "extension_status": "Coming soon — Chrome Extension đang chờ duyệt trên Chrome Web Store; người dùng mở trực tiếp bản Web miễn phí tại taitruyentuyoutube.pages.dev trong lúc chờ.",
+      "marketing_guidelines": "QUY TẮC TRUYỀN THÔNG BẮT BUỘC: (1) Luôn nêu trải nghiệm cụ thể (mốc giờ 01:25:30, tải sẵn 45–60p mất 4G vẫn nghe, Link giờ ẩn, 8 font Việt/AMOLED, phím S cuộn mượt, 211 web truyện sạch quảng cáo). (2) Khi nhắc Chrome Extension BẮT BUỘC nói rõ 'sắp ra mắt / đang chờ duyệt Chrome Web Store' và mời dùng ngay bản Web miễn phí, TUYỆT ĐỐI KHÔNG nói đã cài được từ Chrome Web Store. (3) Không nhắc tính năng nội bộ/chủ sở hữu hay mã nguồn.",
+      "priority": 192,
+      "custom_angles": [
+        {
+          "angle_id": "yt_12h_to_epub",
+          "title": "Biến video truyện audio YouTube 12 tiếng thành sách EPUB đọc Kindle trong 30 giây",
+          "summary": "Đang nghe truyện audio trên YouTube 12 tiếng mà sốt ruột muốn đọc chữ nhanh hoặc chép vào Kindle/Boox? Dán link vào taitruyentuyoutube.pages.dev — tự lọc sạch lời mời Like/Sub, chuẩn hóa thuật ngữ Tiên Hiệp và xuất file EPUB 3.0 kèm bìa dọc 600×900 miễn phí 100%, không quảng cáo.",
+          "hook_hint": "pain_point_agitation"
+        },
+        {
+          "angle_id": "offline_60m_no_4g",
+          "title": "Mất 4G vẫn nghe truyện mượt 60 phút không cần cài app — Mẹo hay cho dân đi đường",
+          "summary": "Vào thang máy hay đi cao tốc rớt 4G làm truyện bị đơ? Trình đọc /doc của taitruyentuyoutube.pages.dev cho phép tự tải sẵn 30–60 phút audio offline vào bộ nhớ trình duyệt, tắt màn hình Android/iOS vẫn phát mượt và tự dọn rác sau 8 phút nghe qua để không nặng máy.",
+          "hook_hint": "hidden_gem"
+        },
+        {
+          "angle_id": "stealth_timestamp_link",
+          "title": "Tính năng cực dị trong file EPUB: Chạm tiêu đề chương mở lại đúng giây trên YouTube!",
+          "summary": "Tính năng Link giờ ẩn (Stealth Timestamp Hyperlink) độc quyền trên taitruyentuyoutube.pages.dev: mỗi tiêu đề Chương trong sách EPUB/HTML đều gắn ngầm đúng mốc giờ YouTube — đang đọc chữ trên Kindle/điện thoại muốn nghe lại giọng gốc chỉ cần chạm nhẹ 1 cái.",
+          "hook_hint": "hidden_gem"
+        },
+        {
+          "angle_id": "jump_exact_timestamp",
+          "title": "Đang nghe truyện YouTube tới 1 tiếng 25 phút muốn chuyển sang đọc chữ đúng đoạn đó?",
+          "summary": "Không cần kéo mò từng chương dài lê thê! Dán link YouTube vào taitruyentuyoutube.pages.dev, nhập đúng mốc giờ đang nghe (VD: 01:25:30) hoặc nhấn phím T là chữ nhảy thẳng tới đúng câu đang đọc và tự tô sáng tức thì.",
+          "hook_hint": "stop_doing_wrong"
+        },
+        {
+          "angle_id": "playlist_merge_2level",
+          "title": "Cách gộp cả Playlist truyện 50 tập YouTube thành 1 cuốn sách EPUB cho Kindle & Boox",
+          "summary": "Dán 1 tập lẻ thuộc Playlist vào taitruyentuyoutube.pages.dev, web tự phát hiện cả bộ Playlist, cho tick bỏ tập lỗi và gộp trọn bộ thành 1 cuốn EPUB 3.0 có mục lục 2 cấp Quyển/Chương + ảnh bìa dọc 600×900 chuẩn máy đọc sách.",
+          "hook_hint": "time_saved_metric"
+        },
+        {
+          "angle_id": "sleep_timer_bluetooth_30m",
+          "title": "Mẹo nghe truyện trước khi ngủ: Tự lặp hẹn giờ tắt & giữ tai nghe Bluetooth 30 phút",
+          "summary": "Nghe truyện ban đêm hay ngủ quên trôi chục chương hoặc bấm dừng trên AirPods xong phải mở điện thoại phát lại? taitruyentuyoutube.pages.dev tích hợp sẵn Hẹn giờ tắt tự lặp (5–180p) + giữ kết nối tai nghe Bluetooth 30 phút khi tạm dừng cực tâm lý.",
+          "hook_hint": "pain_point_agitation"
+        },
+        {
+          "angle_id": "211_web_no_ads",
+          "title": "Đọc truyện từ 211 web truyện chữ sạch bóng quảng cáo popup & tải EPUB đọc offline",
+          "summary": "Cày truyện chữ web ghét nhất cảnh bấm sang chương là nhảy tab quảng cáo cá độ? Vào mục /nhap-truyen của taitruyentuyoutube.pages.dev, dán link từ hơn 211 nguồn web truyện phổ biến để đọc nền sạch quảng cáo, lưu offline đi máy bay hoặc xuất EPUB/TXT miễn phí.",
+          "hook_hint": "free_killer"
+        },
+        {
+          "angle_id": "pc_handsfree_shortcuts",
+          "title": "Đọc truyện trên laptop không cần đụng chuột: Giữ phím S cuộn mượt tự qua chương!",
+          "summary": "Điểm làm cực kỹ cho dân đọc truyện trên PC tại taitruyentuyoutube.pages.dev: giữ phím S để cuộn mượt hết chương tự nhảy sang chương sau, bấm C nhảy từng đoạn, R bật tự cuộn 2 chế độ và F vào toàn màn hình như sách giấy.",
+          "hook_hint": "pro_vs_rookie"
+        },
+        {
+          "angle_id": "coming_soon_chrome_ext",
+          "title": "Sắp ra mắt Chrome Extension biến YouTube thành sách EPUB 1 click — Dùng trước bản Web 0đ!",
+          "summary": "Sắp tới trên Chrome Web Store sẽ có tiện ích YT Story EPUB gắn nút Tạo EPUB trực tiếp ngay dưới video YouTube, có Studio tách chương 3 cột và lấy phụ đề cả tập hội viên! Trong lúc chờ duyệt, anh em vào ngay taitruyentuyoutube.pages.dev trải nghiệm miễn phí trọn bộ bản Web.",
+          "hook_hint": "instant_challenge"
+        },
+        {
+          "angle_id": "clean_tienhiep_filter",
+          "title": "Vì sao bản EPUB tạo từ web này đọc sướng mắt hơn hẳn phụ đề YouTube thô?",
+          "summary": "Phụ đề thô trên YouTube dính đầy lời mời Like/Sub, tên kênh và sai tên cảnh giới Tiên Hiệp. taitruyentuyoutube.pages.dev tự lọc sạch rác kênh, chuẩn hóa thuật ngữ Tiên Hiệp/Huyền Huyễn và có bảng Sửa nhanh tách/gộp chương trực tiếp trước khi xuất.",
+          "hook_hint": "pro_vs_rookie"
+        },
+        {
+          "angle_id": "ereader_8fonts_amoled",
+          "title": "Biến trình duyệt thành máy đọc sách Kindle miễn phí: 8 font Việt, nền Giấy & AMOLED",
+          "summary": "Không cần cài app nặng máy! Trình đọc /doc của taitruyentuyoutube.pages.dev cho chọn 8 font chữ Việt dịu mắt (Literata, Lora, Noto Serif...), 8 màu nền từ giấy vàng đến AMOLED ban đêm, tự phối 3 màu và chỉnh lề chuẩn sách giấy.",
+          "hook_hint": "free_killer"
+        },
+        {
+          "angle_id": "local_epub_reader_tts",
+          "title": "Có sẵn file EPUB/TXT trong máy nhưng không biết mở nghe nền ở đâu? Thử ngay web này",
+          "summary": "Kéo thả file EPUB, TXT, HTML hoặc Markdown từ máy tính/điện thoại vào taitruyentuyoutube.pages.dev/nhap-truyen là biến thành tủ sách cá nhân đọc mượt và bật giọng đọc TTS tắt màn hình, tốc độ tới 2.4x miễn phí 100%.",
+          "hook_hint": "hidden_gem"
+        },
+        {
+          "angle_id": "7_export_formats",
+          "title": "1 link YouTube xuất ra liền 7 định dạng: EPUB, TXT, HTML Offline, Markdown & SRT sạch",
+          "summary": "Dù bạn dùng Kindle, Onyx Boox, Kobo, Apple Books, ReadEra hay chỉ muốn lưu 1 file HTML mở offline trên mọi máy, taitruyentuyoutube.pages.dev hỗ trợ đủ 7 định dạng xuất (kể cả ZIP từng Quyển EPUB cho bộ dài hàng trăm chương).",
+          "hook_hint": "time_saved_metric"
+        },
+        {
+          "angle_id": "yt_sync_karaoke_mode",
+          "title": "Vừa nghe giọng đọc gốc trên YouTube vừa đọc chữ tự cuộn đồng bộ cực đã mắt",
+          "summary": "Ngoài giọng đọc TTS offline, trình đọc của taitruyentuyoutube.pages.dev còn có chế độ YT phát trực tiếp giọng gốc từ video YouTube trong khi chữ sạch trên màn hình tự động cuộn đồng bộ theo từng đoạn audio.",
+          "hook_hint": "stop_doing_wrong"
+        },
+        {
+          "angle_id": "community_story_library",
+          "title": "Kho truyện dựng sẵn tải 0 giây — Nhiều bộ Tiên Hiệp YouTube đã gom tập sẵn file EPUB!",
+          "summary": "Trước khi mất công chờ xử lý lại từ đầu, vào /kho-truyen trên taitruyentuyoutube.pages.dev: nhiều bộ truyện dài hàng chục tập đã được gom gọn thành đầu truyện sẵn, bấm phát tải EPUB 0 giây hoặc nhấn Đọc tiếp đúng chương đang dở.",
+          "hook_hint": "instant_challenge"
+        }
+      ]
     },
     {
       "id": "ai_manga_translator",
