@@ -1,13 +1,11 @@
 {
   "updated_at": "2026-12-02",
-  "source": "App & Extension Lab — Zero-Quota Weekly Outlier Radar v2 (Shorts + Long-form)",
+  "source": "YouTube Studio 1st-Party Research (99 Shorts Outliers = 57.8M views) + Zero-Quota Weekly Radar v2",
   "title_patterns": {
     "shorts": [
-      "Cảnh báo cá nhân / Đừng làm kiểu cũ ('Đừng dùng IDM crack nữa...', 'Đừng tải Unikey từ link này...')",
-      "Sự thật công nghệ ngược trực giác ('Tại sao Windows CẤM tạo thư mục tên CON?', 'Mua ổ 1TB tại sao mất 69GB?')",
-      "Thay thế app trả phí / 0đ ('Thay thế phần mềm 500k/tháng bằng công cụ miễn phí 100% này')",
-      "Phím tắt / Tính năng ẩn ít người biết ('99% người dùng Windows bỏ phí phím tắt cứu máy này')",
-      "Thử thách tốc độ / Trước-Sau ('Từ 40 tab Chrome giật lag xuống gọn 1 click trong 3 giây')"
+      "1. Cảnh báo rủi ro & Tính năng ẩn (Curiosity Gap & Security Alert — 1.7M–3.5M views): VD 'Hidden Secrets of Chrome', 'How To Check If Your Windows PC Has A Hidden Virus', 'Nghỉ việc nhớ làm những điều này trên máy tính công ty', 'Dấu hiệu PC đang bị lén cày coin cho hacker!'",
+      "2. Giải pháp trực diện & Sửa lỗi nhanh (Direct How-To & Problem Solver — 1.1M–7.8M views): VD 'What is sticky keys?? And how to turn off the popup?', 'Stop Pixelating Your Photos', 'Tắt ngay 2 tính năng gây hao pin nóng máy'",
+      "3. Danh sách công cụ & Mẹo tối ưu hóa / Fun Fact (Curated List & Tech Facts — 570K–10.5M views): VD 'Secret Keyboard RGB Hack!', 'These 3 websites are INSANE', 'Phần mềm miễn phí dám đá chén cơm của Adobe', 'Thanh RAM thập niên 50 trông như thế nào?'"
     ],
     "long": [
       "Cách [Giải quyết nỗi đau cụ thể trên PC/Chrome/Win11] Miễn Phí 100% (Cập Nhật 2026)",
@@ -248,6 +246,127 @@
       "format_focus": "long",
       "seed_outlier_title": "New Windows 11 NVIDIA Drivers Destroy your SSD (Big Problem)",
       "discovered_via": "global_search",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCVQXRlwKNjOGiNKN2FO73rA",
+      "name": "Thở Ra Wifi",
+      "pillar_hint": "pc_tips",
+      "format_focus": "shorts",
+      "region": "vn",
+      "seed_outlier_title": "Nghỉ việc nhớ làm những điều này trên máy tính công ty nhé (>100x | 3.5M)",
+      "discovered_via": "youtube_studio_research_1st_party",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCmqzUUi_4NqfxuYkAK2wQmg",
+      "name": "Giờ Mới Biết",
+      "pillar_hint": "apps",
+      "format_focus": "shorts",
+      "region": "vn",
+      "seed_outlier_title": "Tại sao Apple và Adobe không muốn bạn mua đứt sản phẩm? (15x | 30K)",
+      "discovered_via": "youtube_studio_research_1st_party",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCDidzKJC8ojP3gPfz0iWqmg",
+      "name": "Nổ Cái Bùm",
+      "pillar_hint": "pc_tips",
+      "format_focus": "shorts",
+      "region": "vn",
+      "seed_outlier_title": "Thử Xoá Hết File Windows Và Cái Kết (29x | 75K)",
+      "discovered_via": "youtube_studio_research_1st_party",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UC7nJ80jGzaaMf4kkwkYcy5g",
+      "name": "Wild Boar Gaming PC",
+      "pillar_hint": "pc_tips",
+      "format_focus": "shorts",
+      "region": "vn",
+      "seed_outlier_title": "Dấu Hiệu PC Của Bạn Đang Bị Lén Cày Coin Cho Hacker! (172K)",
+      "discovered_via": "youtube_studio_research_1st_party",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCo8zjs8ULwUytXBDq-cfDXQ",
+      "name": "Laptopworld Thế giới công nghệ",
+      "pillar_hint": "pc_tips",
+      "format_focus": "shorts",
+      "region": "vn",
+      "seed_outlier_title": "Tính năng giảm hiệu năng nhưng vẫn NÊN BẬT? Memory Integrity (3x | 35K)",
+      "discovered_via": "youtube_studio_research_1st_party",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCn0HoDa2dFppkANNL5UZ2_A",
+      "name": "biết thêm chút",
+      "pillar_hint": "pc_tips",
+      "format_focus": "shorts",
+      "region": "vn",
+      "seed_outlier_title": "Thanh Ram Từ Thập Niên 50 Trông Như Thế Nào? (14x | 572K)",
+      "discovered_via": "youtube_studio_research_1st_party",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCLV_yRe7CU07ZDrSZgRYD1w",
+      "name": "Yêu Truyện Game",
+      "pillar_hint": "extensions",
+      "format_focus": "shorts",
+      "region": "vn",
+      "seed_outlier_title": "Dùng bo mạch chưa tới 2 đô la để chặn sạch quảng cáo toàn mạng (14x | 368K)",
+      "discovered_via": "youtube_studio_research_1st_party",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCBci_pPbZQmp-Xak_GDOQXw",
+      "name": "Itsreeeda",
+      "pillar_hint": "extensions",
+      "format_focus": "shorts",
+      "region": "global",
+      "seed_outlier_title": "Powerful websites you should know (part 217) (38K)",
+      "discovered_via": "youtube_studio_research_1st_party",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UC5AYRFz4cSV2plNQiZ7onEQ",
+      "name": "KHO CÔNG NGHỆ",
+      "pillar_hint": "pc_tips",
+      "format_focus": "shorts",
+      "region": "vn",
+      "seed_outlier_title": "Tại sao iPhone bắt đầu bằng từ i ae có thắc mắc không? (23x | 44K)",
+      "discovered_via": "youtube_studio_research_1st_party",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCScJwfx_en0EpxqIiY3g2HQ",
+      "name": "Táo Nghiện Tech",
+      "pillar_hint": "apps",
+      "format_focus": "shorts",
+      "region": "vn",
+      "seed_outlier_title": "Dùng chuột điều khiển điện thoại được sao (10x | 102K)",
+      "discovered_via": "youtube_studio_research_1st_party",
+      "discovered_at": "2026-12-02",
+      "last_breakout_at": "2026-12-02"
+    },
+    {
+      "channel_id": "UCpss48CF_RbbhWsUIl_yxsA",
+      "name": "Insidegram",
+      "pillar_hint": "apps",
+      "format_focus": "shorts",
+      "region": "vn",
+      "seed_outlier_title": "Cách Apple ép dev sửa app ác hơn hẳn Google (5x | 22K)",
+      "discovered_via": "youtube_studio_research_1st_party",
       "discovered_at": "2026-12-02",
       "last_breakout_at": "2026-12-02"
     }
