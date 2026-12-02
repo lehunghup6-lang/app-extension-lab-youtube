@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-01 10:38 GMT+7",
+  "updated_at": "2026-12-02 07:28 GMT+7",
   "channel_stats": {
-    "subscribers": 4,
-    "total_views": 1704,
-    "public_videos": 12,
-    "total_views_tracked": 2262
+    "subscribers": 6,
+    "total_views": 2496,
+    "public_videos": 16,
+    "total_views_tracked": 2745
   },
   "last_comment_counts": {
     "KVbJe0XQN6o": 0,
@@ -18,67 +18,77 @@
     "UconqXRHWHE": 0,
     "kdmEBZ90XGA": 0,
     "rU5_gvsDeoM": 0,
-    "aWmA0xvxclc": 0
+    "aWmA0xvxclc": 0,
+    "7XDpEryKrfo": 0,
+    "NDSKDk7Q7rM": 0,
+    "nvSl5bx3ngw": 0,
+    "dfMXaTmZFDY": 0
   },
   "new_comments_detected": 0,
   "top_hooks": [
     {
       "hook_id": "pro_vs_rookie",
-      "videos": 1,
-      "avg_views": 691.0,
-      "avg_eng": 2.17
+      "videos": 2,
+      "avg_views": 360.0,
+      "avg_eng": 1.08
     },
     {
       "hook_id": "hidden_gem",
-      "videos": 3,
-      "avg_views": 278.7,
-      "avg_eng": 0.75
+      "videos": 4,
+      "avg_views": 274.0,
+      "avg_eng": 0.79
     },
     {
       "hook_id": "stop_doing_wrong",
-      "videos": 3,
-      "avg_views": 165.7,
-      "avg_eng": 0.69
+      "videos": 4,
+      "avg_views": 170.8,
+      "avg_eng": 0.45
     },
     {
       "hook_id": "time_saved_metric",
       "videos": 1,
-      "avg_views": 121.0,
+      "avg_views": 122.0,
       "avg_eng": 0.0
     },
     {
       "hook_id": "pain_point_agitation",
       "videos": 1,
-      "avg_views": 111.0,
-      "avg_eng": 0.9
+      "avg_views": 113.0,
+      "avg_eng": 0.88
     }
   ],
   "top_pillars": [
     {
       "pillar": "apps",
-      "videos": 4,
-      "avg_views": 291.0,
-      "total_views": 1164
+      "videos": 5,
+      "avg_views": 268.0,
+      "total_views": 1340
+    },
+    {
+      "pillar": "pc_tips",
+      "videos": 1,
+      "avg_views": 180.0,
+      "total_views": 180
     },
     {
       "pillar": "extensions",
-      "videos": 7,
-      "avg_views": 141.0,
-      "total_views": 987
+      "videos": 9,
+      "avg_views": 123.6,
+      "total_views": 1112
     },
     {
       "pillar": "ai_tools",
       "videos": 1,
-      "avg_views": 111.0,
-      "total_views": 111
+      "avg_views": 113.0,
+      "total_views": 113
     }
   ],
   "top_voices": [
     {
       "voice_id": "vi-VN-NamMinhNeural",
-      "videos": 2,
-      "avg_views": 199.0,
-      "avg_eng": 1.63
+      "videos": 5,
+      "avg_views": 170.2,
+      "avg_eng": 0.79
     }
   ],
   "top_videos": [
@@ -89,7 +99,7 @@
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "",
-      "views": 691,
+      "views": 692,
       "likes": 6,
       "comments": 3,
       "eng_rate": 2.17,
@@ -102,7 +112,7 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "",
-      "views": 549,
+      "views": 554,
       "likes": 2,
       "comments": 0,
       "eng_rate": 0.36,
@@ -115,10 +125,10 @@
       "pillar": "apps",
       "hook_id": "stop_doing_wrong",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 292,
-      "likes": 4,
+      "views": 429,
+      "likes": 5,
       "comments": 0,
-      "eng_rate": 1.37,
+      "eng_rate": 1.17,
       "published_at": "2026-11-30T10:30:32Z"
     },
     {
@@ -128,11 +138,37 @@
       "pillar": "apps",
       "hook_id": "hidden_gem",
       "voice_id": "",
-      "views": 181,
+      "views": 182,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-28T04:14:23Z"
+    },
+    {
+      "video_id": "7XDpEryKrfo",
+      "title": "Cách kiểm tra độ chai pin laptop chuẩn đét không cần cài app #Shorts",
+      "format": "short",
+      "pillar": "pc_tips",
+      "hook_id": "hidden_gem",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 180,
+      "likes": 3,
+      "comments": 0,
+      "eng_rate": 1.67,
+      "published_at": "2026-12-01T04:30:08Z"
+    },
+    {
+      "video_id": "rU5_gvsDeoM",
+      "title": "Cách xem video nổi không viền trên Chrome #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "hidden_gem",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 180,
+      "likes": 2,
+      "comments": 0,
+      "eng_rate": 1.11,
+      "published_at": "2026-11-30T13:30:12Z"
     },
     {
       "video_id": "UconqXRHWHE",
@@ -141,10 +177,10 @@
       "pillar": "extensions",
       "hook_id": "stop_doing_wrong",
       "voice_id": "",
-      "views": 141,
+      "views": 156,
       "likes": 1,
       "comments": 0,
-      "eng_rate": 0.71,
+      "eng_rate": 0.64,
       "published_at": "2026-11-30T04:30:37Z"
     },
     {
@@ -154,7 +190,7 @@
       "pillar": "extensions",
       "hook_id": "time_saved_metric",
       "voice_id": "",
-      "views": 121,
+      "views": 122,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -167,24 +203,11 @@
       "pillar": "ai_tools",
       "hook_id": "pain_point_agitation",
       "voice_id": "",
-      "views": 111,
+      "views": 113,
       "likes": 1,
       "comments": 0,
-      "eng_rate": 0.9,
+      "eng_rate": 0.88,
       "published_at": "2026-11-29T12:30:24Z"
-    },
-    {
-      "video_id": "rU5_gvsDeoM",
-      "title": "Cách xem video nổi không viền trên Chrome #Shorts",
-      "format": "short",
-      "pillar": "extensions",
-      "hook_id": "hidden_gem",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 106,
-      "likes": 2,
-      "comments": 0,
-      "eng_rate": 1.89,
-      "published_at": "2026-11-30T13:30:12Z"
     },
     {
       "video_id": "Oqe4ga-tpzw",
@@ -198,19 +221,6 @@
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-29T04:30:06Z"
-    },
-    {
-      "video_id": "ccu_4vR5qJA",
-      "title": "Cách Bật Chỉ Đường Xe Máy Google Maps Trên Máy Tính (Cập Nhật 2026)",
-      "format": "long",
-      "pillar": "extensions",
-      "hook_id": "long_listicle",
-      "voice_id": "",
-      "views": 4,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-11-29T02:59:55Z"
     }
   ],
   "all_public_metrics": [
@@ -221,7 +231,7 @@
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "",
-      "views": 691,
+      "views": 692,
       "likes": 6,
       "comments": 3,
       "eng_rate": 2.17,
@@ -234,7 +244,7 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "",
-      "views": 549,
+      "views": 554,
       "likes": 2,
       "comments": 0,
       "eng_rate": 0.36,
@@ -247,10 +257,10 @@
       "pillar": "apps",
       "hook_id": "stop_doing_wrong",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 292,
-      "likes": 4,
+      "views": 429,
+      "likes": 5,
       "comments": 0,
-      "eng_rate": 1.37,
+      "eng_rate": 1.17,
       "published_at": "2026-11-30T10:30:32Z"
     },
     {
@@ -260,11 +270,37 @@
       "pillar": "apps",
       "hook_id": "hidden_gem",
       "voice_id": "",
-      "views": 181,
+      "views": 182,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-28T04:14:23Z"
+    },
+    {
+      "video_id": "7XDpEryKrfo",
+      "title": "Cách kiểm tra độ chai pin laptop chuẩn đét không cần cài app #Shorts",
+      "format": "short",
+      "pillar": "pc_tips",
+      "hook_id": "hidden_gem",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 180,
+      "likes": 3,
+      "comments": 0,
+      "eng_rate": 1.67,
+      "published_at": "2026-12-01T04:30:08Z"
+    },
+    {
+      "video_id": "rU5_gvsDeoM",
+      "title": "Cách xem video nổi không viền trên Chrome #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "hidden_gem",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 180,
+      "likes": 2,
+      "comments": 0,
+      "eng_rate": 1.11,
+      "published_at": "2026-11-30T13:30:12Z"
     },
     {
       "video_id": "UconqXRHWHE",
@@ -273,10 +309,10 @@
       "pillar": "extensions",
       "hook_id": "stop_doing_wrong",
       "voice_id": "",
-      "views": 141,
+      "views": 156,
       "likes": 1,
       "comments": 0,
-      "eng_rate": 0.71,
+      "eng_rate": 0.64,
       "published_at": "2026-11-30T04:30:37Z"
     },
     {
@@ -286,7 +322,7 @@
       "pillar": "extensions",
       "hook_id": "time_saved_metric",
       "voice_id": "",
-      "views": 121,
+      "views": 122,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -299,24 +335,11 @@
       "pillar": "ai_tools",
       "hook_id": "pain_point_agitation",
       "voice_id": "",
-      "views": 111,
+      "views": 113,
       "likes": 1,
       "comments": 0,
-      "eng_rate": 0.9,
+      "eng_rate": 0.88,
       "published_at": "2026-11-29T12:30:24Z"
-    },
-    {
-      "video_id": "rU5_gvsDeoM",
-      "title": "Cách xem video nổi không viền trên Chrome #Shorts",
-      "format": "short",
-      "pillar": "extensions",
-      "hook_id": "hidden_gem",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 106,
-      "likes": 2,
-      "comments": 0,
-      "eng_rate": 1.89,
-      "published_at": "2026-11-30T13:30:12Z"
     },
     {
       "video_id": "Oqe4ga-tpzw",
@@ -332,17 +355,56 @@
       "published_at": "2026-11-29T04:30:06Z"
     },
     {
+      "video_id": "NDSKDk7Q7rM",
+      "title": "Đừng mở file PDF lạ trên Zalo trước khi quét qua trang này #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "stop_doing_wrong",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 34,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-01T10:30:08Z"
+    },
+    {
+      "video_id": "nvSl5bx3ngw",
+      "title": "Mẹo tự tính tiền xăng chính xác trên Google Maps máy tính #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "pro_vs_rookie",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 28,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-01T13:30:25Z"
+    },
+    {
       "video_id": "ccu_4vR5qJA",
       "title": "Cách Bật Chỉ Đường Xe Máy Google Maps Trên Máy Tính (Cập Nhật 2026)",
       "format": "long",
       "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "",
-      "views": 4,
+      "views": 6,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-29T02:59:55Z"
+    },
+    {
+      "video_id": "aWmA0xvxclc",
+      "title": "Cách Dọn Ổ C Bị Đầy Đỏ Trên Windows 11 An Toàn Không Mất Dữ Liệu",
+      "format": "long",
+      "pillar": "apps",
+      "hook_id": "long_listicle",
+      "voice_id": "",
+      "views": 3,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-11-30T12:00:14Z"
     },
     {
       "video_id": "798QNwayYSA",
@@ -358,17 +420,17 @@
       "published_at": "2026-11-28T12:00:35Z"
     },
     {
-      "video_id": "aWmA0xvxclc",
-      "title": "Cách Dọn Ổ C Bị Đầy Đỏ Trên Windows 11 An Toàn Không Mất Dữ Liệu",
+      "video_id": "dfMXaTmZFDY",
+      "title": "Cách Vừa Làm Excel Vừa Xem YouTube Không Che Chữ Màn Hình",
       "format": "long",
-      "pillar": "apps",
+      "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "",
       "views": 0,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
-      "published_at": "2026-11-30T12:00:14Z"
+      "published_at": "2026-12-01T12:00:33Z"
     }
   ]
 }

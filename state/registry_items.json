@@ -9270,9 +9270,9 @@
     "summary": "Nhiều người cài Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP) nhưng chưa khai thác hết sức mạnh của Tự động ẩn trong suốt 100% khi di chuột ra ngoài và hiện lại tức thì khi đưa chuột vào giúp tiết kiệm hàng giờ mỗi tuần.",
     "priority": 187,
     "score": 98.4,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:55:58",
-    "used_at": "",
+    "used_at": "2026-12-02 00:22:01",
     "extra": {
       "is_my_app": true,
       "app_id": "stealth_pip",
@@ -11330,9 +11330,9 @@
     "summary": "Trình tăng tốc tải file và bắt link video siêu nhẹ dưới 1MB, miễn phí 100% không cần crack thay thế hoàn hảo IDM.",
     "priority": 72,
     "score": 99.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 17:59:26",
-    "used_at": "",
+    "used_at": "2026-12-02 00:23:51",
     "extra": {
       "preferred_hook": "free_killer",
       "series": "Thay Thế Phần Mềm Crack"
@@ -11764,9 +11764,9 @@
     "summary": "Tiện ích miễn phí tự động cảnh báo đỏ ngay khi bạn vô tình mở trang web phishing giả mạo giao diện ngân hàng hay sàn thương mại điện tử.",
     "priority": 73,
     "score": 99.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 21:38:53",
-    "used_at": "",
+    "used_at": "2026-12-02 00:20:13",
     "extra": {
       "preferred_hook": "pain_point_agitation",
       "series": "Cảnh Báo An Toàn PC"
@@ -12838,6 +12838,50 @@
       "shortcut": "Q-W-E-R-T-Y (1873)",
       "command": "Tách cặp phím hay gõ liền để chống kẹt thanh đánh chữ cơ",
       "platform": "Fun Fact Công Nghệ"
+    }
+  },
+  {
+    "id": 585,
+    "slug": "trend-this-website-is-a-gta-6-cheat-code",
+    "url_norm": "",
+    "entity_key": "cheat code gta is this",
+    "pillar": "apps",
+    "source": "competitor_rss_matty",
+    "title": "[Trend] This website is a GTA 6 cheat code",
+    "url": "",
+    "summary": "Chủ đề công nghệ đang nổi bật từ radar xu hướng (Matty McTech (SetupSpawn)): This website is a GTA 6 cheat code. Hãy chuyển hóa thành góc nhìn thực chiến tiếng Việt hoàn toàn mới.",
+    "priority": 40,
+    "score": 84.0,
+    "status": "new",
+    "created_at": "2026-12-02 00:18:03",
+    "used_at": "",
+    "extra": {
+      "trend_ref_channel": "Matty McTech (SetupSpawn)",
+      "trend_original_title": "This website is a GTA 6 cheat code",
+      "viral_score": 84,
+      "viral_reason": "Ăn theo trend GTA 6, hook tò mò, dễ kích thích chia sẻ."
+    }
+  },
+  {
+    "id": 586,
+    "slug": "trend-mac-running-slow-in-2026-try-these-2-fixes",
+    "url_norm": "",
+    "entity_key": "fixes in running slow these",
+    "pillar": "apps",
+    "source": "competitor_rss_setapp",
+    "title": "[Trend] Mac Running Slow in 2026? Try These 2 Fixes",
+    "url": "",
+    "summary": "Chủ đề công nghệ đang nổi bật từ radar xu hướng (Setapp): Mac Running Slow in 2026? Try These 2 Fixes. Hãy chuyển hóa thành góc nhìn thực chiến tiếng Việt hoàn toàn mới.",
+    "priority": 16,
+    "score": 62.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-02 00:18:04",
+    "used_at": "",
+    "extra": {
+      "trend_ref_channel": "Setapp",
+      "trend_original_title": "Mac Running Slow in 2026? Try These 2 Fixes",
+      "viral_score": 62,
+      "viral_reason": "Tệp dùng Mac tại Việt Nam hạn chế, kém đại chúng hơn Windows."
     }
   }
 ]

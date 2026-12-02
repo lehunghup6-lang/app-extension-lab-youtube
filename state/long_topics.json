@@ -191,7 +191,8 @@
           "note": "Bắn trực tiếp file sách EPUB vừa tạo từ laptop sang điện thoại hoặc máy đọc sách Boox qua Wi-Fi"
         }
       ],
-      "status": "new"
+      "status": "used",
+      "used_at": "2026-12-02 00:23:59"
     },
     {
       "id": "search_06_dich_manga_raw_chrome",
