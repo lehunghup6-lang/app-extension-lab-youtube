@@ -11431,9 +11431,9 @@
     "summary": "Kéo thả ảnh vào ExifCleaner để xóa sạch tọa độ GPS, tên máy ảnh và ngày giờ chụp trước khi đăng lên mạng xã hội hay gửi người lạ.",
     "priority": 72,
     "score": 98.5,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 21:38:54",
-    "used_at": "",
+    "used_at": "2026-12-03 00:13:40",
     "extra": {
       "preferred_hook": "stop_doing_wrong",
       "series": "Cảnh Báo An Toàn PC"
@@ -12103,9 +12103,9 @@
     "summary": "Thử đặt tên thư mục là CON trên Windows 11 sẽ bị từ chối ngay lập tức vì di sản hệ điều hành MS-DOS từ năm 1981 vẫn còn sống nguyên bên trong Windows.",
     "priority": 78,
     "score": 99.8,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-12-01 10:24:25",
-    "used_at": "",
+    "used_at": "2026-12-03 00:09:35",
     "extra": {
       "preferred_hook": "instant_challenge",
       "shortcut": "Thư mục CON / PRN",
@@ -12521,9 +12521,9 @@
     "summary": "Đang nghe truyện audio trên YouTube 12 tiếng mà sốt ruột muốn đọc chữ nhanh hoặc chép vào Kindle/Boox? Dán link vào taitruyentuyoutube.pages.dev — tự lọc sạch lời mời Like/Sub, chuẩn hóa thuật ngữ Tiên Hiệp và xuất file EPUB 3.0 kèm bìa dọc 600×900 miễn phí 100%, không quảng cáo.",
     "priority": 192,
     "score": 99.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-12-02 10:26:37",
-    "used_at": "",
+    "used_at": "2026-12-03 00:05:51",
     "extra": {
       "is_my_app": true,
       "app_id": "yt_truyen_epub",
