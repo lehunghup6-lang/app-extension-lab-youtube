@@ -255,7 +255,8 @@
           "note": "Giải nén file ZIP/RAR/7Z tải về chuẩn giao diện Windows 11, miễn phí thay WinRAR"
         }
       ],
-      "status": "new"
+      "status": "used",
+      "used_at": "2026-12-04 00:11:00"
     },
     {
       "id": "search_08_giam_ram_chrome_lag",

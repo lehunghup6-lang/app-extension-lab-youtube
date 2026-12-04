@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-03 07:17 GMT+7",
+  "updated_at": "2026-12-04 07:17 GMT+7",
   "channel_stats": {
-    "subscribers": 7,
-    "total_views": 3062,
-    "public_videos": 20,
-    "total_views_tracked": 3308
+    "subscribers": 8,
+    "total_views": 3589,
+    "public_videos": 24,
+    "total_views_tracked": 4721
   },
   "last_comment_counts": {
     "KVbJe0XQN6o": 0,
@@ -26,44 +26,48 @@
     "7YFYk2X_3V0": 0,
     "iaVSRKQAfsQ": 0,
     "sNM9Hxq70hc": 0,
-    "NmtVHqDBf3M": 0
+    "NmtVHqDBf3M": 0,
+    "TvvD5Az49QU": 0,
+    "mz9KdvgmFA8": 0,
+    "L6j_K3MPbT4": 0,
+    "L50PG9kzHWg": 0
   },
   "new_comments_detected": 0,
   "top_hooks": [
     {
       "hook_id": "hidden_gem",
-      "videos": 4,
-      "avg_views": 302.2,
-      "avg_eng": 0.62
+      "videos": 6,
+      "avg_views": 337.3,
+      "avg_eng": 0.53
     },
     {
       "hook_id": "pro_vs_rookie",
       "videos": 3,
-      "avg_views": 256.7,
-      "avg_eng": 1.37
-    },
-    {
-      "hook_id": "stop_doing_wrong",
-      "videos": 4,
-      "avg_views": 206.2,
-      "avg_eng": 0.44
+      "avg_views": 305.7,
+      "avg_eng": 1.06
     },
     {
       "hook_id": "pain_point_agitation",
       "videos": 2,
-      "avg_views": 155.5,
-      "avg_eng": 0.95
+      "avg_views": 287.0,
+      "avg_eng": 0.66
+    },
+    {
+      "hook_id": "stop_doing_wrong",
+      "videos": 4,
+      "avg_views": 212.0,
+      "avg_eng": 0.44
     },
     {
       "hook_id": "time_saved_metric",
-      "videos": 1,
-      "avg_views": 127.0,
-      "avg_eng": 0.0
+      "videos": 2,
+      "avg_views": 143.0,
+      "avg_eng": 0.32
     },
     {
       "hook_id": "free_killer",
       "videos": 1,
-      "avg_views": 52.0,
+      "avg_views": 51.0,
       "avg_eng": 0.0
     }
   ],
@@ -71,20 +75,20 @@
     {
       "pillar": "pc_tips",
       "videos": 2,
-      "avg_views": 236.0,
-      "total_views": 472
+      "avg_views": 376.0,
+      "total_views": 752
     },
     {
       "pillar": "apps",
-      "videos": 7,
-      "avg_views": 218.3,
-      "total_views": 1528
+      "videos": 8,
+      "avg_views": 293.8,
+      "total_views": 2350
     },
     {
       "pillar": "extensions",
-      "videos": 10,
-      "avg_views": 119.3,
-      "total_views": 1193
+      "videos": 13,
+      "avg_views": 115.7,
+      "total_views": 1504
     },
     {
       "pillar": "ai_tools",
@@ -96,9 +100,15 @@
   "top_voices": [
     {
       "voice_id": "vi-VN-NamMinhNeural",
-      "videos": 8,
-      "avg_views": 173.9,
-      "avg_eng": 0.78
+      "videos": 10,
+      "avg_views": 264.2,
+      "avg_eng": 0.6
+    },
+    {
+      "voice_id": "vi-VN-HoaiMyNeural",
+      "videos": 1,
+      "avg_views": 141.0,
+      "avg_eng": 0.0
     }
   ],
   "top_videos": [
@@ -109,11 +119,24 @@
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "",
-      "views": 693,
+      "views": 697,
       "likes": 6,
       "comments": 3,
-      "eng_rate": 2.16,
+      "eng_rate": 2.15,
       "published_at": "2026-11-28T06:25:56Z"
+    },
+    {
+      "video_id": "TvvD5Az49QU",
+      "title": "Cách phát hiện virus đào coin ẩn trên Windows siêu nhanh #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "hidden_gem",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 650,
+      "likes": 5,
+      "comments": 0,
+      "eng_rate": 0.77,
+      "published_at": "2026-12-03T04:30:19Z"
     },
     {
       "video_id": "8yKftXyKxzg",
@@ -122,11 +145,24 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "",
-      "views": 556,
+      "views": 559,
       "likes": 2,
       "comments": 0,
       "eng_rate": 0.36,
       "published_at": "2026-11-29T10:30:01Z"
+    },
+    {
+      "video_id": "7YFYk2X_3V0",
+      "title": "Tắt Sạch Thông Báo Spam Góc Màn Hình Chrome Trong 10 Giây #Shorts",
+      "format": "short",
+      "pillar": "pc_tips",
+      "hook_id": "pain_point_agitation",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 459,
+      "likes": 2,
+      "comments": 0,
+      "eng_rate": 0.44,
+      "published_at": "2026-12-02T04:30:21Z"
     },
     {
       "video_id": "kdmEBZ90XGA",
@@ -148,24 +184,11 @@
       "pillar": "pc_tips",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 276,
+      "views": 293,
       "likes": 3,
       "comments": 0,
-      "eng_rate": 1.09,
-      "published_at": "2026-12-01T04:30:08Z"
-    },
-    {
-      "video_id": "7YFYk2X_3V0",
-      "title": "Tắt Sạch Thông Báo Spam Góc Màn Hình Chrome Trong 10 Giây #Shorts",
-      "format": "short",
-      "pillar": "pc_tips",
-      "hook_id": "pain_point_agitation",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 196,
-      "likes": 2,
-      "comments": 0,
       "eng_rate": 1.02,
-      "published_at": "2026-12-02T04:30:21Z"
+      "published_at": "2026-12-01T04:30:08Z"
     },
     {
       "video_id": "rU5_gvsDeoM",
@@ -181,30 +204,30 @@
       "published_at": "2026-11-30T13:30:12Z"
     },
     {
+      "video_id": "iaVSRKQAfsQ",
+      "title": "Chrome vs Edge vs Brave: Trình duyệt nào nhẹ nhất 2026? #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "pro_vs_rookie",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 193,
+      "likes": 2,
+      "comments": 0,
+      "eng_rate": 1.04,
+      "published_at": "2026-12-02T10:30:11Z"
+    },
+    {
       "video_id": "KVbJe0XQN6o",
       "title": "Biến Windows thành siêu máy tính với Microsoft PowerToys #shorts",
       "format": "short",
       "pillar": "apps",
       "hook_id": "hidden_gem",
       "voice_id": "",
-      "views": 183,
+      "views": 187,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-28T04:14:23Z"
-    },
-    {
-      "video_id": "UconqXRHWHE",
-      "title": "Cách Xem Video Nổi Tự Động Ẩn Khi Rê Chuột Siêu Tiện #Shorts",
-      "format": "short",
-      "pillar": "extensions",
-      "hook_id": "stop_doing_wrong",
-      "voice_id": "",
-      "views": 157,
-      "likes": 1,
-      "comments": 0,
-      "eng_rate": 0.64,
-      "published_at": "2026-11-30T04:30:37Z"
     },
     {
       "video_id": "NDSKDk7Q7rM",
@@ -213,24 +236,11 @@
       "pillar": "apps",
       "hook_id": "stop_doing_wrong",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 144,
+      "views": 164,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-12-01T10:30:08Z"
-    },
-    {
-      "video_id": "sSzvpALjtJE",
-      "title": "Cách Tự Động Lấy Dữ Liệu Web Ra Excel Trong 5 Giây #Shorts",
-      "format": "short",
-      "pillar": "extensions",
-      "hook_id": "time_saved_metric",
-      "voice_id": "",
-      "views": 127,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-11-28T13:30:32Z"
     }
   ],
   "all_public_metrics": [
@@ -241,11 +251,24 @@
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "",
-      "views": 693,
+      "views": 697,
       "likes": 6,
       "comments": 3,
-      "eng_rate": 2.16,
+      "eng_rate": 2.15,
       "published_at": "2026-11-28T06:25:56Z"
+    },
+    {
+      "video_id": "TvvD5Az49QU",
+      "title": "Cách phát hiện virus đào coin ẩn trên Windows siêu nhanh #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "hidden_gem",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 650,
+      "likes": 5,
+      "comments": 0,
+      "eng_rate": 0.77,
+      "published_at": "2026-12-03T04:30:19Z"
     },
     {
       "video_id": "8yKftXyKxzg",
@@ -254,11 +277,24 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "",
-      "views": 556,
+      "views": 559,
       "likes": 2,
       "comments": 0,
       "eng_rate": 0.36,
       "published_at": "2026-11-29T10:30:01Z"
+    },
+    {
+      "video_id": "7YFYk2X_3V0",
+      "title": "Tắt Sạch Thông Báo Spam Góc Màn Hình Chrome Trong 10 Giây #Shorts",
+      "format": "short",
+      "pillar": "pc_tips",
+      "hook_id": "pain_point_agitation",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 459,
+      "likes": 2,
+      "comments": 0,
+      "eng_rate": 0.44,
+      "published_at": "2026-12-02T04:30:21Z"
     },
     {
       "video_id": "kdmEBZ90XGA",
@@ -280,24 +316,11 @@
       "pillar": "pc_tips",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 276,
+      "views": 293,
       "likes": 3,
       "comments": 0,
-      "eng_rate": 1.09,
-      "published_at": "2026-12-01T04:30:08Z"
-    },
-    {
-      "video_id": "7YFYk2X_3V0",
-      "title": "Tắt Sạch Thông Báo Spam Góc Màn Hình Chrome Trong 10 Giây #Shorts",
-      "format": "short",
-      "pillar": "pc_tips",
-      "hook_id": "pain_point_agitation",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 196,
-      "likes": 2,
-      "comments": 0,
       "eng_rate": 1.02,
-      "published_at": "2026-12-02T04:30:21Z"
+      "published_at": "2026-12-01T04:30:08Z"
     },
     {
       "video_id": "rU5_gvsDeoM",
@@ -313,17 +336,56 @@
       "published_at": "2026-11-30T13:30:12Z"
     },
     {
+      "video_id": "iaVSRKQAfsQ",
+      "title": "Chrome vs Edge vs Brave: Trình duyệt nào nhẹ nhất 2026? #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "pro_vs_rookie",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 193,
+      "likes": 2,
+      "comments": 0,
+      "eng_rate": 1.04,
+      "published_at": "2026-12-02T10:30:11Z"
+    },
+    {
       "video_id": "KVbJe0XQN6o",
       "title": "Biến Windows thành siêu máy tính với Microsoft PowerToys #shorts",
       "format": "short",
       "pillar": "apps",
       "hook_id": "hidden_gem",
       "voice_id": "",
-      "views": 183,
+      "views": 187,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-28T04:14:23Z"
+    },
+    {
+      "video_id": "NDSKDk7Q7rM",
+      "title": "Đừng mở file PDF lạ trên Zalo trước khi quét qua trang này #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "stop_doing_wrong",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 164,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-01T10:30:08Z"
+    },
+    {
+      "video_id": "mz9KdvgmFA8",
+      "title": "Cách Bật Nút Chỉ Đường Xe Máy Google Maps Trên Máy Tính #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "time_saved_metric",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 159,
+      "likes": 1,
+      "comments": 0,
+      "eng_rate": 0.63,
+      "published_at": "2026-12-03T10:30:19Z"
     },
     {
       "video_id": "UconqXRHWHE",
@@ -339,17 +401,17 @@
       "published_at": "2026-11-30T04:30:37Z"
     },
     {
-      "video_id": "NDSKDk7Q7rM",
-      "title": "Đừng mở file PDF lạ trên Zalo trước khi quét qua trang này #Shorts",
+      "video_id": "L6j_K3MPbT4",
+      "title": "Mẹo mở lại nút Chỉ Đường Xe Máy trên Google Maps máy tính #Shorts",
       "format": "short",
-      "pillar": "apps",
-      "hook_id": "stop_doing_wrong",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 144,
+      "pillar": "extensions",
+      "hook_id": "hidden_gem",
+      "voice_id": "vi-VN-HoaiMyNeural",
+      "views": 141,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
-      "published_at": "2026-12-01T10:30:08Z"
+      "published_at": "2026-12-03T13:30:03Z"
     },
     {
       "video_id": "sSzvpALjtJE",
@@ -384,7 +446,7 @@
       "pillar": "extensions",
       "hook_id": "stop_doing_wrong",
       "voice_id": "",
-      "views": 72,
+      "views": 75,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -397,24 +459,11 @@
       "pillar": "extensions",
       "hook_id": "free_killer",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 52,
+      "views": 51,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-12-02T13:30:28Z"
-    },
-    {
-      "video_id": "iaVSRKQAfsQ",
-      "title": "Chrome vs Edge vs Brave: Trình duyệt nào nhẹ nhất 2026? #Shorts",
-      "format": "short",
-      "pillar": "apps",
-      "hook_id": "pro_vs_rookie",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 51,
-      "likes": 1,
-      "comments": 0,
-      "eng_rate": 1.96,
-      "published_at": "2026-12-02T10:30:11Z"
     },
     {
       "video_id": "nvSl5bx3ngw",
@@ -423,7 +472,7 @@
       "pillar": "extensions",
       "hook_id": "pro_vs_rookie",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 26,
+      "views": 27,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -436,7 +485,7 @@
       "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "",
-      "views": 6,
+      "views": 8,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -449,7 +498,7 @@
       "pillar": "apps",
       "hook_id": "long_listicle",
       "voice_id": "",
-      "views": 5,
+      "views": 6,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -469,6 +518,32 @@
       "published_at": "2026-11-28T12:00:35Z"
     },
     {
+      "video_id": "L50PG9kzHWg",
+      "title": "Cách Tải Truyện Audio YouTube Thành Ebook EPUB Cho Máy Đọc Sách",
+      "format": "long",
+      "pillar": "extensions",
+      "hook_id": "long_listicle",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 3,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-03T12:00:32Z"
+    },
+    {
+      "video_id": "NmtVHqDBf3M",
+      "title": "Cách Nén PDF Dưới 2MB Nộp Hồ Sơ Online & Sửa PDF Miễn Phí Không Mờ",
+      "format": "long",
+      "pillar": "apps",
+      "hook_id": "long_listicle",
+      "voice_id": "",
+      "views": 1,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-02T12:00:13Z"
+    },
+    {
       "video_id": "dfMXaTmZFDY",
       "title": "Cách Vừa Làm Excel Vừa Xem YouTube Không Che Chữ Màn Hình",
       "format": "long",
@@ -480,19 +555,6 @@
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-12-01T12:00:33Z"
-    },
-    {
-      "video_id": "NmtVHqDBf3M",
-      "title": "Cách Nén PDF Dưới 2MB Nộp Hồ Sơ Online & Sửa PDF Miễn Phí Không Mờ",
-      "format": "long",
-      "pillar": "apps",
-      "hook_id": "long_listicle",
-      "voice_id": "",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-12-02T12:00:13Z"
     }
   ]
 }

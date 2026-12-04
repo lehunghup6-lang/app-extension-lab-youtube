@@ -8970,9 +8970,9 @@
     "summary": "Cách cài đặt nhanh Chỉ Đường Xe Máy trên Máy Tính - Google Maps và cấu hình 2 bước cơ bản để dùng mượt ngay lập tức. Cài miễn phí 100% trên Chrome Web Store.",
     "priority": 189,
     "score": 97.8,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:55:56",
-    "used_at": "",
+    "used_at": "2026-12-04 00:04:14",
     "extra": {
       "is_my_app": true,
       "app_id": "gmaps_moto",
@@ -11473,9 +11473,9 @@
     "summary": "Dán link bit.ly hay tinyurl lạ vào để xem trước địa chỉ trang đích thật sự trước khi bấm, tránh bị lừa vào trang mã độc.",
     "priority": 72,
     "score": 98.5,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 21:38:55",
-    "used_at": "",
+    "used_at": "2026-12-04 00:10:52",
     "extra": {
       "preferred_hook": "stop_doing_wrong",
       "series": "Cảnh Báo An Toàn PC"
@@ -12125,9 +12125,9 @@
     "summary": "Hãng sản xuất tính 1KB bằng 1000 byte còn Windows tính theo hệ nhị phân 1024 byte, khiến ổ 1TB thật sự hiển thị đúng 931 GiB chứ không hề thiếu.",
     "priority": 78,
     "score": 99.8,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-12-01 10:24:25",
-    "used_at": "",
+    "used_at": "2026-12-04 00:07:06",
     "extra": {
       "preferred_hook": "pain_point_agitation",
       "shortcut": "1 TB = 931 GiB",
@@ -13460,6 +13460,72 @@
       "studio_dna": "Laptopworld (3x | 35K views)",
       "viral_score": 68,
       "viral_reason": "Thuật ngữ quá kỹ thuật, kén người xem đại chúng."
+    }
+  },
+  {
+    "id": 630,
+    "slug": "trend-how-to-reduce-video-file-size-on-mac-free-tools-in-2026",
+    "url_norm": "",
+    "entity_key": "file how on reduce size",
+    "pillar": "apps",
+    "source": "competitor_rss_setapp",
+    "title": "[Trend] How to Reduce Video File Size on Mac — Free Tools in 2026",
+    "url": "",
+    "summary": "Chủ đề công nghệ đang nổi bật từ radar xu hướng (Setapp): How to Reduce Video File Size on Mac — Free Tools in 2026. Hãy chuyển hóa thành góc nhìn thực chiến tiếng Việt hoàn toàn mới.",
+    "priority": 16,
+    "score": 68.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-04 00:02:19",
+    "used_at": "",
+    "extra": {
+      "trend_ref_channel": "Setapp",
+      "trend_original_title": "How to Reduce Video File Size on Mac — Free Tools in 2026",
+      "viral_score": 68,
+      "viral_reason": "Đúng nỗi đau nén file nhưng giới hạn vì chỉ cho Mac."
+    }
+  },
+  {
+    "id": 631,
+    "slug": "trend-how-to-check-mac-for-viruses-free-methods-2026",
+    "url_norm": "",
+    "entity_key": "check how to trend viruses",
+    "pillar": "apps",
+    "source": "competitor_rss_setapp",
+    "title": "[Trend] How to Check Mac for Viruses — Free Methods 2026",
+    "url": "",
+    "summary": "Chủ đề công nghệ đang nổi bật từ radar xu hướng (Setapp): How to Check Mac for Viruses — Free Methods 2026. Hãy chuyển hóa thành góc nhìn thực chiến tiếng Việt hoàn toàn mới.",
+    "priority": 16,
+    "score": 71.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-04 00:02:19",
+    "used_at": "",
+    "extra": {
+      "trend_ref_channel": "Setapp",
+      "trend_original_title": "How to Check Mac for Viruses — Free Methods 2026",
+      "viral_score": 71,
+      "viral_reason": "Cảnh báo virus gây tò mò nhưng tệp người dùng Mac tại VN nhỏ."
+    }
+  },
+  {
+    "id": 632,
+    "slug": "trend-cach-minh-dung-ai-2026-khi-nao-gemini-khi-nao-claude-mcp-xai-ra-sao-lam-s",
+    "url_norm": "",
+    "entity_key": "cach minh trend",
+    "pillar": "ai_tools",
+    "source": "competitor_rss_duy",
+    "title": "[Trend] Cách mình dùng AI (2026): khi nào Gemini, khi nào Claude, MCP xài ra sao, làm s",
+    "url": "",
+    "summary": "Chủ đề công nghệ đang nổi bật từ radar xu hướng (Duy Luan De Thuong): Cách mình dùng AI (2026): khi nào Gemini, khi nào Claude, MCP xài ra sao, làm slide, làm motion?. Hãy chuyển hóa thành góc nhìn thực chiến tiếng Việt hoàn toàn mới.",
+    "priority": 52,
+    "score": 89.0,
+    "status": "new",
+    "created_at": "2026-12-04 00:02:19",
+    "used_at": "",
+    "extra": {
+      "trend_ref_channel": "Duy Luan De Thuong",
+      "trend_original_title": "Cách mình dùng AI (2026): khi nào Gemini, khi nào Claude, MCP xài ra sao, làm slide, làm motion?",
+      "viral_score": 89,
+      "viral_reason": "So sánh Gemini và Claude rất hút view, cực hợp dân văn phòng."
     }
   }
 ]
