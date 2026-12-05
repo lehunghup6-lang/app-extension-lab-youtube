@@ -10995,9 +10995,9 @@
     "summary": "Bật lại quyền chọn chữ và copy tài liệu tham khảo trên các trang web khóa chuột phải chỉ bằng đúng 1 cú click icon.",
     "priority": 71,
     "score": 98.5,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 17:59:27",
-    "used_at": "",
+    "used_at": "2026-12-05 00:07:34",
     "extra": {
       "preferred_hook": "pain_point_agitation",
       "series": "Extension Dân Văn Phòng"
@@ -12147,9 +12147,9 @@
     "summary": "Nhờ tính năng Fast Startup, Shut Down thực chất chỉ đưa nhân Windows vào ngủ đông; mở Task Manager xem mục Up Time sẽ thấy máy đã chạy liên tục hàng chục ngày.",
     "priority": 78,
     "score": 99.8,
-    "status": "new",
+    "status": "rendered",
     "created_at": "2026-12-01 10:24:26",
-    "used_at": "",
+    "used_at": "2026-12-05 00:05:31",
     "extra": {
       "preferred_hook": "hidden_gem",
       "shortcut": "Task Manager -> CPU",
@@ -12548,9 +12548,9 @@
     "summary": "Vào thang máy hay đi cao tốc rớt 4G làm truyện bị đơ? Trình đọc /doc của taitruyentuyoutube.pages.dev cho phép tự tải sẵn 30–60 phút audio offline vào bộ nhớ trình duyệt, tắt màn hình Android/iOS vẫn phát mượt và tự dọn rác sau 8 phút nghe qua để không nặng máy.",
     "priority": 191,
     "score": 98.8,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-12-02 10:26:38",
-    "used_at": "",
+    "used_at": "2026-12-05 00:03:36",
     "extra": {
       "is_my_app": true,
       "app_id": "yt_truyen_epub",
@@ -13526,6 +13526,28 @@
       "trend_original_title": "Cách mình dùng AI (2026): khi nào Gemini, khi nào Claude, MCP xài ra sao, làm slide, làm motion?",
       "viral_score": 89,
       "viral_reason": "So sánh Gemini và Claude rất hút view, cực hợp dân văn phòng."
+    }
+  },
+  {
+    "id": 633,
+    "slug": "trend-20-cool-weird-tools-you-ve-never-heard-of",
+    "url_norm": "",
+    "entity_key": "20 cool heard never of",
+    "pillar": "apps",
+    "source": "competitor_rss_thiojoe",
+    "title": "[Trend] 20 Cool Weird Tools You've Never Heard Of",
+    "url": "",
+    "summary": "Chủ đề công nghệ đang nổi bật từ radar xu hướng (ThioJoe): 20 Cool Weird Tools You've Never Heard Of. Hãy chuyển hóa thành góc nhìn thực chiến tiếng Việt hoàn toàn mới.",
+    "priority": 16,
+    "score": 58.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-05 00:01:33",
+    "used_at": "",
+    "extra": {
+      "trend_ref_channel": "ThioJoe",
+      "trend_original_title": "20 Cool Weird Tools You've Never Heard Of",
+      "viral_score": 58,
+      "viral_reason": "Quá nhiều công cụ lạ, lan man, thiếu nỗi đau thực tế."
     }
   }
 ]

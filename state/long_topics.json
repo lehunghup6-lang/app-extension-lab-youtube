@@ -287,7 +287,8 @@
           "note": "Tiện ích siêu nhẹ nhắc nghỉ mắt 20-20-20 và giãn cơ 45 giây cho dân ngồi máy tính cả ngày"
         }
       ],
-      "status": "new"
+      "status": "used",
+      "used_at": "2026-12-05 00:07:41"
     },
     {
       "id": "search_09_nghe_truyen_offline_khong_quang_cao",
