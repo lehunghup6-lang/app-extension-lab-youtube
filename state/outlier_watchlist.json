@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-06",
   "source": "YouTube Studio 1st-Party Research (99 Shorts Outliers = 57.8M views) + Zero-Quota Weekly Radar v2",
   "title_patterns": {
     "shorts": [
@@ -21,7 +21,7 @@
       "format_focus": "shorts",
       "region": "global",
       "seed_outlier_title": "Websites That Feel Illegal to Know",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCQSpnDG3YsFNf5-qHocF-WQ",
@@ -30,7 +30,7 @@
       "format_focus": "long",
       "region": "global",
       "seed_outlier_title": "Hidden Windows Settings You Should Change",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCaSM4GqhbaVmRT7fmmFmR1w",
@@ -39,7 +39,7 @@
       "format_focus": "long",
       "region": "global",
       "seed_outlier_title": "Best Free Software & Extensions",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCfJT_eYDTmDE-ovKaxVE1ig",
@@ -48,7 +48,7 @@
       "format_focus": "long",
       "region": "global",
       "seed_outlier_title": "Top Free AI & Productivity Apps",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCrSvDunJEc1CME4-KvhW_3Q",
@@ -81,7 +81,7 @@
       "format_focus": "long",
       "region": "vn",
       "seed_outlier_title": "Vietnam AI Tools, Windows & Mac Tips",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UC2UXDak6o7rBm23k3Vv5dww",
@@ -90,7 +90,7 @@
       "format_focus": "long",
       "region": "global",
       "seed_outlier_title": "AI Productivity Workflows",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCJ24N4O0bP7LGLBDvye7oCA",
@@ -99,7 +99,7 @@
       "format_focus": "long",
       "region": "global",
       "seed_outlier_title": "Digital Minimalism & Tools",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCXuqSBlHAE6Xw-yeJA0Tunw",
@@ -108,7 +108,7 @@
       "format_focus": "long",
       "region": "global",
       "seed_outlier_title": "PC Myths & Hardware Facts",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCBJycsmduvYEL83R_U4JriQ",
@@ -117,7 +117,7 @@
       "format_focus": "shorts",
       "region": "global",
       "seed_outlier_title": "Consumer Tech & Hidden Features",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCa8MNaxyYOo7Z--L6STLWLw",
@@ -137,7 +137,7 @@
       "seed_outlier_title": "VLC Is Taking Over Windows — And Microsoft Can’t Stop It",
       "discovered_via": "global_search",
       "discovered_at": "2026-12-02",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCa9FBCj_ZcKU6OBtLsQJXpg",
@@ -147,7 +147,7 @@
       "seed_outlier_title": "INSANE Websites People Are Building to get Hired",
       "discovered_via": "global_search",
       "discovered_at": "2026-12-02",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCM9q2pslWxAGA2MBg8TggWw",
@@ -157,7 +157,7 @@
       "seed_outlier_title": "EVERYONE Is Switching To Windows 7!! 🤯",
       "discovered_via": "global_search",
       "discovered_at": "2026-12-02",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCNssyoLJiA2oB5xM7XjxmJA",
@@ -167,7 +167,7 @@
       "seed_outlier_title": "DeepSeek + REA Cloned Claude Code for FREE (Full Build)",
       "discovered_via": "global_search",
       "discovered_at": "2026-12-02",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCEdbf7TDRD-118Y1XF6SrSg",
@@ -177,7 +177,7 @@
       "seed_outlier_title": "What Happens When You Open a Zip Bomb",
       "discovered_via": "global_search",
       "discovered_at": "2026-12-02",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCY6N8zZhs2V7gNTUxPuKWoQ",
@@ -187,7 +187,7 @@
       "seed_outlier_title": "Stop Paying for Claude Code(Use it for FREE!)",
       "discovered_via": "global_search",
       "discovered_at": "2026-12-02",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UC7YOGHUfC1Tb6E4pudI9STA",
@@ -197,7 +197,7 @@
       "seed_outlier_title": "The Dark Webs Most Popular Forum Got Hacked",
       "discovered_via": "global_search",
       "discovered_at": "2026-12-02",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCvZpyt2fRQcLmGNUKPph3yg",
@@ -207,7 +207,7 @@
       "seed_outlier_title": "I Built a Complete Electrical Design using Claude",
       "discovered_via": "global_search",
       "discovered_at": "2026-12-02",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCKGe7fZ_S788Jaspxg-_5Sg",
@@ -217,7 +217,7 @@
       "seed_outlier_title": "Steam Malware Accounts: How Hackers use Usernames",
       "discovered_via": "global_search",
       "discovered_at": "2026-12-02",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCT6AJiTYspOILBK3hMWEq2g",
@@ -227,7 +227,7 @@
       "seed_outlier_title": "3D Printing Just Got a LOT Better (and Cheaper).",
       "discovered_via": "global_search",
       "discovered_at": "2026-12-02",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCK4znDX1piQ8lg4bH16E9pA",
@@ -237,7 +237,7 @@
       "seed_outlier_title": "How I Use ALL Paid AI For FREE (Legally)",
       "discovered_via": "global_search",
       "discovered_at": "2026-12-02",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCKesxxNSzg_zOEjQrcec5Og",
@@ -247,7 +247,7 @@
       "seed_outlier_title": "New Windows 11 NVIDIA Drivers Destroy your SSD (Big Problem)",
       "discovered_via": "global_search",
       "discovered_at": "2026-12-02",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCVQXRlwKNjOGiNKN2FO73rA",
@@ -258,7 +258,7 @@
       "seed_outlier_title": "Nghỉ việc nhớ làm những điều này trên máy tính công ty nhé (>100x | 3.5M)",
       "discovered_via": "youtube_studio_research_1st_party",
       "discovered_at": "2026-12-02",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCmqzUUi_4NqfxuYkAK2wQmg",
@@ -280,7 +280,7 @@
       "seed_outlier_title": "Thử Xoá Hết File Windows Và Cái Kết (29x | 75K)",
       "discovered_via": "youtube_studio_research_1st_party",
       "discovered_at": "2026-12-02",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UC7nJ80jGzaaMf4kkwkYcy5g",
@@ -302,7 +302,7 @@
       "seed_outlier_title": "Tính năng giảm hiệu năng nhưng vẫn NÊN BẬT? Memory Integrity (3x | 35K)",
       "discovered_via": "youtube_studio_research_1st_party",
       "discovered_at": "2026-12-02",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCn0HoDa2dFppkANNL5UZ2_A",
@@ -313,7 +313,7 @@
       "seed_outlier_title": "Thanh Ram Từ Thập Niên 50 Trông Như Thế Nào? (14x | 572K)",
       "discovered_via": "youtube_studio_research_1st_party",
       "discovered_at": "2026-12-02",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCLV_yRe7CU07ZDrSZgRYD1w",
@@ -324,7 +324,7 @@
       "seed_outlier_title": "Dùng bo mạch chưa tới 2 đô la để chặn sạch quảng cáo toàn mạng (14x | 368K)",
       "discovered_via": "youtube_studio_research_1st_party",
       "discovered_at": "2026-12-02",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCBci_pPbZQmp-Xak_GDOQXw",
@@ -335,7 +335,7 @@
       "seed_outlier_title": "Powerful websites you should know (part 217) (38K)",
       "discovered_via": "youtube_studio_research_1st_party",
       "discovered_at": "2026-12-02",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UC5AYRFz4cSV2plNQiZ7onEQ",
@@ -346,7 +346,7 @@
       "seed_outlier_title": "Tại sao iPhone bắt đầu bằng từ i ae có thắc mắc không? (23x | 44K)",
       "discovered_via": "youtube_studio_research_1st_party",
       "discovered_at": "2026-12-02",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCScJwfx_en0EpxqIiY3g2HQ",
@@ -357,7 +357,7 @@
       "seed_outlier_title": "Dùng chuột điều khiển điện thoại được sao (10x | 102K)",
       "discovered_via": "youtube_studio_research_1st_party",
       "discovered_at": "2026-12-02",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
     },
     {
       "channel_id": "UCpss48CF_RbbhWsUIl_yxsA",
@@ -368,7 +368,57 @@
       "seed_outlier_title": "Cách Apple ép dev sửa app ác hơn hẳn Google (5x | 22K)",
       "discovered_via": "youtube_studio_research_1st_party",
       "discovered_at": "2026-12-02",
-      "last_breakout_at": "2026-12-02"
+      "last_breakout_at": "2026-12-06"
+    },
+    {
+      "channel_id": "UC_ZkpuTPeq27LRr8VWIHR4w",
+      "name": "TechPoint",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "seed_outlier_title": "LiberNT JUST Rebuilt Windows 11 For Free — And Microsoft Can't Stop It",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-06",
+      "last_breakout_at": "2026-12-06"
+    },
+    {
+      "channel_id": "UCYVU6rModlGxvJbszCclGGw",
+      "name": "Rob Braxman Tech",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "seed_outlier_title": "We're Experiencing a Y2K Level Event!",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-06",
+      "last_breakout_at": "2026-12-06"
+    },
+    {
+      "channel_id": "UCrVSrT5fdyW5DiJoy2gVxhA",
+      "name": "Shafin thePolymath",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "seed_outlier_title": "Stop Paying for TradingView. Try This FREE Open-Source Alternative.",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-06",
+      "last_breakout_at": "2026-12-06"
+    },
+    {
+      "channel_id": "UC_M-iWYpQbgo4rK1YfewI5w",
+      "name": "Britec09",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "seed_outlier_title": "Microsoft Confirms: Windows 11 Update Breaks PC Startup",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-06",
+      "last_breakout_at": "2026-12-06"
+    },
+    {
+      "channel_id": "UCqUO6Q6WusCK6d4kV8HMK_A",
+      "name": "The Grumpy Sysadmin",
+      "pillar_hint": "apps",
+      "format_focus": "long",
+      "seed_outlier_title": "10 NEW Things to Turn Off in Windows 11 (Microsoft Added More)",
+      "discovered_via": "global_search",
+      "discovered_at": "2026-12-06",
+      "last_breakout_at": "2026-12-06"
     }
   ]
 }
