@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-05 07:13 GMT+7",
+  "updated_at": "2026-12-06 07:11 GMT+7",
   "channel_stats": {
     "subscribers": 9,
-    "total_views": 5323,
-    "public_videos": 28,
-    "total_views_tracked": 5985
+    "total_views": 7767,
+    "public_videos": 32,
+    "total_views_tracked": 8362
   },
   "last_comment_counts": {
     "KVbJe0XQN6o": 0,
@@ -34,85 +34,95 @@
     "qtwh6WJCtGo": 0,
     "PR7pznBaN44": 0,
     "UwU3OtH8jYk": 0,
-    "O-8bnogd2e0": 0
+    "O-8bnogd2e0": 0,
+    "lJ9TbO3xOPA": 0,
+    "-ZB5FxiFQZI": 0,
+    "Fmhxx7cyMUA": 0,
+    "N8bs3s98T74": 0
   },
   "new_comments_detected": 0,
   "top_hooks": [
     {
       "hook_id": "hidden_gem",
       "videos": 6,
-      "avg_views": 462.2,
-      "avg_eng": 0.61
-    },
-    {
-      "hook_id": "pro_vs_rookie",
-      "videos": 4,
-      "avg_views": 270.5,
-      "avg_eng": 0.77
+      "avg_views": 482.5,
+      "avg_eng": 0.63
     },
     {
       "hook_id": "pain_point_agitation",
-      "videos": 3,
-      "avg_views": 221.7,
-      "avg_eng": 0.45
-    },
-    {
-      "hook_id": "stop_doing_wrong",
       "videos": 4,
-      "avg_views": 212.2,
-      "avg_eng": 0.44
+      "avg_views": 456.8,
+      "avg_eng": 0.46
     },
     {
       "hook_id": "time_saved_metric",
       "videos": 2,
-      "avg_views": 202.5,
-      "avg_eng": 0.18
+      "avg_views": 400.0,
+      "avg_eng": 0.07
+    },
+    {
+      "hook_id": "instant_challenge",
+      "videos": 1,
+      "avg_views": 361.0,
+      "avg_eng": 0.55
+    },
+    {
+      "hook_id": "pro_vs_rookie",
+      "videos": 4,
+      "avg_views": 269.0,
+      "avg_eng": 0.76
+    },
+    {
+      "hook_id": "stop_doing_wrong",
+      "videos": 5,
+      "avg_views": 231.2,
+      "avg_eng": 0.42
     },
     {
       "hook_id": "free_killer",
       "videos": 2,
-      "avg_views": 89.0,
+      "avg_views": 91.5,
       "avg_eng": 0.0
     }
   ],
   "top_pillars": [
     {
       "pillar": "pc_tips",
-      "videos": 2,
-      "avg_views": 352.0,
-      "total_views": 704
+      "videos": 3,
+      "avg_views": 355.7,
+      "total_views": 1067
     },
     {
       "pillar": "apps",
-      "videos": 9,
-      "avg_views": 300.7,
-      "total_views": 2706
+      "videos": 11,
+      "avg_views": 275.9,
+      "total_views": 3035
     },
     {
       "pillar": "extensions",
-      "videos": 15,
-      "avg_views": 163.8,
-      "total_views": 2457
+      "videos": 16,
+      "avg_views": 257.8,
+      "total_views": 4125
     },
     {
       "pillar": "ai_tools",
       "videos": 2,
-      "avg_views": 59.0,
-      "total_views": 118
+      "avg_views": 67.5,
+      "total_views": 135
     }
   ],
   "top_voices": [
     {
       "voice_id": "vi-VN-HoaiMyNeural",
-      "videos": 2,
-      "avg_views": 409.5,
-      "avg_eng": 0.0
+      "videos": 3,
+      "avg_views": 426.7,
+      "avg_eng": 0.23
     },
     {
       "voice_id": "vi-VN-NamMinhNeural",
-      "videos": 12,
-      "avg_views": 267.3,
-      "avg_eng": 0.52
+      "videos": 14,
+      "avg_views": 363.5,
+      "avg_eng": 0.48
     }
   ],
   "top_videos": [
@@ -123,24 +133,11 @@
       "pillar": "apps",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 857,
+      "views": 860,
       "likes": 11,
       "comments": 0,
       "eng_rate": 1.28,
       "published_at": "2026-12-03T04:30:19Z"
-    },
-    {
-      "video_id": "BlrFXERIIlc",
-      "title": "Dân Công Nghệ Quét File Nghi Ngờ Bằng 70 Trình Diệt Virus #Shorts",
-      "format": "short",
-      "pillar": "apps",
-      "hook_id": "pro_vs_rookie",
-      "voice_id": "",
-      "views": 701,
-      "likes": 6,
-      "comments": 3,
-      "eng_rate": 2.14,
-      "published_at": "2026-11-28T06:25:56Z"
     },
     {
       "video_id": "L6j_K3MPbT4",
@@ -149,11 +146,63 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 675,
+      "views": 789,
+      "likes": 1,
+      "comments": 0,
+      "eng_rate": 0.13,
+      "published_at": "2026-12-03T13:30:03Z"
+    },
+    {
+      "video_id": "BlrFXERIIlc",
+      "title": "Dân Công Nghệ Quét File Nghi Ngờ Bằng 70 Trình Diệt Virus #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "pro_vs_rookie",
+      "voice_id": "",
+      "views": 703,
+      "likes": 6,
+      "comments": 3,
+      "eng_rate": 2.13,
+      "published_at": "2026-11-28T06:25:56Z"
+    },
+    {
+      "video_id": "mz9KdvgmFA8",
+      "title": "Cách Bật Nút Chỉ Đường Xe Máy Google Maps Trên Máy Tính #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "time_saved_metric",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 673,
+      "likes": 1,
+      "comments": 0,
+      "eng_rate": 0.15,
+      "published_at": "2026-12-03T10:30:19Z"
+    },
+    {
+      "video_id": "qtwh6WJCtGo",
+      "title": "Chặn Web Giả Mạo Ngân Hàng Tự Động Bằng Netcraft #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "pain_point_agitation",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 673,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
-      "published_at": "2026-12-03T13:30:03Z"
+      "published_at": "2026-12-04T04:30:07Z"
+    },
+    {
+      "video_id": "lJ9TbO3xOPA",
+      "title": "Cách biến video YouTube 12 tiếng thành sách EPUB đọc Kindle cực nhanh #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "pain_point_agitation",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 629,
+      "likes": 3,
+      "comments": 0,
+      "eng_rate": 0.48,
+      "published_at": "2026-12-05T04:30:12Z"
     },
     {
       "video_id": "8yKftXyKxzg",
@@ -162,7 +211,7 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "",
-      "views": 561,
+      "views": 562,
       "likes": 2,
       "comments": 0,
       "eng_rate": 0.36,
@@ -195,56 +244,17 @@
       "published_at": "2026-12-02T04:30:21Z"
     },
     {
-      "video_id": "7XDpEryKrfo",
-      "title": "Cách kiểm tra độ chai pin laptop chuẩn đét không cần cài app #Shorts",
+      "video_id": "-ZB5FxiFQZI",
+      "title": "Vì sao bạn không thể đặt tên thư mục là CON trên Windows? #Shorts",
       "format": "short",
       "pillar": "pc_tips",
-      "hook_id": "hidden_gem",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 294,
-      "likes": 3,
-      "comments": 0,
-      "eng_rate": 1.02,
-      "published_at": "2026-12-01T04:30:08Z"
-    },
-    {
-      "video_id": "mz9KdvgmFA8",
-      "title": "Cách Bật Nút Chỉ Đường Xe Máy Google Maps Trên Máy Tính #Shorts",
-      "format": "short",
-      "pillar": "extensions",
-      "hook_id": "time_saved_metric",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 278,
-      "likes": 1,
-      "comments": 0,
-      "eng_rate": 0.36,
-      "published_at": "2026-12-03T10:30:19Z"
-    },
-    {
-      "video_id": "iaVSRKQAfsQ",
-      "title": "Chrome vs Edge vs Brave: Trình duyệt nào nhẹ nhất 2026? #Shorts",
-      "format": "short",
-      "pillar": "apps",
-      "hook_id": "pro_vs_rookie",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 210,
+      "hook_id": "instant_challenge",
+      "voice_id": "vi-VN-HoaiMyNeural",
+      "views": 361,
       "likes": 2,
       "comments": 0,
-      "eng_rate": 0.95,
-      "published_at": "2026-12-02T10:30:11Z"
-    },
-    {
-      "video_id": "rU5_gvsDeoM",
-      "title": "Cách xem video nổi không viền trên Chrome #Shorts",
-      "format": "short",
-      "pillar": "extensions",
-      "hook_id": "hidden_gem",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 198,
-      "likes": 2,
-      "comments": 0,
-      "eng_rate": 1.01,
-      "published_at": "2026-11-30T13:30:12Z"
+      "eng_rate": 0.55,
+      "published_at": "2026-12-05T10:30:37Z"
     }
   ],
   "all_public_metrics": [
@@ -255,24 +265,11 @@
       "pillar": "apps",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 857,
+      "views": 860,
       "likes": 11,
       "comments": 0,
       "eng_rate": 1.28,
       "published_at": "2026-12-03T04:30:19Z"
-    },
-    {
-      "video_id": "BlrFXERIIlc",
-      "title": "Dân Công Nghệ Quét File Nghi Ngờ Bằng 70 Trình Diệt Virus #Shorts",
-      "format": "short",
-      "pillar": "apps",
-      "hook_id": "pro_vs_rookie",
-      "voice_id": "",
-      "views": 701,
-      "likes": 6,
-      "comments": 3,
-      "eng_rate": 2.14,
-      "published_at": "2026-11-28T06:25:56Z"
     },
     {
       "video_id": "L6j_K3MPbT4",
@@ -281,11 +278,63 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 675,
+      "views": 789,
+      "likes": 1,
+      "comments": 0,
+      "eng_rate": 0.13,
+      "published_at": "2026-12-03T13:30:03Z"
+    },
+    {
+      "video_id": "BlrFXERIIlc",
+      "title": "Dân Công Nghệ Quét File Nghi Ngờ Bằng 70 Trình Diệt Virus #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "pro_vs_rookie",
+      "voice_id": "",
+      "views": 703,
+      "likes": 6,
+      "comments": 3,
+      "eng_rate": 2.13,
+      "published_at": "2026-11-28T06:25:56Z"
+    },
+    {
+      "video_id": "mz9KdvgmFA8",
+      "title": "Cách Bật Nút Chỉ Đường Xe Máy Google Maps Trên Máy Tính #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "time_saved_metric",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 673,
+      "likes": 1,
+      "comments": 0,
+      "eng_rate": 0.15,
+      "published_at": "2026-12-03T10:30:19Z"
+    },
+    {
+      "video_id": "qtwh6WJCtGo",
+      "title": "Chặn Web Giả Mạo Ngân Hàng Tự Động Bằng Netcraft #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "pain_point_agitation",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 673,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
-      "published_at": "2026-12-03T13:30:03Z"
+      "published_at": "2026-12-04T04:30:07Z"
+    },
+    {
+      "video_id": "lJ9TbO3xOPA",
+      "title": "Cách biến video YouTube 12 tiếng thành sách EPUB đọc Kindle cực nhanh #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "pain_point_agitation",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 629,
+      "likes": 3,
+      "comments": 0,
+      "eng_rate": 0.48,
+      "published_at": "2026-12-05T04:30:12Z"
     },
     {
       "video_id": "8yKftXyKxzg",
@@ -294,7 +343,7 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "",
-      "views": 561,
+      "views": 562,
       "likes": 2,
       "comments": 0,
       "eng_rate": 0.36,
@@ -327,30 +376,43 @@
       "published_at": "2026-12-02T04:30:21Z"
     },
     {
+      "video_id": "-ZB5FxiFQZI",
+      "title": "Vì sao bạn không thể đặt tên thư mục là CON trên Windows? #Shorts",
+      "format": "short",
+      "pillar": "pc_tips",
+      "hook_id": "instant_challenge",
+      "voice_id": "vi-VN-HoaiMyNeural",
+      "views": 361,
+      "likes": 2,
+      "comments": 0,
+      "eng_rate": 0.55,
+      "published_at": "2026-12-05T10:30:37Z"
+    },
+    {
+      "video_id": "Fmhxx7cyMUA",
+      "title": "Cách xóa tọa độ GPS trên ảnh cực nhanh trước khi gửi #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "stop_doing_wrong",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 307,
+      "likes": 1,
+      "comments": 0,
+      "eng_rate": 0.33,
+      "published_at": "2026-12-05T13:30:20Z"
+    },
+    {
       "video_id": "7XDpEryKrfo",
       "title": "Cách kiểm tra độ chai pin laptop chuẩn đét không cần cài app #Shorts",
       "format": "short",
       "pillar": "pc_tips",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 294,
+      "views": 296,
       "likes": 3,
       "comments": 0,
-      "eng_rate": 1.02,
+      "eng_rate": 1.01,
       "published_at": "2026-12-01T04:30:08Z"
-    },
-    {
-      "video_id": "mz9KdvgmFA8",
-      "title": "Cách Bật Nút Chỉ Đường Xe Máy Google Maps Trên Máy Tính #Shorts",
-      "format": "short",
-      "pillar": "extensions",
-      "hook_id": "time_saved_metric",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 278,
-      "likes": 1,
-      "comments": 0,
-      "eng_rate": 0.36,
-      "published_at": "2026-12-03T10:30:19Z"
     },
     {
       "video_id": "iaVSRKQAfsQ",
@@ -359,10 +421,10 @@
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 210,
+      "views": 217,
       "likes": 2,
       "comments": 0,
-      "eng_rate": 0.95,
+      "eng_rate": 0.92,
       "published_at": "2026-12-02T10:30:11Z"
     },
     {
@@ -372,7 +434,7 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 198,
+      "views": 199,
       "likes": 2,
       "comments": 0,
       "eng_rate": 1.01,
@@ -385,7 +447,7 @@
       "pillar": "apps",
       "hook_id": "hidden_gem",
       "voice_id": "",
-      "views": 188,
+      "views": 189,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -418,30 +480,30 @@
       "published_at": "2026-11-30T04:30:37Z"
     },
     {
+      "video_id": "UwU3OtH8jYk",
+      "title": "Đừng Dùng IDM Crack Nữa: Neat Download Manager Miễn Phí 100% #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "free_killer",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 132,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-04T13:30:28Z"
+    },
+    {
       "video_id": "PR7pznBaN44",
       "title": "Mẹo Xem Video Nổi Tự Động Ẩn Khi Di Chuột Siêu Tiện #Shorts",
       "format": "short",
       "pillar": "extensions",
       "hook_id": "pro_vs_rookie",
       "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 144,
+      "views": 130,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-12-04T10:30:23Z"
-    },
-    {
-      "video_id": "qtwh6WJCtGo",
-      "title": "Chặn Web Giả Mạo Ngân Hàng Tự Động Bằng Netcraft #Shorts",
-      "format": "short",
-      "pillar": "extensions",
-      "hook_id": "pain_point_agitation",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 140,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-12-04T04:30:07Z"
     },
     {
       "video_id": "sSzvpALjtJE",
@@ -455,19 +517,6 @@
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-28T13:30:32Z"
-    },
-    {
-      "video_id": "UwU3OtH8jYk",
-      "title": "Đừng Dùng IDM Crack Nữa: Neat Download Manager Miễn Phí 100% #Shorts",
-      "format": "short",
-      "pillar": "apps",
-      "hook_id": "free_killer",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 127,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-12-04T13:30:28Z"
     },
     {
       "video_id": "Ysss1zugv2k",
@@ -515,24 +564,24 @@
       "pillar": "extensions",
       "hook_id": "pro_vs_rookie",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 27,
+      "views": 26,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-12-01T13:30:25Z"
     },
     {
-      "video_id": "ccu_4vR5qJA",
-      "title": "Cách Bật Chỉ Đường Xe Máy Google Maps Trên Máy Tính (Cập Nhật 2026)",
+      "video_id": "O-8bnogd2e0",
+      "title": "Cách Dịch Truyện Tranh Manga Raw Ngay Trên Chrome Không Cần Chờ Nhóm Dịch",
       "format": "long",
-      "pillar": "extensions",
+      "pillar": "ai_tools",
       "hook_id": "long_listicle",
-      "voice_id": "",
-      "views": 13,
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 20,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
-      "published_at": "2026-11-29T02:59:55Z"
+      "published_at": "2026-12-04T12:00:08Z"
     },
     {
       "video_id": "L50PG9kzHWg",
@@ -541,11 +590,24 @@
       "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 7,
+      "views": 14,
       "likes": 1,
       "comments": 0,
-      "eng_rate": 14.29,
+      "eng_rate": 7.14,
       "published_at": "2026-12-03T12:00:32Z"
+    },
+    {
+      "video_id": "ccu_4vR5qJA",
+      "title": "Cách Bật Chỉ Đường Xe Máy Google Maps Trên Máy Tính (Cập Nhật 2026)",
+      "format": "long",
+      "pillar": "extensions",
+      "hook_id": "long_listicle",
+      "voice_id": "",
+      "views": 14,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-11-29T02:59:55Z"
     },
     {
       "video_id": "aWmA0xvxclc",
@@ -567,24 +629,24 @@
       "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "",
-      "views": 3,
+      "views": 5,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-28T12:00:35Z"
     },
     {
-      "video_id": "O-8bnogd2e0",
-      "title": "Cách Dịch Truyện Tranh Manga Raw Ngay Trên Chrome Không Cần Chờ Nhóm Dịch",
+      "video_id": "N8bs3s98T74",
+      "title": "Cách Tải Video và File Tốc Độ Cao Trên Windows Không Cần IDM Crack",
       "format": "long",
-      "pillar": "ai_tools",
+      "pillar": "apps",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 3,
+      "views": 4,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
-      "published_at": "2026-12-04T12:00:08Z"
+      "published_at": "2026-12-05T12:00:34Z"
     },
     {
       "video_id": "NmtVHqDBf3M",

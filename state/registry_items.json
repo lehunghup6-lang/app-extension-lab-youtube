@@ -8995,9 +8995,9 @@
     "summary": "Tình huống thực tế dân văn phòng hay gặp (Google Maps trên máy tính bị ẩn nút Xe máy, dễ dẫn nhầm vào đường cao tốc cấm 2 bánh) và cách Chỉ Đường Xe Máy trên Máy Tính - Google Maps tự động hóa gọn trong 1 click.",
     "priority": 188,
     "score": 97.6,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:55:56",
-    "used_at": "",
+    "used_at": "2026-12-06 00:03:17",
     "extra": {
       "is_my_app": true,
       "app_id": "gmaps_moto",
@@ -10975,9 +10975,9 @@
     "summary": "Tách nền ảnh bằng AI giữ nguyên chi tiết tóc và viền sản phẩm chỉ trong 2 giây ngay trên trình duyệt mà không cần Photoshop.",
     "priority": 70,
     "score": 98.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 17:59:27",
-    "used_at": "",
+    "used_at": "2026-12-06 00:06:42",
     "extra": {
       "preferred_hook": "time_saved_metric",
       "series": "AI Văn Phòng"
@@ -12169,9 +12169,9 @@
     "summary": "Chế độ Ẩn Danh chỉ không lưu lịch sử trên máy bạn, còn nhà mạng, cục phát Wi-Fi công ty và trang web đích vẫn thấy rõ địa chỉ IP và trang bạn đang mở.",
     "priority": 78,
     "score": 99.8,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-12-01 10:24:26",
-    "used_at": "",
+    "used_at": "2026-12-06 00:05:10",
     "extra": {
       "preferred_hook": "stop_doing_wrong",
       "shortcut": "Ctrl + Shift + N",
@@ -13548,6 +13548,28 @@
       "trend_original_title": "20 Cool Weird Tools You've Never Heard Of",
       "viral_score": 58,
       "viral_reason": "Quá nhiều công cụ lạ, lan man, thiếu nỗi đau thực tế."
+    }
+  },
+  {
+    "id": 634,
+    "slug": "trend-how-to-cast-your-mac-to-a-tv-2026",
+    "url_norm": "",
+    "entity_key": "cast how to trend tv",
+    "pillar": "apps",
+    "source": "competitor_rss_setapp",
+    "title": "[Trend] How to cast your Mac to a TV (2026)",
+    "url": "",
+    "summary": "Chủ đề công nghệ đang nổi bật từ radar xu hướng (Setapp): How to cast your Mac to a TV (2026). Hãy chuyển hóa thành góc nhìn thực chiến tiếng Việt hoàn toàn mới.",
+    "priority": 16,
+    "score": 72.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-06 00:01:23",
+    "used_at": "",
+    "extra": {
+      "trend_ref_channel": "Setapp",
+      "trend_original_title": "How to cast your Mac to a TV (2026)",
+      "viral_score": 72,
+      "viral_reason": "Dễ minh họa trực quan nhưng tệp dùng Mac chưa thật sự đại chúng."
     }
   }
 ]

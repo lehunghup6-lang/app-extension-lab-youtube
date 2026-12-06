@@ -319,7 +319,8 @@
           "note": "Quản lý thư viện Ebook cá nhân và chuyển nhanh file EPUB vừa tạo sang máy đọc sách Kindle, Onyx Boox hoặc Kobo"
         }
       ],
-      "status": "new"
+      "status": "used",
+      "used_at": "2026-12-06 00:06:49"
     },
     {
       "id": "long_02_gmaps_travel_pack",
