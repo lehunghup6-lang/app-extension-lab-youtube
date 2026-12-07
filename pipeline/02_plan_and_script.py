@@ -348,48 +348,33 @@ def _pick_next_long_topic() -> dict[str, Any]:
             LONG_TOPICS_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
             return t
 
-    # Auto-compose a brand-new non-repeating 4-tool compilation from my_apps.json + content_hub.db!
+    # Auto-compose a focused Single-Topic Deep-Dive around 1 user-owned app (NEVER mash 4 random unrelated tools!)
     used_ids = {t.get("id", "") for t in topics}
     my_apps_path = STATE_DIR / "my_apps.json"
     my_apps = []
     if my_apps_path.exists():
         my_apps = [a for a in json.loads(my_apps_path.read_text(encoding="utf-8")).get("my_apps", []) if a.get("enabled", True)]
 
-    from .dedup_store import get_conn
-
     idx_num = len(topics) + 1
     chosen_app = my_apps[(idx_num - 1) % len(my_apps)] if my_apps else None
-    tools: list[dict[str, str]] = []
+    chapters: list[dict[str, str]] = []
     if chosen_app:
-        tools.append(
-            {
-                "name": chosen_app["name"],
-                "url": chosen_app.get("url", ""),
-                "store_url": chosen_app.get("store_url", ""),
-                "note": chosen_app.get("tagline", ""),
-            }
-        )
-    with get_conn() as conn:
-        rows = conn.execute(
-            "SELECT title, url, summary, pillar FROM items WHERE url != '' ORDER BY RANDOM() LIMIT 12"
-        ).fetchall()
-    seen_names = {t["name"].lower() for t in tools}
-    for r in rows:
-        nm = r["title"].split("—")[0].strip()
-        if nm.lower() not in seen_names:
-            tools.append({"name": nm, "url": r["url"], "note": r["summary"][:120]})
-            seen_names.add(nm.lower())
-        if len(tools) >= 4:
-            break
-
-    pillar = chosen_app.get("pillar", "extensions") if chosen_app else "apps"
+        feats = chosen_app.get("key_features") or [chosen_app.get("tagline", "")]
+        chapters = [
+            {"name": f"Phần 1: Nỗi đau thực tế & Vì sao cần {chosen_app['name'].split('—')[0].strip()}", "url": chosen_app.get("url", ""), "note": chosen_app.get("pain_point", "")},
+            {"name": "Phần 2: Cài đặt & Kích hoạt chuẩn trong 10 giây", "url": chosen_app.get("store_url") or chosen_app.get("url", ""), "note": feats[0]},
+            {"name": "Phần 3: Khai thác tính năng ăn tiền nhất hằng ngày", "url": chosen_app.get("url", ""), "note": feats[1] if len(feats) > 1 else feats[0]},
+            {"name": "Phần 4: Mẹo tối ưu nâng cao & Lưu ý dùng hiệu quả", "url": chosen_app.get("url", ""), "note": feats[2] if len(feats) > 2 else chosen_app.get("free_tier_note", "")},
+        ]
+    pillar = chosen_app.get("pillar", "extensions") if chosen_app else "pc_tips"
     new_topic = {
-        "id": f"long_auto_{idx_num:03d}_{datetime.now().strftime('%Y%m%d')}",
+        "id": f"deep_auto_{idx_num:03d}_{datetime.now().strftime('%Y%m%d')}",
+        "mode": "deep_dive_howto",
         "pillar": pillar,
-        "title": f"Top {len(tools)} Công Cụ & Tiện Ích Máy Tính Miễn Phí Đáng Dùng Nhất (Phần {idx_num})",
-        "angle": "Tổng hợp thực chiến các công cụ gọn nhẹ giúp tiết kiệm thời gian làm việc trên máy tính",
+        "title": f"Hướng Dẫn Toàn Tập {chosen_app['name'].split('—')[0].strip()} Từ A Đến Z (Cập Nhật 2026)" if chosen_app else f"Hướng Dẫn Tối Ưu Windows 11 & Chrome Chuẩn Kỹ Sư (Phần {idx_num})",
+        "angle": chosen_app.get("tagline", "Đi sâu 1 chủ đề duy nhất, rõ ràng từng bước làm được ngay") if chosen_app else "Giải quyết triệt để 1 vấn đề thực tế trên máy tính",
         "featured_my_app": chosen_app["id"] if chosen_app else "",
-        "tools": tools,
+        "chapters": chapters,
         "status": "used",
         "used_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
     }
@@ -401,74 +386,82 @@ def _pick_next_long_topic() -> dict[str, Any]:
 
 
 def plan_and_write_long() -> dict[str, Any]:
-    """Generate a 2.5–3.8 minute 16:9 widescreen Top-Tools Deep-Dive script with human tech-reviewer voice."""
+    """Generate a high-retention 3.0–4.5 minute 16:9 Single-Topic Deep-Dive Documentary / Masterclass script."""
     init_store()
     topic = _pick_next_long_topic()
     pillar = topic.get("pillar", "extensions")
     playlist = PILLAR_PLAYLISTS.get(pillar, PILLAR_PLAYLISTS["extensions"])
     pillar_label = PILLAR_LABELS_VI.get(pillar, "CÔNG CỤ HAY")
-    tools = topic.get("tools", [])[:4]
+    # Support cohesive `chapters` (V5 Single-Topic Deep-Dive) or legacy `tools`
+    chapters = (topic.get("chapters") or topic.get("tools") or [])[:4]
 
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     job_id = f"{ts}_long_{slugify(topic['title'])[:32]}"
     job_dir = JOBS_DIR / job_id
     job_dir.mkdir(parents=True, exist_ok=True)
 
-    is_search_howto = topic.get("mode") == "search_howto"
+    long_mode = topic.get("mode", "deep_dive_howto")
     mode_directive = (
-        "ĐỊNH DẠNG HƯỚNG DẪN TÌM KIẾM (SEARCH-FIRST SEO): Ngay Cảnh 0 (8 giây đầu), xác nhận đúng vấn đề người xem vừa gõ tìm trên Google/YouTube và hứa giải quyết triệt để trong 2 phút. Công cụ số 1 là giải pháp chính trọng tâm, 3 công cụ tiếp theo là bộ hỗ trợ thực chiến đi kèm giúp hoàn hảo quy trình."
-        if is_search_howto
-        else f"ĐỊNH DẠNG TỔNG HỢP: Mở đầu chạm thẳng tình huống thực tế trên máy tính + giới thiệu ngắn bộ {len(tools)} công cụ miễn phí trong video."
+        "ĐỊNH DẠNG GIẢI MÃ / KỂ CHUYỆN CÔNG NGHỆ SÂU (TECH EXPLAINER): Dẫn dắt 1 mạch chuyện tò mò xuyên suốt, giải thích cơ chế thật bằng ví dụ dễ hình dung và cú lật ngược trực giác ở từng chương — KHÔNG liệt kê khô khan."
+        if long_mode == "tech_explainer"
+        else "ĐỊNH DẠNG HƯỚNG DẪN CHUYÊN SÂU 1 CHỦ ĐỀ (SINGLE-TOPIC MASTERCLASS): Giữ 100% nội dung xoay quanh ĐÚNG 1 vấn đề/công cụ duy nhất trong tiêu đề. Đi sâu từng bước cụ thể (nêu rõ phím tắt, đường dẫn cài đặt, lệnh thật, sai lầm cần tránh), KHÔNG lan man sang công cụ không liên quan!"
     )
 
-    prompt = f"""Bạn là một kỹ sư công nghệ người Việt đang làm video YouTube ngang 16:9 (dạng chia sẻ thực tế, tự nhiên như ngồi nói chuyện với anh em) cho kênh "{CHANNEL_NAME}".
+    prompt = f"""Bạn là một anh kỹ sư công nghệ người Việt đang quay video YouTube ngang 16:9 CHUYÊN SÂU (phong cách tài liệu thực chiến, mạch lạc, đi sâu chi tiết như Duy Luân / Dương Dê / Veritasium) cho kênh "{CHANNEL_NAME}".
 
-NHIỆM VỤ: Viết kịch bản Video Dài (thời lượng mục tiêu 2.5 – 3.8 phút, tổng 360–460 từ tiếng Việt) cho chủ đề:
-- Chủ đề: {topic['title']}
-- Góc tiếp cận: {topic.get('angle', '')}
+NHIỆM VỤ: Viết kịch bản Video Dài CHUYÊN SÂU 1 CHỦ ĐỀ (thời lượng mục tiêu 3.0 – 4.3 phút, tổng 440–560 từ tiếng Việt) cho:
+- Chủ đề trọng tâm: {topic['title']}
+- Định hướng nội dung: {topic.get('angle', '')}
 - {mode_directive}
-- Danh sách ĐÚNG {len(tools)} công cụ cần review theo thứ tự (tool_index 0..{len(tools)-1}):
-{json.dumps(tools, ensure_ascii=False, indent=2)}
+- Dàn ý ĐÚNG {len(chapters)} chương liền mạch (tool_index 0..{len(chapters)-1}):
+{json.dumps(chapters, ensure_ascii=False, indent=2)}
 
-QUY TẮC CHỐNG VĂN PHONG AI (BẮT BUỘC):
-- Nói tự nhiên, gần gũi như người dùng thật chia sẻ kinh nghiệm ("mình cài dùng hằng ngày...", "anh em làm văn phòng rất hay vướng...", "điểm mình thích nhất là...").
-- TUYỆT ĐỐI CẤM dùng các từ sáo rỗng kiểu AI: "bí mật", "siêu đỉnh", "đỉnh cao", "nâng tầm hiệu suất", "trong thế giới số", "trong thời đại", "khám phá ngay", "thật bất ngờ", "không thể tin nổi", "đừng bỏ lỡ", "hãy like và đăng ký kênh".
-- KHÔNG chào "Xin chào các bạn đã quay trở lại kênh...". Vào thẳng vấn đề ngay câu đầu tiên.
+QUY TẮC NỘI DUNG CHẤT LƯỢNG CAO & CHỐNG VĂN PHONG AI (BẮT BUỘC):
+- TUYỆT ĐỐI KHÔNG đọc lướt quảng cáo sáo rỗng hay lặp lại mô tả trang chủ! Phải nói SÂU vào: **tại sao nó xảy ra / cơ chế thật / thao tác bấm chính xác ở đâu / con số thực tế / sai lầm 90% người dùng hay mắc / mẹo nâng cao ít ai để ý**.
+- Nói tự nhiên như kỹ sư chia sẻ trực tiếp ("điểm dễ chết nhất ở bước này là...", "nhiều anh em tưởng tắt thế là xong nhưng thực ra...", "chỉ cần nhấn tổ hợp...").
+- TUYỆT ĐỐI CẤM văn phong AI: "bí mật", "siêu đỉnh", "đỉnh cao", "nâng tầm hiệu suất", "trong thế giới số", "trong thời đại", "khám phá ngay", "thật bất ngờ", "không thể tin nổi", "đừng bỏ lỡ", "hãy like và đăng ký kênh".
+- KHÔNG chào "Xin chào các bạn...". Ngay 5 giây đầu (`intro`) xác nhận thẳng lời hứa tiêu đề + đánh vào nỗi đau/cú sốc để chặn tụt view 30s đầu.
+- NẾU nhắc tới Chrome Extension của `taitruyentuyoutube.pages.dev`, BẮT BUỘC ghi rõ "sắp ra mắt / đang chờ duyệt Chrome Web Store, dùng ngay bản Web miễn phí trong lúc chờ".
 
-CẤU TRÚC ĐÚNG {len(tools) * 2 + 2} PHÂN CẢNH (scenes):
-1. Cảnh 0 (`role`: "intro", `tool_index`: 0, 26–36 từ): Mở đầu chạm thẳng tình huống thực tế trên máy tính + giới thiệu ngắn bộ {len(tools)} công cụ miễn phí trong video.
-2. Với MỖI công cụ k từ 0 đến {len(tools)-1}, viết ĐÚNG 2 cảnh liên tiếp (`tool_index`: k):
-   - Cảnh `tool_intro` (36–48 từ): Giới thiệu tên công cụ số k+1, nó giải quyết gọn vấn đề khó chịu nào và vì sao đáng cài.
-   - Cảnh `tool_demo` (38–50 từ): Hướng dẫn cụ thể cách bấm/sử dụng trên màn hình + mẹo hay thực tế hoặc ưu điểm miễn phí/nhẹ máy.
-3. Cảnh cuối (`role`: "outro", `tool_index`: 0, 24–34 từ): Tóm gọn 1 câu + hỏi tự nhiên anh em thích công cụ số mấy nhất để comment bên dưới, nhắc link chính thức để ngay phần mô tả.
+CẤU TRÚC ĐÚNG {len(chapters) * 2 + 2} PHÂN CẢNH (scenes — mỗi cảnh ~14–22 giây đổi hình liên tục giữ mắt người xem!):
+1. Cảnh 0 (`role`: "intro", `tool_index`: 0, 32–42 từ): Cold Open đánh thẳng cú sốc/vấn đề của tiêu đề + hứa giải quyết trọn vẹn trong vài phút tới (KHÔNG liệt kê nhàm chán).
+2. Với MỖI chương k từ 0 đến {len(chapters)-1}, viết ĐÚNG 2 cảnh liên tiếp (`tool_index`: k):
+   - Cảnh `tool_intro` (46–58 từ): Giải thích sâu bản chất vấn đề / cơ chế thật / vì sao bước k+1 cực kỳ quan trọng (có con số hoặc tình huống cụ thể).
+   - Cảnh `tool_demo` (48–62 từ): Hướng dẫn thao tác thực tế CHI TIẾT TỪNG BƯỚC (nêu rõ phím tắt, menu, đường dẫn, tên nút) + 1 Pattern Interrupt / mẹo ẩn hoặc cảnh báo lỗi hay gặp!
+3. Cảnh cuối (`role`: "outro", `tool_index`: 0, 28–38 từ): Chốt lại 1 bài học/giá trị đọng nhất + 1 câu hỏi mở kích bình luận thực tế + gợi ý xem tiếp video liên quan trong phần mô tả.
 
 ĐỊNH DẠNG MỖI CẢNH:
 - "role": "intro" | "tool_intro" | "tool_demo" | "outro"
-- "tool_index": số nguyên 0..{len(tools)-1}
-- "chapter_title": tên ngắn cho mục lục YouTube (VD: "1. Xem Video Nổi Stealth PiP", <= 38 ký tự; chỉ cần rõ ràng ở cảnh intro và tool_intro)
+- "tool_index": số nguyên 0..{len(chapters)-1}
+- "chapter_title": tên chương ngắn gọn cho mục lục YouTube (<= 40 ký tự)
 - "display_text": Tiếng Việt tự nhiên có dấu câu rõ ràng.
-- "tts_text": Viết tự nhiên cho giọng đọc tiếng Việt (KHÔNG phiên âm gượng kiểu "Ích ten sần"; đổi thành "tiện ích Chrome", "trình duyệt", "công cụ"; thay +, /, -> bằng chữ).
-- "badge_text": Nhãn ngắn 2–4 từ IN HOA (<= 22 ký tự).
-- "stat_value": Con số / phím tắt ngắn (<= 11 ký tự) hoặc "".
-- "stat_label": Nhãn ngắn (<= 16 ký tự) hoặc "".
-- "key_point": ĐÚNG 1 dòng ngắn (< 64 ký tự) tóm tắt ý chính hiển thị ở khung sidebar bên phải.
+- "tts_text": Viết tự nhiên để giọng đọc tiếng Việt đọc mượt (KHÔNG phiên âm gượng; đổi "extension" -> "tiện ích Chrome", thay +, /, -> bằng chữ).
+- "badge_text": Nhãn ngắn 2–4 từ IN HOA cho phần đang nói (<= 22 ký tự).
+- "stat_value": Phím tắt / Lệnh / Con số quan trọng nhất của cảnh để hiện nổi khối trên màn hình (<= 26 ký tự, dùng dấu `>` thay mũi tên Unicode, VD: "Win + R > mrt", "chrome://flags", "60 PHÚT OFFLINE", "5MB = 1 TẤN") hoặc "".
+- "stat_label": Nhãn giải thích cực ngắn bên dưới (<= 24 ký tự) hoặc "".
+- "key_point": 1 câu tóm tắt đắt giá (< 64 ký tự).
+- "visual_prompt": Mô tả BẰNG TIẾNG ANH (25–40 từ) cho 1 khung hình minh họa điện ảnh 16:9 SIÊU THỰC đúng nội dung cảnh này (góc chụp sống động, ánh sáng điện ảnh tối sang trọng, kết thúc bằng ", widescreen 16:9 photorealistic cinema lighting, 8k, strictly zero text, no words, no letters").
 
-CÁC TRƯỜNG META (VIDEO NGANG 16:9 — TUYỆT ĐỐI KHÔNG CÓ "#Shorts"):
-- "video_title": Tiêu đề hấp dẫn tự nhiên cho YouTube ngang (45–75 ký tự, KHÔNG có #Shorts, KHÔNG dùng "Bí Mật"/"Siêu Đỉnh").
-- "thumb_headline": 2–4 từ CỰC MẠNH, DỄ ĐỌC cho ảnh Thumbnail 1280x720 (<= 24 ký tự, IN HOA).
-- "thumb_sub": 4–6 từ ngắn giải thích lợi ích (<= 36 ký tự).
-- "thumb_badge": Nhãn góc thumbnail (VD: "TOP 4 MIỄN PHÍ", <= 16 ký tự).
-- "viewer_benefit_summary": 1–2 câu ngắn (< 170 ký tự) tóm tắt nội dung video cho người xem.
-- "pinned_comment": 1 câu bình luận ghim tự nhiên hỏi người xem đang dùng công cụ số mấy.
-- "tags": 12–15 từ khóa SEO tiếng Việt & tên các công cụ.
+CÁC TRƯỜNG META & THUMBNAIL 16:9 KHÔNG KHUNG CHUẨN SKILL (TUYỆT ĐỐI KHÔNG CÓ "#Shorts"):
+- "video_title": Tiêu đề YouTube ngang hấp dẫn, tự nhiên (45–75 ký tự, KHÔNG có #Shorts).
+- "thumb_kicker": 2–3 từ IN HOA ngắn gắt trên cùng (<= 14 ký tự, VD: "CẢNH BÁO PC!", "SỰ THẬT SỐC!", "LÀM NGAY!").
+- "thumb_line1": ĐÚNG 1–3 từ IN HOA dòng 1 màu TRẮNG khổng lồ (<= 12 ký tự, KHÔNG lặp y hệt tiêu đề!).
+- "thumb_line2": ĐÚNG 1–3 từ IN HOA dòng 2 màu VÀNG NEON gây tò mò mạnh (<= 12 ký tự).
+- "thumb_line3": 0–2 từ IN HOA dòng 3 màu ĐỎ CAM nhấn sốc (<= 11 ký tự, hoặc "" nếu 2 dòng đã đủ mạnh).
+- "thumb_image_prompt": Mô tả BẰNG TIẾNG ANH (35–55 từ) cho ảnh nền Thumbnail 16:9 (`1280x720`) SIÊU THỰC TRÀN VIỀN: đặt chủ thể kịch tính sáng rực ở **NỬA BÊN PHẢI khung hình**, chừa **NỬA BÊN TRÁI tối thoáng mượt** để đặt chữ khổng lồ, kết thúc bằng ", widescreen 16:9 dramatic cinema lighting, 8k editorial photography, strictly zero text, no words, no letters, no watermark".
+- "viewer_benefit_summary": 2 câu trả lời trực tiếp chuẩn SEO/AEO (< 200 ký tự).
+- "pinned_comment": 1 câu bình luận ghim tự nhiên khơi gợi người xem chia sẻ trải nghiệm thật.
+- "tags": 12–15 từ khóa SEO tiếng Việt.
 - "hashtags": 3–4 hashtag (KHÔNG có #Shorts, có #AppExtensionLab).
 
 Trả về DUY NHẤT 1 JSON hợp lệ:
 {{
   "video_title": "...",
-  "thumb_headline": "...",
-  "thumb_sub": "...",
-  "thumb_badge": "TOP {len(tools)} MIỄN PHÍ",
+  "thumb_kicker": "...",
+  "thumb_line1": "...",
+  "thumb_line2": "...",
+  "thumb_line3": "...",
+  "thumb_image_prompt": "...",
   "viewer_benefit_summary": "...",
   "pinned_comment": "...",
   "tags": ["..."],
@@ -483,12 +476,18 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
       "badge_text": "...",
       "stat_value": "",
       "stat_label": "",
-      "key_point": "..."
+      "key_point": "...",
+      "visual_prompt": "..."
     }}
   ]
 }}"""
 
     script = call_gemini_json(prompt, temperature=0.76)
+
+    # Keep thumb_headline populated cleanly for Stage 5 QC audit & compound packaging checks
+    if not script.get("thumb_headline"):
+        parts_h = [script.get("thumb_line1", ""), script.get("thumb_line2", ""), script.get("thumb_line3", "")]
+        script["thumb_headline"] = " ".join(x.strip() for x in parts_h if x and x.strip())[:34]
 
     # Strip any accidental #Shorts from long-form title/hashtags
     raw_title = re.sub(r"\s*#shorts\b", "", script.get("video_title") or topic["title"], flags=re.IGNORECASE).strip()
@@ -498,19 +497,29 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
         clean_hashtags.insert(0, "#AppExtensionLab")
     script["hashtags"] = clean_hashtags[:4]
 
+    # Deduplicate tool/resource links so 1 single-app deep-dive doesn't repeat the same URL 4 times!
     link_lines = []
-    for idx_t, t in enumerate(tools, start=1):
-        nm = re.sub(r"\s*\([^)]*\)\s*$", "", t["name"].split("—")[0]).strip() or t["name"]
-        if t.get("store_url") and t.get("store_url") != t.get("url"):
-            link_lines.append(f"{idx_t}. {nm}: {t['url']} (Chrome Web Store: {t['store_url']})")
-        elif t.get("url"):
-            link_lines.append(f"{idx_t}. {nm}: {t['url']}")
-        else:
-            link_lines.append(f"{idx_t}. {nm} — {t.get('note', '')}")
-    links_block = "Link các công cụ trong video:\n" + "\n".join(link_lines) + f"\n\nKho tổng hợp tất cả công cụ miễn phí của kênh: {HUB_URL}"
+    seen_urls: set[str] = set()
+    for t in chapters:
+        u = (t.get("url") or "").strip()
+        su = (t.get("store_url") or "").strip()
+        if not u and not su:
+            continue
+        key = (u or su).lower().rstrip("/")
+        if key in seen_urls:
+            continue
+        seen_urls.add(key)
+        nm = re.sub(r"\s*\([^)]*\)\s*$", "", t["name"].split("—")[0].split(":")[-1]).strip() or t["name"]
+        if su and su != u:
+            link_lines.append(f"- {nm}: {u} (Chrome Web Store: {su})")
+        elif u:
+            link_lines.append(f"- {nm}: {u}")
+    links_block = (
+        ("Tài nguyên & công cụ chính thức trong video:\n" + "\n".join(link_lines) + "\n") if link_lines else ""
+    ) + f"Kho tổng hợp toàn bộ công cụ miễn phí của kênh: {HUB_URL}"
 
     summary_line = script.get("viewer_benefit_summary") or topic.get("angle", "")
-    pinned_q = script.get("pinned_comment", "Anh em thấy công cụ số mấy hữu ích nhất? Comment bên dưới nhé.")
+    pinned_q = script.get("pinned_comment", "Anh em đã thử bước nào hiệu quả nhất? Comment chia sẻ bên dưới nhé.")
     description = (
         f"{summary_line}\n\n"
         f"{links_block}\n\n"
@@ -528,17 +537,17 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
             "format": "long",
             "slot": 1,
             "voice_id": long_voice,
-            "long_mode": topic.get("mode", "listicle"),
+            "long_mode": long_mode,
             "scheduled_time_vn": LONG_SLOT_TIME_VN,
-            "hook_id": "long_listicle",
-            "hook_name": "Top Listicle Deep-Dive",
+            "hook_id": "long_deep_dive",
+            "hook_name": "Single-Topic Deep-Dive Masterclass",
             "video_description": description,
             "playlist": playlist,
             "pillar": pillar,
             "pillar_label": pillar_label,
             "item_title": topic["title"],
-            "item_url": tools[0].get("url", "") if tools else "",
-            "tools": tools,
+            "item_url": next((c.get("url", "") for c in chapters if c.get("url")), ""),
+            "tools": chapters,
             "extra": {"long_topic_id": topic["id"], "featured_my_app": topic.get("featured_my_app", "")},
         }
     )

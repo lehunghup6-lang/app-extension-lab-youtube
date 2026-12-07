@@ -12,6 +12,7 @@ import argparse
 from functools import lru_cache
 import json
 import math
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -620,215 +621,264 @@ def _wrap_text_lines(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeT
     return lines
 
 
+def _fit_16x9_left_line(
+    draw: ImageDraw.ImageDraw,
+    text: str,
+    max_w: int = 588,
+    start_size: int = 128,
+    min_size: int = 56,
+    stroke_w: int = 10,
+) -> tuple[ImageFont.FreeTypeFont, str]:
+    """Measure exact textbbox INCLUDING stroke_width and scale down cleanly until it fits inside X in [72, 672].
+    NEVER falls back to max_font!"""
+    clean = " ".join(text.strip().split()).upper()
+    if not clean:
+        return _font("extrabold", min_size), ""
+    for sz in range(start_size, min_size - 1, -4):
+        fnt = _font("extrabold", sz)
+        bb = draw.textbbox((0, 0), clean, font=fnt, stroke_width=stroke_w)
+        if (bb[2] - bb[0]) <= max_w:
+            return fnt, clean
+    fnt = _font("extrabold", min_size)
+    while len(clean) > 8:
+        bb = draw.textbbox((0, 0), clean, font=fnt, stroke_width=stroke_w)
+        if (bb[2] - bb[0]) <= max_w:
+            break
+        clean = clean.rsplit(" ", 1)[0] if " " in clean else clean[:-1]
+    return fnt, clean
+
+
 def _render_long_thumbnail_1280x720(
-    hero_shot: Image.Image,
+    cover_art: Image.Image,
     script: dict[str, Any],
     theme: dict[str, tuple[int, int, int]],
     logo_rgba: Image.Image,
     out_jpg: Path,
 ) -> Path:
-    """Render a High-CTR Minimal Clean Pro 1280x720 YouTube widescreen thumbnail."""
+    """100% FRAMELESS FULL-BLEED 1280x720 CINEMA THUMBNAIL (Strictly compliant with `youtube-channel-factory` skill!):
+    - Full-bleed real 16:9 Cloudflare Lucid Origin artwork (hero on RIGHT, moody dark space on LEFT)
+    - ZERO browser boxes, ZERO channel watermark, ZERO pill badges, ZERO tiny bottom chips!
+    - 4-Layer Neon-3D Giant Typography locked strictly inside Left Safe Column X in [72, 672], Y in [88, 560]!"""
     tw, th = 1280, 720
-    y = np.linspace(0.0, 1.0, th, dtype=np.float32)[:, None]
-    top = np.array((15, 23, 42), dtype=np.float32)
-    bot = np.array((30, 41, 59), dtype=np.float32)
-    arr = np.broadcast_to((top * (1.0 - y) + bot * y)[:, None, :], (th, tw, 3)).astype(np.uint8).copy()
-    yy, xx = np.ogrid[:th, :tw]
-    dist = np.sqrt(((xx - tw * 0.78) / 520.0) ** 2 + ((yy - th * 0.48) / 420.0) ** 2)
-    glow = np.clip(1.0 - dist, 0.0, 1.0) ** 2 * 0.28
-    acc = np.array(theme["accent"], dtype=np.float32)
-    arr = np.clip(arr.astype(np.float32) * (1.0 - glow[..., None]) + acc * glow[..., None], 0, 255).astype(np.uint8)
+    base = ImageOps.fit(cover_art, (tw, th), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5)).convert("RGBA")
 
-    img = Image.fromarray(arr, mode="RGB")
+    # Smooth invisible horizontal cinema dark vignette on left half (X=0..860) so giant text pops at 21:1 contrast
+    x_fade = np.zeros((tw,), dtype=np.float32)
+    solid_x = 420
+    end_x = 880
+    x_fade[:solid_x] = 212.0
+    ramp = np.linspace(1.0, 0.0, end_x - solid_x, dtype=np.float32)
+    x_fade[solid_x:end_x] = 212.0 * (ramp ** 1.55)
+    ov_arr = np.zeros((th, tw, 4), dtype=np.uint8)
+    ov_arr[:, :, 0] = 4
+    ov_arr[:, :, 1] = 7
+    ov_arr[:, :, 2] = 14
+    ov_arr[:, :, 3] = np.clip(x_fade[None, :], 0, 255).astype(np.uint8)
+    canvas = Image.alpha_composite(base, Image.fromarray(ov_arr, mode="RGBA"))
+
+    # Resolve 2-3 ultra-punchy lines (<= 13 chars each) strictly from script fields
+    kicker = (script.get("thumb_kicker") or "").strip().upper()[:18]
+    l1 = (script.get("thumb_line1") or "").strip()
+    l2 = (script.get("thumb_line2") or "").strip()
+    l3 = (script.get("thumb_line3") or "").strip()
+    if not l1 and not l2:
+        raw_head = (script.get("thumb_headline") or script.get("video_title") or "CÔNG CỤ HAY").strip().upper()
+        words = raw_head.split()[:6]
+        if len(words) <= 2:
+            l1, l2 = " ".join(words[:1]), " ".join(words[1:])
+        elif len(words) <= 4:
+            l1, l2 = " ".join(words[:2]), " ".join(words[2:])
+        else:
+            l1, l2, l3 = " ".join(words[:2]), " ".join(words[2:4]), " ".join(words[4:6])
+
+    raw_lines: list[tuple[str, tuple[int, int, int]]] = []
+    if l1:
+        raw_lines.append((l1, (255, 255, 255)))       # Pure White
+    if l2:
+        raw_lines.append((l2, (255, 242, 0)))         # Blazing OLED Neon Yellow
+    if l3:
+        raw_lines.append((l3, (255, 84, 56)))         # Bright Red-Orange Shock Accent
+
+    dummy_d = ImageDraw.Draw(canvas)
+    max_col_w = 592  # Locked strictly inside X in [72, 664] (<= 672 including 3D shadow!)
+    stroke_w = 10
+    fitted: list[tuple[str, ImageFont.FreeTypeFont, tuple[int, int, int], int, int]] = []
+    base_start = 128 if len(raw_lines) <= 2 else 112
+    for idx_l, (txt, col) in enumerate(raw_lines):
+        fnt, clean_t = _fit_16x9_left_line(dummy_d, txt, max_w=max_col_w, start_size=base_start + (8 if idx_l == 1 else 0), min_size=58, stroke_w=stroke_w)
+        if clean_t:
+            bb = dummy_d.textbbox((0, 0), clean_t, font=fnt, stroke_width=stroke_w)
+            fitted.append((clean_t, fnt, col, bb[3] - bb[1], bb[1]))
+
+    # Keep line size ratio harmonious (<= 1.48x per skill rule)
+    if len(fitted) >= 2:
+        min_sz = min(f[1].size for f in fitted)
+        cap_sz = int(min_sz * 1.45)
+        re_fitted = []
+        for clean_t, fnt, col, _, _ in fitted:
+            if fnt.size > cap_sz:
+                fnt = _font("extrabold", cap_sz)
+            bb = dummy_d.textbbox((0, 0), clean_t, font=fnt, stroke_width=stroke_w)
+            re_fitted.append((clean_t, fnt, col, bb[3] - bb[1], bb[1]))
+        fitted = re_fitted
+
+    # Vertical positioning inside safe editorial zone Y = 88..610
+    line_gap = 24
+    kicker_h = 58 if kicker else 0
+    total_h = kicker_h + sum(m[3] for m in fitted) + line_gap * max(0, len(fitted) - 1)
+    start_y = max(86, min(145, (th - total_h) // 2))
+    cur_y = start_y
+
+    # Layer 1 (Black diffuse halo) + Layer 2 (Colored neon bloom)
+    halo_layer = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+    bloom_layer = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+    hd = ImageDraw.Draw(halo_layer)
+    bd = ImageDraw.Draw(bloom_layer)
+
+    text_draw_plan: list[tuple[int, int, str, ImageFont.FreeTypeFont, tuple[int, int, int]]] = []
+    if kicker:
+        fk = _font("extrabold", 34)
+        kbb = dummy_d.textbbox((0, 0), kicker, font=fk, stroke_width=6)
+        ky = cur_y - kbb[1]
+        hd.text((72, ky), kicker, font=fk, fill=(0, 0, 0, 235), stroke_width=14, stroke_fill=(0, 0, 0, 235))
+        bd.text((72, ky), kicker, font=fk, fill=(255, 84, 56, 130), stroke_width=8, stroke_fill=(255, 84, 56, 130))
+        cur_y += (kbb[3] - kbb[1]) + 28
+
+    for clean_t, fnt, col, lh_px, y_off in fitted:
+        ty = cur_y - y_off
+        hd.text((72, ty), clean_t, font=fnt, fill=(0, 0, 0, 240), stroke_width=22, stroke_fill=(0, 0, 0, 240))
+        bd.text((72, ty), clean_t, font=fnt, fill=(*col, 115), stroke_width=12, stroke_fill=(*col, 115))
+        text_draw_plan.append((72, ty, clean_t, fnt, col))
+        cur_y += lh_px + line_gap
+
+    halo_layer = halo_layer.filter(ImageFilter.GaussianBlur(18))
+    bloom_layer = bloom_layer.filter(ImageFilter.GaussianBlur(12))
+    canvas = Image.alpha_composite(canvas, halo_layer)
+    canvas = Image.alpha_composite(canvas, bloom_layer)
+    img = canvas.convert("RGB")
     draw = ImageDraw.Draw(img)
-    accent = theme["accent"]
 
-    # Top-left channel tag
-    logo_sm = logo_rgba.resize((42, 42), Image.Resampling.LANCZOS)
-    img.paste(logo_sm, (56, 48), logo_sm)
-    draw.text((112, 55), CHANNEL_NAME, font=_font("bold", 24), fill=(226, 232, 240))
+    # Layer 3 (Hard 3D black extrusion) + Layer 4 (Crisp neon-white/yellow stroke typography)
+    if kicker:
+        fk = _font("extrabold", 34)
+        kbb = draw.textbbox((0, 0), kicker, font=fk, stroke_width=6)
+        ky = start_y - kbb[1]
+        draw.text((72 + 4, ky + 5), kicker, font=fk, fill=(4, 6, 12), stroke_width=7, stroke_fill=(4, 6, 12))
+        draw.text((72, ky), kicker, font=fk, fill=(255, 84, 56), stroke_width=6, stroke_fill=(8, 10, 18))
+        bar_y = start_y + (kbb[3] - kbb[1]) + 10
+        draw.rectangle((72, bar_y, 206, bar_y + 6), fill=(255, 84, 56))
 
-    # High-contrast Badge
-    badge = (script.get("thumb_badge") or f"TOP {len(script.get('tools', [])) or 4} MIỄN PHÍ").upper()[:18]
-    f_b = _font("extrabold", 28)
-    bw = int(draw.textlength(badge, font=f_b)) + 48
-    draw.rounded_rectangle((56, 132, 56 + bw, 192), radius=16, fill=accent)
-    draw.text((80, 144), badge, font=f_b, fill=(255, 255, 255))
+    for tx, ty, clean_t, fnt, col in text_draw_plan:
+        for step in (11, 7, 4):
+            draw.text((tx + step // 2, ty + step), clean_t, font=fnt, fill=(4, 6, 12), stroke_width=stroke_w + 2, stroke_fill=(4, 6, 12))
+        draw.text((tx, ty), clean_t, font=fnt, fill=col, stroke_width=stroke_w, stroke_fill=(6, 9, 16))
 
-    # Big 2-3 line Vietnamese Headline on left half
-    head = (script.get("thumb_headline") or script.get("video_title", "CÔNG CỤ HAY"))[:36].upper()
-    f_h = _font("extrabold", 74)
-    h_lines = _wrap_text_lines(draw, head, f_h, max_w=540, max_lines=3)
-    if len(h_lines) >= 3 and any(draw.textlength(l, font=f_h) > 540 for l in h_lines):
-        f_h = _font("extrabold", 62)
-        h_lines = _wrap_text_lines(draw, head, f_h, max_w=540, max_lines=3)
-    hy = 228
-    for li, line in enumerate(h_lines):
-        draw.text((56, hy + li * 86), line, font=f_h, fill=(255, 255, 255) if li != len(h_lines) - 1 else (250, 204, 21))
-
-    # Sub-caption
-    sub = (script.get("thumb_sub") or "Nhẹ máy • Miễn phí 100%")[:40]
-    draw.text((56, hy + len(h_lines) * 86 + 24), sub, font=_font("semibold", 28), fill=(203, 213, 225))
-
-    # Right-side crisp 16:9 desktop preview browser card (zero horizontal clipping!)
-    fx, fy, fw, bar_h = 606, 148, 626, 38
-    view_h = int(round(fw * 9 / 16))  # 352px -> exact 16:9 viewport
-    fh = bar_h + view_h
-    frame = Image.new("RGBA", (fw, fh), (255, 255, 255, 255))
-    fd = ImageDraw.Draw(frame)
-    fd.rectangle((0, 0, fw, bar_h), fill=(241, 245, 249, 255))
-    for i, col in enumerate([(239, 68, 68), (245, 158, 11), (16, 185, 129)]):
-        fd.ellipse((20 + i * 20 - 5, 14, 20 + i * 20 + 5, 24), fill=col)
-    view = ImageOps.fit(hero_shot, (fw, view_h), method=Image.Resampling.LANCZOS, centering=(0.5, 0.0))
-    frame.paste(view, (0, bar_h))
-    mask = Image.new("L", (fw, fh), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, fw - 1, fh - 1), radius=22, fill=255)
-    img.paste(frame, (fx, fy), mask)
-    draw.rounded_rectangle((fx, fy, fx + fw - 1, fy + fh - 1), radius=22, outline=accent, width=5)
-
-    # Compact bottom pill strip listing tools under the browser card
-    tools = script.get("tools") or []
-    if tools:
-        cx, cy = fx, fy + fh + 22
-        f_chip = _font("bold", 19)
-        for ti, t_item in enumerate(tools[:4]):
-            raw_t = t_item["name"].split("—")[0].split("(")[0].strip()
-            words = raw_t.split()
-            chip_txt = " ".join(words[:3]) if len(raw_t) > 18 else raw_t
-            label = f"{ti + 1}. {chip_txt}"
-            cw = int(draw.textlength(label, font=f_chip)) + 28
-            if cx + cw > fx + fw:
-                cx = fx
-                cy += 44
-                if cy + 36 > th - 24:
-                    break
-            draw.rounded_rectangle((cx, cy, cx + cw, cy + 36), radius=11, fill=(30, 41, 59), outline=(71, 85, 105), width=2)
-            draw.text((cx + 14, cy + 7), label, font=f_chip, fill=(241, 245, 249))
-            cx += cw + 10
-
-    img.save(out_jpg, format="JPEG", quality=93)
+    img.save(out_jpg, format="JPEG", quality=94)
     return out_jpg
 
 
+@lru_cache(maxsize=4)
+def _build_long_vignette_rgba(lw: int = 1920, lh: int = 1080) -> Image.Image:
+    """Smooth top & bottom dark cinema fade for full-bleed 1920x1080 documentary frames (ZERO boxes!)."""
+    alpha_1d = np.zeros((lh,), dtype=np.float32)
+    top_h = 210
+    t = np.linspace(0.0, 1.0, top_h, dtype=np.float32)
+    alpha_1d[:top_h] = 195.0 * ((1.0 - t) ** 1.6)
+    bot_s = 790
+    b = np.linspace(0.0, 1.0, lh - bot_s, dtype=np.float32)
+    alpha_1d[bot_s:] = np.maximum(alpha_1d[bot_s:], 238.0 * (b ** 1.25))
+    arr = np.zeros((lh, lw, 4), dtype=np.uint8)
+    arr[:, :, 0] = 6
+    arr[:, :, 1] = 10
+    arr[:, :, 2] = 18
+    arr[:, :, 3] = np.clip(alpha_1d[:, None], 0, 255).astype(np.uint8)
+    return Image.fromarray(arr, mode="RGBA")
+
+
+def _render_long_chapter_card(
+    bg_art: Image.Image,
+    chapter_num: int,
+    chapter_title: str,
+    key_point: str,
+    total_chapters: int,
+) -> Image.Image:
+    """Netflix/Veritasium-style 1.35s Cinema Chapter Title Card (Pattern Interrupt every 40-55s!)."""
+    lw, lh = 1920, 1080
+    bg = ImageOps.fit(bg_art, (lw, lh), method=Image.Resampling.BILINEAR, centering=(0.5, 0.5)).filter(ImageFilter.GaussianBlur(14))
+    canvas = Image.blend(bg, Image.new("RGB", (lw, lh), (7, 10, 18)), 0.72)
+    draw = ImageDraw.Draw(canvas)
+
+    # Top chapter tag + GIANT neon yellow number
+    num_s = f"PHẦN {chapter_num:02d} / {total_chapters:02d}"
+    f_num = _font("extrabold", 42)
+    nw = int(draw.textlength(num_s, font=f_num))
+    draw.text(((lw - nw) // 2, 260), num_s, font=f_num, fill=(250, 204, 21), stroke_width=6, stroke_fill=(6, 9, 16))
+    draw.rectangle((lw // 2 - 90, 326, lw // 2 + 90, 333), fill=(250, 204, 21))
+
+    # Clean chapter title (1-2 giant bold white lines)
+    clean_ct = re.sub(r"^(?:Phần|Bước)\s*\d+\s*[:.-]\s*", "", chapter_title.strip(), flags=re.I) or chapter_title.strip()
+    f_ct = _font("extrabold", 76)
+    ct_lines = _wrap_text_lines(draw, clean_ct.upper(), f_ct, max_w=1560, max_lines=2)
+    if any(draw.textlength(ln, font=f_ct) > 1560 for ln in ct_lines):
+        f_ct = _font("extrabold", 62)
+        ct_lines = _wrap_text_lines(draw, clean_ct.upper(), f_ct, max_w=1560, max_lines=2)
+    cy = 382 if len(ct_lines) == 2 else 425
+    for ln in ct_lines:
+        tw_ln = int(draw.textlength(ln, font=f_ct))
+        draw.text(((lw - tw_ln) // 2, cy + 8), ln, font=f_ct, fill=(4, 6, 12), stroke_width=10, stroke_fill=(4, 6, 12))
+        draw.text(((lw - tw_ln) // 2, cy), ln, font=f_ct, fill=(255, 255, 255), stroke_width=8, stroke_fill=(6, 9, 16))
+        cy += 98
+
+    # Crisp takeaway line below
+    if key_point:
+        f_kp = _font("semibold", 36)
+        kp_lines = _wrap_text_lines(draw, key_point.strip(), f_kp, max_w=1380, max_lines=2)
+        ky = cy + 28
+        for ln in kp_lines:
+            kw = int(draw.textlength(ln, font=f_kp))
+            draw.text(((lw - kw) // 2, ky), ln, font=f_kp, fill=(203, 213, 225), stroke_width=5, stroke_fill=(6, 9, 16))
+            ky += 50
+    return canvas
+
+
 def _render_long_video_16x9(job_dir: Path, script: dict[str, Any], manifest: dict[str, Any]) -> dict[str, Any]:
-    """Fast 1920x1080 24fps CFR widescreen editorial renderer with right chapter sidebar & Premiere-style captions."""
+    """V5 100% FRAMELESS FULL-BLEED 1920x1080 24fps DARK CINEMA DOCUMENTARY RENDERER.
+    ZERO white sidebar, ZERO fake macOS browser bar, ZERO white-boxed subtitles!
+    Features full-screen 16:9 AI illustrations + live 1080p web demos + Chapter Title Cards + floating shortcut callouts."""
     lw, lh, lfps = 1920, 1080, 24
     timeline = manifest["timeline"]
     total_dur_s = float(manifest["total_dur_s"])
     master_wav = Path(manifest["master_wav"])
-    scene_domains = manifest.get("scene_domains") or [manifest.get("domain", "appextensionlab")] * len(timeline)
     shots = [Image.open(p).convert("RGB") for p in manifest["shot_paths"]]
-    tools = script.get("tools") or []
+    thumb_art_p = manifest.get("thumb_art_path") or ""
+    cover_art = Image.open(thumb_art_p).convert("RGB") if (thumb_art_p and Path(thumb_art_p).exists()) else shots[0]
+    chapters = script.get("tools") or []
+    num_chapters = max(1, min(4, len(chapters)))
     theme = _pick_theme(script["job_id"])
     accent = theme["accent"]
 
-    # Build static 1920x1080 studio gradient backdrop ONCE
-    y = np.linspace(0.0, 1.0, lh, dtype=np.float32)[:, None]
-    top = np.array(theme["bg_top"], dtype=np.float32)
-    bot = np.array(theme["bg_bot"], dtype=np.float32)
-    arr = np.broadcast_to((top * (1.0 - y) + bot * y)[:, None, :], (lh, lw, 3)).astype(np.uint8).copy()
-    yy, xx = np.ogrid[:lh, :lw]
-    dist = np.sqrt(((xx - lw * 0.85) / 680.0) ** 2 + ((yy - lh * 0.22) / 520.0) ** 2)
-    glow = np.clip(1.0 - dist, 0.0, 1.0) ** 2 * 0.08
-    acc = np.array(accent, dtype=np.float32)
-    arr = np.clip(arr.astype(np.float32) * (1.0 - glow[..., None]) + acc * glow[..., None], 0, 255).astype(np.uint8)
-    base_bg = Image.fromarray(arr, mode="RGB")
-
     logo_rgba = _load_mini_logo(40)
-    thumb_jpg = _render_long_thumbnail_1280x720(shots[0], script, theme, logo_rgba, job_dir / "thumbnail_1280x720.jpg")
+    thumb_jpg = _render_long_thumbnail_1280x720(cover_art, script, theme, logo_rgba, job_dir / "thumbnail_1280x720.jpg")
+    vignette = _build_long_vignette_rgba(lw, lh)
 
-    # Browser stage geometry (left main area)
-    fx, fy, fw, fh, bar_h = 48, 46, 1344, 804, 52
-    stage_shadow = _build_stage_shadow(fw, fh)
-    stage_mask = Image.new("L", (fw, fh), 0)
-    ImageDraw.Draw(stage_mask).rounded_rectangle((0, 0, fw - 1, fh - 1), radius=24, fill=255)
-
-    # Pre-render static scene shell (background + right sidebar + domain bar chrome) ONCE per scene for blazing speed!
-    sx0, sy0, sw, sh = 1424, 46, 448, 804
-    scene_shells: list[Image.Image] = []
-    f_sub = _font("extrabold", 36)
+    # Pre-chunk cinema karaoke captions & pre-render 1.35s Chapter Title Cards ONCE
+    f_sub = _font("extrabold", 46)
     scene_pages: list[list[list[list[dict[str, Any]]]]] = []
-
+    chapter_cards: dict[int, Image.Image] = {}
     for sc_idx, entry in enumerate(timeline):
         meta = entry["meta"]
-        ti = max(0, min(len(tools) - 1, int(meta.get("tool_index", 0)))) if tools else 0
-        role = meta.get("role", "")
-
-        shell = base_bg.copy()
-        shell.paste(stage_shadow, (fx - 18, fy - 14), stage_shadow)
-        draw = ImageDraw.Draw(shell)
-
-        # Right Editorial Sidebar Card
-        draw.rounded_rectangle((sx0, sy0, sx0 + sw, sy0 + sh), radius=26, fill=(255, 255, 255), outline=PALETTE["border"], width=2)
-        shell.paste(logo_rgba, (sx0 + 24, sy0 + 24), logo_rgba)
-        draw.text((sx0 + 76, sy0 + 30), CHANNEL_NAME, font=_font("bold", 22), fill=PALETTE["ink_dark"])
-        draw.line((sx0 + 24, sy0 + 82, sx0 + sw - 24, sy0 + 82), fill=PALETTE["border"], width=2)
-
-        # Active Badge & Chapter Header
-        badge_txt = (meta.get("badge_text") or script.get("pillar_label", "CÔNG CỤ HAY")).upper()[:22]
-        f_b = _font("bold", 20)
-        bw = min(sw - 48, int(draw.textlength(badge_txt, font=f_b)) + 36)
-        draw.rounded_rectangle((sx0 + 24, sy0 + 102, sx0 + 24 + bw, sy0 + 144), radius=12, fill=theme["accent_soft"], outline=theme["accent_border"], width=2)
-        draw.text((sx0 + 42, sy0 + 111), badge_txt, font=f_b, fill=accent)
-
-        chap_title = (meta.get("chapter_title") or (tools[ti]["name"].split("—")[0].strip() if tools else script["video_title"]))[:42]
-        f_ct = _font("extrabold", 28)
-        ct_lines = _wrap_text_lines(draw, chap_title, f_ct, max_w=sw - 48, max_lines=2)
-        for li, line in enumerate(ct_lines):
-            draw.text((sx0 + 24, sy0 + 162 + li * 38), line, font=f_ct, fill=PALETTE["ink_dark"])
-
-        # Key Takeaway Card
-        kp = (meta.get("key_point") or meta.get("display_text", ""))[:88]
-        kp_y = sy0 + 252
-        draw.rounded_rectangle((sx0 + 24, kp_y, sx0 + sw - 24, kp_y + 118), radius=18, fill=(248, 250, 252), outline=PALETTE["border"], width=2)
-        f_kp = _font("semibold", 21)
-        for li, line in enumerate(_wrap_text_lines(draw, kp, f_kp, max_w=sw - 80, max_lines=3)):
-            draw.text((sx0 + 40, kp_y + 16 + li * 30), line, font=f_kp, fill=PALETTE["ink_muted"])
-
-        # Optional Stat Chip
-        sv = (meta.get("stat_value") or "").strip()[:14]
-        sl = (meta.get("stat_label") or "").strip()[:22]
-        list_y = kp_y + 140
-        if sv:
-            draw.rounded_rectangle((sx0 + 24, list_y, sx0 + sw - 24, list_y + 68), radius=16, fill=PALETTE["card_dark"])
-            draw.rounded_rectangle((sx0 + 38, list_y + 18, sx0 + 46, list_y + 50), radius=4, fill=accent)
-            draw.text((sx0 + 62, list_y + 18), f"{sv}  {sl}".strip(), font=_font("bold", 24), fill=(255, 255, 255))
-            list_y += 88
-
-        # Live Checklist of all Tools in the Compilation
-        draw.text((sx0 + 24, list_y), "DANH SÁCH TRONG VIDEO", font=_font("mono", 16), fill=PALETTE["ink_muted"])
-        list_y += 30
-        for idx_t, tool_item in enumerate(tools[:4]):
-            is_cur = (idx_t == ti) and role in ("tool_intro", "tool_demo")
-            row_fill = theme["accent_soft"] if is_cur else (255, 255, 255)
-            row_out = accent if is_cur else PALETTE["border"]
-            draw.rounded_rectangle((sx0 + 24, list_y, sx0 + sw - 24, list_y + 58), radius=14, fill=row_fill, outline=row_out, width=2)
-            num_fill = accent if is_cur else (100, 116, 139)
-            draw.rounded_rectangle((sx0 + 36, list_y + 12, sx0 + 70, list_y + 46), radius=10, fill=num_fill)
-            draw.text((sx0 + 47, list_y + 16), str(idx_t + 1), font=_font("bold", 20), fill=(255, 255, 255))
-            raw_t = tool_item["name"].split("—")[0].split("(")[0].strip()
-            f_row = _font("bold" if is_cur else "semibold", 20)
-            max_row_w = sw - 122
-            if draw.textlength(raw_t, font=f_row) <= max_row_w:
-                t_short = raw_t
-            else:
-                kept: list[str] = []
-                for w_tok in raw_t.split():
-                    cand = " ".join(kept + [w_tok]) + "…"
-                    if draw.textlength(cand, font=f_row) <= max_row_w:
-                        kept.append(w_tok)
-                    else:
-                        break
-                t_short = (" ".join(kept) + "…") if kept else (raw_t[:18].rstrip() + "…")
-            draw.text((sx0 + 84, list_y + 17), t_short, font=f_row, fill=PALETTE["ink_dark"] if is_cur else PALETTE["ink_muted"])
-            list_y += 68
-
-        scene_shells.append(shell)
-        scene_pages.append(_chunk_balanced_karaoke_pages(entry["words"], f_sub, max_w=1620, max_words_per_line=7))
+        scene_pages.append(_chunk_balanced_karaoke_pages(entry["words"], f_sub, max_w=1660, max_words_per_line=9))
+        if meta.get("role") == "tool_intro":
+            ti = max(0, min(num_chapters - 1, int(meta.get("tool_index", 0))))
+            ch_title = meta.get("chapter_title") or (chapters[ti]["name"] if ti < len(chapters) else f"Phần {ti + 1}")
+            chapter_cards[sc_idx] = _render_long_chapter_card(
+                shots[sc_idx % len(shots)], ti + 1, ch_title, meta.get("key_point", ""), num_chapters
+            )
 
     out_mp4 = job_dir / f"{script['job_id']}.mp4"
     total_frames = int(math.ceil(total_dur_s * lfps))
-    xfade_s = 0.20
+    xfade_s = 0.28
+    card_dur_s = 1.35
 
     cmd = [
         "ffmpeg", "-y", "-loglevel", "error",
@@ -845,7 +895,7 @@ def _render_long_video_16x9(job_dir: Path, script: dict[str, Any], manifest: dic
     scene_live_videos = manifest.get("scene_live_videos") or []
     live_readers: dict[str, FFmpegFrameReader] = {}
     for vp in set(v for v in scene_live_videos if v and Path(v).exists()):
-        live_readers[vp] = FFmpegFrameReader(vp, fw, fh - bar_h)
+        live_readers[vp] = FFmpegFrameReader(vp, lw, lh)
 
     prev_stage_views: dict[int, Image.Image] = {}
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
@@ -860,45 +910,89 @@ def _render_long_video_16x9(job_dir: Path, script: dict[str, Any], manifest: dic
                     break
 
             entry = timeline[active_idx]
+            meta = entry["meta"]
+            role = meta.get("role", "")
+            ti = max(0, min(num_chapters - 1, int(meta.get("tool_index", 0))))
             scene_t = max(0.0, t_s - entry["start_s"])
             sc_prog = min(1.0, max(0.0, scene_t / max(0.01, entry["dur_s"])))
-            dom = scene_domains[active_idx % len(scene_domains)]
 
-            frame = scene_shells[active_idx].copy()
-            # Draw 16:9 Browser Stage with REAL live Chromium recording during tool_demo & smooth stage-only dissolve
-            s_frame = Image.new("RGBA", (fw, fh), (255, 255, 255, 255))
-            fd = ImageDraw.Draw(s_frame)
-            fd.rectangle((0, 0, fw, bar_h), fill=(248, 250, 252, 255))
-            fd.line((0, bar_h - 1, fw, bar_h - 1), fill=(226, 232, 240, 255), width=2)
-            for i, col in enumerate([(239, 68, 68), (245, 158, 11), (16, 185, 129)]):
-                fd.ellipse((24 + i * 22 - 6, 20, 24 + i * 22 + 6, 32), fill=col)
-            fd.rounded_rectangle((112, 10, fw - 112, bar_h - 10), radius=10, fill=(255, 255, 255, 255), outline=(226, 232, 240, 255), width=2)
-            f_dom = _font("mono", 18)
-            db = fd.textbbox((0, 0), dom[:48], font=f_dom)
-            fd.text(((fw - (db[2] - db[0])) // 2, 14), dom[:48], font=f_dom, fill=PALETTE["ink_muted"])
-
+            # Full-bleed 1920x1080 live Chromium walkthrough OR dynamic Ken Burns cinema art
             live_vp = scene_live_videos[active_idx] if active_idx < len(scene_live_videos) else ""
             live_frame = live_readers[live_vp].next_frame() if live_vp in live_readers else None
             if live_frame is not None:
                 cur_view = live_frame
             else:
-                foc = "ui_zoom" if entry["meta"].get("role") == "tool_demo" else "ui_top"
-                cur_view = _prepare_stage_shot(shots[active_idx % len(shots)], fw, fh - bar_h, sc_prog, foc)
+                foc = ["ui_center", "ui_zoom", "ui_top"][active_idx % 3]
+                cur_view = _prepare_stage_shot(shots[active_idx % len(shots)], lw, lh, sc_prog, foc)
+
             if active_idx > 0 and scene_t < xfade_s and (active_idx - 1) in prev_stage_views:
                 alpha = ease_out_cubic(scene_t / xfade_s)
-                s_frame.paste(Image.blend(prev_stage_views[active_idx - 1], cur_view, alpha), (0, bar_h))
+                stage_rgb = Image.blend(prev_stage_views[active_idx - 1], cur_view, alpha)
             else:
-                s_frame.paste(cur_view, (0, bar_h))
+                stage_rgb = cur_view
             prev_stage_views[active_idx] = cur_view
-            frame.paste(s_frame, (fx, fy), stage_mask)
+
+            # Pattern Interrupt: 1.35s Chapter Title Card smoothly dissolving into the full-screen scene!
+            if active_idx in chapter_cards and scene_t < (card_dur_s + 0.25):
+                cc = chapter_cards[active_idx]
+                if scene_t <= card_dur_s:
+                    frame = cc.copy()
+                else:
+                    blend_a = ease_out_cubic((scene_t - card_dur_s) / 0.25)
+                    comp_bg = Image.alpha_composite(stage_rgb.convert("RGBA"), vignette).convert("RGB")
+                    frame = Image.blend(cc, comp_bg, blend_a)
+            else:
+                frame = Image.alpha_composite(stage_rgb.convert("RGBA"), vignette).convert("RGB")
+
             draw = ImageDraw.Draw(frame)
-            draw.rounded_rectangle((fx, fy, fx + fw - 1, fy + fh - 1), radius=24, outline=(203, 213, 225), width=3)
 
-            # Live cursor during tool_demo scenes (subtle even on live recordings to emphasize focal tap)
-            if entry["meta"].get("role") == "tool_demo" and live_frame is None:
-                _draw_desktop_cursor(frame, fx, fy, fw, fh, (active_idx % 3) + 1, sc_prog, accent)
+            # Minimal Frameless Top HUD (skipped during pure Chapter Card so card stays ultra-clean)
+            if not (active_idx in chapter_cards and scene_t <= card_dur_s):
+                # Top-left floating chapter indicator (NO box!)
+                ch_raw = (meta.get("chapter_title") or (chapters[ti]["name"] if ti < len(chapters) else "")).strip()
+                ch_clean = re.sub(r"^(?:Phần|Bước)\s*\d+\s*[:.-]\s*", "", ch_raw, flags=re.I) or ch_raw
+                top_lbl = f"0{ti + 1}  ·  {ch_clean.upper()[:46]}" if role in ("tool_intro", "tool_demo") else (meta.get("badge_text") or script.get("pillar_label", "")).upper()[:38]
+                if top_lbl:
+                    draw.text((54, 34), top_lbl, font=_font("extrabold", 26), fill=(250, 204, 21), stroke_width=5, stroke_fill=(6, 9, 16))
 
-            # Bottom Premiere-style Floating Captions (Y=888..1038)
+                # Top-right minimal brand + 4-chapter progress dashes
+                brand_txt = "@AppExtensionLab"
+                f_br = _font("bold", 22)
+                bw_txt = int(draw.textlength(brand_txt, font=f_br))
+                draw.text((lw - 54 - bw_txt, 34), brand_txt, font=f_br, fill=(203, 213, 225), stroke_width=4, stroke_fill=(6, 9, 16))
+                seg_w, seg_gap = 42, 8
+                tot_seg = num_chapters * seg_w + (num_chapters - 1) * seg_gap
+                sx_seg = lw - 54 - tot_seg
+                for ci in range(num_chapters):
+                    is_done = (role == "outro") or (role in ("tool_intro", "tool_demo") and ci < ti)
+                    is_now = (role in ("tool_intro", "tool_demo") and ci == ti)
+                    col_seg = (250, 204, 21) if is_now else ((16, 185, 129) if is_done else (71, 85, 105))
+                    draw.rounded_rectangle((sx_seg + ci * (seg_w + seg_gap), 72, sx_seg + ci * (seg_w + seg_gap) + seg_w, 79), radius=3, fill=col_seg)
+
+                # Floating Actionable Shortcut / Command / Stat Callout (when scene has concrete command/stat!)
+                sv = (meta.get("stat_value") or "").replace("→", ">").replace("➜", ">").strip()[:28]
+                sl = (meta.get("stat_label") or "").replace("→", ">").strip()[:28]
+                if sv and scene_t >= 0.35:
+                    anim = ease_out_back(min(1.0, (scene_t - 0.35) / 0.30))
+                    cx0 = 54 - int((1.0 - anim) * 40)
+                    cy0 = 104
+                    f_sv = _font("extrabold", 38)
+                    f_sl = _font("semibold", 22)
+                    sv_w = int(draw.textlength(sv, font=f_sv))
+                    sl_w = int(draw.textlength(sl, font=f_sl)) if sl else 0
+                    box_w = min(780, max(sv_w, sl_w) + 64)
+                    box_h = 98 if sl else 68
+                    ov_c = Image.new("RGBA", (lw, lh), (0, 0, 0, 0))
+                    od = ImageDraw.Draw(ov_c)
+                    od.rounded_rectangle((cx0, cy0, cx0 + box_w, cy0 + box_h), radius=16, fill=(10, 15, 28, 215), outline=(71, 85, 105, 160), width=2)
+                    od.rounded_rectangle((cx0, cy0, cx0 + 10, cy0 + box_h), radius=5, fill=(250, 204, 21, 255))
+                    frame = Image.alpha_composite(frame.convert("RGBA"), ov_c).convert("RGB")
+                    draw = ImageDraw.Draw(frame)
+                    draw.text((cx0 + 28, cy0 + 12), sv, font=f_sv, fill=(250, 204, 21))
+                    if sl:
+                        draw.text((cx0 + 28, cy0 + 60), sl, font=f_sl, fill=(226, 232, 240))
+
+            # Frameless 46px Bold White + Neon Yellow Active-Pop Cinema Subtitles (Y=918..1040, ZERO white box!)
             pages = scene_pages[active_idx]
             if pages:
                 active_page = pages[0]
@@ -909,27 +1003,26 @@ def _render_long_video_16x9(job_dir: Path, script: dict[str, Any], manifest: dic
                     if fw_w["offset_s"] - 0.12 <= scene_t <= lw_w["offset_s"] + lw_w["duration_s"] + 0.25:
                         active_page = pg
                         break
-                line_h = 64
-                start_y = 892 + (140 - len(active_page) * line_h) // 2
-                gap = 14
+                line_h = 62
+                start_y = 924 + (116 - len(active_page) * line_h) // 2
+                gap = 15
                 for li, line in enumerate(active_page):
                     widths = [int(draw.textlength(w["text"], font=f_sub)) for w in line]
                     total_w = sum(widths) + gap * (len(line) - 1)
                     x = (lw - total_w) // 2
                     cy = start_y + li * line_h
-                    draw.rounded_rectangle((max(48, x - 24), cy - 8, min(lw - 48, x + total_w + 24), cy + 50), radius=15, fill=(255, 255, 255), outline=(226, 232, 240), width=2)
-                    for w, tw in zip(line, widths):
+                    for w, tw_w in zip(line, widths):
                         ws, we = w["offset_s"], w["offset_s"] + max(0.12, w["duration_s"])
                         if ws - 0.04 <= scene_t <= we + 0.06:
-                            draw.rounded_rectangle((x - 8, cy - 4, x + tw + 8, cy + 46), radius=11, fill=accent)
-                            draw.text((x, cy), w["text"], font=f_sub, fill=(255, 255, 255))
+                            draw.text((x, cy), w["text"], font=f_sub, fill=(250, 204, 21), stroke_width=7, stroke_fill=(6, 9, 16))
                         else:
-                            draw.text((x, cy), w["text"], font=f_sub, fill=PALETTE["ink_dark"] if scene_t >= ws else (71, 85, 105))
-                        x += tw + gap
+                            col = (255, 255, 255) if scene_t >= ws else (203, 213, 225)
+                            draw.text((x, cy), w["text"], font=f_sub, fill=col, stroke_width=6, stroke_fill=(6, 9, 16))
+                        x += tw_w + gap
 
-            # Subtle bottom progress rail
-            draw.rectangle((0, lh - 8, lw, lh), fill=(226, 232, 240))
-            draw.rectangle((0, lh - 8, max(8, int(lw * min(1.0, t_s / max(0.1, total_dur_s)))), lh), fill=accent)
+            # Sleek thin bottom progress bar
+            draw.rectangle((0, lh - 6, lw, lh), fill=(30, 41, 59))
+            draw.rectangle((0, lh - 6, max(8, int(lw * min(1.0, t_s / max(0.1, total_dur_s)))), lh), fill=(250, 204, 21))
 
             proc.stdin.write(frame.tobytes())
     finally:

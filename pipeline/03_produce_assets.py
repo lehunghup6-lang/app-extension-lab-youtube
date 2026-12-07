@@ -873,56 +873,123 @@ def produce_audio_for_job(script: dict[str, Any], audio_dir: Path, voice: str = 
     return str(master_wav), round(total_dur_s, 3), timeline
 
 
+def _is_bland_or_blank_shot(img_path: Path) -> bool:
+    """Reject empty white canvases (like blank Excalidraw/PairDrop/empty forms) so Long Videos NEVER show boring white voids!"""
+    try:
+        arr = np.asarray(Image.open(img_path).convert("RGB"), dtype=np.float32)
+        gray = arr.mean(axis=2)
+        if float(gray.std()) < 22.0:
+            return True
+        near_white_ratio = float((gray > 240.0).mean())
+        near_uniform_ratio = float((np.abs(gray - np.median(gray)) < 8.0).mean())
+        return near_white_ratio > 0.78 or near_uniform_ratio > 0.84
+    except Exception:
+        return True
+
+
 def _capture_single_tool_widescreen(url: str, tool_name: str, note: str, out_dir: Path, idx: int) -> tuple[list[Path], str, str]:
-    """Capture real 16:9 widescreen screenshots + live Chromium smooth-scroll video for a tool."""
+    """Capture rich 1920x1080 widescreen web walkthrough ONLY when page has genuine visual density (rejects blank white screens!)."""
     domain = urlparse(url).netloc.replace("www.", "") if url else "Windows 11"
     shots: list[Path] = []
     live_mp4_str = ""
     if url:
-        shots, live_mp4_str, domain = _record_live_browser_session(
-            url, out_dir, vp_w=1280, vp_h=720, out_w=1344, out_h=752, fps=24, prefix=f"tool_{idx:02d}", max_shots=2
+        raw_shots, raw_vid, domain = _record_live_browser_session(
+            url, out_dir, vp_w=1280, vp_h=720, out_w=1920, out_h=1080, fps=24, prefix=f"tool_{idx:02d}", max_shots=2
         )
-
-    if len(shots) == 1:
-        z_p = _make_detail_zoom_crop(shots[0], out_dir / f"tool_{idx:02d}_zoom.png", (0.05, 0.06, 0.95, 0.80))
-        shots.append(z_p)
-    elif not shots:
-        fake_script = {
-            "item_title": tool_name,
-            "cover_sub": _smart_trunc(note, 58),
-            "pillar_label": f"CÔNG CỤ #{idx + 1}",
-            "extra": {"shortcut": _smart_trunc(tool_name, 28), "command": _smart_trunc(note, 58), "platform": domain},
-            "scenes": [{"display_text": note}, {"display_text": note, "badge_text": f"CÔNG CỤ #{idx + 1}"}, {"display_text": note, "badge_text": "MIỄN PHÍ"}, {"display_text": note, "badge_text": "TIỆN LỢI"}],
-        }
-        cards = _build_card_markups(fake_script)
-        c_paths = [out_dir / f"tool_{idx:02d}_card0.png", out_dir / f"tool_{idx:02d}_card1.png"]
-        _render_cards_via_playwright([cards[0], cards[2]], c_paths, width=1280, height=720)
-        shots = c_paths
-
+        valid_shots = [s for s in raw_shots if not _is_bland_or_blank_shot(s)]
+        if valid_shots:
+            shots = valid_shots
+            live_mp4_str = raw_vid
+        else:
+            if raw_vid and Path(raw_vid).exists():
+                Path(raw_vid).unlink(missing_ok=True)
+            print(f"[stage3] Filtered blank/minimal web screen ({domain}) -> upgrading to 16:9 Cinema AI art!")
     return shots[:2], domain, live_mp4_str
 
 
-def capture_long_visuals_for_job(script: dict[str, Any], visuals_dir: Path) -> tuple[list[str], list[str], list[str]]:
-    """Capture 16:9 widescreen visuals + real live Chromium demo clips aligned 1:1 to every scene."""
+def capture_long_visuals_for_job(script: dict[str, Any], visuals_dir: Path) -> tuple[list[str], list[str], list[str], str]:
+    """Produce V5 Frameless 16:9 Cinema Documentary visuals:
+    - Native 1280x720 Cloudflare Lucid Origin cover art (right hero subject, left negative space for giant 3D text!)
+    - Unique 16:9 cinema illustration per scene/chapter so EVERY 14-20s beat brings fresh storytelling visuals!
+    - Real full-screen 1080p Playwright demos ONLY on rich `tool_demo` pages that pass anti-blank visual check!"""
     visuals_dir.mkdir(parents=True, exist_ok=True)
-    tools = script.get("tools") or []
-    tool_media: list[tuple[list[Path], str, str]] = []
-    for i, t in enumerate(tools):
-        t_shots, t_dom, t_vid = _capture_single_tool_widescreen(t.get("url", ""), t.get("name", f"Tool {i+1}"), t.get("note", ""), visuals_dir, i)
-        tool_media.append((t_shots, t_dom, t_vid))
+    chapters = script.get("tools") or []
+    scenes = script.get("scenes") or []
+
+    # 1. Generate bespoke 1280x720 Frameless Thumbnail Art (hero on RIGHT half, smooth dark space on LEFT half!)
+    t_prompt = (script.get("thumb_image_prompt") or "").strip()
+    if not t_prompt:
+        t_prompt = (
+            f"widescreen 16:9 dramatic photorealistic tech photography illustrating {script.get('item_title', 'computer tech')[:110]}, "
+            "main dramatic glowing visual subject positioned cleanly on the RIGHT half of frame, "
+            "smooth dark atmospheric moody negative space on the LEFT half for YouTube thumbnail headline, "
+            "dramatic crimson and cyan rim lighting, ultra sharp 8k, strictly zero text, no words, no letters, no watermark"
+        )
+    thumb_art = generate_ai_illustration(t_prompt, visuals_dir / "thumb_art_16x9.png", width=1280, height=720, for_cover=False)
+    thumb_art_path = str(thumb_art) if thumb_art else ""
+
+    # 2. Capture rich live web walkthroughs (deduped by URL so 1-app deep-dives don't re-record the exact same URL 4 times!)
+    url_cache: dict[str, tuple[list[Path], str, str]] = {}
+    chap_web: list[tuple[list[Path], str, str]] = []
+    for i, ch in enumerate(chapters):
+        u = (ch.get("url") or "").strip()
+        if u and u in url_cache:
+            chap_web.append(url_cache[u])
+        elif u:
+            res = _capture_single_tool_widescreen(u, ch.get("name", f"Chapter {i+1}"), ch.get("note", ""), visuals_dir, i)
+            url_cache[u] = res
+            chap_web.append(res)
+        else:
+            chap_web.append(([], "Windows 11", ""))
+
+    # 3. Generate unique 16:9 cinematic editorial art per scene (up to 6 bespoke beats: intro + 4 chapters + key demos)
+    generated_scene_arts: dict[int, Path] = {}
+    for sc_idx, sc in enumerate(scenes):
+        role = sc.get("role", "")
+        ti = max(0, min(len(chapters) - 1, int(sc.get("tool_index", 0)))) if chapters else 0
+        # For `tool_demo` with a valid rich live web capture, skip redundant AI art and show live 1080p demo!
+        has_rich_web = (ti < len(chap_web)) and bool(chap_web[ti][0])
+        if role == "tool_demo" and has_rich_web:
+            continue
+        if role == "outro" and thumb_art:
+            generated_scene_arts[sc_idx] = thumb_art
+            continue
+        vp = (sc.get("visual_prompt") or "").strip()
+        if not vp:
+            ch_txt = chapters[ti].get("name", "") if chapters else script.get("item_title", "")
+            vp = f"widescreen 16:9 dramatic photorealistic editorial tech documentary shot illustrating {ch_txt[:100]} — {sc.get('key_point', '')[:90]}, dramatic studio rim lighting, 8k, strictly zero text, no letters, no words"
+        art_p = generate_ai_illustration(vp, visuals_dir / f"scene_{sc_idx:02d}_art.png", width=1280, height=720, for_cover=False)
+        if art_p:
+            generated_scene_arts[sc_idx] = art_p
+
+    # Fallback card only if Cloudflare AI AND web capture are both completely offline
+    fallback_art: Path | None = thumb_art or (next(iter(generated_scene_arts.values()), None))
+    if fallback_art is None:
+        cards = _build_card_markups(script)
+        fb_p = visuals_dir / "fallback_16x9.png"
+        _render_cards_via_playwright([cards[0]], [fb_p], width=1280, height=720)
+        fallback_art = fb_p
 
     shot_paths: list[str] = []
     scene_domains: list[str] = []
     scene_live_videos: list[str] = []
-    for sc in script.get("scenes", []):
-        ti = max(0, min(len(tool_media) - 1, int(sc.get("tool_index", 0)))) if tool_media else 0
-        if tool_media:
-            t_shots, t_dom, t_vid = tool_media[ti]
-            pick = t_shots[1] if (sc.get("role") == "tool_demo" and len(t_shots) > 1) else t_shots[0]
+    for sc_idx, sc in enumerate(scenes):
+        role = sc.get("role", "")
+        ti = max(0, min(len(chapters) - 1, int(sc.get("tool_index", 0)))) if chapters else 0
+        w_shots, w_dom, w_vid = chap_web[ti] if ti < len(chap_web) else ([], "Windows 11", "")
+
+        if role == "tool_demo" and w_shots:
+            pick = w_shots[1] if len(w_shots) > 1 else w_shots[0]
             shot_paths.append(str(pick))
-            scene_domains.append(t_dom)
-            scene_live_videos.append(t_vid if sc.get("role") == "tool_demo" else "")
-    return shot_paths, scene_domains, scene_live_videos
+            scene_domains.append(w_dom)
+            scene_live_videos.append(w_vid)
+        else:
+            art_pick = generated_scene_arts.get(sc_idx) or fallback_art
+            shot_paths.append(str(art_pick))
+            scene_domains.append(w_dom)
+            scene_live_videos.append("")
+
+    return shot_paths, scene_domains, scene_live_videos, thumb_art_path
 
 
 def _fmt_srt_ts(sec: float) -> str:
@@ -973,7 +1040,7 @@ def run_stage_3(job_dir: Path, voice: str = TTS_VOICE_PRIMARY) -> dict[str, Any]
     thumb_art_path = ""
     is_fullbleed_art = False
     if is_long:
-        shot_paths, scene_domains, scene_live_videos = capture_long_visuals_for_job(script, job_dir / "visuals")
+        shot_paths, scene_domains, scene_live_videos, thumb_art_path = capture_long_visuals_for_job(script, job_dir / "visuals")
         domain = scene_domains[0] if scene_domains else "appextensionlab"
     else:
         shot_paths, domain, live_video_path, thumb_art_path, is_fullbleed_art = capture_visuals_for_job(script, job_dir / "visuals")
