@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-07 04:41 GMT+7",
+  "updated_at": "2026-12-07 07:10 GMT+7",
   "channel_stats": {
     "subscribers": 9,
     "total_views": 9390,
     "public_videos": 36,
-    "total_views_tracked": 9608
+    "total_views_tracked": 9652
   },
   "last_comment_counts": {
     "KVbJe0XQN6o": 0,
@@ -49,13 +49,13 @@
     {
       "hook_id": "instant_challenge",
       "videos": 2,
-      "avg_views": 541.5,
-      "avg_eng": 0.48
+      "avg_views": 563.0,
+      "avg_eng": 0.47
     },
     {
       "hook_id": "hidden_gem",
       "videos": 6,
-      "avg_views": 483.5,
+      "avg_views": 483.3,
       "avg_eng": 0.63
     },
     {
@@ -67,14 +67,14 @@
     {
       "hook_id": "pain_point_agitation",
       "videos": 5,
-      "avg_views": 364.6,
+      "avg_views": 366.6,
       "avg_eng": 0.37
     },
     {
       "hook_id": "pro_vs_rookie",
       "videos": 4,
-      "avg_views": 269.5,
-      "avg_eng": 0.76
+      "avg_views": 267.8,
+      "avg_eng": 0.77
     },
     {
       "hook_id": "stop_doing_wrong",
@@ -93,20 +93,20 @@
     {
       "pillar": "pc_tips",
       "videos": 4,
-      "avg_views": 295.2,
-      "total_views": 1181
+      "avg_views": 298.2,
+      "total_views": 1193
     },
     {
       "pillar": "apps",
       "videos": 12,
-      "avg_views": 293.9,
-      "total_views": 3527
+      "avg_views": 293.3,
+      "total_views": 3520
     },
     {
       "pillar": "extensions",
       "videos": 18,
-      "avg_views": 264.1,
-      "total_views": 4753
+      "avg_views": 266.2,
+      "total_views": 4792
     },
     {
       "pillar": "ai_tools",
@@ -119,13 +119,13 @@
     {
       "voice_id": "vi-VN-NamMinhNeural",
       "videos": 16,
-      "avg_views": 386.2,
+      "avg_views": 388.4,
       "avg_eng": 0.47
     },
     {
       "voice_id": "vi-VN-HoaiMyNeural",
       "videos": 4,
-      "avg_views": 349.0,
+      "avg_views": 351.8,
       "avg_eng": 0.19
     }
   ],
@@ -150,7 +150,7 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 789,
+      "views": 788,
       "likes": 1,
       "comments": 0,
       "eng_rate": 0.13,
@@ -209,6 +209,19 @@
       "published_at": "2026-12-05T13:30:20Z"
     },
     {
+      "video_id": "T-46dezNM9Q",
+      "title": "Cách Bật Chỉ Đường Xe Máy Google Maps Trên Máy Tính Trong 20 Giây #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "instant_challenge",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 655,
+      "likes": 2,
+      "comments": 0,
+      "eng_rate": 0.31,
+      "published_at": "2026-12-06T04:30:34Z"
+    },
+    {
       "video_id": "lJ9TbO3xOPA",
       "title": "Cách biến video YouTube 12 tiếng thành sách EPUB đọc Kindle cực nhanh #Shorts",
       "format": "short",
@@ -220,19 +233,6 @@
       "comments": 0,
       "eng_rate": 0.49,
       "published_at": "2026-12-05T04:30:12Z"
-    },
-    {
-      "video_id": "T-46dezNM9Q",
-      "title": "Cách Bật Chỉ Đường Xe Máy Google Maps Trên Máy Tính Trong 20 Giây #Shorts",
-      "format": "short",
-      "pillar": "extensions",
-      "hook_id": "instant_challenge",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 614,
-      "likes": 2,
-      "comments": 0,
-      "eng_rate": 0.33,
-      "published_at": "2026-12-06T04:30:34Z"
     },
     {
       "video_id": "8yKftXyKxzg",
@@ -254,7 +254,7 @@
       "pillar": "pc_tips",
       "hook_id": "instant_challenge",
       "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 469,
+      "views": 471,
       "likes": 3,
       "comments": 0,
       "eng_rate": 0.64,
@@ -282,7 +282,7 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 789,
+      "views": 788,
       "likes": 1,
       "comments": 0,
       "eng_rate": 0.13,
@@ -341,6 +341,19 @@
       "published_at": "2026-12-05T13:30:20Z"
     },
     {
+      "video_id": "T-46dezNM9Q",
+      "title": "Cách Bật Chỉ Đường Xe Máy Google Maps Trên Máy Tính Trong 20 Giây #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "instant_challenge",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 655,
+      "likes": 2,
+      "comments": 0,
+      "eng_rate": 0.31,
+      "published_at": "2026-12-06T04:30:34Z"
+    },
+    {
       "video_id": "lJ9TbO3xOPA",
       "title": "Cách biến video YouTube 12 tiếng thành sách EPUB đọc Kindle cực nhanh #Shorts",
       "format": "short",
@@ -352,19 +365,6 @@
       "comments": 0,
       "eng_rate": 0.49,
       "published_at": "2026-12-05T04:30:12Z"
-    },
-    {
-      "video_id": "T-46dezNM9Q",
-      "title": "Cách Bật Chỉ Đường Xe Máy Google Maps Trên Máy Tính Trong 20 Giây #Shorts",
-      "format": "short",
-      "pillar": "extensions",
-      "hook_id": "instant_challenge",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 614,
-      "likes": 2,
-      "comments": 0,
-      "eng_rate": 0.33,
-      "published_at": "2026-12-06T04:30:34Z"
     },
     {
       "video_id": "8yKftXyKxzg",
@@ -386,7 +386,7 @@
       "pillar": "pc_tips",
       "hook_id": "instant_challenge",
       "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 469,
+      "views": 471,
       "likes": 3,
       "comments": 0,
       "eng_rate": 0.64,
@@ -432,19 +432,6 @@
       "published_at": "2026-12-01T04:30:08Z"
     },
     {
-      "video_id": "iaVSRKQAfsQ",
-      "title": "Chrome vs Edge vs Brave: Trình duyệt nào nhẹ nhất 2026? #Shorts",
-      "format": "short",
-      "pillar": "apps",
-      "hook_id": "pro_vs_rookie",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 217,
-      "likes": 2,
-      "comments": 0,
-      "eng_rate": 0.92,
-      "published_at": "2026-12-02T10:30:11Z"
-    },
-    {
       "video_id": "UwU3OtH8jYk",
       "title": "Đừng Dùng IDM Crack Nữa: Neat Download Manager Miễn Phí 100% #Shorts",
       "format": "short",
@@ -456,6 +443,19 @@
       "comments": 0,
       "eng_rate": 0.47,
       "published_at": "2026-12-04T13:30:28Z"
+    },
+    {
+      "video_id": "iaVSRKQAfsQ",
+      "title": "Chrome vs Edge vs Brave: Trình duyệt nào nhẹ nhất 2026? #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "pro_vs_rookie",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 210,
+      "likes": 2,
+      "comments": 0,
+      "eng_rate": 0.95,
+      "published_at": "2026-12-02T10:30:11Z"
     },
     {
       "video_id": "rU5_gvsDeoM",
@@ -620,11 +620,24 @@
       "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 20,
+      "views": 19,
       "likes": 1,
       "comments": 0,
-      "eng_rate": 5.0,
+      "eng_rate": 5.26,
       "published_at": "2026-12-03T12:00:32Z"
+    },
+    {
+      "video_id": "mA-LnT5Okog",
+      "title": "Tại sao mua ổ cứng 1TB cắm vào máy chỉ hiện 931GB? #Shorts",
+      "format": "short",
+      "pillar": "pc_tips",
+      "hook_id": "pain_point_agitation",
+      "voice_id": "vi-VN-HoaiMyNeural",
+      "views": 18,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-06T10:30:08Z"
     },
     {
       "video_id": "ccu_4vR5qJA",
@@ -651,19 +664,6 @@
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-12-05T12:00:34Z"
-    },
-    {
-      "video_id": "mA-LnT5Okog",
-      "title": "Tại sao mua ổ cứng 1TB cắm vào máy chỉ hiện 931GB? #Shorts",
-      "format": "short",
-      "pillar": "pc_tips",
-      "hook_id": "pain_point_agitation",
-      "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 8,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-12-06T10:30:08Z"
     },
     {
       "video_id": "aWmA0xvxclc",

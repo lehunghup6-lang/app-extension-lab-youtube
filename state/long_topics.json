@@ -351,7 +351,8 @@
           "note": "Gửi nhanh ảnh bản đồ, vé xe, file PDF giữa laptop và điện thoại qua Wi-Fi"
         }
       ],
-      "status": "new"
+      "status": "used",
+      "used_at": "2026-12-07 00:06:01"
     },
     {
       "id": "long_03_reading_manga_ebook_pack",

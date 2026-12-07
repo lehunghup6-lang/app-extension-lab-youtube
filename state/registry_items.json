@@ -11163,9 +11163,9 @@
     "summary": "Nhận ngay địa chỉ email tạm miễn phí để đăng ký dùng thử phần mềm hoặc tải tài liệu mà không làm rác hộp thư Gmail cá nhân.",
     "priority": 70,
     "score": 98.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 17:59:30",
-    "used_at": "",
+    "used_at": "2026-12-07 00:05:56",
     "extra": {
       "preferred_hook": "pain_point_agitation",
       "series": "Web Miễn Phí Cực Hay"
@@ -12235,9 +12235,9 @@
     "summary": "Laptop đời mới tự ngắt sạc khi đầy 100% và chạy điện trực tiếp, thứ giết pin thật sự là nhiệt độ cao và để pin cạn về 0% — chỉ cần bật giới hạn sạc 80% trong app hãng.",
     "priority": 78,
     "score": 99.7,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-12-01 10:24:27",
-    "used_at": "",
+    "used_at": "2026-12-07 00:04:29",
     "extra": {
       "preferred_hook": "stop_doing_wrong",
       "shortcut": "Limit Charge 80%",
@@ -12575,9 +12575,9 @@
     "summary": "Tính năng Link giờ ẩn (Stealth Timestamp Hyperlink) độc quyền trên taitruyentuyoutube.pages.dev: mỗi tiêu đề Chương trong sách EPUB/HTML đều gắn ngầm đúng mốc giờ YouTube — đang đọc chữ trên Kindle/điện thoại muốn nghe lại giọng gốc chỉ cần chạm nhẹ 1 cái.",
     "priority": 190,
     "score": 98.6,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-12-02 10:26:38",
-    "used_at": "",
+    "used_at": "2026-12-07 00:02:50",
     "extra": {
       "is_my_app": true,
       "app_id": "yt_truyen_epub",
@@ -13714,6 +13714,50 @@
       "inspired_by": "Stream2: Rob Braxman Tech",
       "viral_score": 95,
       "viral_reason": "Chặn quảng cáo toàn PC siêu bén, hiệu quả tức thì cực cao"
+    }
+  },
+  {
+    "id": 641,
+    "slug": "trend-what-happened-to-8k",
+    "url_norm": "",
+    "entity_key": "8k happened to trend what",
+    "pillar": "apps",
+    "source": "competitor_rss_thiojoe",
+    "title": "[Trend] What Happened to 8K?",
+    "url": "",
+    "summary": "Chủ đề công nghệ đang nổi bật từ radar xu hướng (ThioJoe): What Happened to 8K?. Hãy chuyển hóa thành góc nhìn thực chiến tiếng Việt hoàn toàn mới.",
+    "priority": 16,
+    "score": 75.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-07 00:01:14",
+    "used_at": "",
+    "extra": {
+      "trend_ref_channel": "ThioJoe",
+      "trend_original_title": "What Happened to 8K?",
+      "viral_score": 75,
+      "viral_reason": "Chủ đề thú vị nhưng mang tính tin tức, thiếu tính thực chiến."
+    }
+  },
+  {
+    "id": 642,
+    "slug": "trend-how-to-free-up-disk-space-in-windows-quickly-beginners-guide",
+    "url_norm": "",
+    "entity_key": "beginners disk guide how in",
+    "pillar": "pc_tips",
+    "source": "competitor_rss_brett",
+    "title": "[Trend] How to Free Up Disk Space in Windows Quickly! (Beginners Guide)",
+    "url": "",
+    "summary": "Chủ đề công nghệ đang nổi bật từ radar xu hướng (Brett In Tech): How to Free Up Disk Space in Windows Quickly! (Beginners Guide). Hãy chuyển hóa thành góc nhìn thực chiến tiếng Việt hoàn toàn mới.",
+    "priority": 64,
+    "score": 94.0,
+    "status": "new",
+    "created_at": "2026-12-07 00:01:14",
+    "used_at": "",
+    "extra": {
+      "trend_ref_channel": "Brett In Tech",
+      "trend_original_title": "How to Free Up Disk Space in Windows Quickly! (Beginners Guide)",
+      "viral_score": 94,
+      "viral_reason": "Trúng nỗi đau đầy ổ C phổ thông, dễ làm, hiệu quả cao."
     }
   }
 ]
