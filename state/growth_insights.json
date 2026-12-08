@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-07 07:10 GMT+7",
+  "updated_at": "2026-12-08 07:15 GMT+7",
   "channel_stats": {
     "subscribers": 9,
-    "total_views": 9390,
-    "public_videos": 36,
-    "total_views_tracked": 9652
+    "total_views": 9845,
+    "public_videos": 40,
+    "total_views_tracked": 10113
   },
   "last_comment_counts": {
     "KVbJe0XQN6o": 0,
@@ -34,7 +34,7 @@
     "qtwh6WJCtGo": 0,
     "PR7pznBaN44": 0,
     "UwU3OtH8jYk": 0,
-    "O-8bnogd2e0": 0,
+    "O-8bnogd2e0": 1,
     "lJ9TbO3xOPA": 0,
     "-ZB5FxiFQZI": 0,
     "Fmhxx7cyMUA": 0,
@@ -42,50 +42,54 @@
     "T-46dezNM9Q": 0,
     "mA-LnT5Okog": 0,
     "v4aIBZiZtuk": 0,
-    "5WeiZjpnr8w": 0
+    "5WeiZjpnr8w": 0,
+    "hEyrGr6wRhg": 0,
+    "DmA_IG0h4xw": 0,
+    "stHti73KvFU": 0,
+    "6f_UmYzUN1I": 0
   },
-  "new_comments_detected": 0,
+  "new_comments_detected": 1,
   "top_hooks": [
     {
       "hook_id": "instant_challenge",
       "videos": 2,
-      "avg_views": 563.0,
-      "avg_eng": 0.47
+      "avg_views": 613.0,
+      "avg_eng": 0.51
     },
     {
       "hook_id": "hidden_gem",
-      "videos": 6,
-      "avg_views": 483.3,
-      "avg_eng": 0.63
-    },
-    {
-      "hook_id": "time_saved_metric",
-      "videos": 2,
-      "avg_views": 401.0,
-      "avg_eng": 0.07
+      "videos": 7,
+      "avg_views": 426.1,
+      "avg_eng": 0.54
     },
     {
       "hook_id": "pain_point_agitation",
-      "videos": 5,
-      "avg_views": 366.6,
-      "avg_eng": 0.37
+      "videos": 6,
+      "avg_views": 325.5,
+      "avg_eng": 0.51
+    },
+    {
+      "hook_id": "time_saved_metric",
+      "videos": 3,
+      "avg_views": 298.7,
+      "avg_eng": 0.05
     },
     {
       "hook_id": "pro_vs_rookie",
       "videos": 4,
-      "avg_views": 267.8,
-      "avg_eng": 0.77
+      "avg_views": 270.0,
+      "avg_eng": 0.76
     },
     {
       "hook_id": "stop_doing_wrong",
       "videos": 6,
-      "avg_views": 260.7,
+      "avg_views": 263.5,
       "avg_eng": 0.34
     },
     {
       "hook_id": "free_killer",
       "videos": 2,
-      "avg_views": 134.0,
+      "avg_views": 134.5,
       "avg_eng": 0.23
     }
   ],
@@ -93,40 +97,40 @@
     {
       "pillar": "pc_tips",
       "videos": 4,
-      "avg_views": 298.2,
-      "total_views": 1193
+      "avg_views": 318.2,
+      "total_views": 1273
     },
     {
       "pillar": "apps",
       "videos": 12,
-      "avg_views": 293.3,
-      "total_views": 3520
+      "avg_views": 295.4,
+      "total_views": 3545
     },
     {
       "pillar": "extensions",
-      "videos": 18,
-      "avg_views": 266.2,
-      "total_views": 4792
+      "videos": 22,
+      "avg_views": 233.2,
+      "total_views": 5131
     },
     {
       "pillar": "ai_tools",
       "videos": 2,
-      "avg_views": 73.5,
-      "total_views": 147
+      "avg_views": 82.0,
+      "total_views": 164
     }
   ],
   "top_voices": [
     {
-      "voice_id": "vi-VN-NamMinhNeural",
-      "videos": 16,
-      "avg_views": 388.4,
-      "avg_eng": 0.47
-    },
-    {
       "voice_id": "vi-VN-HoaiMyNeural",
       "videos": 4,
-      "avg_views": 351.8,
-      "avg_eng": 0.19
+      "avg_views": 372.2,
+      "avg_eng": 0.49
+    },
+    {
+      "voice_id": "vi-VN-NamMinhNeural",
+      "videos": 19,
+      "avg_views": 344.4,
+      "avg_eng": 0.4
     }
   ],
   "top_videos": [
@@ -150,11 +154,24 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 788,
+      "views": 790,
       "likes": 1,
       "comments": 0,
       "eng_rate": 0.13,
       "published_at": "2026-12-03T13:30:03Z"
+    },
+    {
+      "video_id": "T-46dezNM9Q",
+      "title": "Cách Bật Chỉ Đường Xe Máy Google Maps Trên Máy Tính Trong 20 Giây #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "instant_challenge",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 738,
+      "likes": 3,
+      "comments": 0,
+      "eng_rate": 0.41,
+      "published_at": "2026-12-06T04:30:34Z"
     },
     {
       "video_id": "BlrFXERIIlc",
@@ -163,11 +180,24 @@
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "",
-      "views": 705,
+      "views": 707,
       "likes": 6,
       "comments": 3,
-      "eng_rate": 2.13,
+      "eng_rate": 2.12,
       "published_at": "2026-11-28T06:25:56Z"
+    },
+    {
+      "video_id": "Fmhxx7cyMUA",
+      "title": "Cách xóa tọa độ GPS trên ảnh cực nhanh trước khi gửi #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "stop_doing_wrong",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 683,
+      "likes": 2,
+      "comments": 0,
+      "eng_rate": 0.29,
+      "published_at": "2026-12-05T13:30:20Z"
     },
     {
       "video_id": "qtwh6WJCtGo",
@@ -176,7 +206,7 @@
       "pillar": "extensions",
       "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 679,
+      "views": 680,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -189,37 +219,11 @@
       "pillar": "extensions",
       "hook_id": "time_saved_metric",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 673,
+      "views": 675,
       "likes": 1,
       "comments": 0,
       "eng_rate": 0.15,
       "published_at": "2026-12-03T10:30:19Z"
-    },
-    {
-      "video_id": "Fmhxx7cyMUA",
-      "title": "Cách xóa tọa độ GPS trên ảnh cực nhanh trước khi gửi #Shorts",
-      "format": "short",
-      "pillar": "apps",
-      "hook_id": "stop_doing_wrong",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 671,
-      "likes": 2,
-      "comments": 0,
-      "eng_rate": 0.3,
-      "published_at": "2026-12-05T13:30:20Z"
-    },
-    {
-      "video_id": "T-46dezNM9Q",
-      "title": "Cách Bật Chỉ Đường Xe Máy Google Maps Trên Máy Tính Trong 20 Giây #Shorts",
-      "format": "short",
-      "pillar": "extensions",
-      "hook_id": "instant_challenge",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 655,
-      "likes": 2,
-      "comments": 0,
-      "eng_rate": 0.31,
-      "published_at": "2026-12-06T04:30:34Z"
     },
     {
       "video_id": "lJ9TbO3xOPA",
@@ -228,7 +232,7 @@
       "pillar": "extensions",
       "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 616,
+      "views": 617,
       "likes": 3,
       "comments": 0,
       "eng_rate": 0.49,
@@ -241,7 +245,7 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "",
-      "views": 571,
+      "views": 576,
       "likes": 2,
       "comments": 0,
       "eng_rate": 0.35,
@@ -254,10 +258,10 @@
       "pillar": "pc_tips",
       "hook_id": "instant_challenge",
       "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 471,
+      "views": 488,
       "likes": 3,
       "comments": 0,
-      "eng_rate": 0.64,
+      "eng_rate": 0.61,
       "published_at": "2026-12-05T10:30:37Z"
     }
   ],
@@ -282,11 +286,24 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 788,
+      "views": 790,
       "likes": 1,
       "comments": 0,
       "eng_rate": 0.13,
       "published_at": "2026-12-03T13:30:03Z"
+    },
+    {
+      "video_id": "T-46dezNM9Q",
+      "title": "Cách Bật Chỉ Đường Xe Máy Google Maps Trên Máy Tính Trong 20 Giây #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "instant_challenge",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 738,
+      "likes": 3,
+      "comments": 0,
+      "eng_rate": 0.41,
+      "published_at": "2026-12-06T04:30:34Z"
     },
     {
       "video_id": "BlrFXERIIlc",
@@ -295,11 +312,24 @@
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "",
-      "views": 705,
+      "views": 707,
       "likes": 6,
       "comments": 3,
-      "eng_rate": 2.13,
+      "eng_rate": 2.12,
       "published_at": "2026-11-28T06:25:56Z"
+    },
+    {
+      "video_id": "Fmhxx7cyMUA",
+      "title": "Cách xóa tọa độ GPS trên ảnh cực nhanh trước khi gửi #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "stop_doing_wrong",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 683,
+      "likes": 2,
+      "comments": 0,
+      "eng_rate": 0.29,
+      "published_at": "2026-12-05T13:30:20Z"
     },
     {
       "video_id": "qtwh6WJCtGo",
@@ -308,7 +338,7 @@
       "pillar": "extensions",
       "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 679,
+      "views": 680,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -321,37 +351,11 @@
       "pillar": "extensions",
       "hook_id": "time_saved_metric",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 673,
+      "views": 675,
       "likes": 1,
       "comments": 0,
       "eng_rate": 0.15,
       "published_at": "2026-12-03T10:30:19Z"
-    },
-    {
-      "video_id": "Fmhxx7cyMUA",
-      "title": "Cách xóa tọa độ GPS trên ảnh cực nhanh trước khi gửi #Shorts",
-      "format": "short",
-      "pillar": "apps",
-      "hook_id": "stop_doing_wrong",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 671,
-      "likes": 2,
-      "comments": 0,
-      "eng_rate": 0.3,
-      "published_at": "2026-12-05T13:30:20Z"
-    },
-    {
-      "video_id": "T-46dezNM9Q",
-      "title": "Cách Bật Chỉ Đường Xe Máy Google Maps Trên Máy Tính Trong 20 Giây #Shorts",
-      "format": "short",
-      "pillar": "extensions",
-      "hook_id": "instant_challenge",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 655,
-      "likes": 2,
-      "comments": 0,
-      "eng_rate": 0.31,
-      "published_at": "2026-12-06T04:30:34Z"
     },
     {
       "video_id": "lJ9TbO3xOPA",
@@ -360,7 +364,7 @@
       "pillar": "extensions",
       "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 616,
+      "views": 617,
       "likes": 3,
       "comments": 0,
       "eng_rate": 0.49,
@@ -373,7 +377,7 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "",
-      "views": 571,
+      "views": 576,
       "likes": 2,
       "comments": 0,
       "eng_rate": 0.35,
@@ -386,10 +390,10 @@
       "pillar": "pc_tips",
       "hook_id": "instant_challenge",
       "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 471,
+      "views": 488,
       "likes": 3,
       "comments": 0,
-      "eng_rate": 0.64,
+      "eng_rate": 0.61,
       "published_at": "2026-12-05T10:30:37Z"
     },
     {
@@ -432,30 +436,30 @@
       "published_at": "2026-12-01T04:30:08Z"
     },
     {
-      "video_id": "UwU3OtH8jYk",
-      "title": "Đừng Dùng IDM Crack Nữa: Neat Download Manager Miễn Phí 100% #Shorts",
-      "format": "short",
-      "pillar": "apps",
-      "hook_id": "free_killer",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 215,
-      "likes": 1,
-      "comments": 0,
-      "eng_rate": 0.47,
-      "published_at": "2026-12-04T13:30:28Z"
-    },
-    {
       "video_id": "iaVSRKQAfsQ",
       "title": "Chrome vs Edge vs Brave: Trình duyệt nào nhẹ nhất 2026? #Shorts",
       "format": "short",
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 210,
+      "views": 217,
       "likes": 2,
       "comments": 0,
-      "eng_rate": 0.95,
+      "eng_rate": 0.92,
       "published_at": "2026-12-02T10:30:11Z"
+    },
+    {
+      "video_id": "UwU3OtH8jYk",
+      "title": "Đừng Dùng IDM Crack Nữa: Neat Download Manager Miễn Phí 100% #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "free_killer",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 216,
+      "likes": 1,
+      "comments": 0,
+      "eng_rate": 0.46,
+      "published_at": "2026-12-04T13:30:28Z"
     },
     {
       "video_id": "rU5_gvsDeoM",
@@ -542,11 +546,37 @@
       "pillar": "ai_tools",
       "hook_id": "pain_point_agitation",
       "voice_id": "",
-      "views": 115,
+      "views": 116,
       "likes": 1,
       "comments": 0,
-      "eng_rate": 0.87,
+      "eng_rate": 0.86,
       "published_at": "2026-11-29T12:30:24Z"
+    },
+    {
+      "video_id": "stHti73KvFU",
+      "title": "Cách Khắc Phục Google Maps Máy Tính Thiếu Nút Xe Máy #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "time_saved_metric",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 92,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-07T13:30:31Z"
+    },
+    {
+      "video_id": "mA-LnT5Okog",
+      "title": "Tại sao mua ổ cứng 1TB cắm vào máy chỉ hiện 931GB? #Shorts",
+      "format": "short",
+      "pillar": "pc_tips",
+      "hook_id": "pain_point_agitation",
+      "voice_id": "vi-VN-HoaiMyNeural",
+      "views": 81,
+      "likes": 1,
+      "comments": 0,
+      "eng_rate": 1.23,
+      "published_at": "2026-12-06T10:30:08Z"
     },
     {
       "video_id": "Oqe4ga-tpzw",
@@ -555,11 +585,37 @@
       "pillar": "extensions",
       "hook_id": "stop_doing_wrong",
       "voice_id": "",
-      "views": 76,
+      "views": 80,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-29T04:30:06Z"
+    },
+    {
+      "video_id": "hEyrGr6wRhg",
+      "title": "Cách Nghe Truyện Mượt 60 Phút Không Cần 4G Hay App #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "hidden_gem",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 76,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-07T04:30:10Z"
+    },
+    {
+      "video_id": "DmA_IG0h4xw",
+      "title": "Cách Copy Văn Bản Trên Web Cấm Bôi Đen Khóa Chuột Phải #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "pain_point_agitation",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 54,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-07T10:30:05Z"
     },
     {
       "video_id": "sNM9Hxq70hc",
@@ -575,30 +631,43 @@
       "published_at": "2026-12-02T13:30:28Z"
     },
     {
-      "video_id": "v4aIBZiZtuk",
-      "title": "Bấm Link Rút Gọn Mù Mờ Là Dễ Dính Mã Độc Lắm Đấy! #Shorts",
-      "format": "short",
-      "pillar": "apps",
-      "hook_id": "stop_doing_wrong",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 44,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-12-06T13:30:00Z"
-    },
-    {
       "video_id": "O-8bnogd2e0",
       "title": "Cách Dịch Truyện Tranh Manga Raw Ngay Trên Chrome Không Cần Chờ Nhóm Dịch",
       "format": "long",
       "pillar": "ai_tools",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 32,
+      "views": 48,
+      "likes": 0,
+      "comments": 1,
+      "eng_rate": 6.25,
+      "published_at": "2026-12-04T12:00:08Z"
+    },
+    {
+      "video_id": "v4aIBZiZtuk",
+      "title": "Bấm Link Rút Gọn Mù Mờ Là Dễ Dính Mã Độc Lắm Đấy! #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "stop_doing_wrong",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 45,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
-      "published_at": "2026-12-04T12:00:08Z"
+      "published_at": "2026-12-06T13:30:00Z"
+    },
+    {
+      "video_id": "L50PG9kzHWg",
+      "title": "Cách Tải Truyện Audio YouTube Thành Ebook EPUB Cho Máy Đọc Sách",
+      "format": "long",
+      "pillar": "extensions",
+      "hook_id": "long_listicle",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 31,
+      "likes": 1,
+      "comments": 0,
+      "eng_rate": 3.23,
+      "published_at": "2026-12-03T12:00:32Z"
     },
     {
       "video_id": "nvSl5bx3ngw",
@@ -614,39 +683,13 @@
       "published_at": "2026-12-01T13:30:25Z"
     },
     {
-      "video_id": "L50PG9kzHWg",
-      "title": "Cách Tải Truyện Audio YouTube Thành Ebook EPUB Cho Máy Đọc Sách",
-      "format": "long",
-      "pillar": "extensions",
-      "hook_id": "long_listicle",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 19,
-      "likes": 1,
-      "comments": 0,
-      "eng_rate": 5.26,
-      "published_at": "2026-12-03T12:00:32Z"
-    },
-    {
-      "video_id": "mA-LnT5Okog",
-      "title": "Tại sao mua ổ cứng 1TB cắm vào máy chỉ hiện 931GB? #Shorts",
-      "format": "short",
-      "pillar": "pc_tips",
-      "hook_id": "pain_point_agitation",
-      "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 18,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-12-06T10:30:08Z"
-    },
-    {
       "video_id": "ccu_4vR5qJA",
       "title": "Cách Bật Chỉ Đường Xe Máy Google Maps Trên Máy Tính (Cập Nhật 2026)",
       "format": "long",
       "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "",
-      "views": 14,
+      "views": 16,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -659,11 +702,24 @@
       "pillar": "apps",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 10,
+      "views": 12,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-12-05T12:00:34Z"
+    },
+    {
+      "video_id": "798QNwayYSA",
+      "title": "Top 4 Tiện Ích Chrome Cực Nhẹ Cho Dân Văn Phòng Làm Việc Nhanh Hơn",
+      "format": "long",
+      "pillar": "extensions",
+      "hook_id": "long_listicle",
+      "voice_id": "",
+      "views": 7,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-11-28T12:00:35Z"
     },
     {
       "video_id": "aWmA0xvxclc",
@@ -679,17 +735,30 @@
       "published_at": "2026-11-30T12:00:14Z"
     },
     {
-      "video_id": "798QNwayYSA",
-      "title": "Top 4 Tiện Ích Chrome Cực Nhẹ Cho Dân Văn Phòng Làm Việc Nhanh Hơn",
+      "video_id": "5WeiZjpnr8w",
+      "title": "Cách Giảm 95% RAM Chrome Cho Laptop 8GB Mượt Hẳn (2026)",
+      "format": "long",
+      "pillar": "extensions",
+      "hook_id": "long_listicle",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 3,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-06T12:00:28Z"
+    },
+    {
+      "video_id": "dfMXaTmZFDY",
+      "title": "Cách Vừa Làm Excel Vừa Xem YouTube Không Che Chữ Màn Hình",
       "format": "long",
       "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "",
-      "views": 5,
+      "views": 1,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
-      "published_at": "2026-11-28T12:00:35Z"
+      "published_at": "2026-12-01T12:00:33Z"
     },
     {
       "video_id": "NmtVHqDBf3M",
@@ -705,30 +774,17 @@
       "published_at": "2026-12-02T12:00:13Z"
     },
     {
-      "video_id": "5WeiZjpnr8w",
-      "title": "Cách Giảm 95% RAM Chrome Cho Laptop 8GB Mượt Hẳn (2026)",
+      "video_id": "6f_UmYzUN1I",
+      "title": "Cách Nghe Truyện Tắt Màn Hình Offline Và Tải EPUB Từ 211 Web Truyện",
       "format": "long",
       "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 1,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-12-06T12:00:28Z"
-    },
-    {
-      "video_id": "dfMXaTmZFDY",
-      "title": "Cách Vừa Làm Excel Vừa Xem YouTube Không Che Chữ Màn Hình",
-      "format": "long",
-      "pillar": "extensions",
-      "hook_id": "long_listicle",
-      "voice_id": "",
       "views": 0,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
-      "published_at": "2026-12-01T12:00:33Z"
+      "published_at": "2026-12-07T12:00:08Z"
     }
   ]
 }

@@ -383,7 +383,8 @@
           "note": "Ghi đè vùng trống ổ đĩa bằng công cụ có sẵn của Windows để phần mềm cứu dữ liệu không đọc lại được"
         }
       ],
-      "status": "new"
+      "status": "used",
+      "used_at": "2026-12-08 00:07:53"
     },
     {
       "id": "deep_02_pc_bi_virus_an_dao_coin",

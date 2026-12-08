@@ -9020,9 +9020,9 @@
     "summary": "Cách tận dụng Chỉ Đường Xe Máy trên Máy Tính - Google Maps cho việc học tập, nghiên cứu và làm đồ án nhanh gọn hơn hẳn. Cài miễn phí 100% trên Chrome Web Store.",
     "priority": 187,
     "score": 97.4,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:55:56",
-    "used_at": "",
+    "used_at": "2026-12-08 00:04:00",
     "extra": {
       "is_my_app": true,
       "app_id": "gmaps_moto",
@@ -11123,9 +11123,9 @@
     "summary": "Tận dụng camera điện thoại làm webcam họp Zoom/Meet nét gấp 5 lần cam laptop qua Wi-Fi hoặc cáp USB hoàn toàn miễn phí.",
     "priority": 69,
     "score": 97.5,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 17:59:30",
-    "used_at": "",
+    "used_at": "2026-12-08 00:07:47",
     "extra": {
       "preferred_hook": "free_killer",
       "series": "App Đáng Cài"
@@ -12433,9 +12433,9 @@
     "summary": "Mở lại Word vào File -> Info -> Manage Document -> Recover Unsaved Documents để lấy lại bản nháp tự động lưu mỗi 10 phút mà không phải gõ lại từ đầu.",
     "priority": 78,
     "score": 99.7,
-    "status": "new",
+    "status": "rendered",
     "created_at": "2026-12-01 10:24:31",
-    "used_at": "",
+    "used_at": "2026-12-08 00:05:29",
     "extra": {
       "preferred_hook": "pain_point_agitation",
       "shortcut": "Recover Unsaved Docs",
@@ -13758,6 +13758,28 @@
       "trend_original_title": "How to Free Up Disk Space in Windows Quickly! (Beginners Guide)",
       "viral_score": 94,
       "viral_reason": "Trúng nỗi đau đầy ổ C phổ thông, dễ làm, hiệu quả cao."
+    }
+  },
+  {
+    "id": 643,
+    "slug": "trend-how-to-recover-permanently-deleted-files-on-mac-try-these-3-apps-in-2026",
+    "url_norm": "",
+    "entity_key": "deleted files how on permanently",
+    "pillar": "apps",
+    "source": "competitor_rss_setapp",
+    "title": "[Trend] How to Recover Permanently Deleted Files on Mac — Try These 3 Apps in 2026",
+    "url": "",
+    "summary": "Chủ đề công nghệ đang nổi bật từ radar xu hướng (Setapp): How to Recover Permanently Deleted Files on Mac — Try These 3 Apps in 2026. Hãy chuyển hóa thành góc nhìn thực chiến tiếng Việt hoàn toàn mới.",
+    "priority": 16,
+    "score": 73.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-08 00:01:13",
+    "used_at": "",
+    "extra": {
+      "trend_ref_channel": "Setapp",
+      "trend_original_title": "How to Recover Permanently Deleted Files on Mac — Try These 3 Apps in 2026",
+      "viral_score": 73,
+      "viral_reason": "Nỗi đau cứu file lớn nhưng giới hạn hệ macOS và tốn phí."
     }
   }
 ]
