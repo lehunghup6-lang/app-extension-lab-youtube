@@ -415,7 +415,8 @@
           "note": "Tải file nghi ngờ lên VirusTotal kiểm tra bằng 70 bộ diệt virus và tắt ngay các mục khởi động lạ"
         }
       ],
-      "status": "new"
+      "status": "used",
+      "used_at": "2026-12-09 00:07:32"
     },
     {
       "id": "deep_03_chrome_cai_dat_ngam_nhanh_gap_doi",

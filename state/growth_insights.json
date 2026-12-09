@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-08 07:15 GMT+7",
+  "updated_at": "2026-12-09 07:16 GMT+7",
   "channel_stats": {
     "subscribers": 9,
-    "total_views": 9845,
-    "public_videos": 40,
-    "total_views_tracked": 10113
+    "total_views": 10157,
+    "public_videos": 44,
+    "total_views_tracked": 10324
   },
   "last_comment_counts": {
     "KVbJe0XQN6o": 0,
@@ -46,91 +46,95 @@
     "hEyrGr6wRhg": 0,
     "DmA_IG0h4xw": 0,
     "stHti73KvFU": 0,
-    "6f_UmYzUN1I": 0
+    "6f_UmYzUN1I": 0,
+    "PhUgPt3SuQk": 0,
+    "BdX9ay8y18M": 0,
+    "ZItsf4SQXkU": 0,
+    "4NreiQt6eDM": 0
   },
-  "new_comments_detected": 1,
+  "new_comments_detected": 0,
   "top_hooks": [
     {
       "hook_id": "instant_challenge",
       "videos": 2,
-      "avg_views": 613.0,
+      "avg_views": 616.5,
       "avg_eng": 0.51
     },
     {
       "hook_id": "hidden_gem",
-      "videos": 7,
-      "avg_views": 426.1,
-      "avg_eng": 0.54
+      "videos": 8,
+      "avg_views": 380.9,
+      "avg_eng": 0.47
     },
     {
       "hook_id": "pain_point_agitation",
       "videos": 6,
-      "avg_views": 325.5,
-      "avg_eng": 0.51
-    },
-    {
-      "hook_id": "time_saved_metric",
-      "videos": 3,
-      "avg_views": 298.7,
-      "avg_eng": 0.05
+      "avg_views": 334.8,
+      "avg_eng": 0.5
     },
     {
       "hook_id": "pro_vs_rookie",
       "videos": 4,
-      "avg_views": 270.0,
-      "avg_eng": 0.76
+      "avg_views": 272.0,
+      "avg_eng": 0.75
+    },
+    {
+      "hook_id": "time_saved_metric",
+      "videos": 4,
+      "avg_views": 231.8,
+      "avg_eng": 0.04
     },
     {
       "hook_id": "stop_doing_wrong",
-      "videos": 6,
-      "avg_views": 263.5,
-      "avg_eng": 0.34
+      "videos": 7,
+      "avg_views": 228.4,
+      "avg_eng": 0.29
     },
     {
       "hook_id": "free_killer",
       "videos": 2,
-      "avg_views": 134.5,
+      "avg_views": 135.0,
       "avg_eng": 0.23
     }
   ],
   "top_pillars": [
     {
-      "pillar": "pc_tips",
-      "videos": 4,
-      "avg_views": 318.2,
-      "total_views": 1273
-    },
-    {
       "pillar": "apps",
       "videos": 12,
-      "avg_views": 295.4,
-      "total_views": 3545
+      "avg_views": 296.8,
+      "total_views": 3562
+    },
+    {
+      "pillar": "pc_tips",
+      "videos": 5,
+      "avg_views": 259.2,
+      "total_views": 1296
     },
     {
       "pillar": "extensions",
-      "videos": 22,
-      "avg_views": 233.2,
-      "total_views": 5131
+      "videos": 24,
+      "avg_views": 219.3,
+      "total_views": 5263
     },
     {
       "pillar": "ai_tools",
-      "videos": 2,
-      "avg_views": 82.0,
-      "total_views": 164
+      "videos": 3,
+      "avg_views": 67.7,
+      "total_views": 203
     }
   ],
   "top_voices": [
     {
-      "voice_id": "vi-VN-HoaiMyNeural",
-      "videos": 4,
-      "avg_views": 372.2,
-      "avg_eng": 0.49
+      "voice_id": "vi-VN-NamMinhNeural",
+      "videos": 20,
+      "avg_views": 333.6,
+      "avg_eng": 0.38
     },
     {
-      "voice_id": "vi-VN-NamMinhNeural",
-      "videos": 19,
-      "avg_views": 344.4,
-      "avg_eng": 0.4
+      "voice_id": "vi-VN-HoaiMyNeural",
+      "videos": 6,
+      "avg_views": 257.5,
+      "avg_eng": 0.32
     }
   ],
   "top_videos": [
@@ -141,7 +145,7 @@
       "pillar": "apps",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 852,
+      "views": 855,
       "likes": 11,
       "comments": 0,
       "eng_rate": 1.29,
@@ -154,7 +158,7 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 790,
+      "views": 792,
       "likes": 1,
       "comments": 0,
       "eng_rate": 0.13,
@@ -167,10 +171,10 @@
       "pillar": "extensions",
       "hook_id": "instant_challenge",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 738,
+      "views": 745,
       "likes": 3,
       "comments": 0,
-      "eng_rate": 0.41,
+      "eng_rate": 0.4,
       "published_at": "2026-12-06T04:30:34Z"
     },
     {
@@ -206,7 +210,7 @@
       "pillar": "extensions",
       "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 680,
+      "views": 677,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -232,10 +236,10 @@
       "pillar": "extensions",
       "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 617,
+      "views": 619,
       "likes": 3,
       "comments": 0,
-      "eng_rate": 0.49,
+      "eng_rate": 0.48,
       "published_at": "2026-12-05T04:30:12Z"
     },
     {
@@ -273,7 +277,7 @@
       "pillar": "apps",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 852,
+      "views": 855,
       "likes": 11,
       "comments": 0,
       "eng_rate": 1.29,
@@ -286,7 +290,7 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 790,
+      "views": 792,
       "likes": 1,
       "comments": 0,
       "eng_rate": 0.13,
@@ -299,10 +303,10 @@
       "pillar": "extensions",
       "hook_id": "instant_challenge",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 738,
+      "views": 745,
       "likes": 3,
       "comments": 0,
-      "eng_rate": 0.41,
+      "eng_rate": 0.4,
       "published_at": "2026-12-06T04:30:34Z"
     },
     {
@@ -338,7 +342,7 @@
       "pillar": "extensions",
       "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 680,
+      "views": 677,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -364,10 +368,10 @@
       "pillar": "extensions",
       "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 617,
+      "views": 619,
       "likes": 3,
       "comments": 0,
-      "eng_rate": 0.49,
+      "eng_rate": 0.48,
       "published_at": "2026-12-05T04:30:12Z"
     },
     {
@@ -429,7 +433,7 @@
       "pillar": "pc_tips",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 299,
+      "views": 300,
       "likes": 3,
       "comments": 0,
       "eng_rate": 1.0,
@@ -442,10 +446,10 @@
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 217,
+      "views": 225,
       "likes": 2,
       "comments": 0,
-      "eng_rate": 0.92,
+      "eng_rate": 0.89,
       "published_at": "2026-12-02T10:30:11Z"
     },
     {
@@ -455,7 +459,7 @@
       "pillar": "apps",
       "hook_id": "free_killer",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 216,
+      "views": 217,
       "likes": 1,
       "comments": 0,
       "eng_rate": 0.46,
@@ -553,13 +557,26 @@
       "published_at": "2026-11-29T12:30:24Z"
     },
     {
+      "video_id": "DmA_IG0h4xw",
+      "title": "Cách Copy Văn Bản Trên Web Cấm Bôi Đen Khóa Chuột Phải #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "pain_point_agitation",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 106,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-07T10:30:05Z"
+    },
+    {
       "video_id": "stHti73KvFU",
       "title": "Cách Khắc Phục Google Maps Máy Tính Thiếu Nút Xe Máy #Shorts",
       "format": "short",
       "pillar": "extensions",
       "hook_id": "time_saved_metric",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 92,
+      "views": 91,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -572,10 +589,10 @@
       "pillar": "pc_tips",
       "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 81,
+      "views": 86,
       "likes": 1,
       "comments": 0,
-      "eng_rate": 1.23,
+      "eng_rate": 1.16,
       "published_at": "2026-12-06T10:30:08Z"
     },
     {
@@ -605,17 +622,30 @@
       "published_at": "2026-12-07T04:30:10Z"
     },
     {
-      "video_id": "DmA_IG0h4xw",
-      "title": "Cách Copy Văn Bản Trên Web Cấm Bôi Đen Khóa Chuột Phải #Shorts",
+      "video_id": "ZItsf4SQXkU",
+      "title": "Mẹo đọc sách EPUB nhảy đúng giây gốc trên YouTube #Shorts",
       "format": "short",
       "pillar": "extensions",
-      "hook_id": "pain_point_agitation",
+      "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 54,
+      "views": 58,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
-      "published_at": "2026-12-07T10:30:05Z"
+      "published_at": "2026-12-08T13:30:27Z"
+    },
+    {
+      "video_id": "O-8bnogd2e0",
+      "title": "Cách Dịch Truyện Tranh Manga Raw Ngay Trên Chrome Không Cần Chờ Nhóm Dịch",
+      "format": "long",
+      "pillar": "ai_tools",
+      "hook_id": "long_listicle",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 55,
+      "likes": 0,
+      "comments": 1,
+      "eng_rate": 5.45,
+      "published_at": "2026-12-04T12:00:08Z"
     },
     {
       "video_id": "sNM9Hxq70hc",
@@ -631,26 +661,13 @@
       "published_at": "2026-12-02T13:30:28Z"
     },
     {
-      "video_id": "O-8bnogd2e0",
-      "title": "Cách Dịch Truyện Tranh Manga Raw Ngay Trên Chrome Không Cần Chờ Nhóm Dịch",
-      "format": "long",
-      "pillar": "ai_tools",
-      "hook_id": "long_listicle",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 48,
-      "likes": 0,
-      "comments": 1,
-      "eng_rate": 6.25,
-      "published_at": "2026-12-04T12:00:08Z"
-    },
-    {
       "video_id": "v4aIBZiZtuk",
       "title": "Bấm Link Rút Gọn Mù Mờ Là Dễ Dính Mã Độc Lắm Đấy! #Shorts",
       "format": "short",
       "pillar": "apps",
       "hook_id": "stop_doing_wrong",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 45,
+      "views": 46,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -663,11 +680,24 @@
       "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 31,
+      "views": 42,
       "likes": 1,
       "comments": 0,
-      "eng_rate": 3.23,
+      "eng_rate": 2.38,
       "published_at": "2026-12-03T12:00:32Z"
+    },
+    {
+      "video_id": "BdX9ay8y18M",
+      "title": "Mẹo Xóa Nền Ảnh Sản Phẩm 2 Giây Không Cần Photoshop #Shorts",
+      "format": "short",
+      "pillar": "ai_tools",
+      "hook_id": "time_saved_metric",
+      "voice_id": "vi-VN-HoaiMyNeural",
+      "views": 32,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-08T10:30:22Z"
     },
     {
       "video_id": "nvSl5bx3ngw",
@@ -689,11 +719,24 @@
       "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "",
-      "views": 16,
+      "views": 18,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-29T02:59:55Z"
+    },
+    {
+      "video_id": "PhUgPt3SuQk",
+      "title": "Sự Thật Tab Ẩn Danh Chrome Không Hề Ẩn Danh Như Bạn Tưởng #Shorts",
+      "format": "short",
+      "pillar": "pc_tips",
+      "hook_id": "stop_doing_wrong",
+      "voice_id": "vi-VN-HoaiMyNeural",
+      "views": 17,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-08T04:30:09Z"
     },
     {
       "video_id": "N8bs3s98T74",
@@ -702,7 +745,7 @@
       "pillar": "apps",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 12,
+      "views": 14,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -728,7 +771,7 @@
       "pillar": "apps",
       "hook_id": "long_listicle",
       "voice_id": "",
-      "views": 6,
+      "views": 7,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -741,11 +784,24 @@
       "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 3,
+      "views": 5,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-12-06T12:00:28Z"
+    },
+    {
+      "video_id": "NmtVHqDBf3M",
+      "title": "Cách Nén PDF Dưới 2MB Nộp Hồ Sơ Online & Sửa PDF Miễn Phí Không Mờ",
+      "format": "long",
+      "pillar": "apps",
+      "hook_id": "long_listicle",
+      "voice_id": "",
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-02T12:00:13Z"
     },
     {
       "video_id": "dfMXaTmZFDY",
@@ -761,19 +817,6 @@
       "published_at": "2026-12-01T12:00:33Z"
     },
     {
-      "video_id": "NmtVHqDBf3M",
-      "title": "Cách Nén PDF Dưới 2MB Nộp Hồ Sơ Online & Sửa PDF Miễn Phí Không Mờ",
-      "format": "long",
-      "pillar": "apps",
-      "hook_id": "long_listicle",
-      "voice_id": "",
-      "views": 1,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-12-02T12:00:13Z"
-    },
-    {
       "video_id": "6f_UmYzUN1I",
       "title": "Cách Nghe Truyện Tắt Màn Hình Offline Và Tải EPUB Từ 211 Web Truyện",
       "format": "long",
@@ -785,6 +828,19 @@
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-12-07T12:00:08Z"
+    },
+    {
+      "video_id": "4NreiQt6eDM",
+      "title": "Bộ 4 Công Cụ Lên Lịch Trình & Xem Bản Đồ Trên Máy Tính Cho Dân Phượt",
+      "format": "long",
+      "pillar": "extensions",
+      "hook_id": "long_listicle",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-08T12:00:24Z"
     }
   ]
 }

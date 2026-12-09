@@ -11143,9 +11143,9 @@
     "summary": "Xem trước ảnh chụp màn hình và kiểm tra độ an toàn của bất kỳ đường link đáng ngờ nào trên mạng mà không cần tự bấm mở.",
     "priority": 68,
     "score": 97.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 17:59:30",
-    "used_at": "",
+    "used_at": "2026-12-09 00:07:26",
     "extra": {
       "preferred_hook": "stop_doing_wrong",
       "series": "Cứu Nguy Máy Tính"
@@ -12213,9 +12213,9 @@
     "summary": "Tạo thư mục mới trên Desktop và đặt tên chính xác là GodMode.{ED7BA470-8E54-465E-825C-99712043E01C} để mở khóa bảng điều khiển 200 thiết lập hệ thống ẩn.",
     "priority": 77,
     "score": 99.6,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-12-01 10:24:27",
-    "used_at": "",
+    "used_at": "2026-12-09 00:05:23",
     "extra": {
       "preferred_hook": "hidden_gem",
       "shortcut": "GodMode.{ED7BA470...}",
@@ -12602,9 +12602,9 @@
     "summary": "Không cần kéo mò từng chương dài lê thê! Dán link YouTube vào taitruyentuyoutube.pages.dev, nhập đúng mốc giờ đang nghe (VD: 01:25:30) hoặc nhấn phím T là chữ nhảy thẳng tới đúng câu đang đọc và tự tô sáng tức thì.",
     "priority": 189,
     "score": 98.4,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-12-02 10:26:38",
-    "used_at": "",
+    "used_at": "2026-12-09 00:03:27",
     "extra": {
       "is_my_app": true,
       "app_id": "yt_truyen_epub",
@@ -13780,6 +13780,28 @@
       "trend_original_title": "How to Recover Permanently Deleted Files on Mac — Try These 3 Apps in 2026",
       "viral_score": 73,
       "viral_reason": "Nỗi đau cứu file lớn nhưng giới hạn hệ macOS và tốn phí."
+    }
+  },
+  {
+    "id": 644,
+    "slug": "trend-mac-storage-full-try-these-6-fixes-in-2026",
+    "url_norm": "",
+    "entity_key": "fixes full in storage these",
+    "pillar": "apps",
+    "source": "competitor_rss_setapp",
+    "title": "[Trend] Mac Storage Full? Try These 6 Fixes in 2026",
+    "url": "",
+    "summary": "Chủ đề công nghệ đang nổi bật từ radar xu hướng (Setapp): Mac Storage Full? Try These 6 Fixes in 2026. Hãy chuyển hóa thành góc nhìn thực chiến tiếng Việt hoàn toàn mới.",
+    "priority": 16,
+    "score": 70.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-09 00:01:14",
+    "used_at": "",
+    "extra": {
+      "trend_ref_channel": "Setapp",
+      "trend_original_title": "Mac Storage Full? Try These 6 Fixes in 2026",
+      "viral_score": 70,
+      "viral_reason": "Chỉ dành cho Mac, kém đại chúng hơn mẹo dọn dẹp Windows."
     }
   }
 ]
