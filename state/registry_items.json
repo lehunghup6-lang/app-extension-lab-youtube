@@ -282,12 +282,13 @@
     "summary": "Cài đặt và cập nhật đồng loạt mọi phần mềm Windows bằng 1 click, không lo dính phần mềm rác đi kèm.",
     "priority": 40,
     "score": 83.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:21:11",
     "used_at": "",
     "extra": {
       "viral_score": 83,
-      "viral_reason": "Thay thế cài app thủ công, rất tiện cho người dùng Win."
+      "viral_reason": "Thay thế cài app thủ công, rất tiện cho người dùng Win.",
+      "dup_reason": "Trùng lặp với video về Winget đã đăng."
     }
   },
   {
@@ -512,7 +513,7 @@
     "summary": "Cứu lại ngay tab hoặc cả cửa sổ trình duyệt vừa lỡ tay đóng nhầm chỉ bằng 1 tổ hợp phím.",
     "priority": 52,
     "score": 88.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:21:12",
     "used_at": "",
     "extra": {
@@ -520,7 +521,8 @@
       "command": "Reopen Closed Tab / Window",
       "platform": "Chrome / Edge / Firefox",
       "viral_score": 88,
-      "viral_reason": "Mẹo kinh điển, ai cũng cần biết để cứu tab quan trọng."
+      "viral_reason": "Mẹo kinh điển, ai cũng cần biết để cứu tab quan trọng.",
+      "dup_reason": "Trùng phím tắt lấy lại tab Chrome vừa đóng đã đăng."
     }
   },
   {
@@ -535,7 +537,7 @@
     "summary": "Mở Task Manager bằng Ctrl + Shift + Esc, vào Startup Apps và tắt các ứng dụng Impact High chạy ngầm.",
     "priority": 40,
     "score": 85.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:21:12",
     "used_at": "",
     "extra": {
@@ -543,7 +545,8 @@
       "command": "Task Manager -> Startup Apps -> Disable",
       "platform": "Windows 10 / 11",
       "viral_score": 85,
-      "viral_reason": "Đánh vào nỗi đau máy chậm, dễ làm video Before/After."
+      "viral_reason": "Đánh vào nỗi đau máy chậm, dễ làm video Before/After.",
+      "dup_reason": "Trùng ý tưởng với video 'Tắt ngay các app tự chạy ngầm'."
     }
   },
   {
@@ -558,7 +561,7 @@
     "summary": "Kích hoạt Storage Sense trong Windows Settings để máy tự xóa file tạm và giải phóng hàng chục GB dung lượng.",
     "priority": 40,
     "score": 82.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:21:12",
     "used_at": "",
     "extra": {
@@ -566,7 +569,8 @@
       "command": "Settings -> System -> Storage -> Storage Sense",
       "platform": "Windows 10 / 11",
       "viral_score": 82,
-      "viral_reason": "Giải quyết vấn đề đầy ổ cứng, rất thực tế với người dùng phổ thông."
+      "viral_reason": "Giải quyết vấn đề đầy ổ cứng, rất thực tế với người dùng phổ thông.",
+      "dup_reason": "Trùng lặp với nội dung dọn ổ C đã đăng."
     }
   },
   {
@@ -1054,13 +1058,14 @@
     "summary": "Enable Hermès Watch Faces on any Apple Watch devices",
     "priority": 40,
     "score": 85.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:21:17",
     "used_at": "",
     "extra": {
       "repo": "pookjw/HermesEnabler",
       "viral_score": 85,
-      "viral_reason": "Đánh vào tâm lý thích đồ Apple sang chảnh miễn phí."
+      "viral_reason": "Đánh vào tâm lý thích đồ Apple sang chảnh miễn phí.",
+      "dup_reason": "Trùng chủ đề tùy biến giao diện/công cụ ngách Apple Watch."
     }
   },
   {
@@ -1075,12 +1080,13 @@
     "summary": "I made an open-source laptop from scratch — Dự án công cụ công nghệ nổi bật trên Hacker News (3237+ điểm bình chọn).",
     "priority": 52,
     "score": 90.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:21:18",
     "used_at": "",
     "extra": {
       "viral_score": 90,
-      "viral_reason": "Câu chuyện tự làm laptop cực kỳ gây tò mò."
+      "viral_reason": "Câu chuyện tự làm laptop cực kỳ gây tò mò.",
+      "dup_reason": "Dự án phần cứng ngách, không đại chúng tại Việt Nam."
     }
   },
   {
@@ -1095,13 +1101,14 @@
     "summary": "Nâng cấp trình phát YouTube: chỉnh tốc độ bằng con lăn chuột, tăng âm lượng, ghim mini-player và lọc Shorts.",
     "priority": 40,
     "score": 85.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:37:53",
     "used_at": "",
     "extra": {
       "series": "Chrome Extensions",
       "viral_score": 85,
-      "viral_reason": "Rất phổ biến, ai cũng dùng YouTube hàng ngày."
+      "viral_reason": "Rất phổ biến, ai cũng dùng YouTube hàng ngày.",
+      "dup_reason": "Trùng công cụ Enhancer for YouTube đã có trong danh sách."
     }
   },
   {
@@ -1137,13 +1144,14 @@
     "summary": "Điều chỉnh tốc độ mọi video HTML5 trên web từ 0.5x tới 4x bằng phím tắt D/S/R cực tiện khi học online.",
     "priority": 40,
     "score": 83.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:37:53",
     "used_at": "",
     "extra": {
       "series": "Chrome Extensions",
       "viral_score": 83,
-      "viral_reason": "Hữu ích cho học sinh, sinh viên xem bài giảng."
+      "viral_reason": "Hữu ích cho học sinh, sinh viên xem bài giảng.",
+      "dup_reason": "Trùng lặp với các mẹo điều khiển video đã đăng."
     }
   },
   {
@@ -1683,13 +1691,14 @@
     "summary": "Tiện ích thanh bên AI hỗ trợ đọc hiểu PDF, tóm tắt video YouTube và soạn thảo văn bản ngay trên Chrome.",
     "priority": 40,
     "score": 82.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:37:58",
     "used_at": "",
     "extra": {
       "series": "Chrome Extensions",
       "viral_score": 82,
-      "viral_reason": "Trợ lý AI toàn năng, dễ dùng và phù hợp đa số người dùng."
+      "viral_reason": "Trợ lý AI toàn năng, dễ dùng và phù hợp đa số người dùng.",
+      "dup_reason": "Trùng chức năng tóm tắt video với các tiện ích đã đăng."
     }
   },
   {
@@ -1746,13 +1755,14 @@
     "summary": "Tách bất kỳ video nào thành cửa sổ nổi góc màn hình để vừa xem hướng dẫn vừa thao tác trên ứng dụng khác.",
     "priority": 40,
     "score": 85.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:37:58",
     "used_at": "",
     "extra": {
       "series": "Chrome Extensions",
       "viral_score": 85,
-      "viral_reason": "Mẹo xem video cực tiện, dễ thực hành và minh họa Before After."
+      "viral_reason": "Mẹo xem video cực tiện, dễ thực hành và minh họa Before After.",
+      "dup_reason": "Trùng chức năng xem video nổi đã đăng nhiều lần."
     }
   },
   {
@@ -2019,13 +2029,14 @@
     "summary": "Mở khóa thao tác bôi đen văn bản và chuột phải trên các trang tài liệu bị chặn copy vô lý.",
     "priority": 64,
     "score": 94.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:00",
     "used_at": "",
     "extra": {
       "series": "Chrome Extensions",
       "viral_score": 94,
-      "viral_reason": "Mở khóa copy tài liệu, đánh trúng nỗi đau lớn của sinh viên."
+      "viral_reason": "Mở khóa copy tài liệu, đánh trúng nỗi đau lớn của sinh viên.",
+      "dup_reason": "Trùng video mẹo copy web cấm bôi đen đã đăng."
     }
   },
   {
@@ -2584,13 +2595,14 @@
     "summary": "Chuột phải tìm nguồn gốc bất kỳ tấm ảnh nào cùng lúc trên Google Lens, Bing, Yandex và TinEye.",
     "priority": 52,
     "score": 91.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:04",
     "used_at": "",
     "extra": {
       "series": "Chrome Extensions",
       "viral_score": 91,
-      "viral_reason": "Mẹo tìm nguồn gốc mọi bức ảnh siêu tò mò và trực quan."
+      "viral_reason": "Mẹo tìm nguồn gốc mọi bức ảnh siêu tò mò và trực quan.",
+      "dup_reason": "Trùng chức năng với Google Lens đã có trong các video trước."
     }
   },
   {
@@ -2689,13 +2701,14 @@
     "summary": "Thay thế thumbnail câu view giật gân bằng khung hình thật trong video và chuẩn hóa chữ in hoa tiêu đề.",
     "priority": 40,
     "score": 85.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:05",
     "used_at": "",
     "extra": {
       "series": "Chrome Extensions",
       "viral_score": 85,
-      "viral_reason": "Trực quan before/after, đúng nỗi đau giật tít YouTube."
+      "viral_reason": "Trực quan before/after, đúng nỗi đau giật tít YouTube.",
+      "dup_reason": "Trùng chức năng với DeArrow (id 131)."
     }
   },
   {
@@ -3277,13 +3290,14 @@
     "summary": "Phần mềm quay màn hình và livestream chuẩn chuyên nghiệp, hoàn toàn miễn phí và không dính watermark.",
     "priority": 40,
     "score": 82.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:10",
     "used_at": "",
     "extra": {
       "series": "Desktop Apps",
       "viral_score": 82,
-      "viral_reason": "Phần mềm quốc dân nhưng đã quá nhiều người làm."
+      "viral_reason": "Phần mềm quốc dân nhưng đã quá nhiều người làm.",
+      "dup_reason": "Trùng chủ đề phần mềm quay màn hình đã đăng."
     }
   },
   {
@@ -3298,13 +3312,14 @@
     "summary": "Dựng video ngắn nhanh gọn trên máy tính với tự động tạo phụ đề tiếng Việt cực chuẩn.",
     "priority": 64,
     "score": 92.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:10",
     "used_at": "",
     "extra": {
       "series": "Desktop Apps",
       "viral_score": 92,
-      "viral_reason": "Dễ làm, phụ đề tiếng Việt tự động thu hút sinh viên."
+      "viral_reason": "Dễ làm, phụ đề tiếng Việt tự động thu hút sinh viên.",
+      "dup_reason": "Trùng với video 'Phần mềm dựng video miễn phí thay thế app crack'."
     }
   },
   {
@@ -3382,13 +3397,14 @@
     "summary": "Phần mềm dựng phim và chỉnh màu chuẩn Hollywood với phiên bản miễn phí mạnh mẽ nhất thế giới.",
     "priority": 52,
     "score": 92.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:11",
     "used_at": "",
     "extra": {
       "series": "Desktop Apps",
       "viral_score": 86,
-      "viral_reason": "Thay thế Adobe Premiere crack, thu hút dân sáng tạo."
+      "viral_reason": "Thay thế Adobe Premiere crack, thu hút dân sáng tạo.",
+      "dup_reason": "Trùng chủ đề phần mềm dựng video đã đăng."
     }
   },
   {
@@ -3403,13 +3419,14 @@
     "summary": "Thu âm, lọc tạp âm quạt máy và xử lý giọng nói podcast sắc nét hoàn toàn miễn phí.",
     "priority": 40,
     "score": 83.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:11",
     "used_at": "",
     "extra": {
       "series": "Desktop Apps",
       "viral_score": 83,
-      "viral_reason": "Lọc sạch tiếng quạt máy tính khi thu âm rất thực tế."
+      "viral_reason": "Lọc sạch tiếng quạt máy tính khi thu âm rất thực tế.",
+      "dup_reason": "Trùng lặp với nội dung lọc tạp âm đã đăng."
     }
   },
   {
@@ -3926,13 +3943,14 @@
     "summary": "Tăng tốc tải file lớn và quản lý link tải miễn phí sạch đẹp thay thế IDM không cần crack.",
     "priority": 64,
     "score": 95.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:15",
     "used_at": "",
     "extra": {
       "series": "Desktop Apps",
       "viral_score": 95,
-      "viral_reason": "Thay thế IDM crack thần thánh, nhu cầu cực lớn tại Việt Nam."
+      "viral_reason": "Thay thế IDM crack thần thánh, nhu cầu cực lớn tại Việt Nam.",
+      "dup_reason": "Trùng ý tưởng phần mềm thay thế IDM đã đăng."
     }
   },
   {
@@ -3947,13 +3965,14 @@
     "summary": "Trình tăng tốc tải file giao diện tối giản tuyệt đẹp hỗ trợ HTTP, FTP và Torrent hoàn toàn miễn phí.",
     "priority": 40,
     "score": 83.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:15",
     "used_at": "",
     "extra": {
       "series": "Desktop Apps",
       "viral_score": 83,
-      "viral_reason": "Giao diện đẹp thay thế IDM, minh họa Before/After trực quan."
+      "viral_reason": "Giao diện đẹp thay thế IDM, minh họa Before/After trực quan.",
+      "dup_reason": "Trùng lặp với nội dung tải file đã đăng."
     }
   },
   {
@@ -4552,13 +4571,14 @@
     "summary": "Bộ công cụ xử lý PDF online phổ biến nhất: nối, tách, nén, chuyển PDF sang Word/PowerPoint trong 5 giây.",
     "priority": 64,
     "score": 95.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:21",
     "used_at": "",
     "extra": {
       "series": "Hidden Websites",
       "viral_score": 95,
-      "viral_reason": "Giải quyết đúng nỗi đau dân văn phòng, sinh viên cực hiệu quả."
+      "viral_reason": "Giải quyết đúng nỗi đau dân văn phòng, sinh viên cực hiệu quả.",
+      "dup_reason": "Trùng chủ đề nén và xử lý PDF đã đăng."
     }
   },
   {
@@ -4573,13 +4593,14 @@
     "summary": "Web công cụ chính chủ Google giúp kéo thanh so sánh trước/sau và nén ảnh nhẹ đi 80% ngay trên trình duyệt.",
     "priority": 52,
     "score": 89.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:21",
     "used_at": "",
     "extra": {
       "series": "Hidden Websites",
       "viral_score": 89,
-      "viral_reason": "Có thanh kéo so sánh trước sau cực kỳ trực quan khi xem."
+      "viral_reason": "Có thanh kéo so sánh trước sau cực kỳ trực quan khi xem.",
+      "dup_reason": "Trùng chức năng nén ảnh với video đã đăng."
     }
   },
   {
@@ -4819,13 +4840,14 @@
     "summary": "Tạo hộp thư tạm nhận mã xác nhận khi tải tài liệu trên web lạ để giữ hộp thư chính luôn sạch rác.",
     "priority": 52,
     "score": 91.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:23",
     "used_at": "",
     "extra": {
       "series": "Hidden Websites",
       "viral_score": 91,
-      "viral_reason": "Mẹo tránh rác hộp thư chính cực hay khi tải tài liệu."
+      "viral_reason": "Mẹo tránh rác hộp thư chính cực hay khi tải tài liệu.",
+      "dup_reason": "Trùng ý tưởng với video 'Mẹo Tạo Email Ảo'."
     }
   },
   {
@@ -5281,13 +5303,14 @@
     "summary": "Bộ công cụ xử lý PDF mã nguồn mở tự chạy cực mạnh: cắt ghép, ký số, OCR và xóa trang trắng.",
     "priority": 52,
     "score": 89.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:27",
     "used_at": "",
     "extra": {
       "series": "Hidden Websites",
       "viral_score": 89,
-      "viral_reason": "Xử lý PDF miễn phí, gãi đúng nỗi đau dân văn phòng."
+      "viral_reason": "Xử lý PDF miễn phí, gãi đúng nỗi đau dân văn phòng.",
+      "dup_reason": "Trùng chức năng xử lý PDF với video đã đăng."
     }
   },
   {
@@ -5323,13 +5346,14 @@
     "summary": "Tạo bí danh email @duck.com miễn phí giúp chặn trình theo dõi ẩn và bảo vệ hộp thư chính khỏi spam.",
     "priority": 52,
     "score": 91.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:28",
     "used_at": "",
     "extra": {
       "series": "Hidden Websites",
       "viral_score": 91,
-      "viral_reason": "Chống lộ email chính và spam, chủ đề bảo mật hot."
+      "viral_reason": "Chống lộ email chính và spam, chủ đề bảo mật hot.",
+      "dup_reason": "Trùng ý tưởng với video 'Mẹo Tạo Email Ảo'."
     }
   },
   {
@@ -6287,7 +6311,7 @@
     "summary": "Tạo thư mục tên GodMode.{ED7BA470-8E54-465E-825C-99712043E01C} để gom toàn bộ cài đặt nâng cao vào 1 chỗ.",
     "priority": 64,
     "score": 94.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:37",
     "used_at": "",
     "extra": {
@@ -6296,7 +6320,8 @@
       "command": "GodMode.{ED7BA470-8E54-465E-825C-99712043E01C}",
       "platform": "Windows / macOS",
       "viral_score": 94,
-      "viral_reason": "Tên gọi God Mode gây tò mò cực lớn, mẹo Win đỉnh."
+      "viral_reason": "Tên gọi God Mode gây tò mò cực lớn, mẹo Win đỉnh.",
+      "dup_reason": "Trùng với video 'Cách gom hơn 200 cài đặt ẩn Windows vào đúng 1 thư mục'."
     }
   },
   {
@@ -6311,7 +6336,7 @@
     "summary": "Chụp nhanh vùng màn hình rồi bấm Text Actions trong Snipping Tool để copy chữ trong ảnh tức thì.",
     "priority": 64,
     "score": 95.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:37",
     "used_at": "",
     "extra": {
@@ -6320,7 +6345,8 @@
       "command": "Snipping Tool -> Text Actions",
       "platform": "Windows / macOS",
       "viral_score": 95,
-      "viral_reason": "Phím tắt cứu tinh dân văn phòng copy chữ từ ảnh tức thì."
+      "viral_reason": "Phím tắt cứu tinh dân văn phòng copy chữ từ ảnh tức thì.",
+      "dup_reason": "Trùng ý tưởng phím tắt Snipping OCR với ID 25."
     }
   },
   {
@@ -6359,7 +6385,7 @@
     "summary": "Kiểm tra chính xác dung lượng pin thiết kế so với thực tế và số lần sạc khi đi mua laptop cũ.",
     "priority": 52,
     "score": 91.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:38",
     "used_at": "",
     "extra": {
@@ -6368,7 +6394,8 @@
       "command": "powercfg /batteryreport",
       "platform": "Windows / macOS",
       "viral_score": 91,
-      "viral_reason": "Mẹo kiểm tra chai pin siêu cần thiết khi mua laptop cũ."
+      "viral_reason": "Mẹo kiểm tra chai pin siêu cần thiết khi mua laptop cũ.",
+      "dup_reason": "Trùng ý tưởng với video 'Cách kiểm tra độ chai pin laptop'."
     }
   },
   {
@@ -6455,7 +6482,7 @@
     "summary": "Bấm Ctrl + Shift + Esc mở Task Manager, vào Startup Apps và Disable các ứng dụng khởi động nặng máy.",
     "priority": 52,
     "score": 90.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:39",
     "used_at": "",
     "extra": {
@@ -6464,7 +6491,8 @@
       "command": "Task Manager -> Startup Apps",
       "platform": "Windows / macOS",
       "viral_score": 90,
-      "viral_reason": "Tăng tốc khởi động Win rõ rệt, ai dùng máy tính cũng cần."
+      "viral_reason": "Tăng tốc khởi động Win rõ rệt, ai dùng máy tính cũng cần.",
+      "dup_reason": "Trùng ý tưởng với video 'Tắt app chạy ngầm' đã đăng."
     }
   },
   {
@@ -6479,7 +6507,7 @@
     "summary": "Chạy Terminal quyền Admin và gõ sfc /scannow để Windows tự quét và phục hồi tệp hệ thống lỗi cực an toàn.",
     "priority": 52,
     "score": 86.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:39",
     "used_at": "",
     "extra": {
@@ -6488,7 +6516,8 @@
       "command": "sfc /scannow",
       "platform": "Windows / macOS",
       "viral_score": 86,
-      "viral_reason": "Lệnh cứu nguy Win lỗi phổ biến, kích thích lưu video."
+      "viral_reason": "Lệnh cứu nguy Win lỗi phổ biến, kích thích lưu video.",
+      "dup_reason": "Trùng câu lệnh sfc /scannow sửa lỗi Win đã đăng"
     }
   },
   {
@@ -6503,7 +6532,7 @@
     "summary": "Kết hợp lệnh DISM /Online /Cleanup-Image /RestoreHealth để vá sạch lỗi Windows Update và màn hình xanh.",
     "priority": 40,
     "score": 85.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:39",
     "used_at": "",
     "extra": {
@@ -6512,7 +6541,8 @@
       "command": "DISM /Online /Cleanup-Image /RestoreHealth",
       "platform": "Windows / macOS",
       "viral_score": 85,
-      "viral_reason": "Mẹo cứu máy xanh màn hình, không lo mất dữ liệu."
+      "viral_reason": "Mẹo cứu máy xanh màn hình, không lo mất dữ liệu.",
+      "dup_reason": "Trùng ý tưởng với video sửa lỗi hệ thống bằng lệnh."
     }
   },
   {
@@ -6551,7 +6581,7 @@
     "summary": "Dùng lệnh netsh wlan show profile name='TenWifi' key=clear để xem lại mật khẩu Wi-Fi đang kết nối khi quên.",
     "priority": 40,
     "score": 85.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:40",
     "used_at": "",
     "extra": {
@@ -6560,7 +6590,8 @@
       "command": "netsh wlan show profile key=clear",
       "platform": "Windows / macOS",
       "viral_score": 85,
-      "viral_reason": "Nhu cầu cực lớn, gây tò mò mạnh, dễ viral."
+      "viral_reason": "Nhu cầu cực lớn, gây tò mò mạnh, dễ viral.",
+      "dup_reason": "Trùng với video xem mật khẩu Wi-Fi đã đăng."
     }
   },
   {
@@ -6671,7 +6702,7 @@
     "summary": "Bấm Win + R gõ mrt để chạy công cụ diệt mã độc tích hợp sẵn của Microsoft mà không cần cài thêm antivirus nặng máy.",
     "priority": 40,
     "score": 82.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:41",
     "used_at": "",
     "extra": {
@@ -6680,7 +6711,8 @@
       "command": "mrt (Malicious Software Removal Tool)",
       "platform": "Windows / macOS",
       "viral_score": 82,
-      "viral_reason": "Đánh vào nỗi sợ virus, giải pháp miễn phí từ Microsoft."
+      "viral_reason": "Đánh vào nỗi sợ virus, giải pháp miễn phí từ Microsoft.",
+      "dup_reason": "Trùng ý tưởng quét virus ẩn đã đăng (mrt)."
     }
   },
   {
@@ -6719,7 +6751,7 @@
     "summary": "Vào Chrome Settings → Performance → bật Memory Saver để Chrome tự ngủ các tab cũ giúp máy yếu chạy cực mượt.",
     "priority": 52,
     "score": 88.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:41",
     "used_at": "",
     "extra": {
@@ -6728,7 +6760,8 @@
       "command": "Settings -> Performance -> Memory Saver",
       "platform": "Windows / macOS",
       "viral_score": 88,
-      "viral_reason": "Nỗi đau máy yếu/ngốn RAM, giải pháp trực tiếp từ Chrome."
+      "viral_reason": "Nỗi đau máy yếu/ngốn RAM, giải pháp trực tiếp từ Chrome.",
+      "dup_reason": "Trùng mẹo bật Memory Saver tiết kiệm RAM Chrome đã đăng."
     }
   },
   {
@@ -6743,7 +6776,7 @@
     "summary": "Nhấn Shift + Esc ngay trong Chrome để soi đúng tab hay extension nào đang ăn 2GB RAM và tắt ngay lập tức.",
     "priority": 40,
     "score": 84.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:42",
     "used_at": "",
     "extra": {
@@ -6752,7 +6785,8 @@
       "command": "Chrome Task Manager",
       "platform": "Windows / macOS",
       "viral_score": 84,
-      "viral_reason": "Giải quyết triệt để vấn đề Chrome ngốn RAM, rất thực tế."
+      "viral_reason": "Giải quyết triệt để vấn đề Chrome ngốn RAM, rất thực tế.",
+      "dup_reason": "Trùng lặp với nội dung tối ưu RAM Chrome đã đăng."
     }
   },
   {
@@ -7007,7 +7041,7 @@
     "summary": "Bấm Win + R gõ dxdiag để kiểm tra chuẩn CPU, RAM, card màn hình rời khi mua máy tính mới hoặc máy cũ.",
     "priority": 40,
     "score": 83.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:44",
     "used_at": "",
     "extra": {
@@ -7016,7 +7050,8 @@
       "command": "dxdiag",
       "platform": "Windows / macOS",
       "viral_score": 83,
-      "viral_reason": "Cực kỳ đại chúng, ai mua máy cũ/mới đều cần check."
+      "viral_reason": "Cực kỳ đại chúng, ai mua máy cũ/mới đều cần check.",
+      "dup_reason": "Trùng lặp với các mẹo kiểm tra cấu hình máy."
     }
   },
   {
@@ -7175,7 +7210,7 @@
     "summary": "Vào Settings → Personalization → Start & Privacy → General để tắt sạch gợi ý ứng dụng làm rối máy.",
     "priority": 40,
     "score": 82.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:46",
     "used_at": "",
     "extra": {
@@ -7184,7 +7219,8 @@
       "command": "Personalization -> Start -> Recommendations OFF",
       "platform": "Windows / macOS",
       "viral_score": 82,
-      "viral_reason": "Nỗi đau lớn (quảng cáo khó chịu), dễ làm video Before/After."
+      "viral_reason": "Nỗi đau lớn (quảng cáo khó chịu), dễ làm video Before/After.",
+      "dup_reason": "Trùng chủ đề tắt quảng cáo Windows đã đăng."
     }
   },
   {
@@ -7607,7 +7643,7 @@
     "summary": "Bật Conservation Mode / Battery Care trong app hãng (Lenovo Vantage, MyASUS, Dell Power Manager) khi cắm sạc cả ngày.",
     "priority": 52,
     "score": 91.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:50",
     "used_at": "",
     "extra": {
@@ -7616,7 +7652,8 @@
       "command": "Battery Limit 80%",
       "platform": "Windows / macOS",
       "viral_score": 91,
-      "viral_reason": "Nỗi lo chai pin laptop, ai cũng quan tâm, giá trị thực tế cao."
+      "viral_reason": "Nỗi lo chai pin laptop, ai cũng quan tâm, giá trị thực tế cao.",
+      "dup_reason": "Trùng ý tưởng với video 'Cắm Sạc Laptop 24/7'."
     }
   },
   {
@@ -7871,7 +7908,7 @@
     "summary": "Mở thẳng hộp thoại Clear Browsing Data trên mọi trình duyệt Chrome/Edge/Firefox chỉ trong 1 giây.",
     "priority": 40,
     "score": 82.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:53",
     "used_at": "",
     "extra": {
@@ -7880,7 +7917,8 @@
       "command": "Quick Clear Data",
       "platform": "Windows / macOS",
       "viral_score": 82,
-      "viral_reason": "Cần thiết cho bảo mật riêng tư, thao tác phím tắt nhanh gọn."
+      "viral_reason": "Cần thiết cho bảo mật riêng tư, thao tác phím tắt nhanh gọn.",
+      "dup_reason": "Trùng phím tắt xóa lịch sử đã đăng."
     }
   },
   {
@@ -8015,7 +8053,7 @@
     "summary": "Khi bấm Share trên YouTube, tick ô 'Start at' để gửi link mở thẳng đúng giây quan trọng trong video dài 1 tiếng.",
     "priority": 40,
     "score": 83.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:55",
     "used_at": "",
     "extra": {
@@ -8024,7 +8062,8 @@
       "command": "Check 'Start at MM:SS'",
       "platform": "Windows / macOS",
       "viral_score": 83,
-      "viral_reason": "Mẹo chia sẻ video chuẩn xác, dễ làm theo và có tính ứng dụng."
+      "viral_reason": "Mẹo chia sẻ video chuẩn xác, dễ làm theo và có tính ứng dụng.",
+      "dup_reason": "Trùng lặp với mẹo chia sẻ video YouTube đã đăng."
     }
   },
   {
@@ -8396,7 +8435,7 @@
     "summary": "Kết hợp bật Storage Sense, tìm file siêu lớn bằng size:gigantic và dọn thư mục %temp% an toàn.",
     "priority": 64,
     "score": 95.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:59",
     "used_at": "",
     "extra": {
@@ -8405,7 +8444,8 @@
       "command": "size:gigantic | %temp%",
       "platform": "Windows / macOS",
       "viral_score": 95,
-      "viral_reason": "Dọn ổ C là chủ đề 'quốc dân', ai cũng cần xem."
+      "viral_reason": "Dọn ổ C là chủ đề 'quốc dân', ai cũng cần xem.",
+      "dup_reason": "Trùng chủ đề dọn dẹp ổ C Windows đã đăng."
     }
   },
   {
@@ -8420,7 +8460,7 @@
     "summary": "Combo Ctrl+E Flash Fill tự tách dữ liệu, Alt+= tính tổng tức thì và F4 lặp thao tác vừa làm.",
     "priority": 52,
     "score": 88.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:38:59",
     "used_at": "",
     "extra": {
@@ -8429,7 +8469,8 @@
       "command": "Ctrl+E · Alt+= · F4",
       "platform": "Windows / macOS",
       "viral_score": 88,
-      "viral_reason": "Phím tắt Excel luôn là nội dung có tỷ lệ lưu cao."
+      "viral_reason": "Phím tắt Excel luôn là nội dung có tỷ lệ lưu cao.",
+      "dup_reason": "Trùng mẹo Flash Fill Ctrl+E Excel đã đăng"
     }
   },
   {
@@ -8468,7 +8509,7 @@
     "summary": "Bật Memory Saver, dùng Shift+Esc diệt tab ngốn RAM và cài OneTab gom gọn tab làm việc.",
     "priority": 52,
     "score": 89.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:39:00",
     "used_at": "",
     "extra": {
@@ -8477,7 +8518,8 @@
       "command": "Shift+Esc | OneTab",
       "platform": "Windows / macOS",
       "viral_score": 89,
-      "viral_reason": "Chrome ngốn RAM là nỗi đau kinh điển của laptop 8GB."
+      "viral_reason": "Chrome ngốn RAM là nỗi đau kinh điển của laptop 8GB.",
+      "dup_reason": "Trùng chủ đề giảm RAM Chrome cho laptop 8GB đã đăng."
     }
   },
   {
@@ -8558,14 +8600,15 @@
     "summary": "Chủ đề công nghệ đang nổi bật từ radar xu hướng (ThioJoe): How to Speed up Windows. Hãy chuyển hóa thành góc nhìn thực chiến tiếng Việt hoàn toàn mới.",
     "priority": 40,
     "score": 85.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:39:03",
     "used_at": "",
     "extra": {
       "trend_ref_channel": "ThioJoe",
       "trend_original_title": "How to Speed up Windows",
       "viral_score": 85,
-      "viral_reason": "Nỗi đau phổ thông, dễ làm before/after, ai cũng cần."
+      "viral_reason": "Nỗi đau phổ thông, dễ làm before/after, ai cũng cần.",
+      "dup_reason": "Trùng chủ đề tăng tốc Windows đã đăng nhiều lần."
     }
   },
   {
@@ -8778,14 +8821,15 @@
     "summary": "Chủ đề công nghệ đang nổi bật từ radar xu hướng (Duy Luan De Thuong): MacBook Pro PROLED XDR về Việt Nam: quên cảm ứng đi, còn nhiều thứ khác hay hơn. Hãy chuyển hóa thành góc nhìn thực chiến tiếng Việt hoàn toàn mới.",
     "priority": 52,
     "score": 86.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 11:39:09",
     "used_at": "",
     "extra": {
       "trend_ref_channel": "Duy Luan De Thuong",
       "trend_original_title": "MacBook Pro PROLED XDR về Việt Nam: quên cảm ứng đi, còn nhiều thứ khác hay hơn",
       "viral_score": 86,
-      "viral_reason": "Tương tự 406, tiêu đề gây tranh luận tốt, phù hợp fan Apple."
+      "viral_reason": "Tương tự 406, tiêu đề gây tranh luận tốt, phù hợp fan Apple.",
+      "dup_reason": "Tin tức phần cứng không phù hợp định hướng mẹo công nghệ thực chiến."
     }
   },
   {
@@ -9045,7 +9089,7 @@
     "summary": "Ứng dụng Chỉ Đường Xe Máy trên Máy Tính - Google Maps (Mở khóa trực tiếp nút chỉ đường Xe máy nguyên bản ngay trên Google Maps PC) vào quy trình làm việc hằng ngày để giảm thao tác lặp lại.",
     "priority": 186,
     "score": 97.2,
-    "status": "new",
+    "status": "paused_over_promoted",
     "created_at": "2026-11-28 11:55:56",
     "used_at": "",
     "extra": {
@@ -9070,7 +9114,7 @@
     "summary": "Không cần tốn tiền mua bộ công cụ cồng kềnh — Chỉ Đường Xe Máy trên Máy Tính - Google Maps đáp ứng trọn vẹn Mở khóa chế độ chỉ đường Xe máy (Two-Wheeler) nguyên bản trên Google Maps máy tính & tự tính tiền xăng và Cài miễn phí 100% trên Chrome Web Store.",
     "priority": 185,
     "score": 97.0,
-    "status": "new",
+    "status": "paused_over_promoted",
     "created_at": "2026-11-28 11:55:57",
     "used_at": "",
     "extra": {
@@ -9095,7 +9139,7 @@
     "summary": "Kết hợp phím tắt Windows/Chrome cùng Chỉ Đường Xe Máy trên Máy Tính - Google Maps (Tự động tính chính xác tiền xăng theo bảng giá xăng thực tế cập nhật mới nhất) để đẩy tốc độ xử lý công việc lên tối đa.",
     "priority": 184,
     "score": 96.8,
-    "status": "new",
+    "status": "paused_over_promoted",
     "created_at": "2026-11-28 11:55:57",
     "used_at": "",
     "extra": {
@@ -9120,7 +9164,7 @@
     "summary": "Sai lầm khiến bạn mất thời gian mỗi ngày: Google Maps trên máy tính bị ẩn nút Xe máy, dễ dẫn nhầm vào đường cao tốc cấm 2 bánh. Cài ngay Chỉ Đường Xe Máy trên Máy Tính - Google Maps để xử lý tự động.",
     "priority": 183,
     "score": 96.6,
-    "status": "new",
+    "status": "paused_over_promoted",
     "created_at": "2026-11-28 11:55:57",
     "used_at": "",
     "extra": {
@@ -9145,7 +9189,7 @@
     "summary": "Giải đáp nhanh câu hỏi hay gặp về Chỉ Đường Xe Máy trên Máy Tính - Google Maps: độ nhẹ máy, tính bảo mật, Mở khóa trực tiếp nút chỉ đường Xe máy nguyên bản ngay trên Google Maps PC và Cài miễn phí 100% trên Chrome Web Store.",
     "priority": 182,
     "score": 96.4,
-    "status": "new",
+    "status": "paused_over_promoted",
     "created_at": "2026-11-28 11:55:57",
     "used_at": "",
     "extra": {
@@ -9170,7 +9214,7 @@
     "summary": "Trong danh sách công cụ bắt buộc phải có cho Người đi xe máy, phượt thủ, shipper, dân văn phòng xem bản đồ trên laptop, Chỉ Đường Xe Máy trên Máy Tính - Google Maps luôn đứng đầu nhờ Mở khóa chế độ chỉ đường Xe máy (Two-Wheeler) nguyên bản trên Google Maps máy tính & tự tính tiền xăng.",
     "priority": 181,
     "score": 96.2,
-    "status": "new",
+    "status": "paused_over_promoted",
     "created_at": "2026-11-28 11:55:57",
     "used_at": "",
     "extra": {
@@ -9311,14 +9355,14 @@
   {
     "id": 429,
     "slug": "myapp-stealth_pip-speed_challenge",
-    "url_norm": "",
+    "url_norm": "xemvideonoi.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Thử thách 10 giây với Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP) — Ẩn hiện siêu mượt trong 0.1 giây theo vị trí chuột",
     "url": "https://xemvideonoi.netlify.app",
     "summary": "Bấm giờ thực tế hiệu quả của Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP): Ẩn hiện siêu mượt trong 0.1 giây theo vị trí chuột. Xem video nổi không viền góc màn hình, tự ẩn trong suốt khi rời chuột và tự đi theo khi chuyển tab.",
-    "priority": 185,
+    "priority": 175,
     "score": 98.0,
     "status": "new",
     "created_at": "2026-11-28 11:55:58",
@@ -9336,14 +9380,14 @@
   {
     "id": 430,
     "slug": "myapp-stealth_pip-quick_setup",
-    "url_norm": "",
+    "url_norm": "xemvideonoi.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Hướng dẫn cài và bật Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP) chuẩn nhất trong 20 giây",
     "url": "https://xemvideonoi.netlify.app",
     "summary": "Cách cài đặt nhanh Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP) và cấu hình 2 bước cơ bản để dùng mượt ngay lập tức. Cài miễn phí trực tiếp trên Chrome Web Store.",
-    "priority": 184,
+    "priority": 174,
     "score": 97.8,
     "status": "new",
     "created_at": "2026-11-28 11:55:58",
@@ -9361,14 +9405,14 @@
   {
     "id": 431,
     "slug": "myapp-stealth_pip-usecase_office",
-    "url_norm": "",
+    "url_norm": "xemvideonoi.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Dân văn phòng tiết kiệm 1 tiếng mỗi ngày nhờ Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP)",
     "url": "https://xemvideonoi.netlify.app",
     "summary": "Tình huống thực tế dân văn phòng hay gặp (Cửa sổ xem video nổi thường có viền vướng màn hình, không tự ẩn khi cần tập trung hay có người đi qua) và cách Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP) tự động hóa gọn trong 1 click.",
-    "priority": 183,
+    "priority": 173,
     "score": 97.6,
     "status": "new",
     "created_at": "2026-11-28 11:55:58",
@@ -9386,14 +9430,14 @@
   {
     "id": 432,
     "slug": "myapp-stealth_pip-usecase_student",
-    "url_norm": "",
+    "url_norm": "xemvideonoi.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Sinh viên & người tự học không nên bỏ qua Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP)",
     "url": "https://xemvideonoi.netlify.app",
     "summary": "Cách tận dụng Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP) cho việc học tập, nghiên cứu và làm đồ án nhanh gọn hơn hẳn. Cài miễn phí trực tiếp trên Chrome Web Store.",
-    "priority": 182,
+    "priority": 172,
     "score": 97.4,
     "status": "new",
     "created_at": "2026-11-28 11:55:58",
@@ -9411,14 +9455,14 @@
   {
     "id": 433,
     "slug": "myapp-stealth_pip-usecase_creator",
-    "url_norm": "",
+    "url_norm": "xemvideonoi.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Mẹo tăng tốc workflow cho Creator & Marketer bằng Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP)",
     "url": "https://xemvideonoi.netlify.app",
     "summary": "Ứng dụng Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP) (Bật video nổi không viền bằng 1 click hoặc phím tắt Alt + P cực gọn) vào quy trình làm việc hằng ngày để giảm thao tác lặp lại.",
-    "priority": 181,
+    "priority": 171,
     "score": 97.2,
     "status": "new",
     "created_at": "2026-11-28 11:55:59",
@@ -9436,14 +9480,14 @@
   {
     "id": 434,
     "slug": "myapp-stealth_pip-free_alternative",
-    "url_norm": "",
+    "url_norm": "xemvideonoi.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Thay thế phần mềm đắt tiền bằng Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP) (Cài miễn phí trực tiếp trên Chrome Web Store)",
     "url": "https://xemvideonoi.netlify.app",
     "summary": "Không cần tốn tiền mua bộ công cụ cồng kềnh — Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP) đáp ứng trọn vẹn Xem video nổi không viền góc màn hình, tự ẩn trong suốt khi rời chuột và tự đi theo khi chuyển tab và Cài miễn phí trực tiếp trên Chrome Web Store.",
-    "priority": 180,
+    "priority": 170,
     "score": 97.0,
     "status": "new",
     "created_at": "2026-11-28 11:55:59",
@@ -9461,14 +9505,14 @@
   {
     "id": 435,
     "slug": "myapp-stealth_pip-combo_workflow",
-    "url_norm": "",
+    "url_norm": "xemvideonoi.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Combo hủy diệt: Phím tắt máy tính + Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP)",
     "url": "https://xemvideonoi.netlify.app",
     "summary": "Kết hợp phím tắt Windows/Chrome cùng Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP) (Tự động ẩn trong suốt 100% khi di chuột ra ngoài và hiện lại tức thì khi đưa chuột vào) để đẩy tốc độ xử lý công việc lên tối đa.",
-    "priority": 179,
+    "priority": 169,
     "score": 96.8,
     "status": "new",
     "created_at": "2026-11-28 11:55:59",
@@ -9486,14 +9530,14 @@
   {
     "id": 436,
     "slug": "myapp-stealth_pip-common_mistake",
-    "url_norm": "",
+    "url_norm": "xemvideonoi.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "90% người dùng PC vẫn làm thủ công việc này thay vì dùng Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP)",
     "url": "https://xemvideonoi.netlify.app",
     "summary": "Sai lầm khiến bạn mất thời gian mỗi ngày: Cửa sổ xem video nổi thường có viền vướng màn hình, không tự ẩn khi cần tập trung hay có người đi qua. Cài ngay Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP) để xử lý tự động.",
-    "priority": 178,
+    "priority": 168,
     "score": 96.6,
     "status": "new",
     "created_at": "2026-11-28 11:55:59",
@@ -9511,14 +9555,14 @@
   {
     "id": 437,
     "slug": "myapp-stealth_pip-faq_review",
-    "url_norm": "",
+    "url_norm": "xemvideonoi.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Review thẳng thắn Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP): Có thật sự đáng cài không?",
     "url": "https://xemvideonoi.netlify.app",
     "summary": "Giải đáp nhanh câu hỏi hay gặp về Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP): độ nhẹ máy, tính bảo mật, Bật video nổi không viền bằng 1 click hoặc phím tắt Alt + P cực gọn và Cài miễn phí trực tiếp trên Chrome Web Store.",
-    "priority": 177,
+    "priority": 167,
     "score": 96.4,
     "status": "new",
     "created_at": "2026-11-28 11:55:59",
@@ -9536,14 +9580,14 @@
   {
     "id": 438,
     "slug": "myapp-stealth_pip-must_have_spotlight",
-    "url_norm": "",
+    "url_norm": "xemvideonoi.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "1 công cụ cài đầu tiên mỗi khi mua máy tính mới: Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP)",
     "url": "https://xemvideonoi.netlify.app",
     "summary": "Trong danh sách công cụ bắt buộc phải có cho Dân văn phòng, lập trình viên, sinh viên vừa làm việc vừa xem bài giảng hoặc giải trí, Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP) luôn đứng đầu nhờ Xem video nổi không viền góc màn hình, tự ẩn trong suốt khi rời chuột và tự đi theo khi chuyển tab.",
-    "priority": 176,
+    "priority": 166,
     "score": 96.2,
     "status": "new",
     "created_at": "2026-11-28 11:55:59",
@@ -9561,14 +9605,14 @@
   {
     "id": 439,
     "slug": "myapp-stand_up_buddy-pain_point",
-    "url_norm": "",
+    "url_norm": "nhacdungday.pages.dev",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Đứng Dậy Thôi! (Stand Up Buddy) — Cách xử lý dứt điểm lỗi Ngồi lì trước màn hình nhiều giờ gây đ",
     "url": "https://nhacdungday.pages.dev",
     "summary": "Giải quyết ngay nỗi đau Ngồi lì trước màn hình nhiều giờ gây đau lưng, mỏi cổ vai gáy, khô mắt và quên uống nước chỉ bằng 1 công cụ gọn nhẹ: Đứng Dậy Thôi! (Stand Up Buddy). Tiện ích nhắc đứng dậy giãn cơ 45 giây, uống nước và nghỉ mắt chuẩn 20-20-20 kèm phím tắt Sếp Tới.",
-    "priority": 185,
+    "priority": 180,
     "score": 99.0,
     "status": "new",
     "created_at": "2026-11-28 11:55:59",
@@ -9586,14 +9630,14 @@
   {
     "id": 440,
     "slug": "myapp-stand_up_buddy-before_after",
-    "url_norm": "",
+    "url_norm": "nhacdungday.pages.dev",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Trước và Sau khi dùng Đứng Dậy Thôi! (Stand Up Buddy) (45 giây giãn cơ cứu cột sống ngay tại bàn làm việc)",
     "url": "https://nhacdungday.pages.dev",
     "summary": "So sánh trực tiếp cách làm thủ công rườm rà với tốc độ 45 giây giãn cơ cứu cột sống ngay tại bàn làm việc khi dùng Đứng Dậy Thôi! (Stand Up Buddy).",
-    "priority": 184,
+    "priority": 179,
     "score": 98.8,
     "status": "new",
     "created_at": "2026-11-28 11:55:59",
@@ -9611,14 +9655,14 @@
   {
     "id": 441,
     "slug": "myapp-stand_up_buddy-feature_1",
-    "url_norm": "",
+    "url_norm": "nhacdungday.pages.dev",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Tính năng ăn tiền nhất của Đứng Dậy Thôi! (Stand Up Buddy): Nhắc đứng dậy giãn cơ 45 giây, uống nước và nghỉ mắt chuẩn y khoa 20-20-20",
     "url": "https://nhacdungday.pages.dev",
     "summary": "Đi sâu vào điểm mạnh số 1 trên Đứng Dậy Thôi! (Stand Up Buddy): Nhắc đứng dậy giãn cơ 45 giây, uống nước và nghỉ mắt chuẩn y khoa 20-20-20. Phù hợp cho Dân văn phòng, coder, designer ngồi máy tính 8 tiếng mỗi ngày.",
-    "priority": 183,
+    "priority": 178,
     "score": 98.6,
     "status": "new",
     "created_at": "2026-11-28 11:56:00",
@@ -9636,14 +9680,14 @@
   {
     "id": 442,
     "slug": "myapp-stand_up_buddy-feature_2",
-    "url_norm": "",
+    "url_norm": "nhacdungday.pages.dev",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Bí mật tính năng thứ 2 trên Đứng Dậy Thôi! (Stand Up Buddy): Chế độ Phạt Mờ màn hình kèm nhân vật Bé Cột Sống cực vui chống bệnh ngồi lì",
     "url": "https://nhacdungday.pages.dev",
     "summary": "Nhiều người cài Đứng Dậy Thôi! (Stand Up Buddy) nhưng chưa khai thác hết sức mạnh của Chế độ Phạt Mờ màn hình kèm nhân vật Bé Cột Sống cực vui chống bệnh ngồi lì giúp tiết kiệm hàng giờ mỗi tuần.",
-    "priority": 182,
+    "priority": 177,
     "score": 98.4,
     "status": "new",
     "created_at": "2026-11-28 11:56:00",
@@ -9661,14 +9705,14 @@
   {
     "id": 443,
     "slug": "myapp-stand_up_buddy-feature_3",
-    "url_norm": "",
+    "url_norm": "nhacdungday.pages.dev",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Vì sao Đứng Dậy Thôi! (Stand Up Buddy) cực nhẹ máy: Phím tắt Sếp Tới (Esc hoặc Alt+Shift+H) ẩn sạch màn hình nhắc nhở trong tích tắc",
     "url": "https://nhacdungday.pages.dev",
     "summary": "Đánh giá thực tế tính năng Phím tắt Sếp Tới (Esc hoặc Alt+Shift+H) ẩn sạch màn hình nhắc nhở trong tích tắc trên Đứng Dậy Thôi! (Stand Up Buddy) — Miễn phí hoàn toàn cho trình duyệt Chrome và Edge.",
-    "priority": 181,
+    "priority": 176,
     "score": 98.2,
     "status": "new",
     "created_at": "2026-11-28 11:56:00",
@@ -9686,14 +9730,14 @@
   {
     "id": 444,
     "slug": "myapp-stand_up_buddy-speed_challenge",
-    "url_norm": "",
+    "url_norm": "nhacdungday.pages.dev",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Thử thách 10 giây với Đứng Dậy Thôi! (Stand Up Buddy) — 45 giây giãn cơ cứu cột sống ngay tại bàn làm việc",
     "url": "https://nhacdungday.pages.dev",
     "summary": "Bấm giờ thực tế hiệu quả của Đứng Dậy Thôi! (Stand Up Buddy): 45 giây giãn cơ cứu cột sống ngay tại bàn làm việc. Tiện ích nhắc đứng dậy giãn cơ 45 giây, uống nước và nghỉ mắt chuẩn 20-20-20 kèm phím tắt Sếp Tới.",
-    "priority": 180,
+    "priority": 175,
     "score": 98.0,
     "status": "new",
     "created_at": "2026-11-28 11:56:00",
@@ -9711,14 +9755,14 @@
   {
     "id": 445,
     "slug": "myapp-stand_up_buddy-quick_setup",
-    "url_norm": "",
+    "url_norm": "nhacdungday.pages.dev",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Hướng dẫn cài và bật Đứng Dậy Thôi! (Stand Up Buddy) chuẩn nhất trong 20 giây",
     "url": "https://nhacdungday.pages.dev",
     "summary": "Cách cài đặt nhanh Đứng Dậy Thôi! (Stand Up Buddy) và cấu hình 2 bước cơ bản để dùng mượt ngay lập tức. Miễn phí hoàn toàn cho trình duyệt Chrome và Edge.",
-    "priority": 179,
+    "priority": 174,
     "score": 97.8,
     "status": "new",
     "created_at": "2026-11-28 11:56:00",
@@ -9736,14 +9780,14 @@
   {
     "id": 446,
     "slug": "myapp-stand_up_buddy-usecase_office",
-    "url_norm": "",
+    "url_norm": "nhacdungday.pages.dev",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Dân văn phòng tiết kiệm 1 tiếng mỗi ngày nhờ Đứng Dậy Thôi! (Stand Up Buddy)",
     "url": "https://nhacdungday.pages.dev",
     "summary": "Tình huống thực tế dân văn phòng hay gặp (Ngồi lì trước màn hình nhiều giờ gây đau lưng, mỏi cổ vai gáy, khô mắt và quên uống nước) và cách Đứng Dậy Thôi! (Stand Up Buddy) tự động hóa gọn trong 1 click.",
-    "priority": 178,
+    "priority": 173,
     "score": 97.6,
     "status": "new",
     "created_at": "2026-11-28 11:56:00",
@@ -9761,14 +9805,14 @@
   {
     "id": 447,
     "slug": "myapp-stand_up_buddy-usecase_student",
-    "url_norm": "",
+    "url_norm": "nhacdungday.pages.dev",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Sinh viên & người tự học không nên bỏ qua Đứng Dậy Thôi! (Stand Up Buddy)",
     "url": "https://nhacdungday.pages.dev",
     "summary": "Cách tận dụng Đứng Dậy Thôi! (Stand Up Buddy) cho việc học tập, nghiên cứu và làm đồ án nhanh gọn hơn hẳn. Miễn phí hoàn toàn cho trình duyệt Chrome và Edge.",
-    "priority": 177,
+    "priority": 172,
     "score": 97.4,
     "status": "new",
     "created_at": "2026-11-28 11:56:00",
@@ -9786,14 +9830,14 @@
   {
     "id": 448,
     "slug": "myapp-stand_up_buddy-usecase_creator",
-    "url_norm": "",
+    "url_norm": "nhacdungday.pages.dev",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Mẹo tăng tốc workflow cho Creator & Marketer bằng Đứng Dậy Thôi! (Stand Up Buddy)",
     "url": "https://nhacdungday.pages.dev",
     "summary": "Ứng dụng Đứng Dậy Thôi! (Stand Up Buddy) (Nhắc đứng dậy giãn cơ 45 giây, uống nước và nghỉ mắt chuẩn y khoa 20-20-20) vào quy trình làm việc hằng ngày để giảm thao tác lặp lại.",
-    "priority": 176,
+    "priority": 171,
     "score": 97.2,
     "status": "new",
     "created_at": "2026-11-28 11:56:01",
@@ -9811,14 +9855,14 @@
   {
     "id": 449,
     "slug": "myapp-stand_up_buddy-free_alternative",
-    "url_norm": "",
+    "url_norm": "nhacdungday.pages.dev",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Thay thế phần mềm đắt tiền bằng Đứng Dậy Thôi! (Stand Up Buddy) (Miễn phí hoàn toàn cho trình duyệt Chrome và Edge)",
     "url": "https://nhacdungday.pages.dev",
     "summary": "Không cần tốn tiền mua bộ công cụ cồng kềnh — Đứng Dậy Thôi! (Stand Up Buddy) đáp ứng trọn vẹn Tiện ích nhắc đứng dậy giãn cơ 45 giây, uống nước và nghỉ mắt chuẩn 20-20-20 kèm phím tắt Sếp Tới và Miễn phí hoàn toàn cho trình duyệt Chrome và Edge.",
-    "priority": 175,
+    "priority": 170,
     "score": 97.0,
     "status": "new",
     "created_at": "2026-11-28 11:56:01",
@@ -9836,14 +9880,14 @@
   {
     "id": 450,
     "slug": "myapp-stand_up_buddy-combo_workflow",
-    "url_norm": "",
+    "url_norm": "nhacdungday.pages.dev",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Combo hủy diệt: Phím tắt máy tính + Đứng Dậy Thôi! (Stand Up Buddy)",
     "url": "https://nhacdungday.pages.dev",
     "summary": "Kết hợp phím tắt Windows/Chrome cùng Đứng Dậy Thôi! (Stand Up Buddy) (Chế độ Phạt Mờ màn hình kèm nhân vật Bé Cột Sống cực vui chống bệnh ngồi lì) để đẩy tốc độ xử lý công việc lên tối đa.",
-    "priority": 174,
+    "priority": 169,
     "score": 96.8,
     "status": "new",
     "created_at": "2026-11-28 11:56:01",
@@ -9861,14 +9905,14 @@
   {
     "id": 451,
     "slug": "myapp-stand_up_buddy-common_mistake",
-    "url_norm": "",
+    "url_norm": "nhacdungday.pages.dev",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "90% người dùng PC vẫn làm thủ công việc này thay vì dùng Đứng Dậy Thôi! (Stand Up Buddy)",
     "url": "https://nhacdungday.pages.dev",
     "summary": "Sai lầm khiến bạn mất thời gian mỗi ngày: Ngồi lì trước màn hình nhiều giờ gây đau lưng, mỏi cổ vai gáy, khô mắt và quên uống nước. Cài ngay Đứng Dậy Thôi! (Stand Up Buddy) để xử lý tự động.",
-    "priority": 173,
+    "priority": 168,
     "score": 96.6,
     "status": "new",
     "created_at": "2026-11-28 11:56:01",
@@ -9886,14 +9930,14 @@
   {
     "id": 452,
     "slug": "myapp-stand_up_buddy-faq_review",
-    "url_norm": "",
+    "url_norm": "nhacdungday.pages.dev",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Review thẳng thắn Đứng Dậy Thôi! (Stand Up Buddy): Có thật sự đáng cài không?",
     "url": "https://nhacdungday.pages.dev",
     "summary": "Giải đáp nhanh câu hỏi hay gặp về Đứng Dậy Thôi! (Stand Up Buddy): độ nhẹ máy, tính bảo mật, Nhắc đứng dậy giãn cơ 45 giây, uống nước và nghỉ mắt chuẩn y khoa 20-20-20 và Miễn phí hoàn toàn cho trình duyệt Chrome và Edge.",
-    "priority": 172,
+    "priority": 167,
     "score": 96.4,
     "status": "new",
     "created_at": "2026-11-28 11:56:01",
@@ -9911,14 +9955,14 @@
   {
     "id": 453,
     "slug": "myapp-stand_up_buddy-must_have_spotlight",
-    "url_norm": "",
+    "url_norm": "nhacdungday.pages.dev",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "1 công cụ cài đầu tiên mỗi khi mua máy tính mới: Đứng Dậy Thôi! (Stand Up Buddy)",
     "url": "https://nhacdungday.pages.dev",
     "summary": "Trong danh sách công cụ bắt buộc phải có cho Dân văn phòng, coder, designer ngồi máy tính 8 tiếng mỗi ngày, Đứng Dậy Thôi! (Stand Up Buddy) luôn đứng đầu nhờ Tiện ích nhắc đứng dậy giãn cơ 45 giây, uống nước và nghỉ mắt chuẩn 20-20-20 kèm phím tắt Sếp Tới.",
-    "priority": 171,
+    "priority": 166,
     "score": 96.2,
     "status": "new",
     "created_at": "2026-11-28 11:56:01",
@@ -10311,14 +10355,14 @@
   {
     "id": 484,
     "slug": "myapp-xamvoz_navigator-pain_point",
-    "url_norm": "",
+    "url_norm": "xamvoz.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc — Cách xử lý dứt điểm lỗi Đọc bài thảo luận hàng trăm trang trên",
     "url": "https://xamvoz.netlify.app",
     "summary": "Giải quyết ngay nỗi đau Đọc bài thảo luận hàng trăm trang trên diễn đàn bấm chuyển trang mỏi tay và rất khó lọc lại ảnh hay bài chủ thớt chỉ bằng 1 công cụ gọn nhẹ: XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc. Chuyển trang tự động bằng phím tắt, gom toàn bộ ảnh/video vào Gallery và Radar lọc bài theo thành viên trên Voz & XenForo.",
-    "priority": 175,
+    "priority": 180,
     "score": 99.0,
     "status": "new",
     "created_at": "2026-11-28 11:56:05",
@@ -10336,14 +10380,14 @@
   {
     "id": 485,
     "slug": "myapp-xamvoz_navigator-before_after",
-    "url_norm": "",
+    "url_norm": "xamvoz.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Trước và Sau khi dùng XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc (Lọc sạch ảnh và bài viết trong thớt 100 trang chỉ 1 click)",
     "url": "https://xamvoz.netlify.app",
     "summary": "So sánh trực tiếp cách làm thủ công rườm rà với tốc độ Lọc sạch ảnh và bài viết trong thớt 100 trang chỉ 1 click khi dùng XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc.",
-    "priority": 174,
+    "priority": 179,
     "score": 98.8,
     "status": "new",
     "created_at": "2026-11-28 11:56:06",
@@ -10361,14 +10405,14 @@
   {
     "id": 486,
     "slug": "myapp-xamvoz_navigator-feature_1",
-    "url_norm": "",
+    "url_norm": "xamvoz.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Tính năng ăn tiền nhất của XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc: Tự động chuyển trang thông minh kết hợp điều hướng bằng phím tắt siêu mượt",
     "url": "https://xamvoz.netlify.app",
     "summary": "Đi sâu vào điểm mạnh số 1 trên XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc: Tự động chuyển trang thông minh kết hợp điều hướng bằng phím tắt siêu mượt. Phù hợp cho Người hay đọc bài review, tin công nghệ và thảo luận dài trên Voz và các diễn đàn XenForo.",
-    "priority": 173,
+    "priority": 178,
     "score": 98.6,
     "status": "new",
     "created_at": "2026-11-28 11:56:06",
@@ -10386,14 +10430,14 @@
   {
     "id": 487,
     "slug": "myapp-xamvoz_navigator-feature_2",
-    "url_norm": "",
+    "url_norm": "xamvoz.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Bí mật tính năng thứ 2 trên XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc: Chế độ Gallery gom toàn bộ ảnh và video trong bài vào 1 màn hình xem cực đã",
     "url": "https://xamvoz.netlify.app",
     "summary": "Nhiều người cài XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc nhưng chưa khai thác hết sức mạnh của Chế độ Gallery gom toàn bộ ảnh và video trong bài vào 1 màn hình xem cực đã giúp tiết kiệm hàng giờ mỗi tuần.",
-    "priority": 172,
+    "priority": 177,
     "score": 98.4,
     "status": "new",
     "created_at": "2026-11-28 11:56:06",
@@ -10411,14 +10455,14 @@
   {
     "id": 488,
     "slug": "myapp-xamvoz_navigator-feature_3",
-    "url_norm": "",
+    "url_norm": "xamvoz.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Vì sao XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc cực nhẹ máy: Radar lọc nhanh toàn bộ bài viết của từng thành viên trên Voz và mọi diễn đàn XenForo",
     "url": "https://xamvoz.netlify.app",
     "summary": "Đánh giá thực tế tính năng Radar lọc nhanh toàn bộ bài viết của từng thành viên trên Voz và mọi diễn đàn XenForo trên XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc — Miễn phí hoàn toàn tại xamvoz.netlify.app.",
-    "priority": 171,
+    "priority": 176,
     "score": 98.2,
     "status": "new",
     "created_at": "2026-11-28 11:56:06",
@@ -10436,14 +10480,14 @@
   {
     "id": 489,
     "slug": "myapp-xamvoz_navigator-speed_challenge",
-    "url_norm": "",
+    "url_norm": "xamvoz.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Thử thách 10 giây với XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc — Lọc sạch ảnh và bài viết trong thớt 100 trang chỉ 1 click",
     "url": "https://xamvoz.netlify.app",
     "summary": "Bấm giờ thực tế hiệu quả của XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc: Lọc sạch ảnh và bài viết trong thớt 100 trang chỉ 1 click. Chuyển trang tự động bằng phím tắt, gom toàn bộ ảnh/video vào Gallery và Radar lọc bài theo thành viên trên Voz & XenForo.",
-    "priority": 170,
+    "priority": 175,
     "score": 98.0,
     "status": "new",
     "created_at": "2026-11-28 11:56:06",
@@ -10461,14 +10505,14 @@
   {
     "id": 490,
     "slug": "myapp-xamvoz_navigator-quick_setup",
-    "url_norm": "",
+    "url_norm": "xamvoz.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Hướng dẫn cài và bật XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc chuẩn nhất trong 20 giây",
     "url": "https://xamvoz.netlify.app",
     "summary": "Cách cài đặt nhanh XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc và cấu hình 2 bước cơ bản để dùng mượt ngay lập tức. Miễn phí hoàn toàn tại xamvoz.netlify.app.",
-    "priority": 169,
+    "priority": 174,
     "score": 97.8,
     "status": "new",
     "created_at": "2026-11-28 11:56:06",
@@ -10486,14 +10530,14 @@
   {
     "id": 491,
     "slug": "myapp-xamvoz_navigator-usecase_office",
-    "url_norm": "",
+    "url_norm": "xamvoz.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Dân văn phòng tiết kiệm 1 tiếng mỗi ngày nhờ XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc",
     "url": "https://xamvoz.netlify.app",
     "summary": "Tình huống thực tế dân văn phòng hay gặp (Đọc bài thảo luận hàng trăm trang trên diễn đàn bấm chuyển trang mỏi tay và rất khó lọc lại ảnh hay bài chủ thớt) và cách XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc tự động hóa gọn trong 1 click.",
-    "priority": 168,
+    "priority": 173,
     "score": 97.6,
     "status": "new",
     "created_at": "2026-11-28 11:56:06",
@@ -10511,14 +10555,14 @@
   {
     "id": 492,
     "slug": "myapp-xamvoz_navigator-usecase_student",
-    "url_norm": "",
+    "url_norm": "xamvoz.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Sinh viên & người tự học không nên bỏ qua XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc",
     "url": "https://xamvoz.netlify.app",
     "summary": "Cách tận dụng XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc cho việc học tập, nghiên cứu và làm đồ án nhanh gọn hơn hẳn. Miễn phí hoàn toàn tại xamvoz.netlify.app.",
-    "priority": 167,
+    "priority": 172,
     "score": 97.4,
     "status": "new",
     "created_at": "2026-11-28 11:56:07",
@@ -10536,14 +10580,14 @@
   {
     "id": 493,
     "slug": "myapp-xamvoz_navigator-usecase_creator",
-    "url_norm": "",
+    "url_norm": "xamvoz.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Mẹo tăng tốc workflow cho Creator & Marketer bằng XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc",
     "url": "https://xamvoz.netlify.app",
     "summary": "Ứng dụng XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc (Tự động chuyển trang thông minh kết hợp điều hướng bằng phím tắt siêu mượt) vào quy trình làm việc hằng ngày để giảm thao tác lặp lại.",
-    "priority": 166,
+    "priority": 171,
     "score": 97.2,
     "status": "new",
     "created_at": "2026-11-28 11:56:07",
@@ -10561,14 +10605,14 @@
   {
     "id": 494,
     "slug": "myapp-xamvoz_navigator-free_alternative",
-    "url_norm": "",
+    "url_norm": "xamvoz.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Thay thế phần mềm đắt tiền bằng XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc (Miễn phí hoàn toàn tại xamvoz.netlify.app)",
     "url": "https://xamvoz.netlify.app",
     "summary": "Không cần tốn tiền mua bộ công cụ cồng kềnh — XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc đáp ứng trọn vẹn Chuyển trang tự động bằng phím tắt, gom toàn bộ ảnh/video vào Gallery và Radar lọc bài theo thành viên trên Voz & XenForo và Miễn phí hoàn toàn tại xamvoz.netlify.app.",
-    "priority": 165,
+    "priority": 170,
     "score": 97.0,
     "status": "new",
     "created_at": "2026-11-28 11:56:07",
@@ -10586,14 +10630,14 @@
   {
     "id": 495,
     "slug": "myapp-xamvoz_navigator-combo_workflow",
-    "url_norm": "",
+    "url_norm": "xamvoz.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Combo hủy diệt: Phím tắt máy tính + XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc",
     "url": "https://xamvoz.netlify.app",
     "summary": "Kết hợp phím tắt Windows/Chrome cùng XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc (Chế độ Gallery gom toàn bộ ảnh và video trong bài vào 1 màn hình xem cực đã) để đẩy tốc độ xử lý công việc lên tối đa.",
-    "priority": 164,
+    "priority": 169,
     "score": 96.8,
     "status": "new",
     "created_at": "2026-11-28 11:56:07",
@@ -10611,14 +10655,14 @@
   {
     "id": 496,
     "slug": "myapp-xamvoz_navigator-common_mistake",
-    "url_norm": "",
+    "url_norm": "xamvoz.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "90% người dùng PC vẫn làm thủ công việc này thay vì dùng XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc",
     "url": "https://xamvoz.netlify.app",
     "summary": "Sai lầm khiến bạn mất thời gian mỗi ngày: Đọc bài thảo luận hàng trăm trang trên diễn đàn bấm chuyển trang mỏi tay và rất khó lọc lại ảnh hay bài chủ thớt. Cài ngay XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc để xử lý tự động.",
-    "priority": 163,
+    "priority": 168,
     "score": 96.6,
     "status": "new",
     "created_at": "2026-11-28 11:56:07",
@@ -10636,14 +10680,14 @@
   {
     "id": 497,
     "slug": "myapp-xamvoz_navigator-faq_review",
-    "url_norm": "",
+    "url_norm": "xamvoz.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "Review thẳng thắn XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc: Có thật sự đáng cài không?",
     "url": "https://xamvoz.netlify.app",
     "summary": "Giải đáp nhanh câu hỏi hay gặp về XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc: độ nhẹ máy, tính bảo mật, Tự động chuyển trang thông minh kết hợp điều hướng bằng phím tắt siêu mượt và Miễn phí hoàn toàn tại xamvoz.netlify.app.",
-    "priority": 162,
+    "priority": 167,
     "score": 96.4,
     "status": "new",
     "created_at": "2026-11-28 11:56:07",
@@ -10661,14 +10705,14 @@
   {
     "id": 498,
     "slug": "myapp-xamvoz_navigator-must_have_spotlight",
-    "url_norm": "",
+    "url_norm": "xamvoz.netlify.app",
     "entity_key": "",
     "pillar": "extensions",
     "source": "my_app_promo",
     "title": "1 công cụ cài đầu tiên mỗi khi mua máy tính mới: XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc",
     "url": "https://xamvoz.netlify.app",
     "summary": "Trong danh sách công cụ bắt buộc phải có cho Người hay đọc bài review, tin công nghệ và thảo luận dài trên Voz và các diễn đàn XenForo, XamVoz Page Navigator — Lướt Diễn Đàn Siêu Tốc luôn đứng đầu nhờ Chuyển trang tự động bằng phím tắt, gom toàn bộ ảnh/video vào Gallery và Radar lọc bài theo thành viên trên Voz & XenForo.",
-    "priority": 161,
+    "priority": 166,
     "score": 96.2,
     "status": "new",
     "created_at": "2026-11-28 11:56:07",
@@ -11367,7 +11411,7 @@
     "summary": "Vào Settings -> Privacy & security -> Diagnostics & feedback tắt gửi dữ liệu tùy chọn để giảm tiến trình nền và bảo vệ quyền riêng tư.",
     "priority": 73,
     "score": 99.0,
-    "status": "rendered",
+    "status": "new",
     "created_at": "2026-11-28 21:38:53",
     "used_at": "2026-12-01 00:05:09",
     "extra": {
@@ -11515,14 +11559,15 @@
     "summary": "Dùng phím tắt Win + Shift + T trong Microsoft PowerToys để bôi đen và copy chữ trực tiếp từ ảnh scan, slide YouTube hay file PDF khóa copy.",
     "priority": 73,
     "score": 99.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-11-28 21:38:55",
     "used_at": "",
     "extra": {
       "preferred_hook": "stop_doing_wrong",
       "shortcut": "Win + Shift + T",
       "command": "PowerToys Text Extractor -> Copy chữ từ ảnh & video",
-      "platform": "Windows 10/11"
+      "platform": "Windows 10/11",
+      "dup_reason": "Trùng công cụ Microsoft PowerToys với video đã đăng"
     }
   },
   {
@@ -12147,7 +12192,7 @@
     "summary": "Nhờ tính năng Fast Startup, Shut Down thực chất chỉ đưa nhân Windows vào ngủ đông; mở Task Manager xem mục Up Time sẽ thấy máy đã chạy liên tục hàng chục ngày.",
     "priority": 78,
     "score": 99.8,
-    "status": "rendered",
+    "status": "new",
     "created_at": "2026-12-01 10:24:26",
     "used_at": "2026-12-05 00:05:31",
     "extra": {
@@ -12301,7 +12346,7 @@
     "summary": "Nhấn Win + R gõ ncpa.cpl, bấm đúp vào Wi-Fi chọn Wireless Properties -> Security -> tích Show characters là hiện rõ mật khẩu Wi-Fi ngay lập tức.",
     "priority": 77,
     "score": 99.6,
-    "status": "rendered",
+    "status": "new",
     "created_at": "2026-12-01 10:24:28",
     "used_at": "2026-12-10 00:05:10",
     "extra": {
@@ -12433,7 +12478,7 @@
     "summary": "Mở lại Word vào File -> Info -> Manage Document -> Recover Unsaved Documents để lấy lại bản nháp tự động lưu mỗi 10 phút mà không phải gõ lại từ đầu.",
     "priority": 78,
     "score": 99.7,
-    "status": "rendered",
+    "status": "new",
     "created_at": "2026-12-01 10:24:31",
     "used_at": "2026-12-08 00:05:29",
     "extra": {
@@ -12627,7 +12672,7 @@
     "title": "Cách gộp cả Playlist truyện 50 tập YouTube thành 1 cuốn sách EPUB cho Kindle & Boox",
     "url": "https://taitruyentuyoutube.pages.dev",
     "summary": "Dán 1 tập lẻ thuộc Playlist vào taitruyentuyoutube.pages.dev, web tự phát hiện cả bộ Playlist, cho tick bỏ tập lỗi và gộp trọn bộ thành 1 cuốn EPUB 3.0 có mục lục 2 cấp Quyển/Chương + ảnh bìa dọc 600×900 chuẩn máy đọc sách.",
-    "priority": 188,
+    "priority": 176,
     "score": 98.2,
     "status": "new",
     "created_at": "2026-12-02 10:26:38",
@@ -12654,7 +12699,7 @@
     "title": "Mẹo nghe truyện trước khi ngủ: Tự lặp hẹn giờ tắt & giữ tai nghe Bluetooth 30 phút",
     "url": "https://taitruyentuyoutube.pages.dev",
     "summary": "Nghe truyện ban đêm hay ngủ quên trôi chục chương hoặc bấm dừng trên AirPods xong phải mở điện thoại phát lại? taitruyentuyoutube.pages.dev tích hợp sẵn Hẹn giờ tắt tự lặp (5–180p) + giữ kết nối tai nghe Bluetooth 30 phút khi tạm dừng cực tâm lý.",
-    "priority": 187,
+    "priority": 175,
     "score": 98.0,
     "status": "new",
     "created_at": "2026-12-02 10:26:38",
@@ -12681,7 +12726,7 @@
     "title": "Đọc truyện từ 211 web truyện chữ sạch bóng quảng cáo popup & tải EPUB đọc offline",
     "url": "https://taitruyentuyoutube.pages.dev",
     "summary": "Cày truyện chữ web ghét nhất cảnh bấm sang chương là nhảy tab quảng cáo cá độ? Vào mục /nhap-truyen của taitruyentuyoutube.pages.dev, dán link từ hơn 211 nguồn web truyện phổ biến để đọc nền sạch quảng cáo, lưu offline đi máy bay hoặc xuất EPUB/TXT miễn phí.",
-    "priority": 186,
+    "priority": 174,
     "score": 97.8,
     "status": "new",
     "created_at": "2026-12-02 10:26:38",
@@ -12708,7 +12753,7 @@
     "title": "Đọc truyện trên laptop không cần đụng chuột: Giữ phím S cuộn mượt tự qua chương!",
     "url": "https://taitruyentuyoutube.pages.dev",
     "summary": "Điểm làm cực kỹ cho dân đọc truyện trên PC tại taitruyentuyoutube.pages.dev: giữ phím S để cuộn mượt hết chương tự nhảy sang chương sau, bấm C nhảy từng đoạn, R bật tự cuộn 2 chế độ và F vào toàn màn hình như sách giấy.",
-    "priority": 185,
+    "priority": 173,
     "score": 97.6,
     "status": "new",
     "created_at": "2026-12-02 10:26:38",
@@ -12735,7 +12780,7 @@
     "title": "Sắp ra mắt Chrome Extension biến YouTube thành sách EPUB 1 click — Dùng trước bản Web 0đ!",
     "url": "https://taitruyentuyoutube.pages.dev",
     "summary": "Sắp tới trên Chrome Web Store sẽ có tiện ích YT Story EPUB gắn nút Tạo EPUB trực tiếp ngay dưới video YouTube, có Studio tách chương 3 cột và lấy phụ đề cả tập hội viên! Trong lúc chờ duyệt, anh em vào ngay taitruyentuyoutube.pages.dev trải nghiệm miễn phí trọn bộ bản Web.",
-    "priority": 184,
+    "priority": 172,
     "score": 97.4,
     "status": "new",
     "created_at": "2026-12-02 10:26:38",
@@ -12762,7 +12807,7 @@
     "title": "Vì sao bản EPUB tạo từ web này đọc sướng mắt hơn hẳn phụ đề YouTube thô?",
     "url": "https://taitruyentuyoutube.pages.dev",
     "summary": "Phụ đề thô trên YouTube dính đầy lời mời Like/Sub, tên kênh và sai tên cảnh giới Tiên Hiệp. taitruyentuyoutube.pages.dev tự lọc sạch rác kênh, chuẩn hóa thuật ngữ Tiên Hiệp/Huyền Huyễn và có bảng Sửa nhanh tách/gộp chương trực tiếp trước khi xuất.",
-    "priority": 183,
+    "priority": 171,
     "score": 97.2,
     "status": "new",
     "created_at": "2026-12-02 10:26:39",
@@ -12789,7 +12834,7 @@
     "title": "Biến trình duyệt thành máy đọc sách Kindle miễn phí: 8 font Việt, nền Giấy & AMOLED",
     "url": "https://taitruyentuyoutube.pages.dev",
     "summary": "Không cần cài app nặng máy! Trình đọc /doc của taitruyentuyoutube.pages.dev cho chọn 8 font chữ Việt dịu mắt (Literata, Lora, Noto Serif...), 8 màu nền từ giấy vàng đến AMOLED ban đêm, tự phối 3 màu và chỉnh lề chuẩn sách giấy.",
-    "priority": 182,
+    "priority": 170,
     "score": 97.0,
     "status": "new",
     "created_at": "2026-12-02 10:26:39",
@@ -12816,7 +12861,7 @@
     "title": "Có sẵn file EPUB/TXT trong máy nhưng không biết mở nghe nền ở đâu? Thử ngay web này",
     "url": "https://taitruyentuyoutube.pages.dev",
     "summary": "Kéo thả file EPUB, TXT, HTML hoặc Markdown từ máy tính/điện thoại vào taitruyentuyoutube.pages.dev/nhap-truyen là biến thành tủ sách cá nhân đọc mượt và bật giọng đọc TTS tắt màn hình, tốc độ tới 2.4x miễn phí 100%.",
-    "priority": 181,
+    "priority": 169,
     "score": 96.8,
     "status": "new",
     "created_at": "2026-12-02 10:26:39",
@@ -12843,7 +12888,7 @@
     "title": "1 link YouTube xuất ra liền 7 định dạng: EPUB, TXT, HTML Offline, Markdown & SRT sạch",
     "url": "https://taitruyentuyoutube.pages.dev",
     "summary": "Dù bạn dùng Kindle, Onyx Boox, Kobo, Apple Books, ReadEra hay chỉ muốn lưu 1 file HTML mở offline trên mọi máy, taitruyentuyoutube.pages.dev hỗ trợ đủ 7 định dạng xuất (kể cả ZIP từng Quyển EPUB cho bộ dài hàng trăm chương).",
-    "priority": 180,
+    "priority": 168,
     "score": 96.6,
     "status": "new",
     "created_at": "2026-12-02 10:26:39",
@@ -12870,7 +12915,7 @@
     "title": "Vừa nghe giọng đọc gốc trên YouTube vừa đọc chữ tự cuộn đồng bộ cực đã mắt",
     "url": "https://taitruyentuyoutube.pages.dev",
     "summary": "Ngoài giọng đọc TTS offline, trình đọc của taitruyentuyoutube.pages.dev còn có chế độ YT phát trực tiếp giọng gốc từ video YouTube trong khi chữ sạch trên màn hình tự động cuộn đồng bộ theo từng đoạn audio.",
-    "priority": 179,
+    "priority": 167,
     "score": 96.4,
     "status": "new",
     "created_at": "2026-12-02 10:26:39",
@@ -12897,7 +12942,7 @@
     "title": "Kho truyện dựng sẵn tải 0 giây — Nhiều bộ Tiên Hiệp YouTube đã gom tập sẵn file EPUB!",
     "url": "https://taitruyentuyoutube.pages.dev",
     "summary": "Trước khi mất công chờ xử lý lại từ đầu, vào /kho-truyen trên taitruyentuyoutube.pages.dev: nhiều bộ truyện dài hàng chục tập đã được gom gọn thành đầu truyện sẵn, bấm phát tải EPUB 0 giây hoặc nhấn Đọc tiếp đúng chương đang dở.",
-    "priority": 178,
+    "priority": 166,
     "score": 96.2,
     "status": "new",
     "created_at": "2026-12-02 10:26:39",
@@ -12926,7 +12971,7 @@
     "summary": "Windows 11 mặc định thu thập dữ liệu người dùng và chạy nhiều dịch vụ không cần thiết. Chỉ cần 1 phút tắt trong Settings để trả lại hiệu năng cho laptop cũ.",
     "priority": 64,
     "score": 95.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-12-02 15:34:01",
     "used_at": "",
     "extra": {
@@ -12935,7 +12980,8 @@
       "platform": "Windows 11",
       "inspired_by": "Stream3: Lifehacker",
       "viral_score": 95,
-      "viral_reason": "Tiêu đề gây sốc, đánh vào nhu cầu tăng tốc máy tính của mọi người."
+      "viral_reason": "Tiêu đề gây sốc, đánh vào nhu cầu tăng tốc máy tính của mọi người.",
+      "dup_reason": "Trùng video tắt thu thập dữ liệu ngầm Win 11."
     }
   },
   {
@@ -12950,7 +12996,7 @@
     "summary": "Sử dụng tính năng Text Extractor trong Microsoft PowerToys để quét chữ từ bất kỳ ảnh chụp hay video nào. Copy nhanh, dán thẳng vào Word, tiết kiệm hàng giờ gõ máy.",
     "priority": 52,
     "score": 88.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-12-02 15:34:01",
     "used_at": "",
     "extra": {
@@ -12959,7 +13005,8 @@
       "platform": "Windows 10/11",
       "inspired_by": "Stream1: Tina Huang/AI Roadmap",
       "viral_score": 88,
-      "viral_reason": "Giải quyết nỗi đau gõ văn bản, công cụ miễn phí, dễ làm demo."
+      "viral_reason": "Giải quyết nỗi đau gõ văn bản, công cụ miễn phí, dễ làm demo.",
+      "dup_reason": "Trùng mẹo Win+Shift+S copy chữ từ ảnh đã đăng"
     }
   },
   {
@@ -12974,7 +13021,7 @@
     "summary": "Shut down trên Windows 11 thực chất chỉ là ngủ đông (Fast Startup). Dùng lệnh này để tắt máy hoàn toàn, xóa sạch lỗi vặt và giải phóng RAM triệt để.",
     "priority": 64,
     "score": 93.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-12-02 15:37:43",
     "used_at": "",
     "extra": {
@@ -12983,7 +13030,8 @@
       "platform": "Windows 11",
       "inspired_by": "Stream3: ArsTechnica",
       "viral_score": 93,
-      "viral_reason": "Đánh đúng nỗi đau người dùng Windows, hook mạnh, kích thích thử ngay."
+      "viral_reason": "Đánh đúng nỗi đau người dùng Windows, hook mạnh, kích thích thử ngay.",
+      "dup_reason": "Trùng với video 'Tại sao bấm Shut Down trên Windows 11 máy không tắt hẳn?'."
     }
   },
   {
@@ -13046,7 +13094,7 @@
     "summary": "Không phải nhà sản xuất lừa đảo, mà do cách tính dung lượng giữa Windows (GiB) và nhà sản xuất (GB). Sự thật ngỡ ngàng về 69GB bị 'mất tích'.",
     "priority": 64,
     "score": 94.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-12-02 15:37:45",
     "used_at": "",
     "extra": {
@@ -13055,7 +13103,8 @@
       "platform": "Windows/Mac",
       "inspired_by": "Stream1: Money Legends",
       "viral_score": 94,
-      "viral_reason": "Fun fact giải mã thắc mắc quốc dân, kích thích tranh luận cao."
+      "viral_reason": "Fun fact giải mã thắc mắc quốc dân, kích thích tranh luận cao.",
+      "dup_reason": "Trùng với video 'Tại sao mua ổ cứng 1TB cắm vào máy chỉ hiện 931GB?'."
     }
   },
   {
@@ -13094,7 +13143,7 @@
     "summary": "Tạo một thư mục đặc biệt để gom toàn bộ 200+ tùy chỉnh chuyên sâu của Windows vào một chỗ. Không cần tìm kiếm menu phức tạp nữa.",
     "priority": 52,
     "score": 89.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-12-02 15:37:45",
     "used_at": "",
     "extra": {
@@ -13103,7 +13152,8 @@
       "platform": "Windows 10/11",
       "inspired_by": "Stream1: Money Legends",
       "viral_score": 89,
-      "viral_reason": "Trò ẩn Windows cực hot, thao tác đơn giản, thu hút xem lại."
+      "viral_reason": "Trò ẩn Windows cực hot, thao tác đơn giản, thu hút xem lại.",
+      "dup_reason": "Trùng hoàn toàn video gom 200 cài đặt ẩn Windows đã đăng."
     }
   },
   {
@@ -13166,7 +13216,7 @@
     "summary": "Quạt máy tính đột ngột hú to khi không mở gì có thể là dấu hiệu dính mã độc đào coin chạy ngầm! Nhấn Win + R gõ mrt chạy trình diệt mã độc chính chủ Microsoft có sẵn miễn phí và soi GPU trong Task Manager.",
     "priority": 64,
     "score": 93.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-12-02 15:55:36",
     "used_at": "",
     "extra": {
@@ -13175,7 +13225,8 @@
       "platform": "Windows 10 / 11",
       "studio_dna": "How To Check Hidden Virus (1.74M) + Wild Boar PC (172K)",
       "viral_score": 93,
-      "viral_reason": "Cảnh báo mã độc đào coin, dùng lệnh Windows có sẵn rất hấp dẫn."
+      "viral_reason": "Cảnh báo mã độc đào coin, dùng lệnh Windows có sẵn rất hấp dẫn.",
+      "dup_reason": "Trùng với video 'Dấu hiệu PC bị lén đào coin & cách quét sạch'."
     }
   },
   {
@@ -13236,7 +13287,7 @@
     "summary": "Gõ chrome://flags lên thanh địa chỉ và bật Parallel Downloading (chia luồng tải giống IDM) cùng Back-Forward Cache: tốc độ tải file lớn trên Chrome tăng vọt hoàn toàn miễn phí không cần cài thêm app.",
     "priority": 64,
     "score": 95.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-12-02 15:55:37",
     "used_at": "",
     "extra": {
@@ -13245,7 +13296,8 @@
       "platform": "Chrome / Edge / Brave",
       "studio_dna": "Hidden Secrets of Chrome (2.65M views!)",
       "viral_score": 95,
-      "viral_reason": "Tăng tốc tải file Chrome không cần crack, dễ thực hành ngay."
+      "viral_reason": "Tăng tốc tải file Chrome không cần crack, dễ thực hành ngay.",
+      "dup_reason": "Trùng video bật Chrome flags tăng tốc tải file."
     }
   },
   {
@@ -13426,7 +13478,7 @@
     "summary": "Đừng chỉ xóa file ngoài Desktop khi bàn giao máy công ty! Mở Windows Credential Manager, đăng xuất sạch tài khoản Chrome và xóa dữ liệu trình duyệt để không ai đọc trộm thông tin cá nhân của bạn.",
     "priority": 64,
     "score": 92.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-12-02 15:56:41",
     "used_at": "",
     "extra": {
@@ -13435,7 +13487,8 @@
       "platform": "Windows 10 / 11",
       "studio_dna": "Thở Ra Wifi (>100x | 3.5M views)",
       "viral_score": 92,
-      "viral_reason": "Đánh đúng tâm lý dân văn phòng, tính bảo mật cao."
+      "viral_reason": "Đánh đúng tâm lý dân văn phòng, tính bảo mật cao.",
+      "dup_reason": "Trùng ý tưởng với video 'Trước Khi Trả Máy Tính Công Ty'."
     }
   },
   {
@@ -13584,7 +13637,7 @@
     "summary": "Fast Startup khiến máy chỉ ở trạng thái ngủ sâu, gây lỗi driver lâu dần. Tắt ngay để máy thực sự reset hoàn toàn.",
     "priority": 64,
     "score": 95.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-12-06 21:42:26",
     "used_at": "",
     "extra": {
@@ -13593,7 +13646,8 @@
       "platform": "Windows 11",
       "inspired_by": "Stream3: HowToGeek",
       "viral_score": 95,
-      "viral_reason": "Sự thật bất ngờ về Windows, kích thích xem Task Manager ngay"
+      "viral_reason": "Sự thật bất ngờ về Windows, kích thích xem Task Manager ngay",
+      "dup_reason": "Trùng video giải thích Fast Startup trên Win 11."
     }
   },
   {
@@ -13656,7 +13710,7 @@
     "summary": "Dân văn phòng cần học nhanh? AI này tự xem video YouTube, ghi chú lại ý chính và xuất ra văn bản cho bạn.",
     "priority": 40,
     "score": 82.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-12-06 21:42:26",
     "used_at": "",
     "extra": {
@@ -13665,7 +13719,8 @@
       "platform": "Web",
       "inspired_by": "Stream1: Kevin Stratvert",
       "viral_score": 82,
-      "viral_reason": "Công cụ AI tiện lợi cho học tập, lưu lại dễ dàng"
+      "viral_reason": "Công cụ AI tiện lợi cho học tập, lưu lại dễ dàng",
+      "dup_reason": "Trùng chức năng tóm tắt video với ID 82."
     }
   },
   {
@@ -13680,7 +13735,7 @@
     "summary": "Đừng để bị lừa bởi vạch sóng đầy. Chọn sai tần số là tốc độ mạng giảm hơn một nửa. Cách chọn đúng trong 10 giây.",
     "priority": 40,
     "score": 83.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-12-06 21:42:26",
     "used_at": "",
     "extra": {
@@ -13689,7 +13744,8 @@
       "platform": "Laptop",
       "inspired_by": "Stream3: HowToGeek",
       "viral_score": 83,
-      "viral_reason": "So sánh Speedtest trực quan, kích thích người xem đổi Wi-Fi ngay"
+      "viral_reason": "So sánh Speedtest trực quan, kích thích người xem đổi Wi-Fi ngay",
+      "dup_reason": "Trùng lặp với video Wi-Fi 2.4GHz vs 5GHz đã đăng."
     }
   },
   {
@@ -13704,7 +13760,7 @@
     "summary": "Chặn mọi quảng cáo trong ứng dụng và trình duyệt mà không cần cài thêm app chặn rác gây nặng máy.",
     "priority": 64,
     "score": 95.0,
-    "status": "new",
+    "status": "rejected_duplicate",
     "created_at": "2026-12-06 21:42:26",
     "used_at": "",
     "extra": {
@@ -13713,7 +13769,8 @@
       "platform": "Windows/Mobile",
       "inspired_by": "Stream2: Rob Braxman Tech",
       "viral_score": 95,
-      "viral_reason": "Chặn quảng cáo toàn PC siêu bén, hiệu quả tức thì cực cao"
+      "viral_reason": "Chặn quảng cáo toàn PC siêu bén, hiệu quả tức thì cực cao",
+      "dup_reason": "Trùng video đổi DNS chặn quảng cáo trên PC."
     }
   },
   {

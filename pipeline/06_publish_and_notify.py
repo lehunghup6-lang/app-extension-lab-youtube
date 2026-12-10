@@ -40,6 +40,18 @@ VN_TZ = timezone(timedelta(hours=7))
 LOCAL_TELEGRAM_SCRIPT = Path.home() / ".gemini" / "config" / "telegram" / "send_telegram.py"
 
 
+def _sanitize_youtube_text(text: str) -> str:
+    """YouTube Data API v3 rejects '<' and '>' in snippet.title / description / tags (HTTP 400 invalidDescription)."""
+    if not text:
+        return ""
+    s = str(text)
+    s = s.replace("<->", "↔").replace("->", "→").replace("<-", "←")
+    s = s.replace("=>", "⇒").replace("<=", "≤").replace(">=", "≥")
+    s = s.replace("<", "").replace(">", "")
+    lines = [ln for ln in s.splitlines() if ln.strip() != "-"]
+    return "\n".join(lines).strip()
+
+
 def compute_schedule_iso(time_vn: str = "11:30", fmt: str = "short") -> tuple[datetime, str]:
     """
     Pick the earliest FREE upcoming golden-hour slot (>= 30 mins ahead) matching the active Growth Phase:
@@ -175,11 +187,17 @@ def publish_via_youtube_api(
         dt_vn, publish_at_iso = compute_schedule_iso(script.get("scheduled_time_vn", "11:30"), fmt=fmt)
         sched_str = dt_vn.strftime("%Y-%m-%d %H:%M GMT+7")
 
+    safe_title = _sanitize_youtube_text(script.get("video_title", ""))[:100]
+    safe_desc = _sanitize_youtube_text(script.get("video_description", ""))[:4900]
+    safe_tags = [
+        t for t in (_sanitize_youtube_text(x)[:100] for x in script.get("tags", [])[:15])
+        if t
+    ]
     body: dict[str, Any] = {
         "snippet": {
-            "title": script["video_title"][:100],
-            "description": script["video_description"][:4900],
-            "tags": script.get("tags", [])[:15],
+            "title": safe_title,
+            "description": safe_desc,
+            "tags": safe_tags,
             "categoryId": "28",  # Science & Technology
             "defaultLanguage": "vi",
         },

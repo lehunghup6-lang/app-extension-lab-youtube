@@ -59,6 +59,18 @@ def _extract_json(text: str) -> dict[str, Any]:
     return json.loads(s)
 
 
+def _sanitize_yt_meta(text: str) -> str:
+    """YouTube Data API v3 rejects '<' and '>' in snippet.title / description (HTTP 400 invalidDescription)."""
+    if not text:
+        return ""
+    s = str(text)
+    s = s.replace("<->", "↔").replace("->", "→").replace("<-", "←")
+    s = s.replace("=>", "⇒").replace("<=", "≤").replace(">=", "≥")
+    s = s.replace("<", "").replace(">", "")
+    lines = [ln for ln in s.splitlines() if ln.strip() != "-"]
+    return "\n".join(lines).strip()
+
+
 def call_gemini_json(prompt: str, temperature: float = 0.72) -> dict[str, Any]:
     keys = load_gemini_keys()
     if not keys:
@@ -246,14 +258,16 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
         lines_u.append(f"- Kho tổng hợp toàn bộ công cụ & tiện ích miễn phí: {HUB_URL}")
         link_block = "Link tải / dùng thử:\n" + "\n".join(lines_u) + "\n\n"
     else:
-        link_block = (
-            f"Thao tác nhanh:\n- {extra.get('shortcut', clean_tool_name)}\n"
-            f"- {extra.get('command', '')}\n"
-            f"- Kho tổng hợp công cụ miễn phí của kênh: {HUB_URL}\n\n"
-        )
+        shortcut_s = _sanitize_yt_meta(extra.get("shortcut", clean_tool_name))
+        cmd_s = _sanitize_yt_meta(extra.get("command", ""))
+        tip_lines = [f"- {shortcut_s}"] if shortcut_s else []
+        if cmd_s and cmd_s != shortcut_s:
+            tip_lines.append(f"- {cmd_s}")
+        tip_lines.append(f"- Kho tổng hợp công cụ miễn phí của kênh: {HUB_URL}")
+        link_block = "Thao tác nhanh:\n" + "\n".join(tip_lines) + "\n\n"
     hashtags_str = " ".join(script.get("hashtags", ["#Shorts", "#AppExtensionLab", "#ThuThuatMayTinh"]))
-    summary_line = script.get("viewer_benefit_summary") or script.get("short_hook_summary") or item.get("summary", "")
-    pinned_q = script.get("pinned_comment", "Anh em chấm công cụ này mấy điểm trên 10? Comment bên dưới nhé.")
+    summary_line = _sanitize_yt_meta(script.get("viewer_benefit_summary") or script.get("short_hook_summary") or item.get("summary", ""))
+    pinned_q = _sanitize_yt_meta(script.get("pinned_comment", "Anh em chấm công cụ này mấy điểm trên 10? Comment bên dưới nhé."))
 
     # Rotate 4 natural human description structures so videos don't share an identical bot template
     desc_variant = abs(hash(job_id)) % 4
@@ -265,6 +279,8 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
         description = f"{summary_line}\n\n{link_block}Câu hỏi nhỏ: {pinned_q}\n\n{hashtags_str}"
     else:
         description = f"{summary_line}\n\n{link_block}Xem đủ bộ công cụ mình gom sẵn tại {HUB_URL}. {pinned_q}\n\n{hashtags_str}"
+    description = _sanitize_yt_meta(description)
+    script["video_title"] = _sanitize_yt_meta(script.get("video_title") or item["title"])[:95]
 
     voice_id = _pick_ab_voice(pillar, slot, fmt="short")
     script.update(
@@ -489,9 +505,9 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
         parts_h = [script.get("thumb_line1", ""), script.get("thumb_line2", ""), script.get("thumb_line3", "")]
         script["thumb_headline"] = " ".join(x.strip() for x in parts_h if x and x.strip())[:34]
 
-    # Strip any accidental #Shorts from long-form title/hashtags
+    # Strip any accidental #Shorts from long-form title/hashtags and sanitize '<' / '>' for YouTube API
     raw_title = re.sub(r"\s*#shorts\b", "", script.get("video_title") or topic["title"], flags=re.IGNORECASE).strip()
-    script["video_title"] = raw_title[:95]
+    script["video_title"] = _sanitize_yt_meta(raw_title)[:95]
     clean_hashtags = [h for h in script.get("hashtags", ["#AppExtensionLab", "#PhanMemHay", "#ThuThuatMayTinh"]) if "#shorts" not in h.lower()]
     if "#AppExtensionLab" not in clean_hashtags:
         clean_hashtags.insert(0, "#AppExtensionLab")
@@ -518,9 +534,9 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
         ("Tài nguyên & công cụ chính thức trong video:\n" + "\n".join(link_lines) + "\n") if link_lines else ""
     ) + f"Kho tổng hợp toàn bộ công cụ miễn phí của kênh: {HUB_URL}"
 
-    summary_line = script.get("viewer_benefit_summary") or topic.get("angle", "")
-    pinned_q = script.get("pinned_comment", "Anh em đã thử bước nào hiệu quả nhất? Comment chia sẻ bên dưới nhé.")
-    description = (
+    summary_line = _sanitize_yt_meta(script.get("viewer_benefit_summary") or topic.get("angle", ""))
+    pinned_q = _sanitize_yt_meta(script.get("pinned_comment", "Anh em đã thử bước nào hiệu quả nhất? Comment chia sẻ bên dưới nhé."))
+    description = _sanitize_yt_meta(
         f"{summary_line}\n\n"
         f"{links_block}\n\n"
         f"{{{{CHAPTERS}}}}\n\n"

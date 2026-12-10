@@ -324,105 +324,155 @@ def _url_cooldown_key(url_norm: str) -> tuple[str, str]:
 
 
 def pick_next_item(preferred_pillars: list[str] | None = None, exclude_ids: set[int] | None = None) -> dict[str, Any] | None:
-    """Smart Selector with ~35% My-Apps Promo Pacing & Cross-Source URL/Domain Cooldown:
-    - Never spams your own apps or the exact same tool/domain back-to-back across promo & organic slots!
-    - Every 3rd video (~33-35% share, 4-5 Shorts/week), auto-picks an unused angle from your own apps
-      (`source='my_app_promo'` or `priority >= 100`) while respecting per-app & URL cooldown (`min_gap = 4`).
-    - Otherwise picks the top-scoring organic topic matching the slot's preferred pillars without repeating
-      any URL or dedicated app domain used in the last 4 videos or earlier in the same batch.
+    """Organic-First Smart Selector (~10% Max Promo Cap + 30-Short Per-App Cooldown + Lifetime Tool Dedup):
+    - Prioritizes 90% pure viral organic value (security alerts, PC fun facts, free tools) so YouTube NEVER
+      throttles the channel for repetitive self-promotion!
+    - Allows AT MOST 1 self-promo Short after every 9 organic Shorts (~10% share = 1-2 promos/week).
+    - Enforces a 30-Short cooldown per `app_id` AND picks the LEAST-PROMOTED app first (never loops the same 2 apps!).
+    - Blocks organic items whose URL, dedicated app host, or core entity has EVER been uploaded before!
     """
     init_store()
     excl = list(exclude_ids or set())
     excl_sql = f"AND id NOT IN ({','.join('?' for _ in excl)})" if excl else ""
     with get_conn() as conn:
-        # Check recent video cadence (last 4 videos) to enforce balanced promo ratio + domain cooldown
-        recent_rows = conn.execute(
+        # 1. Inspect recent 30 SHORTS ONLY (never confused by Long Videos with item_id=NULL!)
+        recent_shorts = conn.execute(
             """
             SELECT v.item_id, i.source, i.extra_json, i.url_norm
             FROM videos v
             LEFT JOIN items i ON v.item_id = i.id
-            ORDER BY v.id DESC LIMIT 4
+            WHERE v.format = 'short'
+            ORDER BY v.id DESC LIMIT 30
             """
         ).fetchall()
         recent_promo_flags = [
-            (r["source"] in ("my_app_promo", "priority_promo")) for r in recent_rows
+            (r["source"] in ("my_app_promo", "priority_promo")) for r in recent_shorts
         ]
-        recent_app_ids: set[str] = set()
-        recent_urls: set[str] = set()
-        recent_hosts: set[str] = set()
-
-        def _record_recent(url_norm: str, extra_json: str) -> None:
-            u, hk = _url_cooldown_key(url_norm)
-            if u:
-                recent_urls.add(u)
-            if hk:
-                recent_hosts.add(hk)
+        recent_app_ids_30: set[str] = set()
+        for r in recent_shorts:
             try:
-                ex = json.loads(extra_json or "{}")
+                ex = json.loads(r["extra_json"] or "{}")
                 if ex.get("app_id"):
-                    recent_app_ids.add(ex["app_id"])
+                    recent_app_ids_30.add(ex["app_id"])
             except Exception:
                 pass
 
-        for r in recent_rows:
-            _record_recent(r["url_norm"] or "", r["extra_json"] or "{}")
+        # Historical per-app upload count so least-promoted apps ALWAYS go before over-promoted ones!
+        app_hist_counts: dict[str, int] = {}
+        for r in conn.execute(
+            """
+            SELECT i.extra_json FROM videos v
+            JOIN items i ON v.item_id = i.id
+            WHERE i.source IN ('my_app_promo', 'priority_promo')
+            """
+        ).fetchall():
+            try:
+                aid = json.loads(r["extra_json"] or "{}").get("app_id")
+                if aid:
+                    app_hist_counts[aid] = app_hist_counts.get(aid, 0) + 1
+            except Exception:
+                pass
 
+        # 2. Lifetime uploaded organic URL / dedicated-host / entity_key blocklist (ZERO duplicate tools!)
+        used_urls: set[str] = set()
+        used_hosts: set[str] = set()
+        used_entities: set[str] = set()
+        for r in conn.execute(
+            """
+            SELECT i.url_norm, i.entity_key, i.source
+            FROM videos v JOIN items i ON v.item_id = i.id
+            WHERE v.status IN ('uploaded', 'scripted', 'rendered') AND i.status != 'new'
+            """
+        ).fetchall():
+            u, hk = _url_cooldown_key(r["url_norm"] or "")
+            if u:
+                used_urls.add(u)
+            if hk:
+                used_hosts.add(hk)
+            if r["source"] not in ("my_app_promo", "priority_promo") and (r["entity_key"] or "").strip():
+                used_entities.add(r["entity_key"].strip())
+
+        # Also block URLs/apps/entities already picked earlier in the same daily batch (`exclude_ids`)
+        batch_app_ids: set[str] = set()
+        batch_has_promo = False
         if excl:
             for r in conn.execute(
-                f"SELECT url_norm, extra_json FROM items WHERE id IN ({','.join('?' for _ in excl)})",
+                f"SELECT source, url_norm, entity_key, extra_json FROM items WHERE id IN ({','.join('?' for _ in excl)})",
                 excl,
             ).fetchall():
-                _record_recent(r["url_norm"] or "", r["extra_json"] or "{}")
+                if r["source"] in ("my_app_promo", "priority_promo"):
+                    batch_has_promo = True
+                u, hk = _url_cooldown_key(r["url_norm"] or "")
+                if u:
+                    used_urls.add(u)
+                if hk:
+                    used_hosts.add(hk)
+                if (r["entity_key"] or "").strip():
+                    used_entities.add(r["entity_key"].strip())
+                try:
+                    aid = json.loads(r["extra_json"] or "{}").get("app_id")
+                    if aid:
+                        batch_app_ids.add(aid)
+                except Exception:
+                    pass
 
-        def _is_on_cooldown(cand: Any) -> bool:
-            u, hk = _url_cooldown_key(cand["url_norm"] or "")
-            if u and u in recent_urls:
-                return True
-            if hk and hk in recent_hosts:
-                return True
-            try:
-                ex = json.loads(cand["extra_json"] or "{}")
-                if ex.get("app_id") and ex["app_id"] in recent_app_ids:
-                    return True
-            except Exception:
-                pass
-            return False
-
-        # Decide if this slot should feature a user-owned promo (whenever neither of the last 2 videos was a promo)
-        promo_due = not any(recent_promo_flags[:2])
+        # 3. STRICT 10% PROMO CAP: At most 1 self-promo Short after 9 consecutive organic Shorts (and max 1 per batch!)
+        promo_due = (not batch_has_promo) and (len(recent_promo_flags) >= 9) and (not any(recent_promo_flags[:9]))
         if promo_due:
             promo_cands = conn.execute(
-                f"SELECT * FROM items WHERE status = 'new' AND priority >= 100 {excl_sql} ORDER BY priority DESC, score DESC, id ASC LIMIT 25",
+                f"SELECT * FROM items WHERE status = 'new' AND priority >= 100 {excl_sql} ORDER BY priority DESC, score DESC, id ASC LIMIT 80",
                 excl,
             ).fetchall()
+            eligible_promos = []
             for cand in promo_cands:
-                if not _is_on_cooldown(cand):
-                    return dict(cand)
-            if promo_cands:
-                return dict(promo_cands[0])
+                try:
+                    aid = json.loads(cand["extra_json"] or "{}").get("app_id", "")
+                except Exception:
+                    aid = ""
+                if aid and (aid in recent_app_ids_30 or aid in batch_app_ids):
+                    continue
+                eligible_promos.append((app_hist_counts.get(aid, 0), -int(cand["priority"]), -float(cand["score"]), cand))
+            if eligible_promos:
+                eligible_promos.sort(key=lambda x: (x[0], x[1], x[2]))
+                return dict(eligible_promos[0][3])
 
-        # Organic high-retention pick matching preferred pillars (respecting URL/domain cooldown)
+        # 4. 90% ORGANIC VIRAL FIRST: strictly skip any URL, dedicated app host, or entity_key EVER uploaded before!
+        def _is_organic_duplicate(cand: Any) -> bool:
+            u, hk = _url_cooldown_key(cand["url_norm"] or "")
+            if u and u in used_urls:
+                return True
+            if hk and hk in used_hosts:
+                return True
+            ek = (cand["entity_key"] or "").strip()
+            if ek and ek in used_entities:
+                return True
+            return False
+
         if preferred_pillars:
             ph = ",".join("?" for _ in preferred_pillars)
             org_cands = conn.execute(
-                f"SELECT * FROM items WHERE status = 'new' AND priority < 100 AND pillar IN ({ph}) {excl_sql} ORDER BY priority DESC, score DESC, id ASC LIMIT 25",
+                f"SELECT * FROM items WHERE status = 'new' AND priority < 100 AND pillar IN ({ph}) {excl_sql} ORDER BY priority DESC, score DESC, id ASC LIMIT 60",
                 [*preferred_pillars, *excl],
             ).fetchall()
             for cand in org_cands:
-                if not _is_on_cooldown(cand):
+                if not _is_organic_duplicate(cand):
                     return dict(cand)
-            if org_cands:
-                return dict(org_cands[0])
 
-        # Fallback: any unused item respecting cooldown first
-        fb_cands = conn.execute(
-            f"SELECT * FROM items WHERE status = 'new' {excl_sql} ORDER BY score DESC, id ASC LIMIT 25",
+        # Fallback: ANY fresh unused organic item across all pillars (NEVER fall back to spamming promos!)
+        fb_org = conn.execute(
+            f"SELECT * FROM items WHERE status = 'new' AND priority < 100 {excl_sql} ORDER BY priority DESC, score DESC, id ASC LIMIT 80",
             excl,
         ).fetchall()
-        for cand in fb_cands:
-            if not _is_on_cooldown(cand):
+        for cand in fb_org:
+            if not _is_organic_duplicate(cand):
                 return dict(cand)
-        return dict(fb_cands[0]) if fb_cands else None
+
+        # Last-resort fallback only if entire organic bank is 100% exhausted
+        fb_any = conn.execute(
+            f"SELECT * FROM items WHERE status = 'new' {excl_sql} ORDER BY score DESC, id ASC LIMIT 1",
+            excl,
+        ).fetchone()
+        return dict(fb_any) if fb_any else None
 
 
 def pick_next_hook() -> dict[str, str]:

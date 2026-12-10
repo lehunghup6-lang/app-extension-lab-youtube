@@ -1,14 +1,15 @@
 {
   "_huong_dan": [
     "Danh sach cac Chrome Extension / App chinh chu cua kenh App & Extension Lab.",
-    "Moi ung dung co enabled: true se tu dong duoc promo_multiplier.py nhan ban thanh 15 goc quay viral khac nhau (tong 90+ video quang ba doc ban), xen ke thong minh ~35% (4-5 Shorts/tuan) voi khoang nghi 3 video giua 2 lan nhac cung 1 app."
+    "Quy tac tang truong ben vung: Ty le quang ba app ca nhan gioi han toi da ~10% (1 Short promo sau moi 9 Short organic, cach nhau toi thieu 30 Shorts cho cung 1 app va uu tien app it duoc len song nhat)."
   ],
-  "promo_ratio_target": 0.35,
-  "min_gap_between_same_app_videos": 3,
+  "promo_ratio_target": 0.10,
+  "min_gap_between_same_app_videos": 30,
   "my_apps": [
     {
       "id": "gmaps_moto",
-      "enabled": true,
+      "enabled": false,
+      "pause_reason": "Da quang ba qua day (9 Shorts + 2 Longs trong 12 ngay dau) - tam nghi de kenh phuc hoi de xuat organic.",
       "pillar": "extensions",
       "name": "Chỉ Đường Xe Máy trên Máy Tính - Google Maps",
       "url": "https://chiduongxemay.netlify.app",
@@ -24,7 +25,7 @@
       "speed_metric": "Bật nút Xe máy trong 1 giây ngay trên laptop",
       "free_tier_note": "Cài miễn phí 100% trên Chrome Web Store",
       "cta_keyword": "Tìm 'Chỉ Đường Xe Máy Google Maps' trên Chrome Web Store hoặc xem link tại chiduongxemay.netlify.app",
-      "priority": 195
+      "priority": 180
     },
     {
       "id": "stealth_pip",
@@ -44,7 +45,7 @@
       "speed_metric": "Ẩn hiện siêu mượt trong 0.1 giây theo vị trí chuột",
       "free_tier_note": "Cài miễn phí trực tiếp trên Chrome Web Store",
       "cta_keyword": "Tìm 'Xem Video Nổi Ẩn Hiện Theo Chuột' trên Chrome Web Store hoặc xem tại xemvideonoi.netlify.app",
-      "priority": 190
+      "priority": 180
     },
     {
       "id": "stand_up_buddy",
@@ -64,7 +65,7 @@
       "speed_metric": "45 giây giãn cơ cứu cột sống ngay tại bàn làm việc",
       "free_tier_note": "Miễn phí hoàn toàn cho trình duyệt Chrome và Edge",
       "cta_keyword": "Truy cập nhacdungday.pages.dev để cài ngay tiện ích Đứng Dậy Thôi!",
-      "priority": 185
+      "priority": 180
     },
     {
       "id": "yt_truyen_epub",
@@ -88,7 +89,7 @@
       "cta_keyword": "Vào ngay taitruyentuyoutube.pages.dev dùng miễn phí (bản Chrome Extension sắp lên Chrome Web Store!)",
       "extension_status": "Coming soon — Chrome Extension đang chờ duyệt trên Chrome Web Store; người dùng mở trực tiếp bản Web miễn phí tại taitruyentuyoutube.pages.dev trong lúc chờ.",
       "marketing_guidelines": "QUY TẮC TRUYỀN THÔNG BẮT BUỘC: (1) Luôn nêu trải nghiệm cụ thể (mốc giờ 01:25:30, tải sẵn 45–60p mất 4G vẫn nghe, Link giờ ẩn, 8 font Việt/AMOLED, phím S cuộn mượt, 211 web truyện sạch quảng cáo). (2) Khi nhắc Chrome Extension BẮT BUỘC nói rõ 'sắp ra mắt / đang chờ duyệt Chrome Web Store' và mời dùng ngay bản Web miễn phí, TUYỆT ĐỐI KHÔNG nói đã cài được từ Chrome Web Store. (3) Không nhắc tính năng nội bộ/chủ sở hữu hay mã nguồn.",
-      "priority": 192,
+      "priority": 180,
       "custom_angles": [
         {
           "angle_id": "yt_12h_to_epub",
@@ -220,7 +221,7 @@
       "speed_metric": "Lọc sạch ảnh và bài viết trong thớt 100 trang chỉ 1 click",
       "free_tier_note": "Miễn phí hoàn toàn tại xamvoz.netlify.app",
       "cta_keyword": "Truy cập xamvoz.netlify.app để tải tiện ích XamVoz Page Navigator",
-      "priority": 175
+      "priority": 180
     }
   ]
 }

@@ -451,37 +451,6 @@
       "used_at": "2026-12-10 00:07:01"
     },
     {
-      "id": "deep_04_yt_truyen_epub_toan_tap",
-      "mode": "deep_dive_howto",
-      "pillar": "extensions",
-      "title": "Hướng Dẫn Toàn Tập Tải Truyện YouTube 12 Tiếng Thành Sách EPUB & Nghe Offline 60 Phút",
-      "angle": "1 sản phẩm duy nhất (taitruyentuyoutube.pages.dev): Đi sâu từ A đến Z cách biến video/playlist YouTube 12+ tiếng và 211 web truyện thành sách EPUB 3.0 hoặc nghe TTS tắt màn hình khi mất 4G (Chrome Extension sắp ra mắt).",
-      "featured_my_app": "yt_truyen_epub",
-      "chapters": [
-        {
-          "name": "Phần 1: Dán link Video/Playlist 12+ tiếng -> Xuất EPUB 3.0 & lọc rác Tiên Hiệp",
-          "url": "https://taitruyentuyoutube.pages.dev",
-          "note": "Tự gộp trọn bộ Playlist, lọc sạch lời mời Like/Sub, chuẩn hóa thuật ngữ Tiên Hiệp và dựng bìa dọc 600x900 chuẩn Kindle/Boox"
-        },
-        {
-          "name": "Phần 2: Link giờ ẩn đầu chương & Nhảy mốc giờ (?t=) đúng câu đang nghe",
-          "url": "https://taitruyentuyoutube.pages.dev/doc",
-          "note": "Nhập mốc 01:25:30 để nhảy thẳng tới dòng chữ đang nghe dở, hoặc chạm tiêu đề chương trên EPUB mở lại đúng giây YouTube"
-        },
-        {
-          "name": "Phần 3: Nghe TTS tắt màn hình tải sẵn 30-60p Offline & giữ Bluetooth 30p",
-          "url": "https://taitruyentuyoutube.pages.dev/doc",
-          "note": "Ra ngoài mất 4G vẫn nghe liền mạch 60 phút, tự dọn cache nhẹ máy, hẹn giờ ngủ tự lặp và giữ kết nối AirPods 30p khi dừng"
-        },
-        {
-          "name": "Phần 4: Đọc 211 web truyện sạch quảng cáo, phím S trên PC & Chrome Extension sắp ra mắt",
-          "url": "https://taitruyentuyoutube.pages.dev/nhap-truyen",
-          "note": "Đọc truyện web không popup, giữ phím S cuộn mượt tự qua chương trên laptop; bản Chrome Extension đang chờ duyệt Store"
-        }
-      ],
-      "status": "new"
-    },
-    {
       "id": "deep_05_windows_bi_an_lich_su_con_1tb",
       "mode": "tech_explainer",
       "pillar": "pc_tips",
@@ -513,32 +482,32 @@
       "status": "new"
     },
     {
-      "id": "deep_06_chan_quang_cao_toan_mang_dns",
+      "id": "deep_17_bay_tai_phan_mem_gia_mao_google",
       "mode": "deep_dive_howto",
-      "pillar": "apps",
-      "title": "Cách Chặn Sạch Quảng Cáo Trên Cả Máy Tính & Điện Thoại Miễn Phí Không Cần Cài App Nặng Máy",
-      "angle": "1 chủ đề duy nhất về chặn quảng cáo & pop-up sạch an toàn ở tầng DNS kết hợp tiện ích nhẹ chuẩn Manifest V3.",
+      "pillar": "pc_tips",
+      "title": "Đừng Tải UniKey, WinRAR, OBS Từ Quảng Cáo Google: Cách Né 100% Web Giả Mạo & Tự Cài Sạch",
+      "angle": "1 chủ đề duy nhất về an toàn cài phần mềm trên Windows: Giải mã bẫy quảng cáo Google giả mạo UniKey/OBS đánh cắp tài khoản và cách cài phần mềm sạch tuyệt đối.",
       "featured_my_app": "",
       "chapters": [
         {
-          "name": "Phần 1: Vì sao quảng cáo pop-up làm chậm máy & dễ dẫn vào link giả mạo?",
+          "name": "Phần 1: Chiêu lừa quảng cáo Google giả trang chủ UniKey, OBS, Notepad++",
           "url": "",
-          "note": "Script theo dõi và pop-up nhảy tab ngốn tới 40% băng thông tải trang và ẩn chứa rủi ro lừa đảo"
+          "note": "Kẻ xấu mua từ khóa top đầu Google gắn link tải giống hệt trang thật nhưng đính kèm mã độc đánh cắp cookie Facebook/ngân hàng"
         },
         {
-          "name": "Phần 2: Đổi đúng 1 dòng Private DNS miễn phí chặn quảng cáo toàn điện thoại",
+          "name": "Phần 2: 3 dấu hiệu nhận diện tên miền giả trong 5 giây & kiểm tra qua VirusTotal",
+          "url": "https://www.virustotal.com/",
+          "note": "Soi đuôi tên miền, nhãn Được tài trợ và thả file cài hoặc link tải lên VirusTotal quét bằng 70 trình diệt virus"
+        },
+        {
+          "name": "Phần 3: Cài mọi phần mềm chính chủ không cần lên Google bằng lệnh winget",
           "url": "",
-          "note": "Dùng dns.adguard-dns.com trong cài đặt mạng Android/iOS chặn quảng cáo ngay ở tầng tên miền không cần cài app"
+          "note": "Mở Terminal Windows gõ winget install để tải trực tiếp từ kho xác thực Microsoft, sạch 100% không kèm phần mềm rác"
         },
         {
-          "name": "Phần 3: Dùng NextDNS tùy biến bộ lọc chặn mã độc cho cả Windows & Wi-Fi",
-          "url": "https://nextdns.io/",
-          "note": "Thiết lập DNS mã hóa miễn phí trên Windows 11 giúp chặn cả tên miền lừa đảo ngân hàng lẫn quảng cáo"
-        },
-        {
-          "name": "Phần 4: Kết hợp uBlock Origin Lite chuẩn Manifest V3 siêu nhẹ cho Chrome",
-          "url": "https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh",
-          "note": "Làm sạch khung trống quảng cáo trên trang web và giúp trình duyệt tải trang nhanh hơn rõ rệt"
+          "name": "Phần 4: Dùng UniGetUI quản lý & cập nhật đồng loạt mọi app Windows bằng 1 click",
+          "url": "https://www.marticliment.com/unigetui/",
+          "note": "Giao diện trực quan dùng nhân Winget cho người không thích gõ lệnh, tự báo bản vá bảo mật mới nhất"
         }
       ],
       "status": "new"
@@ -575,32 +544,94 @@
       "status": "new"
     },
     {
-      "id": "deep_08_gmaps_xe_may_pc_toan_tap",
+      "id": "deep_18_bao_mat_anh_gps_link_lua_dao",
       "mode": "deep_dive_howto",
-      "pillar": "extensions",
-      "title": "Hướng Dẫn Bật Chỉ Đường Xe Máy Google Maps Trên Máy Tính & Tính Tiền Xăng Tự Động 2026",
-      "angle": "1 công cụ duy nhất (chiduongxemay.netlify.app): Đi sâu từ lỗi Google Maps PC ẩn nút xe máy đến cách cài, né cao tốc và ước tính chi phí xăng chuẩn giá VN.",
-      "featured_my_app": "gmaps_moto",
+      "pillar": "pc_tips",
+      "title": "Gửi Ảnh Gốc Qua Mạng Là Tự Nộp Địa Chỉ Nhà? 4 Lỗ Hổng Riêng Tư Ai Cũng Đang Dính",
+      "angle": "1 chủ đề duy nhất về bảo vệ danh tính cá nhân khi gửi ảnh và bấm link trên điện thoại/máy tính, nối tiếp các chủ đề bảo mật được xem nhiều nhất kênh.",
+      "featured_my_app": "",
       "chapters": [
         {
-          "name": "Phần 1: Vì sao Google Maps máy tính ẩn nút Xe máy & rủi ro đi nhầm cao tốc?",
-          "url": "https://chiduongxemay.netlify.app",
-          "note": "Bản web mặc định chỉ ưu tiên ô tô hoặc đi bộ, khiến người xem đường trên laptop rất dễ tính sai lộ trình cấm 2 bánh"
+          "name": "Phần 1: Metadata EXIF trong ảnh chụp điện thoại đang tiết lộ chính xác tọa độ nhà bạn",
+          "url": "",
+          "note": "Ảnh gửi dạng tệp gốc giữ nguyên tọa độ GPS, giờ chụp và tên máy; bất kỳ ai tải về đều xem được vị trí trên bản đồ"
         },
         {
-          "name": "Phần 2: Cài tiện ích Chỉ Đường Xe Máy miễn phí trong 5 giây từ Chrome Web Store",
-          "url": "https://chromewebstore.google.com/detail/oloiocnkignocghnmhaabaflikjfemee",
-          "note": "Cài đặt 1 click siêu nhẹ, hoạt động tự động ngay khi mở Google Maps không cần cấu hình rườm rà"
+          "name": "Phần 2: Cách xóa sạch GPS & siêu dữ liệu ảnh trong 3 giây trên iPhone, Android và Windows",
+          "url": "",
+          "note": "Tắt Vị trí trong mục Tùy chọn khi chia sẻ trên iPhone, hoặc chuột phải Properties → Remove Properties trên Windows"
         },
         {
-          "name": "Phần 3: Chọn lộ trình 2 bánh né cao tốc, né phà & xem giao thông thực tế",
-          "url": "https://chiduongxemay.netlify.app",
-          "note": "Mở khóa trực tiếp chế độ Two-Wheeler nguyên bản của Google Maps với thời gian di chuyển chuẩn cho xe máy"
+          "name": "Phần 3: Bẫy link rút gọn & trang giả mạo ngân hàng — Cách soi link thật trước khi bấm",
+          "url": "https://wheregoes.com/",
+          "note": "Dùng WhereGoes giải mã link rút gọn và kiểm tra trang đăng nhập giả bằng Netcraft / VirusTotal trước khi nhập mật khẩu"
         },
         {
-          "name": "Phần 4: Tự tính tiền xăng chi tiết theo bảng giá xăng Việt Nam mới nhất",
-          "url": "https://chiduongxemay.netlify.app",
-          "note": "Nhập mức tiêu hao nhiên liệu của xe để biết ngay số lít xăng và tổng chi phí cho cả chuyến đi"
+          "name": "Phần 4: Kiểm tra email cá nhân có bị lộ mật khẩu trên dark web hay chưa",
+          "url": "https://haveibeenpwned.com/",
+          "note": "Tra cứu miễn phí tại Have I Been Pwned để biết dịch vụ nào từng bị rò rỉ dữ liệu và đổi ngay mật khẩu dùng chung"
+        }
+      ],
+      "status": "new"
+    },
+    {
+      "id": "deep_06_chan_quang_cao_toan_mang_dns",
+      "mode": "deep_dive_howto",
+      "pillar": "apps",
+      "title": "Cách Chặn Sạch Quảng Cáo Trên Cả Máy Tính & Điện Thoại Miễn Phí Không Cần Cài App Nặng Máy",
+      "angle": "1 chủ đề duy nhất về chặn quảng cáo & pop-up sạch an toàn ở tầng DNS kết hợp tiện ích nhẹ chuẩn Manifest V3.",
+      "featured_my_app": "",
+      "chapters": [
+        {
+          "name": "Phần 1: Vì sao quảng cáo pop-up làm chậm máy & dễ dẫn vào link giả mạo?",
+          "url": "",
+          "note": "Script theo dõi và pop-up nhảy tab ngốn tới 40% băng thông tải trang và ẩn chứa rủi ro lừa đảo"
+        },
+        {
+          "name": "Phần 2: Đổi đúng 1 dòng Private DNS miễn phí chặn quảng cáo toàn điện thoại",
+          "url": "",
+          "note": "Dùng dns.adguard-dns.com trong cài đặt mạng Android/iOS chặn quảng cáo ngay ở tầng tên miền không cần cài app"
+        },
+        {
+          "name": "Phần 3: Dùng NextDNS tùy biến bộ lọc chặn mã độc cho cả Windows & Wi-Fi",
+          "url": "https://nextdns.io/",
+          "note": "Thiết lập DNS mã hóa miễn phí trên Windows 11 giúp chặn cả tên miền lừa đảo ngân hàng lẫn quảng cáo"
+        },
+        {
+          "name": "Phần 4: Kết hợp uBlock Origin Lite chuẩn Manifest V3 siêu nhẹ cho Chrome",
+          "url": "https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh",
+          "note": "Làm sạch khung trống quảng cáo trên trang web và giúp trình duyệt tải trang nhanh hơn rõ rệt"
+        }
+      ],
+      "status": "new"
+    },
+    {
+      "id": "deep_19_cuu_file_word_mat_khau_wifi_pc",
+      "mode": "deep_dive_howto",
+      "pillar": "pc_tips",
+      "title": "4 Lệnh Cứu Nguy Tích Tắc Trên Windows: Cứu File Word Quên Lưu, Xem Mật Khẩu Wi-Fi & Sửa Lỗi Hệ Thống",
+      "angle": "1 chủ đề duy nhất: Bộ 4 thao tác cấp cứu khẩn cấp có sẵn trên Windows 10/11 giúp xử lý sự cố văn phòng mà không cần gọi thợ hay cài app lạ.",
+      "featured_my_app": "",
+      "chapters": [
+        {
+          "name": "Phần 1: Cứu file Word/Excel quên bấm Ctrl+S khi máy sập nguồn mất điện",
+          "url": "",
+          "note": "Vào File → Info → Manage Document → Recover Unsaved Documents để mở lại bản nháp AutoRecover lưu ngầm"
+        },
+        {
+          "name": "Phần 2: Xem lại mật khẩu Wi-Fi đang kết nối trên laptop Windows 11 trong 10 giây",
+          "url": "",
+          "note": "Vào Settings → Network & Internet → Wi-Fi → Manage known networks → View Wi-Fi security key không cần phần mềm"
+        },
+        {
+          "name": "Phần 3: Khởi động lại card màn hình bị treo đen bằng Win + Ctrl + Shift + B",
+          "url": "",
+          "note": "Tổ hợp phím chính chủ Windows reset driver đồ họa trong 1 giây mà không làm mất bài tập hay file đang mở"
+        },
+        {
+          "name": "Phần 4: Tự sửa file hệ thống Windows bị lỗi vặt bằng 1 dòng lệnh sfc /scannow",
+          "url": "",
+          "note": "Mở Command Prompt quyền Admin chạy sfc /scannow để Windows tự đối chiếu và thay thế file lỗi nguyên bản"
         }
       ],
       "status": "new"
@@ -632,99 +663,6 @@
           "name": "Phần 4: PDFgear — Sửa trực tiếp chữ & chuyển PDF sang Word thay Adobe Acrobat",
           "url": "https://www.pdfgear.com/",
           "note": "Chỉnh sửa nội dung, ký tên, nén và gộp PDF hoàn toàn miễn phí không giới hạn số lượt"
-        }
-      ],
-      "status": "new"
-    },
-    {
-      "id": "deep_10_ai_manga_translator_toan_tap",
-      "mode": "deep_dive_howto",
-      "pillar": "ai_tools",
-      "title": "Hướng Dẫn Dịch Truyện Tranh Manga & Manhwa Bản Raw Bằng AI Ngay Trên Chrome Miễn Phí",
-      "angle": "1 sản phẩm duy nhất (AI Manga Translator): Từ cách cài, dịch đè khung thoại tiếng Nhật/Hàn/Trung tự động đến mẹo gắn Gemini Key miễn phí dịch vô hạn.",
-      "featured_my_app": "ai_manga_translator",
-      "chapters": [
-        {
-          "name": "Phần 1: Nỗi khổ đọc Manga/Manhwa bản raw phải chụp ảnh chuyển sang Google Dịch",
-          "url": "https://chromewebstore.google.com/detail/jphfnnjdaaekkgpgaghjjjpleealfljp",
-          "note": "Mất mạch cảm xúc, dịch sát nghĩa khô cứng và tốn hàng chục phút cho một chương truyện"
-        },
-        {
-          "name": "Phần 2: Cài AI Manga Translator & dùng ngay 100 trang AI miễn phí mỗi tuần",
-          "url": "https://chromewebstore.google.com/detail/jphfnnjdaaekkgpgaghjjjpleealfljp",
-          "note": "Bấm 1 nút dịch trực tiếp tiếng Việt đè gọn đẹp lên đúng bong bóng thoại ngay trên trang đọc truyện"
-        },
-        {
-          "name": "Phần 3: Chế độ khoanh vùng dịch tức thì cho ảnh chữ khó & hiệu ứng nền",
-          "url": "https://chromewebstore.google.com/detail/jphfnnjdaaekkgpgaghjjjpleealfljp",
-          "note": "Kéo chọn bất kỳ khung hình hoặc tài liệu tranh ảnh nào cần dịch sâu mà không bỏ sót lời chú thích"
-        },
-        {
-          "name": "Phần 4: Mẹo gắn Gemini API Key cá nhân miễn phí để dịch vô hạn không giới hạn",
-          "url": "https://chromewebstore.google.com/detail/jphfnnjdaaekkgpgaghjjjpleealfljp",
-          "note": "Hướng dẫn dán khóa miễn phí từ Google AI Studio để đọc thoải mái cả bộ truyện trăm chương"
-        }
-      ],
-      "status": "new"
-    },
-    {
-      "id": "deep_11_stealth_pip_toan_tap",
-      "mode": "deep_dive_howto",
-      "pillar": "extensions",
-      "title": "Cách Vừa Làm Excel/Word Vừa Xem YouTube Góc Màn Hình Tự Ẩn Khi Rê Chuột (Stealth PiP)",
-      "angle": "1 công cụ duy nhất (xemvideonoi.netlify.app): Giải quyết triệt để vấn đề xem video/bài giảng song song khi làm việc mà không bị khung viền che chữ.",
-      "featured_my_app": "stealth_pip",
-      "chapters": [
-        {
-          "name": "Phần 1: Vì sao khung PiP mặc định của trình duyệt rất vướng khi làm việc?",
-          "url": "https://xemvideonoi.netlify.app",
-          "note": "Thanh viền dày che mất ô số liệu, không tự tránh chuột và thường bị ngắt khi chuyển sang tab khác"
-        },
-        {
-          "name": "Phần 2: Cài Stealth PiP & bật video nổi không viền trong 0.1 giây với Alt + P",
-          "url": "https://chromewebstore.google.com/detail/mlkiaffdkhbmjnabalggmdfffjkbgjhk",
-          "note": "Tách gọn khung video trơn không thanh tiêu đề đặt bất kỳ góc nào trên màn hình làm việc"
-        },
-        {
-          "name": "Phần 3: Tự ẩn trong suốt khi rê chuột ra ngoài & bấm xuyên qua không gián đoạn",
-          "url": "https://xemvideonoi.netlify.app",
-          "note": "Chỉnh độ mờ trong suốt tùy ý giúp vừa theo dõi bài giảng vừa gõ Excel/code mượt mà"
-        },
-        {
-          "name": "Phần 4: Video tự đi theo xuyên suốt mọi tab trình duyệt & mẹo dùng thực tế",
-          "url": "https://xemvideonoi.netlify.app",
-          "note": "Chuyển tab tra tài liệu liên tục mà video vẫn bám theo ổn định không cần bật lại từng trang"
-        }
-      ],
-      "status": "new"
-    },
-    {
-      "id": "deep_12_dung_day_thoi_cuu_cot_song",
-      "mode": "deep_dive_howto",
-      "pillar": "extensions",
-      "title": "Ngồi Máy Tính 8 Tiếng Đau Lưng Mỏi Mắt? Thiết Lập Chuẩn 20-20-20 & Tiện Ích Nhắc Đứng Dậy",
-      "angle": "1 công cụ duy nhất (nhacdungday.pages.dev): Xây thói quen giãn cơ 45 giây, uống nước và bảo vệ mắt khoa học ngay tại bàn làm việc văn phòng.",
-      "featured_my_app": "stand_up_buddy",
-      "chapters": [
-        {
-          "name": "Phần 1: Tác hại thầm lặng khi ngồi lì trước màn hình 3-4 tiếng không nghỉ",
-          "url": "https://nhacdungday.pages.dev",
-          "note": "Khô mắt, thoái hóa đốt sống cổ và giảm tập trung rõ rệt nếu không có chu kỳ nghỉ ngắn chuẩn y khoa"
-        },
-        {
-          "name": "Phần 2: Cài tiện ích Đứng Dậy Thôi! nhắc giãn cơ 45 giây & nghỉ mắt 20-20-20",
-          "url": "https://nhacdungday.pages.dev",
-          "note": "Tự động đếm giờ uống nước, nhìn xa 6 mét trong 20 giây và gợi ý động tác giãn cổ vai gáy ngay tại chỗ"
-        },
-        {
-          "name": "Phần 3: Chế độ Phạt Mờ màn hình kèm Bé Cột Sống trị bệnh cố làm thêm 5 phút",
-          "url": "https://nhacdungday.pages.dev",
-          "note": "Làm mờ nhẹ trình duyệt giúp bạn thực sự dừng tay đứng dậy thay vì tắt thông báo rồi ngồi tiếp"
-        },
-        {
-          "name": "Phần 4: Phím tắt Sếp Tới (Esc / Alt+Shift+H) ẩn màn hình nhắc trong tích tắc",
-          "url": "https://nhacdungday.pages.dev",
-          "note": "Cực kỳ tâm lý cho dân văn phòng: đang chia sẻ màn hình hay họp đột xuất bấm 1 phím là sạch bóng"
         }
       ],
       "status": "new"
@@ -823,6 +761,68 @@
       "status": "new"
     },
     {
+      "id": "deep_12_dung_day_thoi_cuu_cot_song",
+      "mode": "deep_dive_howto",
+      "pillar": "extensions",
+      "title": "Ngồi Máy Tính 8 Tiếng Đau Lưng Mỏi Mắt? Thiết Lập Chuẩn 20-20-20 & Tiện Ích Nhắc Đứng Dậy",
+      "angle": "1 công cụ duy nhất (nhacdungday.pages.dev): Xây thói quen giãn cơ 45 giây, uống nước và bảo vệ mắt khoa học ngay tại bàn làm việc văn phòng.",
+      "featured_my_app": "stand_up_buddy",
+      "chapters": [
+        {
+          "name": "Phần 1: Tác hại thầm lặng khi ngồi lì trước màn hình 3-4 tiếng không nghỉ",
+          "url": "https://nhacdungday.pages.dev",
+          "note": "Khô mắt, thoái hóa đốt sống cổ và giảm tập trung rõ rệt nếu không có chu kỳ nghỉ ngắn chuẩn y khoa"
+        },
+        {
+          "name": "Phần 2: Cài tiện ích Đứng Dậy Thôi! nhắc giãn cơ 45 giây & nghỉ mắt 20-20-20",
+          "url": "https://nhacdungday.pages.dev",
+          "note": "Tự động đếm giờ uống nước, nhìn xa 6 mét trong 20 giây và gợi ý động tác giãn cổ vai gáy ngay tại chỗ"
+        },
+        {
+          "name": "Phần 3: Chế độ Phạt Mờ màn hình kèm Bé Cột Sống trị bệnh cố làm thêm 5 phút",
+          "url": "https://nhacdungday.pages.dev",
+          "note": "Làm mờ nhẹ trình duyệt giúp bạn thực sự dừng tay đứng dậy thay vì tắt thông báo rồi ngồi tiếp"
+        },
+        {
+          "name": "Phần 4: Phím tắt Sếp Tới (Esc / Alt+Shift+H) ẩn màn hình nhắc trong tích tắc",
+          "url": "https://nhacdungday.pages.dev",
+          "note": "Cực kỳ tâm lý cho dân văn phòng: đang chia sẻ màn hình hay họp đột xuất bấm 1 phím là sạch bóng"
+        }
+      ],
+      "status": "new"
+    },
+    {
+      "id": "deep_10_ai_manga_translator_toan_tap",
+      "mode": "deep_dive_howto",
+      "pillar": "ai_tools",
+      "title": "Hướng Dẫn Dịch Truyện Tranh Manga & Manhwa Bản Raw Bằng AI Ngay Trên Chrome Miễn Phí",
+      "angle": "1 sản phẩm duy nhất (AI Manga Translator): Từ cách cài, dịch đè khung thoại tiếng Nhật/Hàn/Trung tự động đến mẹo gắn Gemini Key miễn phí dịch vô hạn.",
+      "featured_my_app": "ai_manga_translator",
+      "chapters": [
+        {
+          "name": "Phần 1: Nỗi khổ đọc Manga/Manhwa bản raw phải chụp ảnh chuyển sang Google Dịch",
+          "url": "https://chromewebstore.google.com/detail/jphfnnjdaaekkgpgaghjjjpleealfljp",
+          "note": "Mất mạch cảm xúc, dịch sát nghĩa khô cứng và tốn hàng chục phút cho một chương truyện"
+        },
+        {
+          "name": "Phần 2: Cài AI Manga Translator & dùng ngay 100 trang AI miễn phí mỗi tuần",
+          "url": "https://chromewebstore.google.com/detail/jphfnnjdaaekkgpgaghjjjpleealfljp",
+          "note": "Bấm 1 nút dịch trực tiếp tiếng Việt đè gọn đẹp lên đúng bong bóng thoại ngay trên trang đọc truyện"
+        },
+        {
+          "name": "Phần 3: Chế độ khoanh vùng dịch tức thì cho ảnh chữ khó & hiệu ứng nền",
+          "url": "https://chromewebstore.google.com/detail/jphfnnjdaaekkgpgaghjjjpleealfljp",
+          "note": "Kéo chọn bất kỳ khung hình hoặc tài liệu tranh ảnh nào cần dịch sâu mà không bỏ sót lời chú thích"
+        },
+        {
+          "name": "Phần 4: Mẹo gắn Gemini API Key cá nhân miễn phí để dịch vô hạn không giới hạn",
+          "url": "https://chromewebstore.google.com/detail/jphfnnjdaaekkgpgaghjjjpleealfljp",
+          "note": "Hướng dẫn dán khóa miễn phí từ Google AI Studio để đọc thoải mái cả bộ truyện trăm chương"
+        }
+      ],
+      "status": "new"
+    },
+    {
       "id": "deep_16_xamvoz_luot_dien_dan_sieu_toc",
       "mode": "deep_dive_howto",
       "pillar": "extensions",
@@ -852,6 +852,102 @@
         }
       ],
       "status": "new"
+    },
+    {
+      "id": "deep_04_yt_truyen_epub_toan_tap",
+      "mode": "deep_dive_howto",
+      "pillar": "extensions",
+      "title": "Hướng Dẫn Toàn Tập Tải Truyện YouTube 12 Tiếng Thành Sách EPUB & Nghe Offline 60 Phút",
+      "angle": "1 sản phẩm duy nhất (taitruyentuyoutube.pages.dev): Đi sâu từ A đến Z cách biến video/playlist YouTube 12+ tiếng và 211 web truyện thành sách EPUB 3.0 hoặc nghe TTS tắt màn hình khi mất 4G (Chrome Extension sắp ra mắt).",
+      "featured_my_app": "yt_truyen_epub",
+      "chapters": [
+        {
+          "name": "Phần 1: Dán link Video/Playlist 12+ tiếng → Xuất EPUB 3.0 & lọc rác Tiên Hiệp",
+          "url": "https://taitruyentuyoutube.pages.dev",
+          "note": "Tự gộp trọn bộ Playlist, lọc sạch lời mời Like/Sub, chuẩn hóa thuật ngữ Tiên Hiệp và dựng bìa dọc 600x900 chuẩn Kindle/Boox"
+        },
+        {
+          "name": "Phần 2: Link giờ ẩn đầu chương & Nhảy mốc giờ (?t=) đúng câu đang nghe",
+          "url": "https://taitruyentuyoutube.pages.dev/doc",
+          "note": "Nhập mốc 01:25:30 để nhảy thẳng tới dòng chữ đang nghe dở, hoặc chạm tiêu đề chương trên EPUB mở lại đúng giây YouTube"
+        },
+        {
+          "name": "Phần 3: Nghe TTS tắt màn hình tải sẵn 30-60p Offline & giữ Bluetooth 30p",
+          "url": "https://taitruyentuyoutube.pages.dev/doc",
+          "note": "Ra ngoài mất 4G vẫn nghe liền mạch 60 phút, tự dọn cache nhẹ máy, hẹn giờ ngủ tự lặp và giữ kết nối AirPods 30p khi dừng"
+        },
+        {
+          "name": "Phần 4: Đọc 211 web truyện sạch quảng cáo, phím S trên PC & Chrome Extension sắp ra mắt",
+          "url": "https://taitruyentuyoutube.pages.dev/nhap-truyen",
+          "note": "Đọc truyện web không popup, giữ phím S cuộn mượt tự qua chương trên laptop; bản Chrome Extension đang chờ duyệt Store"
+        }
+      ],
+      "status": "paused_over_promoted",
+      "pause_reason": "App da co 2 Video Dai + 4-9 Shorts trong 12 ngay dau - tam dung de uu tien organic."
+    },
+    {
+      "id": "deep_08_gmaps_xe_may_pc_toan_tap",
+      "mode": "deep_dive_howto",
+      "pillar": "extensions",
+      "title": "Hướng Dẫn Bật Chỉ Đường Xe Máy Google Maps Trên Máy Tính & Tính Tiền Xăng Tự Động 2026",
+      "angle": "1 công cụ duy nhất (chiduongxemay.netlify.app): Đi sâu từ lỗi Google Maps PC ẩn nút xe máy đến cách cài, né cao tốc và ước tính chi phí xăng chuẩn giá VN.",
+      "featured_my_app": "gmaps_moto",
+      "chapters": [
+        {
+          "name": "Phần 1: Vì sao Google Maps máy tính ẩn nút Xe máy & rủi ro đi nhầm cao tốc?",
+          "url": "https://chiduongxemay.netlify.app",
+          "note": "Bản web mặc định chỉ ưu tiên ô tô hoặc đi bộ, khiến người xem đường trên laptop rất dễ tính sai lộ trình cấm 2 bánh"
+        },
+        {
+          "name": "Phần 2: Cài tiện ích Chỉ Đường Xe Máy miễn phí trong 5 giây từ Chrome Web Store",
+          "url": "https://chromewebstore.google.com/detail/oloiocnkignocghnmhaabaflikjfemee",
+          "note": "Cài đặt 1 click siêu nhẹ, hoạt động tự động ngay khi mở Google Maps không cần cấu hình rườm rà"
+        },
+        {
+          "name": "Phần 3: Chọn lộ trình 2 bánh né cao tốc, né phà & xem giao thông thực tế",
+          "url": "https://chiduongxemay.netlify.app",
+          "note": "Mở khóa trực tiếp chế độ Two-Wheeler nguyên bản của Google Maps với thời gian di chuyển chuẩn cho xe máy"
+        },
+        {
+          "name": "Phần 4: Tự tính tiền xăng chi tiết theo bảng giá xăng Việt Nam mới nhất",
+          "url": "https://chiduongxemay.netlify.app",
+          "note": "Nhập mức tiêu hao nhiên liệu của xe để biết ngay số lít xăng và tổng chi phí cho cả chuyến đi"
+        }
+      ],
+      "status": "paused_over_promoted",
+      "pause_reason": "App da co 2 Video Dai + 4-9 Shorts trong 12 ngay dau - tam dung de uu tien organic."
+    },
+    {
+      "id": "deep_11_stealth_pip_toan_tap",
+      "mode": "deep_dive_howto",
+      "pillar": "extensions",
+      "title": "Cách Vừa Làm Excel/Word Vừa Xem YouTube Góc Màn Hình Tự Ẩn Khi Rê Chuột (Stealth PiP)",
+      "angle": "1 công cụ duy nhất (xemvideonoi.netlify.app): Giải quyết triệt để vấn đề xem video/bài giảng song song khi làm việc mà không bị khung viền che chữ.",
+      "featured_my_app": "stealth_pip",
+      "chapters": [
+        {
+          "name": "Phần 1: Vì sao khung PiP mặc định của trình duyệt rất vướng khi làm việc?",
+          "url": "https://xemvideonoi.netlify.app",
+          "note": "Thanh viền dày che mất ô số liệu, không tự tránh chuột và thường bị ngắt khi chuyển sang tab khác"
+        },
+        {
+          "name": "Phần 2: Cài Stealth PiP & bật video nổi không viền trong 0.1 giây với Alt + P",
+          "url": "https://chromewebstore.google.com/detail/mlkiaffdkhbmjnabalggmdfffjkbgjhk",
+          "note": "Tách gọn khung video trơn không thanh tiêu đề đặt bất kỳ góc nào trên màn hình làm việc"
+        },
+        {
+          "name": "Phần 3: Tự ẩn trong suốt khi rê chuột ra ngoài & bấm xuyên qua không gián đoạn",
+          "url": "https://xemvideonoi.netlify.app",
+          "note": "Chỉnh độ mờ trong suốt tùy ý giúp vừa theo dõi bài giảng vừa gõ Excel/code mượt mà"
+        },
+        {
+          "name": "Phần 4: Video tự đi theo xuyên suốt mọi tab trình duyệt & mẹo dùng thực tế",
+          "url": "https://xemvideonoi.netlify.app",
+          "note": "Chuyển tab tra tài liệu liên tục mà video vẫn bám theo ổn định không cần bật lại từng trang"
+        }
+      ],
+      "status": "paused_over_promoted",
+      "pause_reason": "App da co 2 Video Dai + 4-9 Shorts trong 12 ngay dau - tam dung de uu tien organic."
     }
   ]
 }

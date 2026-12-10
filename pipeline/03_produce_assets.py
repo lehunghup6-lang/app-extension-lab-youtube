@@ -491,10 +491,11 @@ def generate_ai_illustration(prompt: str, out_path: Path, width: int = 768, heig
         except Exception:
             return None
 
-    # 1. Primary: Cloudflare Workers AI Leonardo Lucid Origin (native crisp 9:16 vertical 768x1344!)
+    # 1. Primary: Cloudflare Workers AI (4-step neuron-efficient chain: Lucid Origin -> SDXL Lightning -> FLUX.1-schnell)
     if acct and tok:
         cf_models = [
-            ("@cf/leonardo/lucid-origin", {"prompt": full_prompt, "width": width, "height": height, "steps": 8}),
+            ("@cf/leonardo/lucid-origin", {"prompt": full_prompt, "width": width, "height": height, "steps": 4}),
+            ("@cf/bytedance/stable-diffusion-xl-lightning", {"prompt": full_prompt, "num_steps": 4}),
             ("@cf/black-forest-labs/flux-1-schnell", {"prompt": full_prompt, "steps": 4}),
         ]
         for model, payload in cf_models:
@@ -516,30 +517,49 @@ def generate_ai_illustration(prompt: str, out_path: Path, width: int = 768, heig
                         saved = _save_validated(base64.b64decode(b64))
                         if saved:
                             print(f"[stage3] AI illustration OK ({model.split('/')[-1]}): {out_path.name}")
+                            time.sleep(1.2)
                             return saved
                 else:
                     saved = _save_validated(raw)
                     if saved:
                         print(f"[stage3] AI illustration OK ({model.split('/')[-1]}): {out_path.name}")
+                        time.sleep(1.2)
                         return saved
             except Exception as exc:
                 print(f"[stage3] CF AI {model.split('/')[-1]} skipped: {str(exc)[:140]}")
+                if "429" in str(exc):
+                    time.sleep(1.0)
 
-    # 2. Zero-key fallback: Pollinations.ai
+    # 2. Zero-key CC0/commercial real tech photography fallback via Openverse API (replaces dead Pollinations 402!)
     try:
-        q = urllib.parse.quote(full_prompt[:420])
-        seed = abs(hash(full_prompt)) % 999999
-        req = urllib.request.Request(
-            f"https://image.pollinations.ai/prompt/{q}?width={width}&height={height}&nologo=true&seed={seed}",
-            headers={"User-Agent": "Mozilla/5.0"},
-        )
-        with urllib.request.urlopen(req, timeout=45) as resp:
-            saved = _save_validated(resp.read())
-            if saved:
-                print(f"[stage3] AI illustration OK (pollinations): {out_path.name}")
-                return saved
+        stop_w = {
+            "vertical", "widescreen", "dramatic", "photorealistic", "editorial", "illustrating",
+            "strictly", "zero", "text", "words", "letters", "watermark", "lighting", "studio",
+            "cinema", "cinematic", "ultra", "sharp", "right", "left", "half", "frame", "space",
+            "smooth", "dark", "moody", "with", "from", "that", "this", "into", "over", "near",
+            "glowing", "neon", "rim", "shot", "image", "subject", "background", "modern", "sleek",
+        }
+        toks = [w for w in re.findall(r"[a-zA-Z]{4,}", prompt.lower()) if w not in stop_w]
+        q_terms = " ".join(dict.fromkeys(toks[:3])) or "computer technology desk"
+        ov_url = f"https://api.openverse.org/v1/images/?q={urllib.parse.quote(q_terms)}&license_type=commercial&page_size=6"
+        req = urllib.request.Request(ov_url, headers={"User-Agent": "AppExtensionLab/1.0"})
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            results = (json.loads(resp.read().decode("utf-8")).get("results") or [])
+        for cand in results:
+            img_u = (cand.get("url") or "").strip()
+            if not img_u or img_u.lower().endswith(".svg"):
+                continue
+            try:
+                ireq = urllib.request.Request(img_u, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(ireq, timeout=18) as iresp:
+                    saved = _save_validated(iresp.read())
+                    if saved:
+                        print(f"[stage3] Fallback photo OK (openverse '{q_terms}'): {out_path.name}")
+                        return saved
+            except Exception:
+                continue
     except Exception as exc:
-        print(f"[stage3] Pollinations fallback skipped: {str(exc)[:120]}")
+        print(f"[stage3] Openverse fallback skipped: {str(exc)[:120]}")
     return None
 
 
@@ -561,7 +581,8 @@ def capture_visuals_for_job(script: dict[str, Any], visuals_dir: Path) -> tuple[
         if thumb_art:
             arts.append(thumb_art)
         s_prompts = [p.strip() for p in (script.get("scene_image_prompts") or []) if isinstance(p, str) and p.strip()]
-        for idx, sp in enumerate(s_prompts[:3]):
+        # Cap extra scene AI arts to 2 (plus cover = 3 total) to stay safely inside CF free daily neuron budget!
+        for idx, sp in enumerate(s_prompts[:2]):
             ap = generate_ai_illustration(sp, visuals_dir / f"scene_art_{idx}.png", width=768, height=1344, for_cover=False)
             if ap:
                 arts.append(ap)
@@ -942,8 +963,10 @@ def capture_long_visuals_for_job(script: dict[str, Any], visuals_dir: Path) -> t
         else:
             chap_web.append(([], "Windows 11", ""))
 
-    # 3. Generate unique 16:9 cinematic editorial art per scene (up to 6 bespoke beats: intro + 4 chapters + key demos)
+    # 3. Generate neuron-smart 16:9 cinematic editorial art (1 cover + at most 1 bespoke art per chapter = max 5 images/Long!)
+    # Reusing thumb_art for intro & outro ensures strong click-to-hook continuity AND cuts CF AI calls in half!
     generated_scene_arts: dict[int, Path] = {}
+    chapter_art_cache: dict[int, Path] = {}
     for sc_idx, sc in enumerate(scenes):
         role = sc.get("role", "")
         ti = max(0, min(len(chapters) - 1, int(sc.get("tool_index", 0)))) if chapters else 0
@@ -951,15 +974,20 @@ def capture_long_visuals_for_job(script: dict[str, Any], visuals_dir: Path) -> t
         has_rich_web = (ti < len(chap_web)) and bool(chap_web[ti][0])
         if role == "tool_demo" and has_rich_web:
             continue
-        if role == "outro" and thumb_art:
+        if role in ("intro", "outro") and thumb_art:
             generated_scene_arts[sc_idx] = thumb_art
+            continue
+        # Share 1 bespoke 16:9 chapter illustration across paired tool_intro / tool_demo scenes (when no rich web demo)
+        if ti in chapter_art_cache:
+            generated_scene_arts[sc_idx] = chapter_art_cache[ti]
             continue
         vp = (sc.get("visual_prompt") or "").strip()
         if not vp:
             ch_txt = chapters[ti].get("name", "") if chapters else script.get("item_title", "")
             vp = f"widescreen 16:9 dramatic photorealistic editorial tech documentary shot illustrating {ch_txt[:100]} — {sc.get('key_point', '')[:90]}, dramatic studio rim lighting, 8k, strictly zero text, no letters, no words"
-        art_p = generate_ai_illustration(vp, visuals_dir / f"scene_{sc_idx:02d}_art.png", width=1280, height=720, for_cover=False)
+        art_p = generate_ai_illustration(vp, visuals_dir / f"chap_{ti:02d}_art.png", width=1280, height=720, for_cover=False)
         if art_p:
+            chapter_art_cache[ti] = art_p
             generated_scene_arts[sc_idx] = art_p
 
     # Fallback card only if Cloudflare AI AND web capture are both completely offline
@@ -1062,6 +1090,7 @@ def run_stage_3(job_dir: Path, voice: str = TTS_VOICE_PRIMARY) -> dict[str, Any]
                     continue
                 seen_ts.add(ts_lbl)
                 ct = (entry["meta"].get("chapter_title") or ("Mở đầu" if role == "intro" else ("Tổng kết" if role == "outro" else f"Mục {entry['index']}"))).strip()
+                ct = ct.replace("->", "→").replace("<-", "←").replace("<", "").replace(">", "")
                 chap_lines.append(f"{ts_lbl} {ct}")
         chapters_block = "Mục lục nhanh:\n" + "\n".join(chap_lines) if chap_lines else ""
         if "{{CHAPTERS}}" in script.get("video_description", ""):
