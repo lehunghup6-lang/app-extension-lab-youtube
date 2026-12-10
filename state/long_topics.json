@@ -447,7 +447,8 @@
           "note": "Tắt spam thông báo từ các trang web lạ và kiểm tra quyền truy cập dữ liệu của các extension đã cài"
         }
       ],
-      "status": "new"
+      "status": "used",
+      "used_at": "2026-12-10 00:07:01"
     },
     {
       "id": "deep_04_yt_truyen_epub_toan_tap",

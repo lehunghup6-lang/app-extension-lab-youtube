@@ -9295,9 +9295,9 @@
     "summary": "Đánh giá thực tế tính năng Tự động đi theo xuyên suốt mọi tab trình duyệt mà không bị ngắt quãng video trên Xem Video Nổi Ẩn Hiện Theo Chuột (Stealth PiP) — Cài miễn phí trực tiếp trên Chrome Web Store.",
     "priority": 186,
     "score": 98.2,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:55:58",
-    "used_at": "",
+    "used_at": "2026-12-10 00:03:05",
     "extra": {
       "is_my_app": true,
       "app_id": "stealth_pip",
@@ -11081,9 +11081,9 @@
     "summary": "Phần mềm dựng video mã nguồn mở miễn phí 100%, không gắn logo, không đòi gói Pro cho người mới làm YouTube và TikTok.",
     "priority": 68,
     "score": 96.5,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 17:59:29",
-    "used_at": "",
+    "used_at": "2026-12-10 00:06:55",
     "extra": {
       "preferred_hook": "free_killer",
       "series": "Thay Thế Phần Mềm Crack"
@@ -12301,9 +12301,9 @@
     "summary": "Nhấn Win + R gõ ncpa.cpl, bấm đúp vào Wi-Fi chọn Wireless Properties -> Security -> tích Show characters là hiện rõ mật khẩu Wi-Fi ngay lập tức.",
     "priority": 77,
     "score": 99.6,
-    "status": "new",
+    "status": "rendered",
     "created_at": "2026-12-01 10:24:28",
-    "used_at": "",
+    "used_at": "2026-12-10 00:05:10",
     "extra": {
       "preferred_hook": "time_saved_metric",
       "shortcut": "Win + R -> ncpa.cpl",
