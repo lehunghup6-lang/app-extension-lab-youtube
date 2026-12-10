@@ -525,18 +525,12 @@ def _fetch_reddit_top(sub: str, pillar_hint: str, min_ups: int = 180, limit: int
 
 
 def harvest_pre_youtube_leads() -> list[dict[str, Any]]:
-    """Tier 2: Pull fresh Pre-YouTube tech, security & PC stories before VN YouTubers cover them!"""
-    leads: list[dict[str, Any]] = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
-        futs = [ex.submit(_fetch_one_rss_feed, nm, u, p, 7) for nm, u, p in PRE_YOUTUBE_TECH_FEEDS]
-        for sub, p, mu in REDDIT_TECH_SUBS:
-            futs.append(ex.submit(_fetch_reddit_top, sub, p, mu, 5))
-        for f in concurrent.futures.as_completed(futs):
-            try:
-                leads.extend(f.result())
-            except Exception:
-                continue
-    return leads
+    """Tier 2: Pull fresh Pre-YouTube leads via unified trusted_sources (Zero-VPN Reddit ArcticShift+PullPush + 6 VN Tech Press + 11 Global Security/Tech Press)!"""
+    from .trusted_sources import harvest_all_trusted_leads
+
+    pools = harvest_all_trusted_leads(reddit_per_sub=4, vn_per_feed=5, global_per_feed=4)
+    # Interleave evenly so Gemini sees balanced signal from Reddit + VN Press + Global Security/Tech Press!
+    return pools["reddit"][:12] + pools["vn_press"][:12] + pools["global_press"][:12]
 
 
 # ==================== UNIFIED GEMINI 4-AXIS ORIGINAL REMIX ====================
@@ -562,7 +556,7 @@ def synthesize_original_topics(
     ]
     sig_pre = [
         {"source": x["source"], "pillar_hint": x["pillar_hint"], "title": x["title"], "summary": x["summary"][:160]}
-        for x in pre_youtube_leads[:22]
+        for x in pre_youtube_leads[:34]
     ]
     from .dedup_store import get_conn
     with get_conn() as conn:
@@ -585,7 +579,7 @@ LUỒNG 1 — OUTLIERS BÙNG NỔ TỪ WATCHLIST (vượt 2.2x – 100x trung v�
 LUỒNG 2 — KÊNH NHỎ/MỚI VỪA BỨT PHÁ ĐƯỢC PHÁT HIỆN TOÀN CẦU TUẦN NÀY:
 {json.dumps(sig_new, ensure_ascii=False)}
 
-LUỒNG 3 — TIN/CÔNG CỤ TIỀN-YOUTUBE MỚI NÓNG (Ghacks, BleepingComputer, ArsTechnica, How-To Geek, MakeUseOf, Lifehacker, Reddit — ĐI TRƯỚC ĐỐI THỦ VN 1–4 TUẦN!):
+LUỒNG 3 — TIN/CÔNG CỤ TIỀN-YOUTUBE MỚI NÓNG (Reddit ArcticShift/PullPush + 6 báo công nghệ VN: Quản Trị Mạng/AnonyViet/GenK/VnExpress/Tinh tế + 11 trang bảo mật/công nghệ quốc tế: Malwarebytes/The Hacker News/Krebs/Windows Latest/gHacks/AlternativeTo/9to5Google/Ars Technica/It's FOSS — ĐI TRƯỚC ĐỐI THỦ VN 1–4 TUẦN!):
 {json.dumps(sig_pre, ensure_ascii=False)}
 
 KHUÔN TIÊU ĐỀ CTR CAO ĐÃ KIỂM CHỨNG:

@@ -382,56 +382,127 @@ def load_vn_mass_pain_seeds() -> int:
     return added
 
 
-def scrape_reddit_viral_tech(limit_per_sub: int = 5) -> int:
-    """Harvest HIGH-UPVOTE (>=300) consumer PC/Chrome/Software gems from curated Reddit communities."""
-    subs = [
-        ("software", "apps"),
-        ("Windows11", "pc_tips"),
-        ("chrome", "extensions"),
-        ("internetisbeautiful", "apps"),
+def scrape_reddit_viral_tech(max_ideas: int = 12) -> dict[str, Any]:
+    """Unified Trusted Multi-Source Daily Harvester (Zero-VPN Reddit + 6 VN Reputable Press + 11 Global Security/Tech Press).
+    Uses Gemini editorial curation to convert raw Reddit & press leads into crisp, non-duplicate Vietnamese viral video ideas,
+    preserving exact source provenance (`reddit_*`, `vn_*`, `global_*`)."""
+    import importlib
+    from .trusted_sources import harvest_all_trusted_leads
+
+    pools = harvest_all_trusted_leads(reddit_per_sub=4, vn_per_feed=5, global_per_feed=4)
+    reddit_leads = pools["reddit"][:14]
+    vn_leads = pools["vn_press"][:16]
+    global_leads = pools["global_press"][:14]
+    combined = reddit_leads + vn_leads + global_leads
+    if not combined:
+        return {"added": 0, "raw_leads": 0, "by_pool": {"reddit": 0, "vn_press": 0, "global_press": 0}}
+
+    keys = load_gemini_keys()
+    if not keys:
+        return {"added": 0, "raw_leads": len(combined), "note": "missing_gemini_keys"}
+
+    existing_titles = get_all_titles()[:220]
+    compact_leads = [
+        {
+            "idx": i,
+            "source_id": x["source_id"],
+            "source": x["source"],
+            "region": x["region"],
+            "pillar_hint": x["pillar_hint"],
+            "title": x["title"][:130],
+            "summary": (x.get("summary") or "")[:180],
+            "url": x.get("url") or "",
+        }
+        for i, x in enumerate(combined)
     ]
-    dev_noise = ["docker", "kubernetes", "rust ", "golang", "compiler", "linux kernel", "self-hosted", "homelab", "cli ", "sdk", "api ", "graphql"]
+
+    prompt = f"""Bạn là Biên tập viên Tuyển chọn Ý tưởng Viral cho kênh YouTube công nghệ tiếng Việt "App & Extension Lab" (khán giả đại chúng VN: dân văn phòng, sinh viên, người dùng Windows/Chrome/điện thoại phổ thông).
+
+Dưới đây là {len(compact_leads)} tin/chủ đề mới nhất từ 3 nguồn uy tín (Reddit qua ArcticShift/PullPush, 6 báo công nghệ VN: Quản Trị Mạng/AnonyViet/GenK/VnExpress/Tinh tế, và 11 trang bảo mật/công nghệ quốc tế: Malwarebytes/The Hacker News/Windows Latest/gHacks/AlternativeTo/9to5Google/It's FOSS):
+{json.dumps(compact_leads, ensure_ascii=False, indent=1)}
+
+DANH SÁCH Ý TƯỞNG ĐÃ CÓ TRONG KHO (TUYỆT ĐỐI KHÔNG CHỌN TRÙNG CHỦ ĐỀ HOẶC CÔNG CỤ):
+{chr(10).join('- ' + t for t in existing_titles)}
+
+NHIỆM VỤ:
+- Chọn tối đa {max_ideas} chủ đề ĐÁNG LÀM VIDEO NHẤT (cân bằng giữa cả 3 nhóm: Reddit + Báo công nghệ VN + Báo bảo mật/công nghệ Quốc tế).
+- Ưu tiên tuyệt đối:
+  1. Cảnh báo lỗ hổng bảo mật / virus / lừa đảo / cài đặt ngầm gây hao RAM-SSD-pin mà người dùng phổ thông VN cần sửa NGAY.
+  2. Mẹo / tính năng ẩn hữu ích trên Windows 11, Chrome, Google Maps, Facebook, Zalo, iPhone/Android.
+  3. Phần mềm/web/tiện ích miễn phí 100% thay thế app trả phí hoặc giải quyết nỗi đau thực tế.
+- LOẠI BỎ NGAY: tin đồn doanh nghiệp, review phần cứng/điện thoại, lỗ hổng máy chủ doanh nghiệp, bài hỏi đáp vu vơ, hoặc chủ đề trùng với danh sách đã có.
+- Viết lại thành ý tưởng video tiếng Việt hoàn toàn nguyên bản, tiêu đề tự nhiên sắc bén (38–78 ký tự).
+- Với `pc_tips` hoặc cảnh báo cài đặt: để `"url": ""` và điền `shortcut` / `command` / `platform` ngắn gọn (dùng `→` thay vì `->`).
+- Với `apps` / `extensions` / `ai_tools`: CHỈ điền URL trang chủ CHÍNH THỨC CÓ THẬT (`https://...`) của phần mềm/web đó (TUYỆT ĐỐI KHÔNG điền link bài báo tin tức làm `url` công cụ!).
+
+Trả về DUY NHẤT 1 JSON hợp lệ:
+{{
+  "ideas": [
+    {{
+      "lead_idx": 0,
+      "source_id": "vn_genk_thuthuat",
+      "pillar": "pc_tips",
+      "title": "...",
+      "url": "",
+      "summary": "2 câu tiếng Việt nêu rõ vấn đề/cảnh báo thật và cách xử lý cụ thể trong 30 giây.",
+      "extra": {{"shortcut": "", "command": "", "platform": "Windows 11"}}
+    }}
+  ]
+}}"""
+
+    s2 = importlib.import_module("pipeline.02_plan_and_script")
+    try:
+        res = s2.call_gemini_json(prompt, temperature=0.35)
+    except Exception as exc:
+        print(f"[stage1] trusted multi-source curation warn: {exc}")
+        return {"added": 0, "raw_leads": len(combined), "error": str(exc)[:140]}
+
+    valid_pillars = {"extensions", "apps", "pc_tips", "ai_tools"}
     added = 0
-    for sub, default_pillar in subs:
-        try:
-            resp = requests.get(
-                f"https://www.reddit.com/r/{sub}/top.json?t=month&limit=15",
-                headers={"User-Agent": "AppExtensionLabCurator/2.0 (research)"},
-                timeout=14,
-            )
-            if resp.status_code != 200:
-                continue
-            for child in resp.json().get("data", {}).get("children", []):
-                d = child.get("data") or {}
-                if d.get("over_18") or int(d.get("ups", 0)) < 250:
-                    continue
-                raw_title = (d.get("title") or "").strip()
-                if len(raw_title) < 16 or raw_title.endswith("?"):
-                    continue
-                low = raw_title.lower()
-                if any(bad in low for bad in dev_noise):
-                    continue
-                ext_url = (d.get("url") or "").strip()
-                if "reddit.com" in ext_url or "redd.it" in ext_url:
-                    ext_url = ""
-                pillar = default_pillar if not ext_url else _classify_pillar(raw_title)
-                ok, _ = add_item_dedup(
-                    title=f"[Top Reddit] {raw_title[:84]}",
-                    pillar=pillar,
-                    source=f"reddit_{sub.lower()}",
-                    url=ext_url,
-                    summary=f"Chủ đề đạt {d.get('ups', 250)}+ upvote trên r/{sub}: {raw_title}. Chuyển hóa thành video tiếng Việt thực chiến dễ hiểu.",
-                    extra={"reddit_sub": sub, "reddit_ups": int(d.get("ups", 0))},
-                    priority=28,
-                    score=84.0,
-                )
-                if ok:
-                    added += 1
-                    if added >= limit_per_sub * len(subs):
-                        return added
-        except Exception as exc:
-            print(f"[stage1] reddit r/{sub} warn: {exc}")
-    return added
+    added_by_source: dict[str, int] = {}
+    for it in (res.get("ideas") or [])[:max_ideas]:
+        title = (it.get("title") or "").strip()
+        if len(title) < 18:
+            continue
+        pillar = it.get("pillar", "pc_tips")
+        if pillar not in valid_pillars:
+            pillar = "pc_tips"
+        src_id = (it.get("source_id") or "").strip()
+        lead_idx = it.get("lead_idx")
+        ref_lead = combined[lead_idx] if isinstance(lead_idx, int) and 0 <= lead_idx < len(combined) else None
+        if not src_id and ref_lead:
+            src_id = ref_lead["source_id"]
+        src_id = src_id or "trusted_multi_source"
+
+        # Never store a news article link as a tool URL
+        cand_url = (it.get("url") or "").strip()
+        news_hosts = ("genk.vn", "vnexpress.net", "tinhte.vn", "quantrimang.com", "anonyviet.com", "malwarebytes.com", "thehackernews.com", "krebsonsecurity.com", "windowslatest.com", "ghacks.net", "9to5google.com", "arstechnica.com", "lifehacker.com", "zdnet.com", "itsfoss.com", "reddit.com")
+        if any(nh in cand_url.lower() for nh in news_hosts):
+            cand_url = ""
+
+        ex = dict(it.get("extra") or {})
+        if ref_lead:
+            ex["inspired_by"] = f"{ref_lead['source']}: {ref_lead['title'][:90]}"
+        ok, _ = add_item_dedup(
+            title=title,
+            pillar=pillar,
+            source=src_id,
+            url=cand_url,
+            summary=(it.get("summary") or "").strip()[:360],
+            extra=ex,
+            priority=46,
+            score=88.0,
+        )
+        if ok:
+            added += 1
+            added_by_source[src_id] = added_by_source.get(src_id, 0) + 1
+
+    return {
+        "added": added,
+        "raw_leads": len(combined),
+        "by_pool": {"reddit": len(reddit_leads), "vn_press": len(vn_leads), "global_press": len(global_leads)},
+        "added_by_source": added_by_source,
+    }
 
 
 def run_stage_1(refill_threshold: int = 8) -> dict[str, Any]:
@@ -442,7 +513,7 @@ def run_stage_1(refill_threshold: int = 8) -> dict[str, Any]:
         "vn_mass_pain": load_vn_mass_pain_seeds(),
         "priority_promos": load_priority_promos(),
         "curated_seed": seed_curated(),
-        "reddit_viral_tech": scrape_reddit_viral_tech(),
+        "trusted_multi_source": scrape_reddit_viral_tech(max_ideas=12),
         "competitor_youtube_rss": scrape_competitor_youtube_rss(),
         "ai_refill": {},
     }
