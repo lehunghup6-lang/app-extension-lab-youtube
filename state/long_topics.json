@@ -479,7 +479,8 @@
           "note": "Cơ chế bảo vệ TrustedInstaller khóa cứng file hệ thống cốt lõi giúp Windows không thể tự hủy chỉ bằng 1 cú Delete"
         }
       ],
-      "status": "new"
+      "status": "used",
+      "used_at": "2026-12-11 00:08:15"
     },
     {
       "id": "deep_17_bay_tai_phan_mem_gia_mao_google",
