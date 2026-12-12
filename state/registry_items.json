@@ -3143,9 +3143,9 @@
     "summary": "Cài mới Windows xong chỉ cần tick chọn 15 phần mềm quen thuộc, tải 1 file duy nhất tự cài sạch sẽ không quảng cáo.",
     "priority": 64,
     "score": 96.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:38:09",
-    "used_at": "",
+    "used_at": "2026-12-12 00:07:13",
     "extra": {
       "series": "Desktop Apps",
       "viral_score": 96,
@@ -12478,9 +12478,9 @@
     "summary": "Mở lại Word vào File -> Info -> Manage Document -> Recover Unsaved Documents để lấy lại bản nháp tự động lưu mỗi 10 phút mà không phải gõ lại từ đầu.",
     "priority": 78,
     "score": 99.7,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-12-01 10:24:31",
-    "used_at": "2026-12-08 00:05:29",
+    "used_at": "2026-12-12 00:05:55",
     "extra": {
       "preferred_hook": "pain_point_agitation",
       "shortcut": "Recover Unsaved Docs",
@@ -13336,9 +13336,9 @@
     "summary": "Thay vì mua bo mạch rời phức tạp, bạn chỉ cần nhập địa chỉ Private DNS miễn phí của AdGuard DNS hoặc NextDNS vào cài đặt mạng để chặn sạch quảng cáo pop-up trên toàn bộ ứng dụng và trình duyệt.",
     "priority": 64,
     "score": 97.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-12-02 15:55:38",
-    "used_at": "",
+    "used_at": "2026-12-12 00:04:27",
     "extra": {
       "shortcut": "dns.adguard-dns.com",
       "command": "Private DNS / NextDNS miễn phí",
@@ -14307,6 +14307,141 @@
       "trend_original_title": "Never Run Out of USB Ports Again",
       "viral_score": 76,
       "viral_reason": "Mẹo mở rộng cổng USB hữu ích cho người dùng PC."
+    }
+  },
+  {
+    "id": 664,
+    "slug": "bien-chatgpt-thanh-gia-su-tieng-anh-ca-nhan-4-ky-nang-voi-project",
+    "url_norm": "chatgpt.com",
+    "entity_key": "anh bien ca chatgpt gia",
+    "pillar": "ai_tools",
+    "source": "vn_quantrimang",
+    "title": "Biến ChatGPT thành gia sư tiếng Anh cá nhân 4 kỹ năng với Project",
+    "url": "https://chatgpt.com",
+    "summary": "Tính năng Project mới trên ChatGPT cho phép bạn tải lên tài liệu học tập và thiết lập bộ quy tắc sửa lỗi chuyên sâu. Bạn có thể luyện nghe, nói, đọc, viết và nhận phản hồi chi tiết hoàn toàn miễn phí.",
+    "priority": 52,
+    "score": 86.0,
+    "status": "new",
+    "created_at": "2026-12-12 00:03:00",
+    "used_at": "",
+    "extra": {
+      "inspired_by": "Quản Trị Mạng: [Video] Hướng dẫn tạo gia sư tiếng Anh cá nhân trên ChatGPT với tính năng Project",
+      "viral_score": 86,
+      "viral_reason": "Tính năng AI học tiếng Anh thiết thực, đại chúng."
+    }
+  },
+  {
+    "id": 665,
+    "slug": "cach-xu-ly-loi-google-bat-quet-ma-qr-xac-minh-tai-khoan-tren-may-tinh",
+    "url_norm": "",
+    "entity_key": "bat cach khoan loi ly",
+    "pillar": "pc_tips",
+    "source": "vn_anonyviet",
+    "title": "Cách xử lý lỗi Google bắt quét mã QR xác minh tài khoản trên máy tính",
+    "url": "",
+    "summary": "Khi đăng nhập tài khoản Google trên PC và gặp màn hình yêu cầu quét mã QR để xác minh danh tính, nhiều người nhầm tưởng tài khoản đã bị hack. Mẹo nhỏ này giúp bạn dùng điện thoại xác thực chính chủ thành công chỉ trong 10 giây.",
+    "priority": 46,
+    "score": 81.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-12 00:03:00",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "Windows / macOS",
+      "inspired_by": "AnonyViet: Hướng dẫn cách xác minh QR Google thành công",
+      "viral_score": 81,
+      "viral_reason": "Giải quyết đúng phiền phức khi đăng nhập Google trên PC."
+    }
+  },
+  {
+    "id": 666,
+    "slug": "nexusvox-app-go-tieng-viet-bang-giong-noi-mien-phi-offline-tren-pc",
+    "url_norm": "github.com",
+    "entity_key": "nexusvox",
+    "pillar": "apps",
+    "source": "reddit_arctic_software",
+    "title": "NexusVox: App gõ tiếng Việt bằng giọng nói miễn phí Offline trên PC",
+    "url": "https://github.com",
+    "summary": "NexusVox giúp bạn nhập liệu văn bản bằng giọng nói vào bất kỳ ứng dụng nào trên máy tính chỉ với tổ hợp phím Ctrl + Win. Toàn bộ dữ liệu được xử lý trực tiếp trên PC nên đảm bảo riêng tư và không lo lộ thông tin.",
+    "priority": 52,
+    "score": 89.0,
+    "status": "new",
+    "created_at": "2026-12-12 00:03:00",
+    "used_at": "",
+    "extra": {
+      "inspired_by": "reddit_r/software: I built a free voice typing app for Windows that runs entirely on your PC: no account, no ",
+      "viral_score": 89,
+      "viral_reason": "Gõ tiếng Việt bằng giọng nói offline miễn phí cực tiện."
+    }
+  },
+  {
+    "id": 667,
+    "slug": "meo-doi-duoi-hang-loat-file-truc-tiep-qua-menu-chuot-phai-windows-11",
+    "url_norm": "",
+    "entity_key": "chuot doi duoi file hang",
+    "pillar": "pc_tips",
+    "source": "vn_anonyviet",
+    "title": "Mẹo đổi đuôi hàng loạt file trực tiếp qua menu chuột phải Windows 11",
+    "url": "",
+    "summary": "Thay vì phải tải file lên các trang web chuyển đổi online vừa tốn thời gian vừa nguy cơ lộ dữ liệu, công cụ này tích hợp lệnh đổi định dạng file ngay trên menu Windows. Thao tác chuyển đổi định dạng tài liệu, hình ảnh hoàn tất tức thì chỉ với 1 click.",
+    "priority": 46,
+    "score": 83.0,
+    "status": "new",
+    "created_at": "2026-12-12 00:03:00",
+    "used_at": "",
+    "extra": {
+      "shortcut": "Chuột phải → Kameleo",
+      "command": "",
+      "platform": "Windows 11",
+      "inspired_by": "AnonyViet: Kameleo – Tool đổi đuôi file tích hợp chuột phải trên Win 11",
+      "viral_score": 83,
+      "viral_reason": "Mẹo đổi đuôi file qua chuột phải nhanh và an toàn."
+    }
+  },
+  {
+    "id": 668,
+    "slug": "sua-loi-task-manager-bao-sai-xung-nhip-cpu-thap-tren-windows-11",
+    "url_norm": "",
+    "entity_key": "bao cpu loi nhip sai",
+    "pillar": "pc_tips",
+    "source": "global_windowslatest",
+    "title": "Sửa lỗi Task Manager báo sai xung nhịp CPU thấp trên Windows 11",
+    "url": "",
+    "summary": "Bản cập nhật Windows 11 gần đây gặp sự cố khiến Task Manager hiển thị sai xung nhịp CPU như đang bị hạ hiệu năng trầm trọng. Đây chỉ là lỗi hiển thị giao diện phần mềm chứ không phải do phần cứng bị hỏng.",
+    "priority": 46,
+    "score": 68.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-12 00:03:00",
+    "used_at": "",
+    "extra": {
+      "inspired_by": "Windows Latest: It’s not just you if your Windows 11 PC looks underclocked after the December 2026 update,",
+      "viral_score": 68,
+      "viral_reason": "Sửa lỗi hiển thị ngách, ít người dùng quan tâm."
+    }
+  },
+  {
+    "id": 669,
+    "slug": "cap-nhat-gap-windows-11-ban-va-khan-cap-va-lo-hong-zero-day-nguy-hiem",
+    "url_norm": "",
+    "entity_key": "cap gap",
+    "pillar": "pc_tips",
+    "source": "global_windowslatest",
+    "title": "Cập nhật gấp Windows 11: Bản vá khẩn cấp vá lỗ hổng zero-day nguy hiểm",
+    "url": "",
+    "summary": "Microsoft vừa phát hành bản cập nhật khẩn cấp ngoài kế hoạch để khắc phục lỗ hổng bảo mật nghiêm trọng đang bị khai thác thực tế. Người dùng nên mở ngay cài đặt Windows Update để nâng cấp bảo vệ máy tính.",
+    "priority": 46,
+    "score": 79.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-12 00:03:00",
+    "used_at": "",
+    "extra": {
+      "shortcut": "Win + I → Windows Update",
+      "command": "",
+      "platform": "Windows 11",
+      "inspired_by": "Windows Latest: Windows 11 KB5143579 emergency update released, and you shouldn’t miss this one, as Micros",
+      "viral_score": 79,
+      "viral_reason": "Cảnh báo bảo mật gấp, thu hút lượt xem nhanh."
     }
   }
 ]

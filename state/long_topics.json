@@ -511,7 +511,8 @@
           "note": "Giao diện trực quan dùng nhân Winget cho người không thích gõ lệnh, tự báo bản vá bảo mật mới nhất"
         }
       ],
-      "status": "new"
+      "status": "used",
+      "used_at": "2026-12-12 00:07:21"
     },
     {
       "id": "deep_07_shut_down_pin_laptop_su_that",
