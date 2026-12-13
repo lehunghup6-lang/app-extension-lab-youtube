@@ -3,11 +3,11 @@
 Standalone CLI:
     python -m pipeline.build_tool_hub
 
-Generates:
-  - `hub/dist/index.html` (Homepage: 6 featured Extensions + Latest YouTube Videos + 140+ Searchable Directory)
-  - `hub/dist/cong-cu/<slug>/index.html` (Dedicated SEO pages with embedded YouTube videos, JSON-LD SoftwareApplication schema, official links & install steps)
-  - `hub/dist/sitemap.xml` (Indexes homepage + every SEO tool page for Google organic search!)
-  - `hub/dist/robots.txt`, `hub/dist/logo.png`
+Generates a clean, low-text, production-grade Light Mode hub (`frontend-ui-pro` standard):
+  - `hub/dist/index.html` (Compact Hero, Featured Products Grid, 4 Visual Video Thumbnails, 12-item Paginated Searchable Directory)
+  - `hub/dist/cong-cu/<slug>/index.html` (Dedicated SEO detail pages with embedded YouTube videos & JSON-LD schema)
+  - `hub/dist/<showcase>/index.html` (Standalone interactive showcases like `/meshcloud-cam/`)
+  - `hub/dist/sitemap.xml`, `hub/dist/robots.txt`, `hub/dist/logo.png`
 """
 from __future__ import annotations
 
@@ -21,7 +21,16 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from .common import ASSETS_DIR, CHANNEL_HANDLE, CHANNEL_NAME, HUB_URL, REGISTRY_ITEMS_JSON, REGISTRY_VIDEOS_JSON, ROOT_DIR, STATE_DIR
+from .common import (
+    ASSETS_DIR,
+    CHANNEL_HANDLE,
+    CHANNEL_NAME,
+    HUB_URL,
+    REGISTRY_ITEMS_JSON,
+    REGISTRY_VIDEOS_JSON,
+    ROOT_DIR,
+    STATE_DIR,
+)
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -29,6 +38,17 @@ if hasattr(sys.stdout, "reconfigure"):
 HUB_DIST = ROOT_DIR / "hub" / "dist"
 SHOWCASE_DIR = ROOT_DIR / "showcase"
 VN_TZ = timezone(timedelta(hours=7))
+
+# Crisp Lucide-style inline SVGs (stroke-width=1.85, zero emojis!)
+ICO_PLAY = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>'
+ICO_EXT = '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>'
+ICO_ARROW = '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>'
+ICO_BACK = '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>'
+ICO_SEARCH = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>'
+ICO_CHECK = '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
+ICO_GRID = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>'
+ICO_VIDEO = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2"/><polygon points="22 7 17 10.5 17 13.5 22 17 22 7"/></svg>'
+ICO_STAR = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
 
 
 def _slugify(text: str) -> str:
@@ -47,8 +67,45 @@ def _load_json(path: Path, default: Any) -> Any:
         return default
 
 
+def _short_blurb(text: str, max_len: int = 108) -> str:
+    """Keep homepage card copy scannable (1 concise phrase, never a wall of text)."""
+    s = re.sub(r"\s+", " ", (text or "").strip())
+    if len(s) <= max_len:
+        return s
+    cut = s[:max_len].rsplit(" ", 1)[0].rstrip(" ,;:-—–")
+    return f"{cut}…"
+
+
+def _parse_publish_dt_vn(v: dict[str, Any]) -> datetime | None:
+    raw = (v.get("scheduled_for") or v.get("created_at") or "").strip()
+    m = re.match(r"(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})(?::(\d{2}))?", raw)
+    if not m:
+        return None
+    try:
+        sec = int(m.group(3) or 0)
+        hh, mm = map(int, m.group(2).split(":"))
+        yy, mo, dd = map(int, m.group(1).split("-"))
+        return datetime(yy, mo, dd, hh, mm, sec, tzinfo=VN_TZ)
+    except Exception:
+        return None
+
+
+def _thumb_is_live(vid_id: str) -> bool:
+    import urllib.request
+
+    try:
+        req = urllib.request.Request(f"https://i.ytimg.com/vi/{vid_id}/mqdefault.jpg", method="HEAD")
+        with urllib.request.urlopen(req, timeout=4) as resp:
+            return resp.status == 200
+    except Exception:
+        return False
+
+
 def _match_video_for_tool(name: str, videos: list[dict[str, Any]]) -> dict[str, Any] | None:
-    tokens = [t for t in _slugify(name).split("-") if len(t) >= 3 and t not in ("chrome", "google", "tren", "may", "tinh", "cho", "voi", "tien", "ich")]
+    tokens = [
+        t for t in _slugify(name).split("-")
+        if len(t) >= 3 and t not in ("chrome", "google", "tren", "may", "tinh", "cho", "voi", "tien", "ich")
+    ]
     if not tokens:
         return None
     best, best_hits = None, 0
@@ -84,29 +141,29 @@ def _render_detail_page(
         is_short = video.get("format", "short") == "short"
         ratio_cls = "yt-wrap yt-short" if is_short else "yt-wrap"
         yt_embed = f"""
-        <section class="card" style="margin-top:20px;">
-          <h2>🎬 Video hướng dẫn thực tế</h2>
-          <p style="color:#475569;font-size:14.5px;margin-bottom:14px;">{html.escape(video.get('title', title))}</p>
+        <section class="card" style="margin-top:18px;">
+          <h2 class="sec-h">{ICO_VIDEO}<span>Video hướng dẫn thực tế</span></h2>
+          <p class="sub" style="margin-bottom:14px;">{html.escape(video.get('title', title))}</p>
           <div class="{ratio_cls}">
             <iframe src="https://www.youtube.com/embed/{vid_id}" title="{html.escape(title)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
           </div>
         </section>
         """
 
-    feats_html = "".join(f"<li>{html.escape(f)}</li>" for f in features if f)
-    pain_html = f'<div class="pain-box"><strong>Vấn đề giải quyết:</strong> {html.escape(pain_point)}</div>' if pain_point else ""
+    feats_html = "".join(f"<li>{html.escape(f)}</li>" for f in features[:5] if f)
+    pain_html = f'<div class="pain-box"><strong>Giải quyết vấn đề:</strong> {html.escape(pain_point)}</div>' if pain_point else ""
     raw_primary = (store_url or url or f"https://www.youtube.com/{CHANNEL_HANDLE}").strip()
     is_internal = raw_primary.startswith(f"{HUB_URL}/")
     primary_href = html.escape(raw_primary[len(HUB_URL):] if is_internal else raw_primary)
     primary_attrs = "" if is_internal else ' target="_blank" rel="noopener"'
     if "chromewebstore" in raw_primary:
-        primary_lbl = "Cài miễn phí trên Chrome Web Store ↗"
+        primary_lbl = f"<span>Cài trên Chrome Web Store</span>{ICO_EXT}"
     elif is_internal:
-        primary_lbl = "Xem trang giới thiệu &amp; Demo tương tác →"
+        primary_lbl = f"<span>Xem Demo tương tác</span>{ICO_ARROW}"
     else:
-        primary_lbl = "Mở trang chủ chính thức ↗"
+        primary_lbl = f"<span>Mở trang chính thức</span>{ICO_EXT}"
     secondary_btn = (
-        f'<a class="btn-ghost" href="{html.escape(url)}" target="_blank" rel="noopener">Trang giới thiệu chi tiết</a>'
+        f'<a class="btn-ghost" href="{html.escape(url)}" target="_blank" rel="noopener"><span>Trang giới thiệu</span>{ICO_EXT}</a>'
         if url and store_url and url != store_url
         else ""
     )
@@ -134,7 +191,7 @@ def _render_detail_page(
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{html.escape(title)} — Tải Miễn Phí &amp; Hướng Dẫn | {html.escape(CHANNEL_NAME)}</title>
+  <title>{html.escape(title)} | {html.escape(CHANNEL_NAME)}</title>
   <meta name="description" content="{html.escape(tagline[:155])}" />
   <link rel="canonical" href="{canonical}" />
   <link rel="icon" type="image/png" href="/logo.png" />
@@ -143,64 +200,76 @@ def _render_detail_page(
   <meta property="og:url" content="{canonical}" />
   <meta property="og:type" content="article" />
   <script type="application/ld+json">{ld_json}</script>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-    body {{ font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: #F8FAFC; color: #0F172A; line-height: 1.6; }}
-    .wrap {{ max-width: 860px; margin: 0 auto; padding: 24px 18px 64px; }}
-    .nav {{ display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; gap:12px; flex-wrap:wrap; }}
-    .back {{ text-decoration:none; color:#2563EB; font-weight:700; font-size:14px; }}
-    .yt-pill {{ text-decoration:none; background:#0F172A; color:#FFF; padding:8px 16px; border-radius:999px; font-weight:700; font-size:13px; }}
+    :root {{
+      --bg:#F6F8FB; --surface:#FFFFFF; --subtle:#F1F5F9; --border:#E2E8F0;
+      --ink:#0F172A; --ink-2:#334155; --muted:#64748B;
+      --primary:#2563EB; --primary-h:#1D4ED8; --primary-soft:#EFF6FF;
+      --live:#059669; --live-bg:#ECFDF5; --live-text:#065F46;
+    }}
+    *, *::before, *::after {{ box-sizing:border-box; margin:0; padding:0; }}
+    body {{ font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased; }}
+    :focus-visible {{ outline:2px solid var(--primary); outline-offset:2px; }}
+    .ico {{ width:18px; height:18px; flex-shrink:0; }}
+    .ico-sm {{ width:15px; height:15px; flex-shrink:0; }}
+    .wrap {{ max-width:820px; margin:0 auto; padding:20px 16px 56px; }}
+    .nav {{ display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; gap:12px; flex-wrap:wrap; }}
+    .back {{ display:inline-flex; align-items:center; gap:6px; text-decoration:none; color:var(--ink-2); font-weight:600; font-size:14px; padding:7px 11px; border-radius:10px; background:var(--surface); border:1px solid var(--border); transition:border-color .14s, color .14s; }}
+    .back:hover {{ border-color:var(--primary); color:var(--primary); }}
+    .yt-pill {{ display:inline-flex; align-items:center; gap:7px; text-decoration:none; background:var(--ink); color:#FFF; padding:8px 14px; border-radius:999px; font-weight:600; font-size:13px; transition:background-color .14s; }}
     .yt-pill:hover {{ background:#DC2626; }}
-    .card {{ background:#FFF; border:1.5px solid #E2E8F0; border-radius:20px; padding:26px; box-shadow:0 14px 36px -26px rgba(15,23,42,.25); }}
+    .card {{ background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; box-shadow:0 1px 2px rgba(15,23,42,.04),0 4px 12px rgba(15,23,42,.03); }}
     .badges {{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }}
-    .b-own {{ background:#ECFDF5; color:#047857; border:1px solid #A7F3D0; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:800; }}
-    .b-cat {{ background:#EFF6FF; color:#1D4ED8; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; }}
-    h1 {{ font-size:clamp(24px,3.6vw,34px); font-weight:800; line-height:1.22; margin-bottom:12px; }}
-    .lead {{ font-size:16px; color:#475569; margin-bottom:18px; }}
-    .pain-box {{ background:#FEF2F2; border-left:4px solid #EF4444; padding:12px 16px; border-radius:10px; font-size:14.5px; color:#7F1D1D; margin-bottom:18px; }}
-    ul.feats {{ padding-left:20px; display:flex; flex-direction:column; gap:8px; margin:14px 0 22px; color:#1E293B; }}
-    .cta-row {{ display:flex; gap:12px; flex-wrap:wrap; margin-top:16px; }}
-    .btn-primary {{ background:#2563EB; color:#FFF; text-decoration:none; padding:13px 22px; border-radius:12px; font-weight:800; font-size:15px; }}
-    .btn-primary:hover {{ background:#1D4ED8; }}
-    .btn-ghost {{ background:#F1F5F9; color:#0F172A; text-decoration:none; padding:13px 18px; border-radius:12px; font-weight:700; font-size:15px; }}
-    h2 {{ font-size:20px; font-weight:800; margin-bottom:10px; }}
-    .yt-wrap {{ position:relative; width:100%; padding-bottom:56.25%; border-radius:14px; overflow:hidden; background:#0F172A; }}
-    .yt-wrap.yt-short {{ max-width:340px; padding-bottom:0; height:600px; margin:0 auto; }}
+    .b-own {{ background:var(--live-bg); color:var(--live-text); border:1px solid #A7F3D0; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; }}
+    .b-cat {{ background:var(--primary-soft); color:var(--primary); padding:3px 10px; border-radius:999px; font-size:12px; font-weight:600; }}
+    h1 {{ font-size:clamp(22px,3.2vw,30px); font-weight:700; letter-spacing:-0.02em; line-height:1.22; margin-bottom:10px; }}
+    .lead {{ font-size:15px; color:var(--ink-2); margin-bottom:16px; }}
+    .sub {{ font-size:14px; color:var(--muted); }}
+    .pain-box {{ background:#FFF1F2; border-left:3px solid #E11D48; padding:11px 14px; border-radius:10px; font-size:14px; color:#881337; margin-bottom:16px; }}
+    .sec-h {{ display:flex; align-items:center; gap:8px; font-size:17px; font-weight:700; letter-spacing:-0.015em; margin-bottom:10px; }}
+    ul.feats {{ padding-left:18px; display:flex; flex-direction:column; gap:7px; margin:10px 0 18px; color:var(--ink-2); font-size:14.5px; }}
+    .free-row {{ display:inline-flex; align-items:center; gap:6px; font-size:13.5px; color:var(--live-text); font-weight:600; }}
+    .cta-row {{ display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }}
+    .btn-primary {{ display:inline-flex; align-items:center; gap:7px; background:var(--primary); color:#FFF; text-decoration:none; padding:11px 18px; border-radius:11px; font-weight:600; font-size:14.5px; transition:background-color .14s; }}
+    .btn-primary:hover {{ background:var(--primary-h); }}
+    .btn-ghost {{ display:inline-flex; align-items:center; gap:7px; background:var(--subtle); color:var(--ink); text-decoration:none; padding:11px 16px; border-radius:11px; font-weight:600; font-size:14.5px; border:1px solid var(--border); transition:border-color .14s; }}
+    .btn-ghost:hover {{ border-color:var(--primary); color:var(--primary); }}
+    .yt-wrap {{ position:relative; width:100%; padding-bottom:56.25%; border-radius:12px; overflow:hidden; background:#0F172A; }}
+    .yt-wrap.yt-short {{ max-width:330px; padding-bottom:0; height:586px; margin:0 auto; }}
     .yt-wrap iframe {{ position:absolute; inset:0; width:100%; height:100%; }}
-    .rel-row {{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }}
-    .rel-chip {{ text-decoration:none; background:#F1F5F9; color:#0F172A; padding:8px 14px; border-radius:10px; font-size:13.5px; font-weight:600; border:1px solid #E2E8F0; }}
-    .rel-chip:hover {{ border-color:#93C5FD; color:#2563EB; }}
-    footer {{ margin-top:36px; text-align:center; font-size:13px; color:#64748B; }}
+    .rel-row {{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }}
+    .rel-chip {{ text-decoration:none; background:var(--subtle); color:var(--ink-2); padding:7px 12px; border-radius:9px; font-size:13px; font-weight:600; border:1px solid var(--border); transition:border-color .14s, color .14s; }}
+    .rel-chip:hover {{ border-color:var(--primary); color:var(--primary); }}
+    footer {{ margin-top:32px; text-align:center; font-size:12.5px; color:var(--muted); }}
   </style>
 </head>
 <body>
   <div class="wrap">
     <nav class="nav">
-      <a class="back" href="/">← Quay lại Kho Công Cụ {html.escape(CHANNEL_NAME)}</a>
-      <a class="yt-pill" href="https://www.youtube.com/{html.escape(CHANNEL_HANDLE)}?sub_confirmation=1" target="_blank" rel="noopener">▶ Đăng ký kênh YouTube</a>
+      <a class="back" href="/">{ICO_BACK}<span>Kho công cụ</span></a>
+      <a class="yt-pill" href="https://www.youtube.com/{html.escape(CHANNEL_HANDLE)}?sub_confirmation=1" target="_blank" rel="noopener">{ICO_PLAY}<span>YouTube</span></a>
     </nav>
     <article class="card">
       <div class="badges">
-        {'<span class="b-own">⭐ CHÍNH CHỦ · MIỄN PHÍ 100%</span>' if is_own else ''}
+        {'<span class="b-own">Chính chủ · Miễn phí</span>' if is_own else ''}
         <span class="b-cat">{html.escape(pillar_label)}</span>
       </div>
       <h1>{html.escape(title)}</h1>
       <p class="lead">{html.escape(tagline)}</p>
       {pain_html}
-      {'<h2>Điểm nổi bật &amp; Cách dùng nhanh</h2><ul class="feats">' + feats_html + '</ul>' if feats_html else ''}
-      <p style="font-size:13.5px;color:#059669;font-weight:700;">✓ {html.escape(free_note or 'Miễn phí · Link tải chính thức an toàn')}</p>
+      {'<h2 class="sec-h">Điểm nổi bật</h2><ul class="feats">' + feats_html + '</ul>' if feats_html else ''}
+      <div class="free-row">{ICO_CHECK}<span>{html.escape(free_note or 'Miễn phí · Link chính thức')}</span></div>
       <div class="cta-row">
         <a class="btn-primary" href="{primary_href}"{primary_attrs}>{primary_lbl}</a>
         {secondary_btn}
       </div>
     </article>
     {yt_embed}
-    <section class="card" style="margin-top:20px;">
-      <h2>🧰 Công cụ miễn phí đáng dùng khác</h2>
+    <section class="card" style="margin-top:18px;">
+      <h2 class="sec-h">{ICO_GRID}<span>Công cụ khác</span></h2>
       <div class="rel-row">{rel_html}</div>
     </section>
-    <footer>Cập nhật {updated_vn} · {html.escape(CHANNEL_NAME)} ({html.escape(CHANNEL_HANDLE)})</footer>
+    <footer>Cập nhật {updated_vn} · {html.escape(CHANNEL_NAME)}</footer>
   </div>
 </body>
 </html>
@@ -221,18 +290,27 @@ def build_tool_hub() -> dict[str, Any]:
     my_apps_raw = _load_json(STATE_DIR / "my_apps.json", {}).get("my_apps", [])
     my_apps = [a for a in my_apps_raw if a.get("enabled", True)]
 
+    now_vn = datetime.now(VN_TZ)
     videos_raw = _load_json(REGISTRY_VIDEOS_JSON, [])
-    public_videos = [
-        v for v in videos_raw
-        if v.get("youtube_video_id") and v.get("status") == "uploaded"
-    ]
-    public_videos.sort(key=lambda x: x.get("created_at", ""), reverse=True)
+    public_videos: list[dict[str, Any]] = []
+    for v in videos_raw:
+        if not (v.get("youtube_video_id") and v.get("status") == "uploaded"):
+            continue
+        pub_dt = _parse_publish_dt_vn(v)
+        # Skip future-scheduled private videos so visitors never hit 404 thumbnails or Private links!
+        if pub_dt and pub_dt > now_vn:
+            continue
+        v["_pub_sort"] = pub_dt.isoformat() if pub_dt else (v.get("created_at") or "")
+        public_videos.append(v)
+    public_videos.sort(key=lambda x: x.get("_pub_sort", ""), reverse=True)
 
     items_raw = _load_json(REGISTRY_ITEMS_JSON, [])
-    seen_urls: set[str] = {a.get("url", "").rstrip("/").lower() for a in my_apps}
+    seen_urls: set[str] = {a.get("url", "").rstrip("/").lower() for a in my_apps if a.get("url")}
     directory: list[dict[str, Any]] = []
     for it in sorted(items_raw, key=lambda x: (-int(x.get("priority", 0)), -float(x.get("score", 0)))):
         if it.get("source") in ("my_app_promo", "priority_promo"):
+            continue
+        if it.get("status") in ("rejected_low_viral", "rejected_duplicate", "paused_over_promoted"):
             continue
         url = (it.get("url") or "").strip()
         if url and url.rstrip("/").lower() in seen_urls:
@@ -241,32 +319,34 @@ def build_tool_hub() -> dict[str, Any]:
             seen_urls.add(url.rstrip("/").lower())
         extra = it.get("extra") or {}
         t_clean = it.get("title", "").strip()
+        if not t_clean:
+            continue
         directory.append(
             {
                 "slug": _slugify(t_clean),
                 "title": t_clean,
                 "pillar": it.get("pillar", "apps"),
                 "url": url,
-                "summary": (it.get("summary") or "").strip(),
-                "shortcut": extra.get("shortcut", ""),
+                "summary": _short_blurb(it.get("summary") or "", 96),
+                "full_summary": (it.get("summary") or "").strip(),
+                "shortcut": (extra.get("shortcut") or "").replace("->", "→").replace("<-", "←"),
                 "platform": extra.get("platform", ""),
                 "used": it.get("status", "new") != "new",
             }
         )
-        if len(directory) >= 150:
+        if len(directory) >= 120:
             break
 
     pillar_meta = {
-        "extensions": {"label": "Chrome Extension", "color": "#2563EB", "bg": "#EFF6FF"},
-        "apps": {"label": "Phần mềm PC", "color": "#059669", "bg": "#ECFDF5"},
-        "ai_tools": {"label": "Công cụ AI", "color": "#4F46E5", "bg": "#EEF2FF"},
-        "pc_tips": {"label": "Mẹo máy tính", "color": "#D97706", "bg": "#FFFBEB"},
+        "extensions": {"label": "Extension", "color": "#1D4ED8", "bg": "#EFF6FF"},
+        "apps": {"label": "Phần mềm", "color": "#065F46", "bg": "#ECFDF5"},
+        "ai_tools": {"label": "Công cụ AI", "color": "#4338CA", "bg": "#EEF2FF"},
+        "pc_tips": {"label": "Mẹo PC", "color": "#92400E", "bg": "#FFFBEB"},
     }
 
     updated_vn = datetime.now(VN_TZ).strftime("%d/%m/%Y")
     lastmod_iso = datetime.now(VN_TZ).strftime("%Y-%m-%d")
 
-    # Build dedicated SEO detail pages for all featured apps + top 30 high-priority tools/reviewed videos!
     seo_pages_urls: list[str] = [f"{HUB_URL}/"]
 
     # Copy tracked standalone showcase landing pages (e.g. `showcase/meshcloud-cam/index.html` -> `hub/dist/meshcloud-cam/`)
@@ -313,7 +393,6 @@ def build_tool_hub() -> dict[str, Any]:
         seo_pages_urls.append(f"{HUB_URL}/cong-cu/{sl}/")
         seo_count += 1
 
-    # Also build SEO detail pages for top 30 curated directory tools (prioritizing reviewed videos + high-CTR VN tools)
     generated_slugs = {a["_slug"] for a in my_apps}
     for it in directory[:36]:
         sl = it["slug"]
@@ -322,21 +401,21 @@ def build_tool_hub() -> dict[str, Any]:
         generated_slugs.add(sl)
         it["detail_path"] = f"/cong-cu/{sl}/"
         vid_match = _match_video_for_tool(it["title"], public_videos)
-        feats = [it["summary"]]
+        feats = [it["full_summary"]] if it["full_summary"] else []
         if it.get("shortcut"):
-            feats.append(f"Phím tắt / Thao tác nhanh: {it['shortcut']}")
+            feats.append(f"Phím tắt: {it['shortcut']}")
         if it.get("platform"):
             feats.append(f"Hỗ trợ: {it['platform']}")
         d_html = _render_detail_page(
             slug=sl,
             title=it["title"],
-            tagline=it["summary"],
+            tagline=it["full_summary"],
             pillar_label=pillar_meta.get(it["pillar"], pillar_meta["apps"])["label"],
             url=it["url"],
             store_url="",
             features=feats,
             pain_point="",
-            free_note="Miễn phí · Link chính thức kiểm duyệt an toàn",
+            free_note="Miễn phí · Link chính thức an toàn",
             video=vid_match,
             is_own=False,
             updated_vn=updated_vn,
@@ -348,262 +427,322 @@ def build_tool_hub() -> dict[str, Any]:
         seo_pages_urls.append(f"{HUB_URL}/cong-cu/{sl}/")
         seo_count += 1
 
-    # Build Featured 6 Own Extensions HTML
+    # Strip full_summary from client JSON to keep payload lean
+    client_dir = [{k: v for k, v in it.items() if k != "full_summary"} for it in directory]
+
+    # Streamlined Featured Cards: 1-line title + 2-line concise summary + 2 clean buttons (ZERO bullet walls!)
     featured_cards = []
     for app in my_apps:
-        name = html.escape(app["name"])
-        tagline = html.escape(app.get("tagline", ""))
-        free_note = html.escape(app.get("free_tier_note", "Miễn phí 100%"))
+        short_name = app["name"].split("—")[0].strip()
+        blurb = _short_blurb(app.get("tagline", ""), 104)
         raw_store = (app.get("store_url", "") or app.get("url", "")).strip()
         detail_href = f"/cong-cu/{html.escape(app['_slug'])}/"
-        is_internal_showcase = raw_store.startswith(f"{HUB_URL}/")
-        card_href = html.escape(raw_store[len(HUB_URL):]) if is_internal_showcase else detail_href
-        feats = "".join(f"<li>{html.escape(f)}</li>" for f in (app.get("key_features") or [])[:3])
-        if is_internal_showcase:
-            store_btn = f'<a class="btn-primary" href="{card_href}">Xem giới thiệu &amp; Demo →</a>'
+        is_internal = raw_store.startswith(f"{HUB_URL}/")
+        card_href = html.escape(raw_store[len(HUB_URL):]) if is_internal else detail_href
+        if is_internal:
+            primary_btn = f'<a class="btn-primary" href="{card_href}"><span>Xem Demo</span>{ICO_ARROW}</a>'
+            cat_lbl = "Giải pháp 0đ"
         elif raw_store:
-            btn_lbl = "Cài miễn phí ↗" if "chromewebstore" in raw_store else "Mở trang giới thiệu ↗"
-            store_btn = f'<a class="btn-primary" href="{html.escape(raw_store)}" target="_blank" rel="noopener">{btn_lbl}</a>'
+            lbl = "Cài miễn phí" if "chromewebstore" in raw_store else "Mở công cụ"
+            primary_btn = f'<a class="btn-primary" href="{html.escape(raw_store)}" target="_blank" rel="noopener"><span>{lbl}</span>{ICO_EXT}</a>'
+            cat_lbl = pillar_meta.get(app.get("pillar", "extensions"), pillar_meta["extensions"])["label"]
         else:
-            store_btn = ""
-        web_btn = f'<a class="btn-ghost" href="{detail_href}">Hướng dẫn &amp; Video</a>'
-        card_cat = "Giải pháp tự dựng 0đ" if is_internal_showcase else pillar_meta.get(app.get('pillar', 'extensions'), pillar_meta['extensions'])['label']
+            primary_btn = ""
+            cat_lbl = pillar_meta.get(app.get("pillar", "apps"), pillar_meta["apps"])["label"]
+        secondary_btn = f'<a class="btn-ghost" href="{detail_href}">Chi tiết</a>'
         featured_cards.append(
             f"""
             <article class="app-card">
-              <div class="app-head">
-                <span class="badge-own">CHÍNH CHỦ · MIỄN PHÍ</span>
-                <span class="badge-sub">{html.escape(card_cat)}</span>
+              <div class="card-top">
+                <span class="pill-own">Miễn phí</span>
+                <span class="pill-cat">{html.escape(cat_lbl)}</span>
               </div>
-              <h3><a href="{card_href}" style="color:inherit;text-decoration:none;">{name}</a></h3>
-              <p class="app-tag">{tagline}</p>
-              <ul class="feat-list">{feats}</ul>
-              <div class="app-foot">
-                <span class="free-note">{free_note}</span>
-                <div class="btn-row">{store_btn}{web_btn}</div>
-              </div>
+              <h3><a href="{card_href}">{html.escape(short_name)}</a></h3>
+              <p class="card-desc">{html.escape(blurb)}</p>
+              <div class="card-actions">{primary_btn}{secondary_btn}</div>
             </article>
             """
         )
 
+    # Compact 4-card Visual Video Strip with VERIFIED live YouTube thumbnails (zero 404 private placeholders!)
     video_cards = []
-    for v in public_videos[:8]:
-        v_url = html.escape(v.get("youtube_url") or f"https://youtu.be/{v['youtube_video_id']}")
-        v_title = html.escape(v.get("title", ""))
-        v_fmt = "Video Dài 16:9" if v.get("format") == "long" else "Shorts"
-        v_pl = html.escape(v.get("playlist", ""))
+    for v in public_videos[:16]:
+        if len(video_cards) >= 4:
+            break
+        vid_id = html.escape(v["youtube_video_id"])
+        if not _thumb_is_live(v["youtube_video_id"]):
+            continue
+        v_url = html.escape(v.get("youtube_url") or f"https://youtu.be/{vid_id}")
+        v_title = html.escape(re.sub(r"\s*#shorts\b", "", v.get("title", ""), flags=re.IGNORECASE).strip())
+        is_long = v.get("format") == "long"
+        v_fmt = "Video 16:9" if is_long else "Shorts"
         video_cards.append(
             f"""
             <a class="vid-card" href="{v_url}" target="_blank" rel="noopener">
-              <span class="vid-pill {'vid-long' if v.get('format') == 'long' else ''}">{v_fmt}</span>
+              <div class="vid-thumb">
+                <img src="https://i.ytimg.com/vi/{vid_id}/mqdefault.jpg" alt="{v_title}" loading="lazy" />
+                <span class="vid-badge {'long' if is_long else ''}">{v_fmt}</span>
+              </div>
               <h4>{v_title}</h4>
-              <span class="vid-pl">{v_pl}</span>
             </a>
             """
         )
 
-    dir_json = json.dumps(directory, ensure_ascii=False).replace("</", "<\\/")
+    dir_json = json.dumps(client_dir, ensure_ascii=False).replace("</", "<\\/")
 
     page_html = f"""<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{html.escape(CHANNEL_NAME)} — Kho Công Cụ, Extension &amp; Phần Mềm Miễn Phí</title>
-  <meta name="description" content="Tổng hợp toàn bộ Chrome Extension chính chủ, phần mềm PC miễn phí, công cụ AI và mẹo máy tính đã review trên kênh YouTube {html.escape(CHANNEL_NAME)}." />
+  <title>{html.escape(CHANNEL_NAME)} — Kho Công Cụ &amp; Tiện Ích Miễn Phí</title>
+  <meta name="description" content="Kho tiện ích Chrome chính chủ, phần mềm PC miễn phí, công cụ AI và mẹo máy tính từ kênh {html.escape(CHANNEL_NAME)}." />
   <link rel="canonical" href="{html.escape(HUB_URL)}/" />
   <link rel="icon" type="image/png" href="/logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {{
-      --bg: #F8FAFC; --surface: #FFFFFF; --ink: #0F172A; --muted: #475569;
-      --border: #E2E8F0; --accent: #2563EB; --accent-soft: #EFF6FF; --emerald: #059669; --radius: 20px;
+      --bg:#F6F8FB; --surface:#FFFFFF; --subtle:#F1F5F9; --border:#E2E8F0; --border-s:#CBD5E1;
+      --ink:#0F172A; --ink-2:#334155; --muted:#64748B;
+      --primary:#2563EB; --primary-h:#1D4ED8; --primary-soft:#EFF6FF; --primary-b:#BFDBFE;
+      --live-bg:#ECFDF5; --live-b:#A7F3D0; --live-t:#065F46;
+      --sh-sm:0 1px 2px rgba(15,23,42,.04), 0 4px 12px rgba(15,23,42,.03);
+      --sh-md:0 2px 6px rgba(15,23,42,.05), 0 12px 28px rgba(15,23,42,.06);
     }}
-    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+    *, *::before, *::after {{ box-sizing:border-box; margin:0; padding:0; }}
     body {{
-      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at 85% 8%, rgba(37, 99, 235, 0.08), transparent 42%),
-        radial-gradient(circle at 12% 16%, rgba(16, 185, 129, 0.07), transparent 36%),
-        var(--bg);
-      color: var(--ink); line-height: 1.55; min-height: 100vh;
+      font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      background:var(--bg); color:var(--ink); line-height:1.48;
+      -webkit-font-smoothing:antialiased; overflow-x:hidden;
     }}
-    .wrap {{ max-width: 1140px; margin: 0 auto; padding: 24px 20px 72px; }}
-    header {{
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 14px 20px; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
-      border: 1px solid var(--border); border-radius: 18px; position: sticky; top: 14px; z-index: 20;
-      box-shadow: 0 10px 30px -18px rgba(15,23,42,0.18);
+    a {{ color:inherit; text-decoration:none; }}
+    button {{ font-family:inherit; }}
+    :focus-visible {{ outline:2px solid var(--primary); outline-offset:2px; }}
+    .num {{ font-variant-numeric:tabular-nums; }}
+    .ico {{ width:17px; height:17px; flex-shrink:0; }}
+    .ico-sm {{ width:14px; height:14px; flex-shrink:0; }}
+
+    .topbar {{
+      position:sticky; top:0; z-index:30;
+      background:rgba(255,255,255,.9); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--border);
     }}
-    .brand {{ display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }}
-    .brand img {{ width: 42px; height: 42px; border-radius: 11px; }}
-    .brand-name {{ font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }}
-    .brand-sub {{ font-size: 12px; color: var(--muted); }}
+    .topbar-in {{
+      max-width:1120px; margin:0 auto; padding:10px 20px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }}
+    .brand {{ display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:15.5px; letter-spacing:-0.015em; }}
+    .brand img {{ width:32px; height:32px; border-radius:9px; }}
     .yt-btn {{
-      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
-      border-radius: 999px; background: #0F172A; color: #FFF; font-weight: 700;
-      font-size: 14px; text-decoration: none; transition: transform .15s, background .15s;
+      display:inline-flex; align-items:center; gap:7px; height:36px; padding:0 14px;
+      border-radius:999px; background:var(--ink); color:#FFF; font-weight:600; font-size:13.5px;
+      transition:background-color .14s;
     }}
-    .yt-btn:hover {{ background: #DC2626; transform: translateY(-1px); }}
-    .hero {{ text-align: center; padding: 54px 12px 36px; max-width: 780px; margin: 0 auto; }}
-    .hero-pill {{
-      display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px;
-      border-radius: 999px; background: var(--accent-soft); border: 1px solid #BFDBFE;
-      color: var(--accent); font-weight: 700; font-size: 13px; margin-bottom: 18px;
+    .yt-btn:hover {{ background:#DC2626; }}
+
+    .wrap {{ max-width:1120px; margin:0 auto; padding:0 20px 64px; }}
+    .hero {{ padding:36px 0 28px; display:flex; flex-direction:column; align-items:flex-start; gap:10px; }}
+    h1 {{ font-size:clamp(24px,3.4vw,34px); font-weight:700; letter-spacing:-0.025em; line-height:1.18; }}
+    .hero p {{ color:var(--muted); font-size:15px; max-width:560px; }}
+
+    .sec-head {{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      margin:28px 0 14px; flex-wrap:wrap;
     }}
-    h1 {{ font-size: clamp(28px, 4.4vw, 44px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.18; margin-bottom: 14px; }}
-    .hero p {{ color: var(--muted); font-size: 17px; }}
-    .sec-head {{ display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 40px 0 18px; flex-wrap: wrap; }}
-    .sec-head h2 {{ font-size: 23px; font-weight: 800; letter-spacing: -0.02em; }}
-    .sec-head span {{ font-size: 14px; color: var(--muted); }}
-    .featured-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }}
+    .sec-title {{ display:inline-flex; align-items:center; gap:8px; font-size:18px; font-weight:700; letter-spacing:-0.015em; }}
+    .sec-link {{ display:inline-flex; align-items:center; gap:5px; font-size:13.5px; font-weight:600; color:var(--primary); }}
+    .sec-link:hover {{ text-decoration:underline; }}
+
+    /* Featured Own Products — Airy 3-col cards, zero bullet walls */
+    .feat-grid {{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }}
     .app-card {{
-      background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius);
-      padding: 22px; display: flex; flex-direction: column; gap: 12px;
-      box-shadow: 0 14px 36px -24px rgba(15,23,42,0.22); transition: border-color .15s, transform .15s;
+      background:var(--surface); border:1px solid var(--border); border-radius:14px;
+      padding:16px; display:flex; flex-direction:column; gap:9px; box-shadow:var(--sh-sm);
+      transition:border-color .14s, transform .14s;
     }}
-    .app-card:hover {{ border-color: #93C5FD; transform: translateY(-2px); }}
-    .app-head {{ display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }}
-    .badge-own {{
-      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
-      padding: 4px 10px; border-radius: 8px; background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0;
+    .app-card:hover {{ border-color:var(--primary-b); transform:translateY(-2px); }}
+    .card-top {{ display:flex; align-items:center; justify-content:space-between; gap:8px; }}
+    .pill-own {{
+      font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px;
+      background:var(--live-bg); color:var(--live-t); border:1px solid var(--live-b);
     }}
-    .badge-sub {{ font-size: 12px; font-weight: 600; color: var(--muted); }}
-    .app-card h3 {{ font-size: 18px; font-weight: 800; line-height: 1.3; }}
-    .app-tag {{ font-size: 14px; color: var(--muted); }}
-    .feat-list {{ padding-left: 18px; font-size: 13.5px; color: #334155; display: flex; flex-direction: column; gap: 5px; }}
-    .app-foot {{ margin-top: auto; padding-top: 12px; border-top: 1px solid #F1F5F9; display: flex; flex-direction: column; gap: 10px; }}
-    .free-note {{ font-size: 12.5px; font-weight: 600; color: var(--emerald); }}
-    .btn-row {{ display: flex; gap: 10px; flex-wrap: wrap; }}
+    .pill-cat {{ font-size:11.5px; font-weight:600; color:var(--muted); }}
+    .app-card h3 {{ font-size:15.5px; font-weight:700; letter-spacing:-0.012em; line-height:1.3; }}
+    .app-card h3 a:hover {{ color:var(--primary); }}
+    .card-desc {{
+      font-size:13.5px; color:var(--ink-2);
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+    }}
+    .card-actions {{ margin-top:auto; padding-top:8px; display:flex; gap:8px; }}
     .btn-primary {{
-      padding: 10px 16px; border-radius: 12px; background: var(--accent); color: #FFF;
-      text-decoration: none; font-weight: 700; font-size: 14px; flex: 1; text-align: center;
+      flex:1; height:36px; padding:0 12px; border-radius:9px; background:var(--primary); color:#FFF;
+      font-size:13px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+      transition:background-color .14s;
     }}
-    .btn-primary:hover {{ background: #1D4ED8; }}
+    .btn-primary:hover {{ background:var(--primary-h); }}
     .btn-ghost {{
-      padding: 10px 14px; border-radius: 12px; background: #F1F5F9; color: var(--ink);
-      text-decoration: none; font-weight: 700; font-size: 14px; text-align: center;
+      height:36px; padding:0 12px; border-radius:9px; background:var(--subtle); color:var(--ink-2);
+      border:1px solid var(--border); font-size:13px; font-weight:600;
+      display:inline-flex; align-items:center; justify-content:center;
+      transition:border-color .14s, color .14s;
     }}
-    .btn-ghost:hover {{ background: #E2E8F0; }}
-    .vid-strip {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }}
+    .btn-ghost:hover {{ border-color:var(--primary); color:var(--primary); }}
+
+    /* Visual 4-card Video Row */
+    .vid-grid {{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }}
     .vid-card {{
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 16px; text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 8px;
-      transition: border-color .15s, transform .15s;
+      background:var(--surface); border:1px solid var(--border); border-radius:14px;
+      overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--sh-sm);
+      transition:border-color .14s, transform .14s;
     }}
-    .vid-card:hover {{ border-color: #CBD5E1; transform: translateY(-2px); }}
-    .vid-pill {{
-      align-self: flex-start; font-size: 11px; font-weight: 800; padding: 3px 9px;
-      border-radius: 999px; background: #FEE2E2; color: #B91C1C;
+    .vid-card:hover {{ border-color:var(--border-s); transform:translateY(-2px); }}
+    .vid-thumb {{ position:relative; aspect-ratio:16/9; background:#0F172A; overflow:hidden; }}
+    .vid-thumb img {{ width:100%; height:100%; object-fit:cover; display:block; }}
+    .vid-badge {{
+      position:absolute; top:8px; left:8px; font-size:11px; font-weight:700;
+      padding:2px 8px; border-radius:999px; background:rgba(225,29,72,.92); color:#FFF;
     }}
-    .vid-pill.vid-long {{ background: #EFF6FF; color: #1D4ED8; }}
-    .vid-card h4 {{ font-size: 14.5px; font-weight: 700; line-height: 1.35; }}
-    .vid-pl {{ font-size: 12px; color: var(--muted); margin-top: auto; }}
+    .vid-badge.long {{ background:rgba(37,99,235,.92); }}
+    .vid-card h4 {{
+      padding:11px 12px 13px; font-size:13.5px; font-weight:600; line-height:1.38; color:var(--ink);
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+    }}
+
+    /* Searchable Compact Directory (12 at a time) */
     .toolbar {{
-      display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 18px;
-      background: var(--surface); padding: 14px; border-radius: 16px; border: 1px solid var(--border);
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:14px;
+      background:var(--surface); padding:10px 12px; border-radius:14px; border:1px solid var(--border);
+      box-shadow:var(--sh-sm);
     }}
+    .search-wrap {{ flex:1; min-width:210px; position:relative; display:flex; align-items:center; }}
+    .search-wrap svg {{ position:absolute; left:12px; color:var(--muted); pointer-events:none; }}
     .search-box {{
-      flex: 1; min-width: 220px; padding: 11px 16px; border-radius: 12px;
-      border: 1.5px solid var(--border); font-family: inherit; font-size: 15px; outline: none;
+      width:100%; height:38px; padding:0 12px 0 36px; border-radius:9px;
+      border:1px solid var(--border); background:var(--subtle); font-family:inherit; font-size:14px; color:var(--ink);
+      transition:border-color .14s, background-color .14s;
     }}
-    .search-box:focus {{ border-color: var(--accent); }}
-    .tabs {{ display: flex; gap: 8px; flex-wrap: wrap; }}
+    .search-box:focus {{ outline:none; border-color:var(--primary); background:var(--surface); }}
+    .tabs {{ display:flex; gap:4px; padding:3px; background:var(--subtle); border-radius:10px; flex-wrap:wrap; }}
     .tab {{
-      padding: 9px 14px; border-radius: 11px; border: 1px solid var(--border);
-      background: #F8FAFC; color: var(--muted); font-family: inherit; font-weight: 700;
-      font-size: 13px; cursor: pointer;
+      height:32px; padding:0 11px; border-radius:7px; border:none; background:transparent;
+      color:var(--ink-2); font-size:13px; font-weight:600; cursor:pointer;
+      transition:background-color .14s, color .14s;
     }}
-    .tab.active {{ background: var(--ink); color: #FFF; border-color: var(--ink); }}
-    .dir-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }}
+    .tab.active {{ background:var(--surface); color:var(--primary); box-shadow:0 1px 2px rgba(15,23,42,.06); }}
+
+    .dir-grid {{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }}
     .tool-card {{
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 18px; display: flex; flex-direction: column; gap: 8px;
+      background:var(--surface); border:1px solid var(--border); border-radius:13px;
+      padding:14px 15px; display:flex; flex-direction:column; gap:7px; box-shadow:var(--sh-sm);
+      transition:border-color .14s;
     }}
-    .tool-top {{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }}
-    .p-badge {{ font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }}
-    .tool-card h4 {{ font-size: 16px; font-weight: 700; line-height: 1.3; }}
-    .tool-card p {{ font-size: 13.5px; color: var(--muted); }}
-    .tool-foot {{ margin-top: auto; padding-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }}
-    .tool-link {{ color: var(--accent); font-weight: 700; font-size: 13.5px; text-decoration: none; }}
-    .tool-detail {{ color: var(--muted); font-weight: 600; font-size: 13px; text-decoration: none; }}
-    .tool-detail:hover {{ color: var(--ink); }}
+    .tool-card:hover {{ border-color:var(--border-s); }}
+    .p-badge {{
+      align-self:flex-start; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px;
+    }}
+    .tool-card h4 {{
+      font-size:14.5px; font-weight:700; line-height:1.32;
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+    }}
+    .tool-card p {{
+      font-size:13px; color:var(--muted);
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+    }}
+    .tool-foot {{
+      margin-top:auto; padding-top:8px; display:flex; align-items:center; justify-content:space-between; gap:8px;
+      font-size:12.5px; font-weight:600;
+    }}
+    .tool-link {{ color:var(--primary); display:inline-flex; align-items:center; gap:4px; }}
+    .tool-link:hover {{ text-decoration:underline; }}
+    .tool-detail {{ color:var(--muted); }}
+    .tool-detail:hover {{ color:var(--ink); }}
     .shortcut-pill {{
-      font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 700;
-      padding: 5px 10px; border-radius: 8px; background: #F1F5F9; color: #0F172A; border: 1px solid #CBD5E1;
+      font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; font-weight:600;
+      padding:2px 8px; border-radius:6px; background:var(--subtle); color:var(--ink-2); border:1px solid var(--border);
     }}
-    footer {{ margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; font-size: 13.5px; color: var(--muted); }}
-    @media (max-width: 600px) {{
-      header {{ flex-direction: column; align-items: stretch; text-align: center; }}
-      .brand {{ justify-content: center; }}
-      .yt-btn {{ justify-content: center; }}
+    .more-wrap {{ text-align:center; margin-top:16px; }}
+    .more-btn {{
+      height:38px; padding:0 18px; border-radius:10px; border:1px solid var(--border-s);
+      background:var(--surface); color:var(--ink); font-size:13.5px; font-weight:600; cursor:pointer;
+      transition:border-color .14s, color .14s;
+    }}
+    .more-btn:hover {{ border-color:var(--primary); color:var(--primary); }}
+
+    footer {{ margin-top:44px; padding-top:18px; border-top:1px solid var(--border); text-align:center; font-size:12.5px; color:var(--muted); }}
+
+    @media (max-width:960px) {{
+      .feat-grid, .dir-grid {{ grid-template-columns:repeat(2,1fr); }}
+      .vid-grid {{ grid-template-columns:repeat(2,1fr); }}
+    }}
+    @media (max-width:640px) {{
+      .topbar-in {{ padding:9px 14px; }}
+      .wrap {{ padding:0 14px 48px; }}
+      .hero {{ padding:24px 0 18px; }}
+      .feat-grid, .dir-grid, .vid-grid {{ grid-template-columns:1fr; }}
+    }}
+    @media (prefers-reduced-motion:reduce) {{
+      * {{ transition-duration:.01ms !important; }}
     }}
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
+  <header class="topbar">
+    <div class="topbar-in">
       <a class="brand" href="/">
         <img src="/logo.png" alt="{html.escape(CHANNEL_NAME)}" />
-        <div>
-          <div class="brand-name">{html.escape(CHANNEL_NAME)}</div>
-          <div class="brand-sub">Kho công cụ &amp; tiện ích miễn phí</div>
-        </div>
+        <span>{html.escape(CHANNEL_NAME)}</span>
       </a>
       <a class="yt-btn" href="https://www.youtube.com/{html.escape(CHANNEL_HANDLE)}?sub_confirmation=1" target="_blank" rel="noopener">
-        ▶ Đăng ký {html.escape(CHANNEL_HANDLE)}
+        {ICO_PLAY}<span>YouTube</span>
       </a>
-    </header>
+    </div>
+  </header>
 
+  <main class="wrap">
     <section class="hero">
-      <div class="hero-pill">⚡ Tự động cập nhật mỗi ngày · 100% link chính thức &amp; miễn phí</div>
-      <h1>Kho Tiện Ích Chrome, Phần Mềm PC &amp; Công Cụ AI Đáng Dùng Nhất</h1>
-      <p>Gom gọn toàn bộ extension chính chủ và công cụ thực chiến xuất hiện trên kênh <strong>{html.escape(CHANNEL_NAME)}</strong> — tìm phát thấy ngay, không quảng cáo rác.</p>
+      <h1>Kho công cụ &amp; tiện ích miễn phí</h1>
+      <p>Tổng hợp link chính thức các tiện ích, phần mềm và mẹo máy tính trên kênh {html.escape(CHANNEL_NAME)}.</p>
     </section>
 
     <div class="sec-head">
-      <h2>⭐ Bộ {len(my_apps)} Sản Phẩm &amp; Tiện Ích Chính Chủ Miễn Phí</h2>
-      <span>Chrome Extension, Web App &amp; Giải Pháp Tự Dựng 0đ</span>
+      <h2 class="sec-title">{ICO_STAR}<span>Sản phẩm chính chủ (<span class="num">{len(my_apps)}</span>)</span></h2>
     </div>
-    <section class="featured-grid">
-      {''.join(featured_cards)}
-    </section>
+    <section class="feat-grid">{''.join(featured_cards)}</section>
 
     <div class="sec-head">
-      <h2>🎬 Video Mới Nhất Trên Kênh</h2>
-      <a href="https://www.youtube.com/{html.escape(CHANNEL_HANDLE)}/videos" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;font-size:14px;text-decoration:none;">Xem tất cả trên YouTube ↗</a>
+      <h2 class="sec-title">{ICO_VIDEO}<span>Video mới nhất</span></h2>
+      <a class="sec-link" href="https://www.youtube.com/{html.escape(CHANNEL_HANDLE)}/videos" target="_blank" rel="noopener">
+        <span>Xem tất cả</span>{ICO_EXT}
+      </a>
     </div>
-    <section class="vid-strip">
-      {''.join(video_cards)}
-    </section>
+    <section class="vid-grid">{''.join(video_cards)}</section>
 
     <div class="sec-head">
-      <h2>🧰 Danh Bạ Công Cụ &amp; Mẹo Máy Tính (<span id="countLbl">{len(directory)}</span>)</h2>
-      <span>Gõ tên công cụ hoặc nhu cầu (VD: PDF, RAM, Excel, AI...)</span>
+      <h2 class="sec-title">{ICO_GRID}<span>Danh bạ công cụ (<span class="num" id="countLbl">{len(client_dir)}</span>)</span></h2>
     </div>
     <div class="toolbar">
-      <input id="q" class="search-box" type="search" placeholder="Tìm nhanh tiện ích, phần mềm, phím tắt..." autocomplete="off" />
-      <div class="tabs" id="tabs">
-        <button class="tab active" data-p="all">Tất cả</button>
-        <button class="tab" data-p="extensions">Chrome Extension</button>
-        <button class="tab" data-p="apps">Phần mềm PC</button>
-        <button class="tab" data-p="ai_tools">Công cụ AI</button>
-        <button class="tab" data-p="pc_tips">Mẹo máy tính</button>
+      <div class="search-wrap">
+        {ICO_SEARCH}
+        <input id="q" class="search-box" type="search" placeholder="Tìm nhanh (PDF, RAM, AI, Zalo, Wi-Fi...)" autocomplete="off" aria-label="Tìm công cụ" />
+      </div>
+      <div class="tabs" id="tabs" role="tablist">
+        <button class="tab active" type="button" data-p="all">Tất cả</button>
+        <button class="tab" type="button" data-p="extensions">Extension</button>
+        <button class="tab" type="button" data-p="apps">Phần mềm</button>
+        <button class="tab" type="button" data-p="ai_tools">AI</button>
+        <button class="tab" type="button" data-p="pc_tips">Mẹo PC</button>
       </div>
     </div>
     <section class="dir-grid" id="dirGrid"></section>
+    <div class="more-wrap" id="moreWrap"></div>
 
-    <footer>
-      <p><strong>{html.escape(CHANNEL_NAME)}</strong> ({html.escape(CHANNEL_HANDLE)}) · Cập nhật ngày {updated_vn} · Toàn bộ đường dẫn đều trỏ tới trang chủ hoặc Chrome Web Store chính thức.</p>
-    </footer>
-  </div>
+    <footer>{html.escape(CHANNEL_NAME)} ({html.escape(CHANNEL_HANDLE)}) · Cập nhật {updated_vn}</footer>
+  </main>
 
   <script>
     const ITEMS = {dir_json};
     const META = {json.dumps(pillar_meta, ensure_ascii=False)};
     let activePillar = "all";
+    let visibleLimit = 12;
 
     const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","'":"&#39;"}}[c]));
     const norm = (s) => String(s || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
@@ -617,34 +756,42 @@ def build_tool_hub() -> dict[str, Any]:
       }});
       document.getElementById("countLbl").textContent = rows.length;
       const grid = document.getElementById("dirGrid");
+      const moreWrap = document.getElementById("moreWrap");
       if (!rows.length) {{
-        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:32px;color:#64748B;">Không tìm thấy công cụ khớp từ khóa — thử từ khóa ngắn hơn nhé!</div>';
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:28px;color:#64748B;font-size:14px;">Không tìm thấy công cụ khớp từ khóa.</div>';
+        moreWrap.innerHTML = "";
         return;
       }}
-      grid.innerHTML = rows.slice(0, 80).map((it) => {{
+      const slice = rows.slice(0, visibleLimit);
+      grid.innerHTML = slice.map((it) => {{
         const m = META[it.pillar] || META.apps;
         const left = it.url
-          ? `<a class="tool-link" href="${{esc(it.url)}}" target="_blank" rel="noopener">Mở trang chính thức ↗</a>`
-          : (it.shortcut ? `<span class="shortcut-pill">${{esc(it.shortcut)}}</span>` : "");
-        const right = it.detail_path ? `<a class="tool-detail" href="${{esc(it.detail_path)}}">Hướng dẫn →</a>` : "";
+          ? `<a class="tool-link" href="${{esc(it.url)}}" target="_blank" rel="noopener">Mở trang ↗</a>`
+          : (it.shortcut ? `<span class="shortcut-pill">${{esc(it.shortcut)}}</span>` : "<span></span>");
+        const right = it.detail_path ? `<a class="tool-detail" href="${{esc(it.detail_path)}}">Chi tiết →</a>` : "";
         return `<article class="tool-card">
-          <div class="tool-top">
-            <span class="p-badge" style="background:${{m.bg}};color:${{m.color}};">${{m.label}}</span>
-          </div>
+          <span class="p-badge" style="background:${{m.bg}};color:${{m.color}};">${{m.label}}</span>
           <h4>${{esc(it.title)}}</h4>
           <p>${{esc(it.summary)}}</p>
           <div class="tool-foot">${{left}}${{right}}</div>
         </article>`;
       }}).join("");
+      const rem = rows.length - slice.length;
+      moreWrap.innerHTML = rem > 0
+        ? `<button class="more-btn" type="button" id="loadMoreBtn">Xem thêm (${{Math.min(12, rem)}} / còn ${{rem}})</button>`
+        : "";
+      const btn = document.getElementById("loadMoreBtn");
+      if (btn) btn.addEventListener("click", () => {{ visibleLimit += 12; render(); }});
     }}
 
-    document.getElementById("q").addEventListener("input", render);
+    document.getElementById("q").addEventListener("input", () => {{ visibleLimit = 12; render(); }});
     document.getElementById("tabs").addEventListener("click", (e) => {{
       const btn = e.target.closest(".tab");
       if (!btn) return;
       document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       activePillar = btn.dataset.p;
+      visibleLimit = 12;
       render();
     }});
     render();
@@ -664,12 +811,12 @@ def build_tool_hub() -> dict[str, Any]:
     )
     return {
         "dist_dir": str(HUB_DIST),
-        "showcase_pages": showcase_count,
         "featured_apps": len(my_apps),
-        "directory_tools": len(directory),
+        "directory_tools": len(client_dir),
         "seo_detail_pages": seo_count,
+        "showcase_pages": showcase_count,
         "sitemap_urls": len(seo_pages_urls),
-        "videos_listed": len(public_videos[:8]),
+        "videos_listed": len(public_videos[:4]),
         "hub_url": HUB_URL,
     }
 
