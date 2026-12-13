@@ -4197,9 +4197,9 @@
     "summary": "Đặt hình nền động video/tương tác tuyệt đẹp cho Windows 11 hoàn toàn miễn phí và tự tạm dừng khi mở app nặng.",
     "priority": 64,
     "score": 96.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:38:17",
-    "used_at": "",
+    "used_at": "2026-12-13 00:04:57",
     "extra": {
       "series": "Desktop Apps",
       "viral_score": 96,
@@ -4615,9 +4615,9 @@
     "summary": "Bôi chọn người lạ, dây điện hay chữ thừa trong ảnh để AI xóa sạch mượt như chưa từng xuất hiện.",
     "priority": 64,
     "score": 96.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:38:21",
-    "used_at": "",
+    "used_at": "2026-12-13 00:08:07",
     "extra": {
       "series": "Hidden Websites",
       "viral_score": 96,
@@ -9614,9 +9614,9 @@
     "summary": "Giải quyết ngay nỗi đau Ngồi lì trước màn hình nhiều giờ gây đau lưng, mỏi cổ vai gáy, khô mắt và quên uống nước chỉ bằng 1 công cụ gọn nhẹ: Đứng Dậy Thôi! (Stand Up Buddy). Tiện ích nhắc đứng dậy giãn cơ 45 giây, uống nước và nghỉ mắt chuẩn 20-20-20 kèm phím tắt Sếp Tới.",
     "priority": 180,
     "score": 99.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:55:59",
-    "used_at": "",
+    "used_at": "2026-12-13 00:06:32",
     "extra": {
       "is_my_app": true,
       "app_id": "stand_up_buddy",
@@ -14442,6 +14442,139 @@
       "inspired_by": "Windows Latest: Windows 11 KB5143579 emergency update released, and you shouldn’t miss this one, as Micros",
       "viral_score": 79,
       "viral_reason": "Cảnh báo bảo mật gấp, thu hút lượt xem nhanh."
+    }
+  },
+  {
+    "id": 670,
+    "slug": "skyshot-app-chup-va-quay-man-hinh-3mb-mien-phi-kem-menu-vong-cuc-tien",
+    "url_norm": "zoranmod.github.io/skyshot",
+    "entity_key": "skyshot",
+    "pillar": "apps",
+    "source": "reddit_arctic_software",
+    "title": "Skyshot: App chụp và quay màn hình 3MB miễn phí kèm menu vòng cực tiện",
+    "url": "https://zoranmod.github.io/skyshot/",
+    "summary": "Công cụ mã nguồn mở nhẹ chỉ 3MB hỗ trợ chụp ảnh và quay video màn hình nhanh trên Windows và Mac. Thiết kế menu dạng vòng tròn thông minh giúp thao tác chú thích và sao chép cực kỳ mượt mà.",
+    "priority": 46,
+    "score": 84.0,
+    "status": "new",
+    "created_at": "2026-12-13 00:02:26",
+    "used_at": "",
+    "extra": {
+      "inspired_by": "reddit_r/software: Skyshot: a free, open-source 3 MB screenshot and screen recording tool with a round menu (",
+      "viral_score": 84,
+      "viral_reason": "App chụp quay màn hình 3MB menu vòng tiện cho PC"
+    }
+  },
+  {
+    "id": 671,
+    "slug": "meo-can-chinh-in-bang-tinh-excel-vua-van-1-trang-a4-khong-bi-tran-le",
+    "url_norm": "",
+    "entity_key": "a4 bang bi can chinh",
+    "pillar": "pc_tips",
+    "source": "vn_quantrimang",
+    "title": "Mẹo căn chỉnh in bảng tính Excel vừa vặn 1 trang A4 không bị tràn lề",
+    "url": "",
+    "summary": "Người dùng văn phòng thường gặp sự cố trang tính Excel bị ngắt đôi sang trang thứ hai rất khó coi khi in. Chỉ cần sử dụng tính năng Fit to 1 page trong mục Page Setup để gom gọn dữ liệu vào đúng một trang A4.",
+    "priority": 64,
+    "score": 94.0,
+    "status": "new",
+    "created_at": "2026-12-13 00:02:26",
+    "used_at": "",
+    "extra": {
+      "shortcut": "Ctrl + P → Page Setup → Fit to 1 page wide by 1 tall",
+      "command": "",
+      "platform": "Windows / Excel",
+      "inspired_by": "Quản Trị Mạng: Cách in Excel trên 1 trang giấy A4",
+      "viral_score": 94,
+      "viral_reason": "Mẹo in Excel vừa 1 trang A4 cực hữu ích cho văn phòng"
+    }
+  },
+  {
+    "id": 672,
+    "slug": "repixel-cong-cu-ai-nang-cap-net-anh-mien-phi-chay-muot-truc-tiep-tren-pc",
+    "url_norm": "github.com/repixelapp/repixel",
+    "entity_key": "repixel",
+    "pillar": "ai_tools",
+    "source": "reddit_arctic_software",
+    "title": "RePixel: Công cụ AI nâng cấp nét ảnh miễn phí chạy mượt trực tiếp trên PC",
+    "url": "https://github.com/RePixelApp/RePixel",
+    "summary": "Phần mềm làm nét ảnh và tăng độ phân giải bằng AI chạy hoàn toàn offline trên máy tính cá nhân. Công cụ miễn phí giúp bảo mật dữ liệu tuyệt đối và không giới hạn lượt dùng như các trang web online.",
+    "priority": 52,
+    "score": 88.0,
+    "status": "new",
+    "created_at": "2026-12-13 00:02:26",
+    "used_at": "",
+    "extra": {
+      "inspired_by": "reddit_r/software: Are paid AI upscalers still worth it? Some results from my free, fully local alternative b",
+      "viral_score": 88,
+      "viral_reason": "Công cụ AI làm nét ảnh mờ offline miễn phí dễ dùng"
+    }
+  },
+  {
+    "id": 673,
+    "slug": "canh-bao-chieu-lua-gia-mao-70-phan-mem-pc-pho-bien-de-phat-tan-ma-doc",
+    "url_norm": "",
+    "entity_key": "70 bao bien canh chieu",
+    "pillar": "pc_tips",
+    "source": "reddit_pullpush_windows11",
+    "title": "Cảnh báo chiêu lừa giả mạo 70 phần mềm PC phổ biến để phát tán mã độc",
+    "url": "",
+    "summary": "Chiến dịch lừa đảo quy mô lớn đang giả mạo kết quả tìm kiếm Google của hơn 70 phần mềm Windows quen thuộc nhằm phát tán mã độc. Người dùng nên kiểm tra kỹ tên miền trang chủ trước khi tải bất kỳ file cài đặt nào.",
+    "priority": 46,
+    "score": 0.0,
+    "status": "rejected_duplicate",
+    "created_at": "2026-12-13 00:02:26",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "Windows 11 / Windows 10",
+      "inspired_by": "reddit_top_r/Windows11: I discovered a large scale operation impersonating over 70 popular Windows apps to infect ",
+      "viral_score": 0,
+      "viral_reason": "Trùng chủ đề cảnh báo tải phần mềm giả mạo Google search"
+    }
+  },
+  {
+    "id": 674,
+    "slug": "stumbleupon-tro-lai-web-ngau-nhien-giup-ban-kham-pha-goc-an-tren-internet",
+    "url_norm": "stumbleupon.cc",
+    "entity_key": "lai stumbleupon tro",
+    "pillar": "apps",
+    "source": "reddit_pullpush_internetisbeautiful",
+    "title": "StumbleUpon trở lại: Web ngẫu nhiên giúp bạn khám phá góc ẩn trên Internet",
+    "url": "https://stumbleupon.cc",
+    "summary": "Huyền thoại tìm kiếm trang web ngẫu nhiên StumbleUpon đã chính thức trở lại với giao diện hiện đại. Chỉ với một cú click, công cụ sẽ đưa bạn đến những website độc lạ và hữu ích ít ai biết tới.",
+    "priority": 46,
+    "score": 80.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-13 00:02:26",
+    "used_at": "",
+    "extra": {
+      "inspired_by": "reddit_top_r/InternetIsBeautiful: Stumbleupon, the way we found cool stuff on the internet in the early days...is BACK!",
+      "viral_score": 80,
+      "viral_reason": "Web khám phá trang web ngẫu nhiên giải trí tò mò"
+    }
+  },
+  {
+    "id": 675,
+    "slug": "trend-lenovo-yoga-pro-9n-ban-co-can-laptop-chuyen-ai-64gb-ram",
+    "url_norm": "",
+    "entity_key": "9n lenovo trend yoga",
+    "pillar": "ai_tools",
+    "source": "competitor_rss_duy",
+    "title": "[Trend] Lenovo Yoga Pro 9n: bạn có cần laptop chuyên AI 64GB RAM?",
+    "url": "",
+    "summary": "Chủ đề công nghệ đang nổi bật từ radar xu hướng (Duy Luan De Thuong): Lenovo Yoga Pro 9n: bạn có cần laptop chuyên AI 64GB RAM?. Hãy chuyển hóa thành góc nhìn thực chiến tiếng Việt hoàn toàn mới.",
+    "priority": 16,
+    "score": 58.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-13 00:02:28",
+    "used_at": "",
+    "extra": {
+      "trend_ref_channel": "Duy Luan De Thuong",
+      "trend_original_title": "Lenovo Yoga Pro 9n: bạn có cần laptop chuyên AI 64GB RAM?",
+      "viral_score": 58,
+      "viral_reason": "Tin tức laptop AI đắt tiền ngách ít tính đại chúng"
     }
   }
 ]

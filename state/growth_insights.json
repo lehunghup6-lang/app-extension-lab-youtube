@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-12 07:14 GMT+7",
+  "updated_at": "2026-12-13 07:18 GMT+7",
   "channel_stats": {
     "subscribers": 9,
-    "total_views": 11154,
-    "public_videos": 56,
-    "total_views_tracked": 12269
+    "total_views": 12936,
+    "public_videos": 60,
+    "total_views_tracked": 13850
   },
   "last_comment_counts": {
     "KVbJe0XQN6o": 0,
@@ -62,91 +62,95 @@
     "X7KUffnvtP8": 0,
     "5NZFQoWO23w": 0,
     "vr-KQG2ZGCk": 0,
-    "YryYixSXYTM": 0
+    "YryYixSXYTM": 0,
+    "vqRLcpI9NAA": 0,
+    "lDhg7LuaReU": 0,
+    "YHQbGzBssSM": 0,
+    "OLQI7yQeELc": 0
   },
   "new_comments_detected": 0,
   "top_hooks": [
     {
       "hook_id": "instant_challenge",
-      "videos": 2,
-      "avg_views": 616.0,
-      "avg_eng": 0.51
+      "videos": 3,
+      "avg_views": 472.0,
+      "avg_eng": 0.34
     },
     {
       "hook_id": "hidden_gem",
-      "videos": 10,
-      "avg_views": 337.8,
-      "avg_eng": 0.45
+      "videos": 11,
+      "avg_views": 374.0,
+      "avg_eng": 0.42
     },
     {
-      "hook_id": "free_killer",
+      "hook_id": "time_saved_metric",
       "videos": 5,
-      "avg_views": 296.2,
-      "avg_eng": 0.55
+      "avg_views": 313.4,
+      "avg_eng": 0.49
     },
     {
       "hook_id": "pain_point_agitation",
       "videos": 7,
-      "avg_views": 294.9,
+      "avg_views": 298.0,
       "avg_eng": 0.43
+    },
+    {
+      "hook_id": "free_killer",
+      "videos": 5,
+      "avg_views": 294.0,
+      "avg_eng": 0.52
     },
     {
       "hook_id": "pro_vs_rookie",
       "videos": 4,
-      "avg_views": 274.0,
+      "avg_views": 274.5,
       "avg_eng": 0.74
-    },
-    {
-      "hook_id": "time_saved_metric",
-      "videos": 4,
-      "avg_views": 238.2,
-      "avg_eng": 0.48
     },
     {
       "hook_id": "stop_doing_wrong",
       "videos": 10,
-      "avg_views": 181.3,
+      "avg_views": 181.9,
       "avg_eng": 0.3
     }
   ],
   "top_pillars": [
     {
       "pillar": "apps",
-      "videos": 16,
-      "avg_views": 280.5,
-      "total_views": 4488
+      "videos": 17,
+      "avg_views": 276.8,
+      "total_views": 4705
     },
     {
       "pillar": "extensions",
-      "videos": 28,
-      "avg_views": 211.0,
-      "total_views": 5909
+      "videos": 29,
+      "avg_views": 224.7,
+      "total_views": 6517
     },
     {
       "pillar": "pc_tips",
-      "videos": 9,
-      "avg_views": 176.9,
-      "total_views": 1592
+      "videos": 11,
+      "avg_views": 212.1,
+      "total_views": 2333
     },
     {
       "pillar": "ai_tools",
       "videos": 3,
-      "avg_views": 93.3,
-      "total_views": 280
+      "avg_views": 98.3,
+      "total_views": 295
     }
   ],
   "top_voices": [
     {
       "voice_id": "vi-VN-NamMinhNeural",
-      "videos": 27,
-      "avg_views": 303.7,
-      "avg_eng": 0.37
+      "videos": 29,
+      "avg_views": 329.8,
+      "avg_eng": 0.36
     },
     {
       "voice_id": "vi-VN-HoaiMyNeural",
-      "videos": 8,
-      "avg_views": 232.4,
-      "avg_eng": 0.65
+      "videos": 9,
+      "avg_views": 227.2,
+      "avg_eng": 0.58
     }
   ],
   "top_videos": [
@@ -157,10 +161,10 @@
       "pillar": "apps",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 880,
+      "views": 883,
       "likes": 13,
       "comments": 0,
-      "eng_rate": 1.48,
+      "eng_rate": 1.47,
       "published_at": "2026-12-03T04:30:19Z"
     },
     {
@@ -183,11 +187,24 @@
       "pillar": "extensions",
       "hook_id": "instant_challenge",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 745,
+      "views": 748,
       "likes": 3,
       "comments": 0,
       "eng_rate": 0.4,
       "published_at": "2026-12-06T04:30:34Z"
+    },
+    {
+      "video_id": "lDhg7LuaReU",
+      "title": "Tại sao bấm Shut Down mà máy tính Windows 11 KHÔNG hề tắt? #Shorts",
+      "format": "short",
+      "pillar": "pc_tips",
+      "hook_id": "hidden_gem",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 730,
+      "likes": 1,
+      "comments": 0,
+      "eng_rate": 0.14,
+      "published_at": "2026-12-12T10:30:19Z"
     },
     {
       "video_id": "BlrFXERIIlc",
@@ -196,11 +213,24 @@
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "",
-      "views": 708,
+      "views": 710,
       "likes": 6,
       "comments": 3,
-      "eng_rate": 2.12,
+      "eng_rate": 2.11,
       "published_at": "2026-11-28T06:25:56Z"
+    },
+    {
+      "video_id": "vr-KQG2ZGCk",
+      "title": "Phần Mềm Dựng Video Miễn Phí Thay Thế App Crack Dễ Dính Virus #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "free_killer",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 684,
+      "likes": 4,
+      "comments": 0,
+      "eng_rate": 0.58,
+      "published_at": "2026-12-11T13:30:08Z"
     },
     {
       "video_id": "Fmhxx7cyMUA",
@@ -216,26 +246,13 @@
       "published_at": "2026-12-05T13:30:20Z"
     },
     {
-      "video_id": "vr-KQG2ZGCk",
-      "title": "Phần Mềm Dựng Video Miễn Phí Thay Thế App Crack Dễ Dính Virus #Shorts",
-      "format": "short",
-      "pillar": "apps",
-      "hook_id": "free_killer",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 681,
-      "likes": 4,
-      "comments": 0,
-      "eng_rate": 0.59,
-      "published_at": "2026-12-11T13:30:08Z"
-    },
-    {
       "video_id": "qtwh6WJCtGo",
       "title": "Chặn Web Giả Mạo Ngân Hàng Tự Động Bằng Netcraft #Shorts",
       "format": "short",
       "pillar": "extensions",
       "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 679,
+      "views": 681,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -248,7 +265,7 @@
       "pillar": "extensions",
       "hook_id": "time_saved_metric",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 677,
+      "views": 678,
       "likes": 1,
       "comments": 0,
       "eng_rate": 0.15,
@@ -261,24 +278,11 @@
       "pillar": "extensions",
       "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 624,
+      "views": 625,
       "likes": 3,
       "comments": 0,
       "eng_rate": 0.48,
       "published_at": "2026-12-05T04:30:12Z"
-    },
-    {
-      "video_id": "8yKftXyKxzg",
-      "title": "Cách Hiện Nút Chỉ Đường Xe Máy Trên Google Maps Máy Tính #Shorts",
-      "format": "short",
-      "pillar": "extensions",
-      "hook_id": "hidden_gem",
-      "voice_id": "",
-      "views": 576,
-      "likes": 2,
-      "comments": 0,
-      "eng_rate": 0.35,
-      "published_at": "2026-11-29T10:30:01Z"
     }
   ],
   "all_public_metrics": [
@@ -289,10 +293,10 @@
       "pillar": "apps",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 880,
+      "views": 883,
       "likes": 13,
       "comments": 0,
-      "eng_rate": 1.48,
+      "eng_rate": 1.47,
       "published_at": "2026-12-03T04:30:19Z"
     },
     {
@@ -315,11 +319,24 @@
       "pillar": "extensions",
       "hook_id": "instant_challenge",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 745,
+      "views": 748,
       "likes": 3,
       "comments": 0,
       "eng_rate": 0.4,
       "published_at": "2026-12-06T04:30:34Z"
+    },
+    {
+      "video_id": "lDhg7LuaReU",
+      "title": "Tại sao bấm Shut Down mà máy tính Windows 11 KHÔNG hề tắt? #Shorts",
+      "format": "short",
+      "pillar": "pc_tips",
+      "hook_id": "hidden_gem",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 730,
+      "likes": 1,
+      "comments": 0,
+      "eng_rate": 0.14,
+      "published_at": "2026-12-12T10:30:19Z"
     },
     {
       "video_id": "BlrFXERIIlc",
@@ -328,11 +345,24 @@
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "",
-      "views": 708,
+      "views": 710,
       "likes": 6,
       "comments": 3,
-      "eng_rate": 2.12,
+      "eng_rate": 2.11,
       "published_at": "2026-11-28T06:25:56Z"
+    },
+    {
+      "video_id": "vr-KQG2ZGCk",
+      "title": "Phần Mềm Dựng Video Miễn Phí Thay Thế App Crack Dễ Dính Virus #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "free_killer",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 684,
+      "likes": 4,
+      "comments": 0,
+      "eng_rate": 0.58,
+      "published_at": "2026-12-11T13:30:08Z"
     },
     {
       "video_id": "Fmhxx7cyMUA",
@@ -348,26 +378,13 @@
       "published_at": "2026-12-05T13:30:20Z"
     },
     {
-      "video_id": "vr-KQG2ZGCk",
-      "title": "Phần Mềm Dựng Video Miễn Phí Thay Thế App Crack Dễ Dính Virus #Shorts",
-      "format": "short",
-      "pillar": "apps",
-      "hook_id": "free_killer",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 681,
-      "likes": 4,
-      "comments": 0,
-      "eng_rate": 0.59,
-      "published_at": "2026-12-11T13:30:08Z"
-    },
-    {
       "video_id": "qtwh6WJCtGo",
       "title": "Chặn Web Giả Mạo Ngân Hàng Tự Động Bằng Netcraft #Shorts",
       "format": "short",
       "pillar": "extensions",
       "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 679,
+      "views": 681,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -380,7 +397,7 @@
       "pillar": "extensions",
       "hook_id": "time_saved_metric",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 677,
+      "views": 678,
       "likes": 1,
       "comments": 0,
       "eng_rate": 0.15,
@@ -393,11 +410,24 @@
       "pillar": "extensions",
       "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 624,
+      "views": 625,
       "likes": 3,
       "comments": 0,
       "eng_rate": 0.48,
       "published_at": "2026-12-05T04:30:12Z"
+    },
+    {
+      "video_id": "vqRLcpI9NAA",
+      "title": "Bỏ ngay cách copy link sang Zalo để ghi chú cực nhàn #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "time_saved_metric",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 613,
+      "likes": 3,
+      "comments": 0,
+      "eng_rate": 0.49,
+      "published_at": "2026-12-12T04:30:22Z"
     },
     {
       "video_id": "8yKftXyKxzg",
@@ -458,7 +488,7 @@
       "pillar": "extensions",
       "hook_id": "free_killer",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 400,
+      "views": 376,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -471,10 +501,10 @@
       "pillar": "pc_tips",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 301,
+      "views": 302,
       "likes": 3,
       "comments": 0,
-      "eng_rate": 1.0,
+      "eng_rate": 0.99,
       "published_at": "2026-12-01T04:30:08Z"
     },
     {
@@ -497,7 +527,7 @@
       "pillar": "apps",
       "hook_id": "free_killer",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 230,
+      "views": 232,
       "likes": 1,
       "comments": 0,
       "eng_rate": 0.43,
@@ -510,7 +540,7 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 200,
+      "views": 201,
       "likes": 2,
       "comments": 0,
       "eng_rate": 1.0,
@@ -528,6 +558,19 @@
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-11-28T04:14:23Z"
+    },
+    {
+      "video_id": "YHQbGzBssSM",
+      "title": "Kiểm Tra Email Có Bị Lộ Mật Khẩu Hay Chưa Trong 3 Giây #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "instant_challenge",
+      "voice_id": "vi-VN-HoaiMyNeural",
+      "views": 181,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-12T13:30:38Z"
     },
     {
       "video_id": "vp6eCb3TNbk",
@@ -569,6 +612,19 @@
       "published_at": "2026-11-30T04:30:37Z"
     },
     {
+      "video_id": "1nUtepvLhGU",
+      "title": "Sửa Lỗi Google Maps Máy Tính Không Chỉ Đường Xe Máy #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "hidden_gem",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 131,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-09T13:30:14Z"
+    },
+    {
       "video_id": "PR7pznBaN44",
       "title": "Mẹo Xem Video Nổi Tự Động Ẩn Khi Di Chuột Siêu Tiện #Shorts",
       "format": "short",
@@ -580,19 +636,6 @@
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-12-04T10:30:23Z"
-    },
-    {
-      "video_id": "1nUtepvLhGU",
-      "title": "Sửa Lỗi Google Maps Máy Tính Không Chỉ Đường Xe Máy #Shorts",
-      "format": "short",
-      "pillar": "extensions",
-      "hook_id": "hidden_gem",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 130,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-12-09T13:30:14Z"
     },
     {
       "video_id": "sSzvpALjtJE",
@@ -614,11 +657,24 @@
       "pillar": "apps",
       "hook_id": "free_killer",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 117,
+      "views": 125,
       "likes": 2,
       "comments": 0,
-      "eng_rate": 1.71,
+      "eng_rate": 1.6,
       "published_at": "2026-12-10T04:30:19Z"
+    },
+    {
+      "video_id": "O-8bnogd2e0",
+      "title": "Cách Dịch Truyện Tranh Manga Raw Ngay Trên Chrome Không Cần Chờ Nhóm Dịch",
+      "format": "long",
+      "pillar": "ai_tools",
+      "hook_id": "long_listicle",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 121,
+      "likes": 0,
+      "comments": 1,
+      "eng_rate": 2.48,
+      "published_at": "2026-12-04T12:00:08Z"
     },
     {
       "video_id": "Ysss1zugv2k",
@@ -627,7 +683,7 @@
       "pillar": "ai_tools",
       "hook_id": "pain_point_agitation",
       "voice_id": "",
-      "views": 117,
+      "views": 118,
       "likes": 1,
       "comments": 0,
       "eng_rate": 0.85,
@@ -640,24 +696,11 @@
       "pillar": "extensions",
       "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 114,
+      "views": 117,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-12-07T10:30:05Z"
-    },
-    {
-      "video_id": "O-8bnogd2e0",
-      "title": "Cách Dịch Truyện Tranh Manga Raw Ngay Trên Chrome Không Cần Chờ Nhóm Dịch",
-      "format": "long",
-      "pillar": "ai_tools",
-      "hook_id": "long_listicle",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 107,
-      "likes": 0,
-      "comments": 1,
-      "eng_rate": 2.8,
-      "published_at": "2026-12-04T12:00:08Z"
     },
     {
       "video_id": "Ibb6PvQn2PA",
@@ -725,6 +768,19 @@
       "published_at": "2026-12-07T04:30:10Z"
     },
     {
+      "video_id": "L50PG9kzHWg",
+      "title": "Cách Tải Truyện Audio YouTube Thành Ebook EPUB Cho Máy Đọc Sách",
+      "format": "long",
+      "pillar": "extensions",
+      "hook_id": "long_listicle",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 66,
+      "likes": 1,
+      "comments": 0,
+      "eng_rate": 1.52,
+      "published_at": "2026-12-03T12:00:32Z"
+    },
+    {
       "video_id": "4ly5mnkt8w8",
       "title": "Chuyển Từ Nghe Truyện YouTube Sang Đọc Chữ Đúng Mốc Giờ #Shorts",
       "format": "short",
@@ -736,19 +792,6 @@
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-12-10T10:30:29Z"
-    },
-    {
-      "video_id": "L50PG9kzHWg",
-      "title": "Cách Tải Truyện Audio YouTube Thành Ebook EPUB Cho Máy Đọc Sách",
-      "format": "long",
-      "pillar": "extensions",
-      "hook_id": "long_listicle",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 61,
-      "likes": 1,
-      "comments": 0,
-      "eng_rate": 1.64,
-      "published_at": "2026-12-03T12:00:32Z"
     },
     {
       "video_id": "BdX9ay8y18M",
@@ -777,6 +820,19 @@
       "published_at": "2026-12-08T13:30:27Z"
     },
     {
+      "video_id": "2fQCCM3hYsc",
+      "title": "Mẹo Tạo Email Ảo Lấy Mã OTP Tránh Rác Gmail Chỉ Trong 5 Giây #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "pain_point_agitation",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 54,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-09T10:30:25Z"
+    },
+    {
       "video_id": "sNM9Hxq70hc",
       "title": "Mẹo Tra Đường Xe Máy Trên Máy Tính Cực Mượt Không Nhầm Đường #Shorts",
       "format": "short",
@@ -796,24 +852,11 @@
       "pillar": "apps",
       "hook_id": "stop_doing_wrong",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 47,
+      "views": 48,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-12-06T13:30:00Z"
-    },
-    {
-      "video_id": "2fQCCM3hYsc",
-      "title": "Mẹo Tạo Email Ảo Lấy Mã OTP Tránh Rác Gmail Chỉ Trong 5 Giây #Shorts",
-      "format": "short",
-      "pillar": "apps",
-      "hook_id": "pain_point_agitation",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 39,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-12-09T10:30:25Z"
     },
     {
       "video_id": "X7KUffnvtP8",
@@ -829,6 +872,19 @@
       "published_at": "2026-12-11T04:30:27Z"
     },
     {
+      "video_id": "PhUgPt3SuQk",
+      "title": "Sự Thật Tab Ẩn Danh Chrome Không Hề Ẩn Danh Như Bạn Tưởng #Shorts",
+      "format": "short",
+      "pillar": "pc_tips",
+      "hook_id": "stop_doing_wrong",
+      "voice_id": "vi-VN-HoaiMyNeural",
+      "views": 28,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-08T04:30:09Z"
+    },
+    {
       "video_id": "nvSl5bx3ngw",
       "title": "Mẹo tự tính tiền xăng chính xác trên Google Maps máy tính #Shorts",
       "format": "short",
@@ -840,19 +896,6 @@
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-12-01T13:30:25Z"
-    },
-    {
-      "video_id": "PhUgPt3SuQk",
-      "title": "Sự Thật Tab Ẩn Danh Chrome Không Hề Ẩn Danh Như Bạn Tưởng #Shorts",
-      "format": "short",
-      "pillar": "pc_tips",
-      "hook_id": "stop_doing_wrong",
-      "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 23,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-12-08T04:30:09Z"
     },
     {
       "video_id": "ccu_4vR5qJA",
@@ -874,7 +917,7 @@
       "pillar": "apps",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 16,
+      "views": 18,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -892,6 +935,19 @@
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-12-06T12:00:28Z"
+    },
+    {
+      "video_id": "DpVpWORZhlU",
+      "title": "Dấu Hiệu PC Bị Lén Đào Coin & Cách Quét Sạch Miễn Phí Bằng Microsoft",
+      "format": "long",
+      "pillar": "pc_tips",
+      "hook_id": "long_listicle",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 10,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-10T12:00:26Z"
     },
     {
       "video_id": "798QNwayYSA",
@@ -933,19 +989,6 @@
       "published_at": "2026-12-07T12:00:08Z"
     },
     {
-      "video_id": "DpVpWORZhlU",
-      "title": "Dấu Hiệu PC Bị Lén Đào Coin & Cách Quét Sạch Miễn Phí Bằng Microsoft",
-      "format": "long",
-      "pillar": "pc_tips",
-      "hook_id": "long_listicle",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 5,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-12-10T12:00:26Z"
-    },
-    {
       "video_id": "NmtVHqDBf3M",
       "title": "Cách Nén PDF Dưới 2MB Nộp Hồ Sơ Online & Sửa PDF Miễn Phí Không Mờ",
       "format": "long",
@@ -957,6 +1000,19 @@
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-12-02T12:00:13Z"
+    },
+    {
+      "video_id": "YryYixSXYTM",
+      "title": "4 Cài Đặt Ẩn Trực Tiếp Trên Chrome Giúp Tải File Nhanh Hơn Và Tiết Kiệm RAM",
+      "format": "long",
+      "pillar": "extensions",
+      "hook_id": "long_listicle",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-11T12:00:31Z"
     },
     {
       "video_id": "dfMXaTmZFDY",
@@ -998,17 +1054,17 @@
       "published_at": "2026-12-08T12:00:24Z"
     },
     {
-      "video_id": "YryYixSXYTM",
-      "title": "4 Cài Đặt Ẩn Trực Tiếp Trên Chrome Giúp Tải File Nhanh Hơn Và Tiết Kiệm RAM",
+      "video_id": "OLQI7yQeELc",
+      "title": "Tại Sao Windows CẤM Tạo Thư Mục Tên CON? Giải Mã 4 Bí Ẩn Lịch Sử Trên Windows 11",
       "format": "long",
-      "pillar": "extensions",
+      "pillar": "pc_tips",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
       "views": 0,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
-      "published_at": "2026-12-11T12:00:31Z"
+      "published_at": "2026-12-12T12:00:33Z"
     }
   ]
 }

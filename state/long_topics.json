@@ -543,7 +543,8 @@
           "note": "Xuất báo cáo HTML chính chủ Windows so sánh Design Capacity và Full Charge Capacity chính xác tuyệt đối"
         }
       ],
-      "status": "new"
+      "status": "used",
+      "used_at": "2026-12-13 00:08:15"
     },
     {
       "id": "deep_18_bao_mat_anh_gps_link_lua_dao",
