@@ -27,6 +27,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 HUB_DIST = ROOT_DIR / "hub" / "dist"
+SHOWCASE_DIR = ROOT_DIR / "showcase"
 VN_TZ = timezone(timedelta(hours=7))
 
 
@@ -94,8 +95,16 @@ def _render_detail_page(
 
     feats_html = "".join(f"<li>{html.escape(f)}</li>" for f in features if f)
     pain_html = f'<div class="pain-box"><strong>Vấn đề giải quyết:</strong> {html.escape(pain_point)}</div>' if pain_point else ""
-    primary_href = html.escape(store_url or url or f"https://www.youtube.com/{CHANNEL_HANDLE}")
-    primary_lbl = "Cài miễn phí trên Chrome Web Store ↗" if "chromewebstore" in (store_url or url) else "Mở trang chủ chính thức ↗"
+    raw_primary = (store_url or url or f"https://www.youtube.com/{CHANNEL_HANDLE}").strip()
+    is_internal = raw_primary.startswith(f"{HUB_URL}/")
+    primary_href = html.escape(raw_primary[len(HUB_URL):] if is_internal else raw_primary)
+    primary_attrs = "" if is_internal else ' target="_blank" rel="noopener"'
+    if "chromewebstore" in raw_primary:
+        primary_lbl = "Cài miễn phí trên Chrome Web Store ↗"
+    elif is_internal:
+        primary_lbl = "Xem trang giới thiệu &amp; Demo tương tác →"
+    else:
+        primary_lbl = "Mở trang chủ chính thức ↗"
     secondary_btn = (
         f'<a class="btn-ghost" href="{html.escape(url)}" target="_blank" rel="noopener">Trang giới thiệu chi tiết</a>'
         if url and store_url and url != store_url
@@ -182,7 +191,7 @@ def _render_detail_page(
       {'<h2>Điểm nổi bật &amp; Cách dùng nhanh</h2><ul class="feats">' + feats_html + '</ul>' if feats_html else ''}
       <p style="font-size:13.5px;color:#059669;font-weight:700;">✓ {html.escape(free_note or 'Miễn phí · Link tải chính thức an toàn')}</p>
       <div class="cta-row">
-        <a class="btn-primary" href="{primary_href}" target="_blank" rel="noopener">{primary_lbl}</a>
+        <a class="btn-primary" href="{primary_href}"{primary_attrs}>{primary_lbl}</a>
         {secondary_btn}
       </div>
     </article>
@@ -257,8 +266,23 @@ def build_tool_hub() -> dict[str, Any]:
     updated_vn = datetime.now(VN_TZ).strftime("%d/%m/%Y")
     lastmod_iso = datetime.now(VN_TZ).strftime("%Y-%m-%d")
 
-    # Build dedicated SEO detail pages for all 6 featured apps + top 30 high-priority tools/reviewed videos!
+    # Build dedicated SEO detail pages for all featured apps + top 30 high-priority tools/reviewed videos!
     seo_pages_urls: list[str] = [f"{HUB_URL}/"]
+
+    # Copy tracked standalone showcase landing pages (e.g. `showcase/meshcloud-cam/index.html` -> `hub/dist/meshcloud-cam/`)
+    showcase_count = 0
+    if SHOWCASE_DIR.is_dir():
+        for src_dir in sorted(SHOWCASE_DIR.iterdir()):
+            if not src_dir.is_dir() or not (src_dir / "index.html").is_file():
+                continue
+            pslug = _slugify(src_dir.name)
+            dst_dir = HUB_DIST / pslug
+            if dst_dir.exists():
+                shutil.rmtree(dst_dir)
+            shutil.copytree(src_dir, dst_dir)
+            seo_pages_urls.append(f"{HUB_URL}/{pslug}/")
+            showcase_count += 1
+
     related_pool: list[tuple[str, str]] = [(_slugify(a["name"]), a["name"].split("—")[0].strip()) for a in my_apps]
     for it in directory[:24]:
         related_pool.append((it["slug"], it["title"].split("—")[0].strip()[:44]))
@@ -332,17 +356,26 @@ def build_tool_hub() -> dict[str, Any]:
         free_note = html.escape(app.get("free_tier_note", "Miễn phí 100%"))
         raw_store = (app.get("store_url", "") or app.get("url", "")).strip()
         detail_href = f"/cong-cu/{html.escape(app['_slug'])}/"
+        is_internal_showcase = raw_store.startswith(f"{HUB_URL}/")
+        card_href = html.escape(raw_store[len(HUB_URL):]) if is_internal_showcase else detail_href
         feats = "".join(f"<li>{html.escape(f)}</li>" for f in (app.get("key_features") or [])[:3])
-        store_btn = f'<a class="btn-primary" href="{html.escape(raw_store)}" target="_blank" rel="noopener">Cài miễn phí ↗</a>' if raw_store else ""
+        if is_internal_showcase:
+            store_btn = f'<a class="btn-primary" href="{card_href}">Xem giới thiệu &amp; Demo →</a>'
+        elif raw_store:
+            btn_lbl = "Cài miễn phí ↗" if "chromewebstore" in raw_store else "Mở trang giới thiệu ↗"
+            store_btn = f'<a class="btn-primary" href="{html.escape(raw_store)}" target="_blank" rel="noopener">{btn_lbl}</a>'
+        else:
+            store_btn = ""
         web_btn = f'<a class="btn-ghost" href="{detail_href}">Hướng dẫn &amp; Video</a>'
+        card_cat = "Giải pháp tự dựng 0đ" if is_internal_showcase else pillar_meta.get(app.get('pillar', 'extensions'), pillar_meta['extensions'])['label']
         featured_cards.append(
             f"""
             <article class="app-card">
               <div class="app-head">
                 <span class="badge-own">CHÍNH CHỦ · MIỄN PHÍ</span>
-                <span class="badge-sub">{html.escape(pillar_meta.get(app.get('pillar', 'extensions'), pillar_meta['extensions'])['label'])}</span>
+                <span class="badge-sub">{html.escape(card_cat)}</span>
               </div>
-              <h3><a href="{detail_href}" style="color:inherit;text-decoration:none;">{name}</a></h3>
+              <h3><a href="{card_href}" style="color:inherit;text-decoration:none;">{name}</a></h3>
               <p class="app-tag">{tagline}</p>
               <ul class="feat-list">{feats}</ul>
               <div class="app-foot">
@@ -631,6 +664,7 @@ def build_tool_hub() -> dict[str, Any]:
     )
     return {
         "dist_dir": str(HUB_DIST),
+        "showcase_pages": showcase_count,
         "featured_apps": len(my_apps),
         "directory_tools": len(directory),
         "seo_detail_pages": seo_count,

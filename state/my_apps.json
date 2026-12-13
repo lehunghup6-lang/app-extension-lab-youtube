@@ -228,7 +228,7 @@
       "enabled": true,
       "pillar": "apps",
       "name": "MeshCloud Cam — Tự Dựng Cloud Server Camera 0đ/Tháng",
-      "url": "",
+      "url": "https://appextensionlab.pages.dev/meshcloud-cam/",
       "store_url": "",
       "tagline": "Biến cục Router Wi-Fi Mesh cũ (~3W, ~5.000đ tiền điện/tháng) thành Cloud Server Camera 24/7 chi phí 0đ/tháng: tự đẩy video gốc 3MP + âm thanh lên Cloud mỗi 38 giây, AI lọc người, bấm Quay (REC) xuất MP4 gốc 1–2 giây, trộm có vặt cam vẫn giữ nguyên bằng chứng",
       "target_audience": "Gia đình lắp camera chống trộm sân/cổng, chủ cửa hàng nhỏ, phụ huynh và dân yêu công nghệ DIY muốn lưu Cloud miễn phí thay vì trả 100k–200k/cam/tháng hoặc mua NAS 10 triệu",
@@ -242,8 +242,8 @@
       ],
       "speed_metric": "Đẩy video gốc 3MP lên Cloud mỗi 38 giây, bấm Quay (REC) xuất MP4 gốc trong 1–2 giây, tốn ~1,2 MB RAM & ~5k điện/tháng",
       "free_tier_note": "Chi phí Cloud 0đ/tháng — chỉ tốn ~5.000đ tiền điện Router cũ/tháng (tiết kiệm ~12,78 triệu cho 3 camera trong 3 năm)",
-      "cta_keyword": "Comment 'MESHCLOUD' bên dưới nếu anh em muốn mình chia sẻ chi tiết sơ đồ kiến trúc 3 tầng tự dựng Cloud Camera 0đ!",
-      "marketing_guidelines": "QUY TẮC BẮT BUỘC: (1) Nêu con số thực chứng cụ thể từ hệ thống thật (đẩy Cloud mỗi 38 giây, ~1,2 MB RAM, 0 ghi Flash, ~3W / ~5k tiền điện/tháng, ~31 GB & ~5.300 clip/ngày, tiết kiệm ~12,78 triệu so với Cloud hãng 3 cam/3 năm, xuất MP4 gốc 1–2 giây, UPS mini 12V 200k–300k chống cắt điện 2–4 tiếng). (2) TUYỆT ĐỐI KHÔNG bịa link website hay Chrome Web Store (sản phẩm chưa gắn link công khai — chỉ mời người xem comment quan tâm hoặc xem thêm trong kho công cụ kênh). (3) Giữ 100% riêng tư: chỉ nêu kiến trúc tổng quát (Router Mesh ARMv7 cũ, chuẩn RTSP/ONVIF/P2P, Cloud riêng tư, Google Drive dự phòng), KHÔNG nhắc bất kỳ địa chỉ IP, tên thiết bị cá nhân, tên trường học hay thông tin bảo mật nào.",
+      "cta_keyword": "Xem sơ đồ kiến trúc 3 tầng & demo tương tác tại appextensionlab.pages.dev/meshcloud-cam hoặc comment 'MESHCLOUD' bên dưới!",
+      "marketing_guidelines": "QUY TẮC BẮT BUỘC: (1) Nêu con số thực chứng cụ thể từ hệ thống thật (đẩy Cloud mỗi 38 giây, ~1,2 MB RAM, 0 ghi Flash, ~3W / ~5k tiền điện/tháng, ~31 GB & ~5.300 clip/ngày, tiết kiệm ~12,78 triệu so với Cloud hãng 3 cam/3 năm, xuất MP4 gốc 1–2 giây, UPS mini 12V 200k–300k chống cắt điện 2–4 tiếng). (2) Chỉ dẫn link trang giới thiệu chính thức duy nhất là https://appextensionlab.pages.dev/meshcloud-cam/ (TUYỆT ĐỐI KHÔNG bịa link Chrome Web Store hay link ngoài). (3) Giữ 100% riêng tư: chỉ nêu kiến trúc tổng quát (Router Mesh ARMv7 cũ, chuẩn RTSP/ONVIF/P2P, Cloud riêng tư, Google Drive dự phòng), KHÔNG nhắc bất kỳ địa chỉ IP, tên thiết bị cá nhân, tên trường học hay thông tin bảo mật nào.",
       "priority": 180,
       "custom_angles": [
         {
