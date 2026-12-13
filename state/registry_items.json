@@ -14576,5 +14576,77 @@
       "viral_score": 58,
       "viral_reason": "Tin tức laptop AI đắt tiền ngách ít tính đại chúng"
     }
+  },
+  {
+    "id": 676,
+    "slug": "them-meo-ai-vao-cuoi-tu-khoa-google-de-chan-sach-ket-qua-ai-rac",
+    "url_norm": "",
+    "entity_key": "them",
+    "pillar": "pc_tips",
+    "source": "reddit_pullpush_youshouldknow",
+    "title": "Thêm mẹo \"-ai\" vào cuối từ khóa Google để chặn sạch kết quả AI rác",
+    "url": "",
+    "summary": "Dùng cú pháp \"-ai\" ở cuối từ khóa tìm kiếm để loại bỏ hoàn toàn phần tóm tắt AI Overview của Google. Mẹo này giúp bạn truy cập trực tiếp danh sách website chuẩn xác mà không bị thông tin AI làm phiền.",
+    "priority": 52,
+    "score": 90.0,
+    "status": "new",
+    "created_at": "2026-12-13 02:01:59",
+    "used_at": "",
+    "extra": {
+      "shortcut": "Google Search: [từ khóa] -ai",
+      "command": "",
+      "platform": "Google Chrome / Trình duyệt Web",
+      "inspired_by": "reddit_top_r/YouShouldKnow: YSK: You can add \"-ai\" to the end of your Google search to exclude AI summaries and result",
+      "viral_score": 90,
+      "viral_reason": "Mẹo Google Search cực hay, giải quyết đúng nỗi đau AI Overview rác."
+    }
+  },
+  {
+    "id": 677,
+    "slug": "tai-sao-ban-nen-go-ngay-phan-mem-ccleaner-khoi-may-tinh-windows-11",
+    "url_norm": "",
+    "entity_key": "ban ccleaner go khoi nen",
+    "pillar": "pc_tips",
+    "source": "reddit_pullpush_software",
+    "title": "Tại sao bạn nên gỡ ngay phần mềm CCleaner khỏi máy tính Windows 11?",
+    "url": "",
+    "summary": "CCleaner hiện bị dán nhãn phần mềm không mong muốn do âm thầm chạy ngầm thu thập dữ liệu và tự cài thêm ứng dụng rác. Người dùng nên gỡ bỏ và dùng tính năng Storage Sense có sẵn trên Windows 11 để dọn rác an toàn.",
+    "priority": 52,
+    "score": 89.0,
+    "status": "new",
+    "created_at": "2026-12-13 02:01:59",
+    "used_at": "",
+    "extra": {
+      "shortcut": "Win + I → Apps → Installed apps → CCleaner → Uninstall",
+      "command": "",
+      "platform": "Windows 11 / Windows 10",
+      "inspired_by": "reddit_top_r/software: CCleaner is officially MALWARE. Please let them know! >:(",
+      "viral_score": 89,
+      "viral_reason": "Cảnh báo app quốc dân CCleaner đánh đúng tâm lý người dùng Windows."
+    }
+  },
+  {
+    "id": 678,
+    "slug": "kho-190-cong-cu-web-mien-phi-chay-truc-tiep-khong-can-dang-ky-tai-khoan",
+    "url_norm": "tiny-helpers.dev",
+    "entity_key": "190 can chay dang kho",
+    "pillar": "extensions",
+    "source": "reddit_pullpush_software",
+    "title": "Kho 190+ công cụ Web miễn phí chạy trực tiếp không cần đăng ký tài khoản",
+    "url": "https://tiny-helpers.dev",
+    "summary": "Tổng hợp danh sách các công cụ tiện ích nhỏ gọn chạy ngay trên trình duyệt như xử lý ảnh, định dạng dữ liệu và tạo mã QR. Bạn không cần tải phần mềm hay tạo tài khoản cá nhân để sử dụng.",
+    "priority": 46,
+    "score": 85.0,
+    "status": "new",
+    "created_at": "2026-12-13 02:01:59",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "",
+      "inspired_by": "reddit_top_r/software: Reached 900+ stars & 190+ tools! A place for open-source, no signup tools that work instan",
+      "viral_score": 85,
+      "viral_reason": "Tổng hợp web tool tiện ích không cần đăng ký, thu hút dân văn phòng."
+    }
   }
 ]
