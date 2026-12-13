@@ -222,6 +222,67 @@
       "free_tier_note": "Miễn phí hoàn toàn tại xamvoz.netlify.app",
       "cta_keyword": "Truy cập xamvoz.netlify.app để tải tiện ích XamVoz Page Navigator",
       "priority": 180
+    },
+    {
+      "id": "meshcloud_cam",
+      "enabled": true,
+      "pillar": "apps",
+      "name": "MeshCloud Cam — Tự Dựng Cloud Server Camera 0đ/Tháng",
+      "url": "",
+      "store_url": "",
+      "tagline": "Biến cục Router Wi-Fi Mesh cũ (~3W, ~5.000đ tiền điện/tháng) thành Cloud Server Camera 24/7 chi phí 0đ/tháng: tự đẩy video gốc 3MP + âm thanh lên Cloud mỗi 38 giây, AI lọc người, bấm Quay (REC) xuất MP4 gốc 1–2 giây, trộm có vặt cam vẫn giữ nguyên bằng chứng",
+      "target_audience": "Gia đình lắp camera chống trộm sân/cổng, chủ cửa hàng nhỏ, phụ huynh và dân yêu công nghệ DIY muốn lưu Cloud miễn phí thay vì trả 100k–200k/cam/tháng hoặc mua NAS 10 triệu",
+      "pain_point": "Camera lưu thẻ microSD rất dễ bị trộm vặt cam rút thẻ mất sạch bằng chứng; gói Cloud hãng tốn 100k–200k/cam/tháng (3 cam x 3 năm = 12,96 triệu) chỉ giữ 7–30 ngày; mua NAS + ổ cứng mất 6,5–12 triệu, chạy ồn và tốn ~110k điện/tháng",
+      "key_features": [
+        "Tự đẩy video gốc 3MP + âm thanh AAC chuẩn MP4 Faststart lên Cloud riêng tư mỗi 38 giây (~5–9 MB/clip, xử lý thực tế ~31 GB/ngày, ~5.300 clip/ngày) — trộm có đập vỡ hay vặt cam vẫn còn nguyên bằng chứng",
+        "Chạy trực tiếp trên cục Router Wi-Fi Mesh ARMv7 cũ (~3W điện, ~5.000đ/tháng): bộ ghi biên dịch tĩnh bằng C/Zig nặng ~200 KB, chỉ ngốn ~1,2 MB RAM, xử lý 100% trên RAM disk nên 0 ghi mòn Flash",
+        "Kiến trúc dự phòng 3 tầng: đẩy Cloud chính → tự chuyển lưu tạm Google Drive khi nghẽn mạng → mục lục dự phòng mỗi 10 phút + Watchdog báo mất mạng về điện thoại",
+        "Web App PWA cài lên iPhone/Android như app gốc có khóa mật khẩu chống dò pass: tua mượt 1x–8x, AI phân vạch vàng (chuyển động) & vạch cam (có người), bấm Quay (REC) xuất MP4 gốc không nén lại trong 1–2 giây",
+        "Hỗ trợ mọi camera chuẩn RTSP/ONVIF (Imou, Dahua, Hikvision, KBVision, Ezviz, TP-Link Tapo...) & Direct P2P chạy song song không tranh luồng app gốc; kết hợp cục UPS mini 12V (~200k–300k) chống trộm cắt cầu dao thêm 2–4 tiếng"
+      ],
+      "speed_metric": "Đẩy video gốc 3MP lên Cloud mỗi 38 giây, bấm Quay (REC) xuất MP4 gốc trong 1–2 giây, tốn ~1,2 MB RAM & ~5k điện/tháng",
+      "free_tier_note": "Chi phí Cloud 0đ/tháng — chỉ tốn ~5.000đ tiền điện Router cũ/tháng (tiết kiệm ~12,78 triệu cho 3 camera trong 3 năm)",
+      "cta_keyword": "Comment 'MESHCLOUD' bên dưới nếu anh em muốn mình chia sẻ chi tiết sơ đồ kiến trúc 3 tầng tự dựng Cloud Camera 0đ!",
+      "marketing_guidelines": "QUY TẮC BẮT BUỘC: (1) Nêu con số thực chứng cụ thể từ hệ thống thật (đẩy Cloud mỗi 38 giây, ~1,2 MB RAM, 0 ghi Flash, ~3W / ~5k tiền điện/tháng, ~31 GB & ~5.300 clip/ngày, tiết kiệm ~12,78 triệu so với Cloud hãng 3 cam/3 năm, xuất MP4 gốc 1–2 giây, UPS mini 12V 200k–300k chống cắt điện 2–4 tiếng). (2) TUYỆT ĐỐI KHÔNG bịa link website hay Chrome Web Store (sản phẩm chưa gắn link công khai — chỉ mời người xem comment quan tâm hoặc xem thêm trong kho công cụ kênh). (3) Giữ 100% riêng tư: chỉ nêu kiến trúc tổng quát (Router Mesh ARMv7 cũ, chuẩn RTSP/ONVIF/P2P, Cloud riêng tư, Google Drive dự phòng), KHÔNG nhắc bất kỳ địa chỉ IP, tên thiết bị cá nhân, tên trường học hay thông tin bảo mật nào.",
+      "priority": 180,
+      "custom_angles": [
+        {
+          "angle_id": "chong_trom_vat_cam_38s",
+          "title": "Trộm vặt luôn cả camera & rút thẻ nhớ? Giải pháp đẩy video gốc 3MP lên Cloud 0đ mỗi 38 giây!",
+          "summary": "Lắp camera chỉ lưu thẻ microSD thì trộm bẻ cam rút thẻ là mất sạch bằng chứng! Kiến trúc MeshCloud Cam tận dụng cục Router Wi-Fi Mesh cũ (~3W, ~5k điện/tháng) chạy bộ ghi siêu nhẹ ~1,2 MB RAM tự đóng gói MP4 gốc 3MP + âm thanh đẩy lên Cloud riêng tư mỗi 38 giây hoàn toàn miễn phí.",
+          "hook_hint": "pain_point_agitation"
+        },
+        {
+          "angle_id": "router_cu_5k_thay_nas_10tr",
+          "title": "Biến cục Router Wi-Fi cũ tốn 5k tiền điện/tháng thành Cloud Server Camera 24/7 thay NAS 10 triệu!",
+          "summary": "Thay vì bỏ 6,5–12 triệu mua NAS + ổ cứng chạy ồn, nóng và tốn ~110k tiền điện/tháng, một cục Router Mesh ARMv7 cũ chạy binary C/Zig ~200 KB chỉ tốn ~1,2 MB RAM, xử lý 100% trên RAM disk (0 ghi mòn Flash) vẫn ghi đều ~31 GB (~5.300 clip gốc/ngày) đẩy thẳng lên Cloud 0đ.",
+          "hook_hint": "free_killer"
+        },
+        {
+          "angle_id": "tiet_kiem_13tr_phi_cloud_hang",
+          "title": "Đừng tốn 13 triệu đóng phí Cloud Camera hãng 3 năm nữa — Cách tự làm Cloud 0đ cho Imou, Dahua, Ezviz!",
+          "summary": "Nhà lắp 3 camera đóng Cloud hãng ~120k/cam/tháng hết 12,96 triệu trong 3 năm mà chỉ lưu cuốn chiếu 7–30 ngày! Tự dựng hệ thống MeshCloud Cam trên Router cũ chỉ tốn ~180k tiền điện suốt 3 năm (tiết kiệm 12,78 triệu), hỗ trợ mọi camera RTSP/ONVIF (Imou, Dahua, Hikvision, Ezviz, Tapo) chạy song song không tranh luồng app gốc.",
+          "hook_hint": "stop_doing_wrong"
+        },
+        {
+          "angle_id": "chong_trom_cat_cau_dao_ups_12v",
+          "title": "Trộm cắt cầu dao điện trước khi đột nhập thì camera quay bằng gì? Combo đẩy Cloud 38s + UPS 12V 200k!",
+          "summary": "Nhờ đẩy video gốc lên Cloud liên tục mỗi 38 giây, toàn bộ cảnh kẻ gian tiếp cận trước khi chạm cầu dao đã nằm an toàn trên mạng. Gắn thêm 1 cục UPS mini 12V giá chỉ 200k–300k nuôi Modem + Router Mesh + Camera là hệ thống vẫn ghi và đẩy Cloud xuyên suốt thêm 2–4 tiếng sau khi cúp điện!",
+          "hook_hint": "hidden_gem"
+        },
+        {
+          "angle_id": "ai_loc_nguoi_xuat_mp4_1s",
+          "title": "Tự gắn AI lọc người & nút bấm Quay xuất MP4 gốc 3MP trong 1 giây cho camera cũ — Không mất 1 đồng phí!",
+          "summary": "Dùng Web App PWA khóa mật khẩu trên điện thoại: thanh thời gian tách rõ vạch vàng (chuyển động) và vạch cam (AI phát hiện có người), tua mượt 1x–8x. Thấy đoạn bằng chứng chỉ cần bấm Quay → Dừng là ghép trực tiếp file MP4 gốc 3MP + tiếng AAC trong 1–2 giây không nén mờ để gửi Zalo ngay.",
+          "hook_hint": "pro_vs_rookie"
+        },
+        {
+          "angle_id": "du_phong_3_tang_khong_dut_hinh",
+          "title": "Kiến trúc dự phòng 3 tầng cho Cloud Camera tự dựng: Mạng lag hay đứt kết nối vẫn giữ 100% hình ảnh!",
+          "summary": "Bí quyết giúp hệ thống Cloud Camera 0đ chạy bền bỉ 24/7 suốt nhiều tháng: Tầng 1 đẩy thẳng Cloud chính mỗi 38s; Tầng 2 tự chuyển lưu tạm Google Drive nếu nghẽn mạng rồi kéo bù xóa file tạm; Tầng 3 sao lưu mục lục mỗi 10 phút kèm Watchdog tự báo về điện thoại ngay khi camera mất mạng.",
+          "hook_hint": "time_saved_metric"
+        }
+      ]
     }
   ]
 }

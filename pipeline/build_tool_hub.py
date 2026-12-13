@@ -330,10 +330,10 @@ def build_tool_hub() -> dict[str, Any]:
         name = html.escape(app["name"])
         tagline = html.escape(app.get("tagline", ""))
         free_note = html.escape(app.get("free_tier_note", "Miễn phí 100%"))
-        store_url = html.escape(app.get("store_url", "") or app.get("url", "#"))
+        raw_store = (app.get("store_url", "") or app.get("url", "")).strip()
         detail_href = f"/cong-cu/{html.escape(app['_slug'])}/"
         feats = "".join(f"<li>{html.escape(f)}</li>" for f in (app.get("key_features") or [])[:3])
-        store_btn = f'<a class="btn-primary" href="{store_url}" target="_blank" rel="noopener">Cài miễn phí ↗</a>'
+        store_btn = f'<a class="btn-primary" href="{html.escape(raw_store)}" target="_blank" rel="noopener">Cài miễn phí ↗</a>' if raw_store else ""
         web_btn = f'<a class="btn-ghost" href="{detail_href}">Hướng dẫn &amp; Video</a>'
         featured_cards.append(
             f"""
@@ -531,8 +531,8 @@ def build_tool_hub() -> dict[str, Any]:
     </section>
 
     <div class="sec-head">
-      <h2>⭐ Bộ {len(my_apps)} Chrome Extension Chính Chủ Miễn Phí</h2>
-      <span>Cài trực tiếp trên Chrome / Edge / Cốc Cốc / Brave</span>
+      <h2>⭐ Bộ {len(my_apps)} Sản Phẩm &amp; Tiện Ích Chính Chủ Miễn Phí</h2>
+      <span>Chrome Extension, Web App &amp; Giải Pháp Tự Dựng 0đ</span>
     </div>
     <section class="featured-grid">
       {''.join(featured_cards)}

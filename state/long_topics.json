@@ -640,6 +640,37 @@
       "status": "new"
     },
     {
+      "id": "deep_20_tu_dung_cloud_camera_0d_router_cu",
+      "mode": "deep_dive_howto",
+      "pillar": "apps",
+      "title": "Biến Router Wi-Fi Cũ Thành Cloud Server Camera 0đ/Tháng: Trộm Có Vặt Cam Vẫn Giữ Nguyên Bằng Chứng!",
+      "angle": "1 chủ đề công nghệ thực chiến duy nhất (MeshCloud Cam): Phân tích kiến trúc tự dựng Cloud Server Camera 0đ chạy ngay trên cục Router Wi-Fi Mesh cũ (~3W, ~5k tiền điện/tháng, ~1,2 MB RAM) thay gói Cloud hãng 13 triệu và NAS 10 triệu.",
+      "featured_my_app": "meshcloud_cam",
+      "chapters": [
+        {
+          "name": "Phần 1: 3 nỗi đau chí mạng của camera thẻ nhớ, Cloud hãng 13 triệu & NAS 10 triệu",
+          "url": "",
+          "note": "Trộm vặt cam rút thẻ microSD là mất trắng; Cloud hãng 120k/cam/tháng tốn 12,96 triệu cho 3 cam/3 năm mà chỉ lưu 7–30 ngày; NAS + ổ cứng + điện 24/7 mất hơn 10 triệu vẫn lo trộm lấy cả cục NAS"
+        },
+        {
+          "name": "Phần 2: Biến Router Mesh ARMv7 cũ (~3W, 1,2 MB RAM) thành bộ ghi Cloud mỗi 38 giây",
+          "url": "",
+          "note": "Bộ ghi biên dịch tĩnh bằng C/Zig nặng ~200 KB xử lý 100% trên RAM disk nên 0 ghi mòn Flash, đẩy video gốc 3MP + tiếng AAC chuẩn MP4 Faststart mỗi 38s (~31 GB và ~5.300 clip/ngày) chỉ tốn ~5.000đ tiền điện/tháng"
+        },
+        {
+          "name": "Phần 3: Kiến trúc dự phòng 3 tầng, AI lọc người & bấm Quay xuất MP4 gốc 1–2 giây",
+          "url": "",
+          "note": "Tầng 1 đẩy Cloud chính, Tầng 2 tự chuyển lưu tạm Google Drive khi nghẽn mạng rồi kéo bù xóa file tạm, Tầng 3 sao lưu mục lục mỗi 10 phút + Watchdog báo mất mạng; Web App PWA khóa mật khẩu tua 1x–8x, AI đánh dấu vạch cam có người"
+        },
+        {
+          "name": "Phần 4: Hỗ trợ Imou/Dahua/Hikvision/Ezviz & mẹo UPS mini 12V 200k chống cắt cầu dao",
+          "url": "",
+          "note": "Tương thích mọi camera chuẩn RTSP/ONVIF và Direct P2P chạy song song không tranh luồng app gốc; gắn thêm cục UPS mini 12V (~200k–300k) nuôi Modem + Router + Camera ghi tiếp 2–4 tiếng sau khi mất điện"
+        }
+      ],
+      "status": "new"
+    },
+    {
       "id": "deep_09_thay_the_adobe_mien_phi",
       "mode": "deep_dive_howto",
       "pillar": "apps",
