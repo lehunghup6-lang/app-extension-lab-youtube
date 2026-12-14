@@ -575,7 +575,8 @@
           "note": "Tra cứu miễn phí tại Have I Been Pwned để biết dịch vụ nào từng bị rò rỉ dữ liệu và đổi ngay mật khẩu dùng chung"
         }
       ],
-      "status": "new"
+      "status": "used",
+      "used_at": "2026-12-14 00:08:06"
     },
     {
       "id": "deep_06_chan_quang_cao_toan_mang_dns",
