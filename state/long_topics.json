@@ -607,7 +607,8 @@
           "note": "Làm sạch khung trống quảng cáo trên trang web và giúp trình duyệt tải trang nhanh hơn rõ rệt"
         }
       ],
-      "status": "new"
+      "status": "used",
+      "used_at": "2026-12-15 00:10:53"
     },
     {
       "id": "deep_19_cuu_file_word_mat_khau_wifi_pc",
