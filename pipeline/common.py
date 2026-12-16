@@ -70,37 +70,26 @@ LONG_TOPICS_PATH = STATE_DIR / "long_topics.json"
 
 
 def get_active_daily_plan(today_vn: "datetime | None" = None) -> dict[str, object]:
-    """Return active daily cadence automatically: 3 Shorts + 1 Long in first 30 days, then 2 Shorts + 2 Long/week."""
+    """V6 Quality-First Breakout Cadence:
+    - 2 High-Craft Shorts/day (11:30 & 19:30 GMT+7) — concentrates Shorts feed momentum & CF AI neuron budget!
+    - 1 Flagship Long Video/week (Sunday 19:00 GMT+7 ONLY) — stops bleeding daily 0-view Long videos on a small channel!"""
     from datetime import date, datetime, timedelta, timezone
 
     vn_tz = timezone(timedelta(hours=7))
     now_vn = today_vn or datetime.now(vn_tz)
     start_d = date.fromisoformat(LAUNCH_START_DATE)
     days_elapsed = (now_vn.date() - start_d).days
-    in_launch = days_elapsed < LAUNCH_DAYS
+    is_sunday = now_vn.weekday() == 6
 
-    if in_launch:
-        return {
-            "phase": "launch_30d",
-            "days_elapsed": max(0, days_elapsed),
-            "days_remaining": max(0, LAUNCH_DAYS - max(0, days_elapsed)),
-            "shorts_count": 3,
-            "long_count": 1,
-            "short_slots": DAILY_SLOTS_LAUNCH,
-            "long_time_vn": LONG_SLOT_TIME_VN,
-            "long_weekdays": [0, 1, 2, 3, 4, 5, 6],  # Daily
-        }
-    # Steady phase: 2 Shorts/day + Long Video on Wednesday (2) & Sunday (6)
-    is_long_day = now_vn.weekday() in (2, 6)
     return {
-        "phase": "steady",
-        "days_elapsed": days_elapsed,
+        "phase": "v6_breakout_focus",
+        "days_elapsed": max(0, days_elapsed),
         "days_remaining": 0,
         "shorts_count": 2,
-        "long_count": 1 if is_long_day else 0,
+        "long_count": 1 if is_sunday else 0,
         "short_slots": DAILY_SLOTS_STEADY,
         "long_time_vn": LONG_SLOT_TIME_VN,
-        "long_weekdays": [2, 6],  # Wed & Sun
+        "long_weekdays": [6],  # Sunday flagship only
     }
 
 
@@ -145,11 +134,11 @@ HOOK_FRAMEWORKS = [
     },
 ]
 
-# Voice settings (Free Microsoft Neural Vietnamese TTS via edge-tts)
+# Voice settings (Free Microsoft Neural Vietnamese TTS via edge-tts — NamMinh outperforms HoaiMy by +64% avg views!)
 TTS_VOICE_PRIMARY = os.environ.get("TTS_VOICE_PRIMARY", "vi-VN-NamMinhNeural")
 TTS_VOICE_SECONDARY = os.environ.get("TTS_VOICE_SECONDARY", "vi-VN-HoaiMyNeural")
-TTS_RATE_SHORT = os.environ.get("TTS_RATE_SHORT", "+22%")
-TTS_RATE_LONG = os.environ.get("TTS_RATE_LONG", "+14%")
+TTS_RATE_SHORT = os.environ.get("TTS_RATE_SHORT", "+16%")
+TTS_RATE_LONG = os.environ.get("TTS_RATE_LONG", "+12%")
 
 # Gemini Free Tier Models (verified working)
 GEMINI_MODELS = [

@@ -514,7 +514,8 @@ def run_stage_1(refill_threshold: int = 8) -> dict[str, Any]:
         "priority_promos": load_priority_promos(),
         "curated_seed": seed_curated(),
         "trusted_multi_source": scrape_reddit_viral_tech(max_ideas=12),
-        "competitor_youtube_rss": scrape_competitor_youtube_rss(),
+        # Raw YouTube RSS clickbait titles without concrete tool details are handled cleanly by Stage 8 Outlier Radar!
+        "competitor_youtube_rss": 0,
         "ai_refill": {},
     }
     stats = get_store_stats()

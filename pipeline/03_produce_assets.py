@@ -361,8 +361,9 @@ def _record_live_browser_session(
 
                 scroll_h = int(page.evaluate("() => Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)"))
                 max_y = max(0, scroll_h - vp_h)
-                # Stay in the top 0%..62% hero & core features zone (skip bottom footers/donate/legal sections!)
-                raw_offsets = [int(max_y * f) for f in (0.22, 0.44, 0.62)] if max_y > 160 else []
+                # Stay strictly in top 0%..34% hero/feature zone (NEVER scroll into boring privacy/version/legal footers!)
+                is_cws = "chromewebstore.google.com" in url.lower()
+                raw_offsets = [] if is_cws else ([int(max_y * f) for f in (0.18, 0.34)] if max_y > 180 else [])
                 targets: list[int] = []
                 for y in raw_offsets:
                     if y > 0 and (not targets or abs(y - targets[-1]) >= 180):
@@ -453,9 +454,9 @@ def _load_cloudflare_ai_creds() -> tuple[str, str]:
 def _build_safe_visual_prompt(raw_prompt: str, *, for_cover: bool = True) -> str:
     p = re.sub(r"\s+", " ", (raw_prompt or "").strip())
     if for_cover and "negative space" not in p.lower() and "upper" not in p.lower():
-        p += ", main visual focal subject positioned cleanly in the middle and lower half of a vertical 9:16 frame, darker atmospheric moody space at the top third for poster title"
-    if "zero text" not in p.lower() and "no text" not in p.lower():
-        p += ", photorealistic dramatic cinema lighting, ultra sharp 8k editorial photography, strictly zero text, no words, no letters, no watermark"
+        p += ", main bright vivid focal subject positioned cleanly in the middle and lower half of a vertical 9:16 frame, clean smooth upper third for title"
+    if "no screen text" not in p.lower() and "zero text" not in p.lower():
+        p += ", bright vivid high-contrast commercial studio photography, crisp sharp lighting, NO computer screen text, NO fake UI, NO menus, strictly zero text, no words, no letters, no watermark"
     return p[:680]
 
 
@@ -463,12 +464,12 @@ def _fallback_cover_prompt(script: dict[str, Any]) -> str:
     title = (script.get("item_title") or script.get("video_title") or "modern computer tech").strip()
     pillar = script.get("pillar", "pc_tips")
     hint = {
-        "extensions": "sleek modern glowing laptop screen displaying luminous browser magic icons and neon light beams on a moody dark studio desk",
-        "apps": "dramatic close-up of a high-tech transparent computer workstation glowing with electric blue and gold energy rays on a dark desk",
-        "ai_tools": "futuristic glowing golden AI neural hologram emerging cleanly above a sleek dark laptop keyboard in a moody studio",
-        "pc_tips": "dramatic macro photography of a glowing Windows laptop keyboard and illuminated cyber tech symbol emerging in crimson and cyan studio rim lighting",
-    }.get(pillar, "dramatic close-up of a glowing sleek computer workstation with electric neon rim lighting on a dark moody studio desk")
-    return _build_safe_visual_prompt(f"vertical 9:16 editorial tech visual illustrating {title[:110]}, {hint}", for_cover=True)
+        "extensions": "bright vivid close-up of a sleek silver laptop and glowing luminous blue crystal prism hovering above mechanical keys on a clean bright tech desk",
+        "apps": "vivid sharp macro photography of a futuristic glowing sapphire and gold glass shield floating above a modern sleek laptop in crisp studio lighting",
+        "ai_tools": "bright vivid 3D glass neural crystal glowing in electric cyan and warm gold light above a minimalist sleek desk in crisp commercial photography",
+        "pc_tips": "vivid high-contrast macro studio photography of glowing illuminated mechanical keyboard keys and bright electric cyan and gold energy accents",
+    }.get(pillar, "bright vivid commercial studio photography of sleek modern computer hardware with vibrant cyan and warm gold lighting")
+    return _build_safe_visual_prompt(f"vertical 9:16 bright vivid editorial photo representing {title[:100]}, {hint}", for_cover=True)
 
 
 def generate_ai_illustration(prompt: str, out_path: Path, width: int = 768, height: int = 1344, *, for_cover: bool = True) -> Path | None:
@@ -491,12 +492,12 @@ def generate_ai_illustration(prompt: str, out_path: Path, width: int = 768, heig
         except Exception:
             return None
 
-    # 1. Primary: Cloudflare Workers AI (4-step neuron-efficient chain: Lucid Origin -> SDXL Lightning -> FLUX.1-schnell)
+    # 1. Primary: Cloudflare Workers AI (4-step neuron-efficient chain: Lucid Origin -> FLUX.1-schnell -> DreamShaper-8-LCM)
     if acct and tok:
         cf_models = [
             ("@cf/leonardo/lucid-origin", {"prompt": full_prompt, "width": width, "height": height, "steps": 4}),
-            ("@cf/bytedance/stable-diffusion-xl-lightning", {"prompt": full_prompt, "num_steps": 4}),
             ("@cf/black-forest-labs/flux-1-schnell", {"prompt": full_prompt, "steps": 4}),
+            ("@cf/lykon/dreamshaper-8-lcm", {"prompt": full_prompt, "num_steps": 4}),
         ]
         for model, payload in cf_models:
             try:
@@ -530,7 +531,7 @@ def generate_ai_illustration(prompt: str, out_path: Path, width: int = 768, heig
                 if "429" in str(exc):
                     time.sleep(1.0)
 
-    # 2. Zero-key CC0/commercial real tech photography fallback via Openverse API (replaces dead Pollinations 402!)
+    # 2. Zero-key real CC0 PHOTOGRAPH fallback via Openverse API (strictly category=photograph — ZERO ugly clipart!)
     try:
         stop_w = {
             "vertical", "widescreen", "dramatic", "photorealistic", "editorial", "illustrating",
@@ -538,10 +539,19 @@ def generate_ai_illustration(prompt: str, out_path: Path, width: int = 768, heig
             "cinema", "cinematic", "ultra", "sharp", "right", "left", "half", "frame", "space",
             "smooth", "dark", "moody", "with", "from", "that", "this", "into", "over", "near",
             "glowing", "neon", "rim", "shot", "image", "subject", "background", "modern", "sleek",
+            "bright", "vivid", "commercial", "photography", "crisp", "focus", "close", "macro",
+            "dual", "angle", "view", "looking", "placed", "next", "holding", "person", "confused",
+            "high", "contrast", "clean", "upper", "third", "middle", "lower", "positioned",
+            "representing", "showing", "screen", "fake", "menus", "computer",
         }
         toks = [w for w in re.findall(r"[a-zA-Z]{4,}", prompt.lower()) if w not in stop_w]
-        q_terms = " ".join(dict.fromkeys(toks[:3])) or "computer technology desk"
-        ov_url = f"https://api.openverse.org/v1/images/?q={urllib.parse.quote(q_terms)}&license_type=commercial&page_size=6"
+        q_terms = " ".join(dict.fromkeys(toks[:2])) or "laptop technology"
+        if len(q_terms) < 5:
+            q_terms = "laptop technology desk"
+        ov_url = (
+            f"https://api.openverse.org/v1/images/"
+            f"?q={urllib.parse.quote(q_terms)}&category=photograph&license_type=commercial&page_size=6"
+        )
         req = urllib.request.Request(ov_url, headers={"User-Agent": "AppExtensionLab/1.0"})
         with urllib.request.urlopen(req, timeout=20) as resp:
             results = (json.loads(resp.read().decode("utf-8")).get("results") or [])
@@ -563,68 +573,221 @@ def generate_ai_illustration(prompt: str, out_path: Path, width: int = 768, heig
     return None
 
 
+def _render_step_proof_cards_9x16(script: dict[str, Any], visuals_dir: Path) -> list[Path]:
+    """Render 2 razor-sharp, full-bleed 1080x1920 Vietnamese Action Proof visuals (3D tactile keycaps,
+    command/URL bar & Before/After comparison) via Playwright for Scenes 3 & 4 — ZERO AI text gibberish!"""
+    raw_steps = script.get("demo_steps") or []
+    scenes = script.get("scenes") or []
+    extra = script.get("extra") or {}
+    if not raw_steps:
+        # Synthesize clean 2-step proof automatically from scenes 3 & 4 / extra shortcut
+        sc2 = scenes[2] if len(scenes) > 2 else {}
+        sc3 = scenes[3] if len(scenes) > 3 else {}
+        raw_steps = [
+            {
+                "step_badge": "BƯỚC 1 · THAO TÁC",
+                "headline": (sc2.get("badge_text") or "THAO TÁC NHANH")[:28],
+                "keys_or_cmd": extra.get("shortcut") or sc2.get("stat_value") or (script.get("item_url") or "").replace("https://", "").strip("/") or "Mở công cụ",
+                "detail": (sc2.get("display_text") or "")[:72],
+                "metric_left": "",
+                "metric_right": "",
+            },
+            {
+                "step_badge": "BƯỚC 2 · KẾT QUẢ",
+                "headline": (sc3.get("badge_text") or "KẾT QUẢ TỨC THÌ")[:28],
+                "keys_or_cmd": extra.get("command") or sc3.get("stat_value") or "Xong trong 3 giây",
+                "detail": (sc3.get("display_text") or "")[:72],
+                "metric_left": "",
+                "metric_right": "",
+            },
+        ]
+
+    def _format_cmd_widget(raw_cmd: str) -> str:
+        s = (raw_cmd or "").replace("->", "→").replace(" > ", " → ").strip()
+        if not s:
+            return ""
+        # Render tactile 3D keyboard keycaps when shortcut uses '+' (e.g. "Win + R → ncpa.cpl")
+        parts = [p.strip() for p in re.split(r"\s*(?:→|>)\s*", s) if p.strip()]
+        chunks: list[str] = []
+        for idx_p, part in enumerate(parts[:3]):
+            if "+" in part and len(part) <= 28:
+                keys = [k.strip() for k in part.split("+") if k.strip()]
+                k_html = '<span class="plus">+</span>'.join(f'<kbd class="keycap">{html.escape(k)}</kbd>' for k in keys[:4])
+                chunks.append(f'<div class="key-row">{k_html}</div>')
+            else:
+                chunks.append(f'<div class="cmd-pill">{html.escape(part[:38])}</div>')
+            if idx_p < len(parts[:3]) - 1:
+                chunks.append('<div class="step-arrow">↓</div>')
+        return "".join(chunks)
+
+    html_pages: list[str] = []
+    for idx_s, st in enumerate(raw_steps[:2]):
+        badge = html.escape((st.get("step_badge") or f"BƯỚC {idx_s + 1}").upper()[:28])
+        head = html.escape((st.get("headline") or "").strip()[:34])
+        cmd_html = _format_cmd_widget(st.get("keys_or_cmd") or "")
+        detail = html.escape((st.get("detail") or "").strip()[:86])
+        m_left = html.escape((st.get("metric_left") or "").strip()[:28])
+        m_right = html.escape((st.get("metric_right") or "").strip()[:28])
+        accent_hex = "#38BDF8" if idx_s == 0 else "#34D399"
+        glow_rgb = "56, 189, 248" if idx_s == 0 else "52, 211, 153"
+        compare_html = ""
+        if m_left and m_right:
+            compare_html = f"""
+            <div class="cmp-row">
+              <div class="cmp-card bad"><span class="cmp-dot"></span>{m_left}</div>
+              <div class="cmp-card good"><span class="cmp-dot"></span>{m_right}</div>
+            </div>"""
+
+        html_pages.append(
+            f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+            * {{ box-sizing:border-box; margin:0; padding:0; }}
+            body {{
+              width:1080px; height:1920px; overflow:hidden;
+              font-family:"Segoe UI","Be Vietnam Pro",system-ui,sans-serif;
+              background:
+                radial-gradient(circle at 50% 34%, rgba({glow_rgb}, 0.24), transparent 54%),
+                linear-gradient(175deg, #0D1730 0%, #091122 58%, #070B16 100%);
+              color:#F8FAFC;
+              display:flex; flex-direction:column; align-items:center;
+              padding:270px 64px 480px 64px;
+            }}
+            .step-badge {{
+              display:inline-flex; align-items:center; gap:12px;
+              padding:12px 28px; border-radius:999px;
+              background:rgba({glow_rgb}, 0.16); border:2px solid rgba({glow_rgb}, 0.55);
+              color:{accent_hex}; font-size:30px; font-weight:800; letter-spacing:1.2px;
+              margin-bottom:32px;
+            }}
+            .headline {{
+              font-size:62px; font-weight:900; line-height:1.18; text-align:center;
+              color:#FFFFFF; margin-bottom:44px; max-width:920px;
+              text-shadow:0 6px 24px rgba(0,0,0,0.45);
+            }}
+            .action-stage {{
+              width:100%; max-width:900px;
+              background:rgba(15, 23, 42, 0.78);
+              border:2px solid rgba(148, 163, 184, 0.28);
+              border-radius:36px; padding:48px 40px;
+              box-shadow:0 28px 64px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.12);
+              display:flex; flex-direction:column; align-items:center; gap:20px;
+            }}
+            .key-row {{ display:flex; align-items:center; justify-content:center; gap:18px; flex-wrap:wrap; }}
+            .keycap {{
+              display:inline-flex; align-items:center; justify-content:center;
+              min-width:118px; padding:22px 34px; border-radius:22px;
+              background:linear-gradient(180deg, #F8FAFC 0%, #CBD5E1 100%);
+              color:#0F172A; font-size:48px; font-weight:900;
+              border:2px solid #FFFFFF;
+              box-shadow:0 12px 0 #475569, 0 18px 34px rgba(0,0,0,0.45);
+            }}
+            .plus {{ font-size:44px; font-weight:900; color:#FACC15; }}
+            .step-arrow {{ font-size:42px; font-weight:900; color:{accent_hex}; line-height:1; }}
+            .cmd-pill {{
+              font-family:Consolas,"JetBrains Mono",monospace;
+              background:#020617; color:#FACC15;
+              border:2px solid rgba(250, 204, 21, 0.65);
+              border-radius:22px; padding:24px 36px;
+              font-size:42px; font-weight:800; text-align:center; max-width:820px;
+              word-break:break-word;
+              box-shadow:0 0 36px rgba(250, 204, 21, 0.16);
+            }}
+            .detail {{
+              margin-top:16px; font-size:34px; font-weight:600; color:#CBD5E1;
+              text-align:center; line-height:1.42; max-width:800px;
+            }}
+            .cmp-row {{
+              margin-top:34px; width:100%; max-width:900px;
+              display:grid; grid-template-columns:1fr 1fr; gap:20px;
+            }}
+            .cmp-card {{
+              padding:22px 24px; border-radius:22px; font-size:30px; font-weight:800;
+              display:flex; align-items:center; justify-content:center; gap:12px; text-align:center;
+            }}
+            .cmp-card.bad {{ background:rgba(225,29,72,0.18); border:2px solid rgba(251,113,133,0.55); color:#FDA4AF; }}
+            .cmp-card.good {{ background:rgba(16,185,129,0.20); border:2px solid rgba(52,211,153,0.65); color:#6EE7B7; }}
+            .cmp-dot {{ width:14px; height:14px; border-radius:50%; background:currentColor; flex-shrink:0; }}
+            </style></head><body>
+              <div class="step-badge">{badge}</div>
+              <div class="headline">{head}</div>
+              <div class="action-stage">
+                {cmd_html}
+                <div class="detail">{detail}</div>
+              </div>
+              {compare_html}
+            </body></html>"""
+        )
+
+    out_paths = [visuals_dir / f"step_proof_{i}.png" for i in range(len(html_pages))]
+    try:
+        _render_cards_via_playwright(html_pages, out_paths, width=1080, height=1920)
+        return [p for p in out_paths if p.exists()]
+    except Exception as exc:
+        print(f"[stage3] step proof render warn: {exc}")
+        return []
+
+
 def capture_visuals_for_job(script: dict[str, Any], visuals_dir: Path) -> tuple[list[str], str, str, str, bool]:
-    """Generate bespoke full-bleed 9:16 photorealistic cover art + capture real live edge-to-edge web demos
-    (or full-bleed photorealistic scene illustrations for Fun Facts / PC Tips without URLs!)."""
+    """V6 Mixed Visual Storyboard (6 distinct visuals across 6 scenes — ZERO 10-second static loops!):
+    - Scenes 1, 2, 5, 6: Bright vivid full-bleed 9:16 photorealistic cinema art (ZERO screen text gibberish!)
+    - Scenes 3 & 4: Razor-sharp 1080x1920 Action Proof visuals (3D keycaps / commands / Before-After) OR clean product web Hero!
+    - NEVER scrolls Chrome Web Store privacy-policy footers!"""
     visuals_dir.mkdir(parents=True, exist_ok=True)
     url = (script.get("item_url") or "").strip()
     extra = script.get("extra") or {}
-    card_markups = _build_card_markups(script)
+    is_cws = "chromewebstore.google.com" in url.lower()
 
-    # 1. ALWAYS generate a real, dramatic 9:16 photorealistic cover illustration for the 0:00 Shock Thumbnail & Hook!
+    # 1. Generate bright vivid 9:16 Cover Art + up to 3 distinct scene arts (4 total CF AI images at steps=4!)
     thumb_prompt = (script.get("thumb_image_prompt") or "").strip() or _fallback_cover_prompt(script)
     thumb_art = generate_ai_illustration(thumb_prompt, visuals_dir / "thumb_art.png", width=768, height=1344, for_cover=True)
     thumb_art_path = str(thumb_art) if thumb_art else ""
 
-    def _build_fullbleed_story_arts() -> list[Path]:
-        arts: list[Path] = []
-        if thumb_art:
-            arts.append(thumb_art)
-        s_prompts = [p.strip() for p in (script.get("scene_image_prompts") or []) if isinstance(p, str) and p.strip()]
-        # Cap extra scene AI arts to 2 (plus cover = 3 total) to stay safely inside CF free daily neuron budget!
-        for idx, sp in enumerate(s_prompts[:2]):
-            ap = generate_ai_illustration(sp, visuals_dir / f"scene_art_{idx}.png", width=768, height=1344, for_cover=False)
-            if ap:
-                arts.append(ap)
-        if not arts:
-            return []
-        while len(arts) < 5:
-            arts.append(arts[len(arts) % len(arts)])
-        return arts[:5]
+    scene_arts: list[Path] = []
+    s_prompts = [p.strip() for p in (script.get("scene_image_prompts") or []) if isinstance(p, str) and p.strip()]
+    for idx, sp in enumerate(s_prompts[:3]):
+        ap = generate_ai_illustration(sp, visuals_dir / f"scene_art_{idx}.png", width=768, height=1344, for_cover=False)
+        if ap:
+            scene_arts.append(ap)
 
-    if not url:
-        story_arts = _build_fullbleed_story_arts()
-        if story_arts:
-            return [str(p) for p in story_arts], extra.get("platform", "Windows 11"), "", thumb_art_path, True
-        card_paths = [visuals_dir / f"card_{i}.png" for i in range(3)]
-        _render_cards_via_playwright(card_markups, card_paths, width=1080, height=1040)
-        return [str(p) for p in [card_paths[0], card_paths[1], card_paths[2], card_paths[0], card_paths[2]]], extra.get("platform", "Windows 11"), "", thumb_art_path, False
+    # 2. ALWAYS render 2 razor-sharp Vietnamese 1080x1920 Action Proof visuals for Scenes 3 & 4!
+    step_cards = _render_step_proof_cards_9x16(script, visuals_dir)
 
-    # Edge-to-edge full-width 1080x1040 live browser walkthrough (ZERO clunky side borders or fake macOS frames!)
-    shots, live_mp4_str, domain = _record_live_browser_session(
-        url, visuals_dir, vp_w=720, vp_h=700, out_w=1080, out_h=1040, fps=30, prefix="web", max_shots=5
-    )
+    # 3. For clean non-CWS product websites, optionally capture crisp Hero screenshot to pair with step_card
+    web_hero: Path | None = None
+    domain = extra.get("platform", "Windows 11")
+    if url and not is_cws:
+        shots, _, domain = _record_live_browser_session(
+            url, visuals_dir, vp_w=720, vp_h=700, out_w=1080, out_h=1040, fps=30, prefix="web", max_shots=2
+        )
+        valid_web = [s for s in shots if not _is_bland_or_blank_shot(s)]
+        if valid_web:
+            # Pad clean web hero onto dark obsidian 1080x1920 canvas so it blends seamlessly as full-bleed!
+            hero_canvas = Image.new("RGB", (1080, 1920), (9, 14, 26))
+            w_im = ImageOps.fit(Image.open(valid_web[0]).convert("RGB"), (1080, 1020), method=Image.Resampling.LANCZOS)
+            hero_canvas.paste(w_im, (0, 230))
+            web_hero_p = visuals_dir / "web_hero_9x16.png"
+            hero_canvas.save(web_hero_p, format="PNG")
+            web_hero = web_hero_p
+    elif url:
+        domain = urlparse(url).netloc.replace("www.", "")
 
-    if len(shots) >= 4:
-        zoom_crop = _make_detail_zoom_crop(shots[0], visuals_dir / "web_zoom_hero.png", (0.06, 0.08, 0.94, 0.82))
-        ordered = [shots[0], zoom_crop, shots[1], shots[2], shots[-1]]
-    elif len(shots) >= 2:
-        zoom_a = _make_detail_zoom_crop(shots[0], visuals_dir / "web_zoom_a.png", (0.05, 0.06, 0.95, 0.78))
-        zoom_b = _make_detail_zoom_crop(shots[1], visuals_dir / "web_zoom_b.png", (0.07, 0.10, 0.93, 0.86))
-        ordered = [shots[0], zoom_a, shots[1], zoom_b, shots[-1]]
-    elif len(shots) == 1:
-        zoom_a = _make_detail_zoom_crop(shots[0], visuals_dir / "web_zoom_a.png", (0.04, 0.04, 0.92, 0.72))
-        zoom_b = _make_detail_zoom_crop(shots[0], visuals_dir / "web_zoom_b.png", (0.08, 0.22, 0.96, 0.94))
-        ordered = [shots[0], zoom_a, zoom_b, shots[0], zoom_a]
-    else:
-        story_arts = _build_fullbleed_story_arts()
-        if story_arts:
-            return [str(p) for p in story_arts], domain, "", thumb_art_path, True
-        card_paths = [visuals_dir / f"card_{i}.png" for i in range(3)]
-        _render_cards_via_playwright(card_markups, card_paths, width=1080, height=1040)
-        ordered = [card_paths[0], card_paths[1], card_paths[2], card_paths[0], card_paths[2]]
+    # Assemble 6 distinct full-bleed 9:16 visuals for the 6 scenes:
+    # [0: Hook Art, 1: Agitate Art, 2: Step 1 Proof (or Web Hero), 3: Step 2 Proof, 4: Bonus Art, 5: Debate Art]
+    pool_art = ([thumb_art] if thumb_art else []) + scene_arts
+    if not pool_art:
+        card_markups = _build_card_markups(script)
+        fallback_p = [visuals_dir / f"card_{i}.png" for i in range(3)]
+        _render_cards_via_playwright(card_markups, fallback_p, width=1080, height=1920)
+        pool_art = fallback_p
 
-    return [str(p) for p in ordered], domain, live_mp4_str, thumb_art_path, False
+    art_0 = pool_art[0]
+    art_1 = pool_art[1] if len(pool_art) > 1 else art_0
+    art_2 = pool_art[2] if len(pool_art) > 2 else art_1
+    art_3 = pool_art[3] if len(pool_art) > 3 else art_0
+    mid_1 = web_hero or (step_cards[0] if len(step_cards) > 0 else art_1)
+    mid_2 = step_cards[1] if len(step_cards) > 1 else (step_cards[0] if step_cards else art_2)
+
+    ordered = [art_0, art_1, mid_1, mid_2, art_2, art_3]
+    return [str(p) for p in ordered], domain, "", thumb_art_path, True
 
 
 # ==============================================================================
@@ -776,18 +939,19 @@ def _gen_bgm(total_n: int, seed_idx: int = 0) -> np.ndarray:
 def produce_audio_for_job(script: dict[str, Any], audio_dir: Path, voice: str = TTS_VOICE_PRIMARY) -> tuple[str, float, list[dict[str, Any]]]:
     audio_dir.mkdir(parents=True, exist_ok=True)
     is_long = script.get("format") == "long"
-    # 0.40s (12 crisp frames @30fps) at 0:00 holds the Shock Cover Thumbnail cleanly for YouTube Mobile frame picker!
-    cover_s = 0.0 if is_long else 0.40
+    # 0.17s (5 crisp frames @30fps) holds frame 0:00 Shock Cover cleanly while jumping IMMEDIATELY into motion!
+    cover_s = 0.0 if is_long else 0.17
     job_seed = abs(hash(script.get("job_id", "seed"))) % 100_000
     rng = np.random.default_rng(job_seed)
 
-    # Human dynamic prosody per scene (natural +10%..+16% cadence, subtle pitch warmth, organic pause jitter)
+    # Human dynamic prosody across 6 V6 scenes (crisp natural ~195 WPM Vietnamese creator pacing -> 32-40s sweet spot!)
     scene_prosody = [
-        ("+15%", "+1Hz"),  # hook: energetic but human
-        ("+12%", "+0Hz"),  # reveal: clear & natural
-        ("+13%", "+1Hz"),  # feature_1: engaging walkthrough
-        ("+11%", "-1Hz"),  # feature_2: steady practical tip
-        ("+10%", "-1Hz"),  # cta: warm friendly close
+        ("+13%", "+1Hz"),  # scene 1 hook: punchy instant stop
+        ("+11%", "+0Hz"),  # scene 2 agitate: clear tension
+        ("+12%", "+1Hz"),  # scene 3 step_1: crisp walkthrough
+        ("+12%", "+1Hz"),  # scene 4 step_2: payoff reveal
+        ("+11%", "+0Hz"),  # scene 5 twist_bonus: save-worthy insight
+        ("+10%", "-1Hz"),  # scene 6 cta: natural debate question
     ]
 
     scene_audios = []
@@ -1113,7 +1277,7 @@ def run_stage_3(job_dir: Path, voice: str = TTS_VOICE_PRIMARY) -> dict[str, Any]
         "scene_live_videos": scene_live_videos,
         "master_wav": master_wav,
         "srt_path": str(srt_path),
-        "cover_dur_s": 0.0 if is_long else 0.40,
+        "cover_dur_s": 0.0 if is_long else 0.17,
         "total_dur_s": total_dur_s,
         "voice": active_voice,
         "timeline": timeline,

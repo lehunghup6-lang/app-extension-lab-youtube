@@ -105,20 +105,7 @@ def call_gemini_json(prompt: str, temperature: float = 0.72) -> dict[str, Any]:
 
 
 def _pick_ab_voice(pillar: str, slot: int, fmt: str = "short") -> str:
-    """True 50/50 Voice A/B Test (NamMinhNeural vs HoaiMyNeural) with automatic winner lean once >=4 videos/voice."""
-    if fmt == "long":
-        return TTS_VOICE_PRIMARY
-    if GROWTH_INSIGHTS_PATH.exists():
-        try:
-            ins = json.loads(GROWTH_INSIGHTS_PATH.read_text(encoding="utf-8"))
-            vs = [v for v in ins.get("top_voices", []) if v.get("videos", 0) >= 4]
-            if len(vs) >= 2 and vs[0]["avg_views"] >= vs[1]["avg_views"] * 1.30:
-                return vs[0]["voice_id"] if slot != 3 else vs[1]["voice_id"]
-        except Exception:
-            pass
-    # Guaranteed clean alternation: even slots / ai_tools -> HoaiMy (Female), odd slots -> NamMinh (Male)
-    if slot % 2 == 0 or pillar == "ai_tools":
-        return TTS_VOICE_SECONDARY
+    """Locked to proven channel winner vi-VN-NamMinhNeural (328 avg views vs 200 for HoaiMyNeural = +64% lift!)."""
     return TTS_VOICE_PRIMARY
 
 
@@ -161,54 +148,61 @@ def plan_and_write_short(slot: int = 1, pillar_override: str = "", exclude_ids: 
     job_dir = JOBS_DIR / job_id
     job_dir.mkdir(parents=True, exist_ok=True)
 
-    prompt = f"""Bạn là một anh kỹ sư công nghệ / reviewer người Việt thật đang chia sẻ mẹo máy tính ngắn gọn cho bạn bè trên kênh "{CHANNEL_NAME}" (nói chuyện đời thường, tự nhiên, thẳng thắn, thực chiến).
+    prompt = f"""Bạn là một anh kỹ sư công nghệ người Việt đang quay YouTube Shorts GIỮ CHÂN CỰC CAO (phong cách trực diện, sắc bén, thực chiến như Duy Luân / Vật Vờ / Matty McTech) cho kênh "{CHANNEL_NAME}".
 
-NHIỆM VỤ: Viết kịch bản YouTube Short GIỮ CHÂN CỰC CAO (mục tiêu 26–34 giây, tổng 85–112 từ tiếng Việt) cho chủ đề:
+NHIỆM VỤ: Viết kịch bản YouTube Short BỨT PHÁ VIEW (thời lượng mục tiêu **34–42 giây**, tổng **115–142 từ tiếng Việt**, ĐÚNG 6 phân cảnh đổi hình liên tục!) cho ĐÚNG 1 chủ đề trọng tâm sau:
 - Nhóm nội dung / Series: {series_tag} ({pillar})
-- Công cụ / Mẹo: {item['title']}
+- Công cụ / Mẹo trọng tâm: {item['title']}
 - URL chính thức: {item.get('url', '')}
 - Tóm tắt gốc: {item.get('summary', '')}
 - Dữ liệu bổ sung: {json.dumps(extra, ensure_ascii=False)}
 
-KHUNG MỞ ĐẦU BẮT BUỘC CHO VIDEO NÀY (Chống lặp lại kênh):
+KHUNG MỞ ĐẦU BẮT BUỘC:
 - Kiểu Hook: [{hook_fw['name']}] — {hook_fw['instruction']}
 
-QUY TẮC CHỐNG VĂN PHONG AI & TỐI ƯU REWATCH >100% (BẮT BUỘC):
-- Viết câu nói tự nhiên như người Việt nói chuyện thật ("mình hay dùng cách này...", "anh em văn phòng rất hay dính...", "cài xong bấm một phát là ra...").
-- TUYỆT ĐỐI CẤM từ sáo rỗng AI: "bí mật", "siêu đỉnh", "đỉnh cao", "nâng tầm hiệu suất", "trong thế giới số", "trong thời đại", "khám phá ngay", "thật bất ngờ", "không thể tin nổi", "đừng bỏ lỡ", "hãy like và đăng ký kênh".
-- KHÔNG chào "Xin chào các bạn" ở đầu video.
-- KỸ THUẬT VÒNG LẶP XEM LẠI (SEAMLESS LOOP): Cảnh 5 TUYỆT ĐỐI KHÔNG nói "nhớ lưu video nhé", "chào tạm biệt", "hết rồi" — mà kết dứt khoát bằng 1 câu chốt nối mượt quay lại nỗi đau ở Cảnh 1 HOẶC 1 câu hỏi mồi bình luận thật ngắn, tò mò (VD: "Anh em chấm món này mấy điểm trên 10? Link mình để gọn ở bio kênh — chứ cứ làm tay kiểu cũ là...").
+QUY TẮC SỐNG CÒN ĐỂ VƯỢT MỐC 1.000 VIEW (BẮT BUỘC 100%):
+1. **KHỚP TUYỆT ĐỐI 100% GIỮA TIÊU ĐỀ — ẢNH BÌA — KỊCH BẢN:** Nói đúng 1 công cụ / 1 mẹo duy nhất trong `item['title']`. TUYỆT ĐỐI KHÔNG đặt tiêu đề "3 trang web" rồi chỉ nói 1 web, hay ảnh bìa nói "Dọn rác 5s" cho công cụ sửa PDF!
+2. **ĐẬP THẲNG CÚ SỐC / NỖI ĐAU NGAY GIÂY 0.2:** Không chào hỏi, không rào đón. Câu đầu phải tạo khoảng trống tò mò hoặc cảnh báo khẩn khiến người đang lướt Shorts PHẢI khựng ngón tay lại!
+3. **PHẢI CÓ THAO TÁC CỤ THỂ + CÚ LẬT GIÁ TRỊ (SAVE TRIGGER):** Không nói chung chung kiểu "rất tiện, nhẹ máy, giao diện đẹp"! Phải chỉ rõ phím tắt / đường dẫn / tên công cụ / con số thực tế + 1 mẹo phụ hoặc cảnh báo ít ai để ý ở Cảnh 5 khiến người xem muốn bấm LƯU hoặc GỬI BẠN BÈ!
+4. **KÍCH BÌNH LUẬN THẬT (PHÁ LỜI NGUYỀN 0 COMMENT):** TUYỆT ĐỐI CẤM câu sáo rỗng "Anh em chấm mấy điểm trên 10?" hay "Nhớ lưu video nhé", "Hãy like và đăng ký"! Cảnh 6 BẮT BUỘC kết bằng 1 câu hỏi **thử thách kiểm tra thực tế trên máy người xem HOẶC tranh luận 2 phe** gắn chặt chủ đề vừa nói (VD: *"Thử mở máy kiểm tra xem laptop bạn đang chạy ẩn bao nhiêu ngày rồi — comment con số xem ai kỷ lục nhất!"* hoặc *"Bạn chọn cài app sạch hay vẫn liều dùng bản crack? Tranh luận bên dưới nhé!"*).
+5. **CẤM VĂN PHONG AI:** Cấm các từ "bí mật", "siêu đỉnh", "đỉnh cao", "nâng tầm hiệu suất", "trong thế giới số", "trong thời đại", "khám phá ngay", "thật bất ngờ", "không thể tin nổi", "đừng bỏ lỡ".
 
-CẤU TRÚC ĐÚNG 5 PHÂN CẢNH (scenes):
-1. Cảnh 1 (`hook`, 9–14 từ, ~3.0–4.5 giây): Đánh thẳng vào nỗi đau cực cụ thể hoặc con số gây sốc theo khung [{hook_fw['name']}] để người xem KHÔNG lướt qua trong 2 giây đầu.
-2. Cảnh 2 (`reveal`, 15–21 từ): Nêu thẳng tên công cụ/tiện ích/phím tắt + giải quyết gọn việc gì trong mấy giây.
-3. Cảnh 3 (`feature_1`, 16–22 từ): Nói rõ thao tác thực tế khi dùng trên màn hình (nhấn ở đâu, kéo thế nào, kết quả ra sao).
-4. Cảnh 4 (`feature_2`, 14–20 từ): Thêm 1 điểm đáng giá thật sự khi dùng hằng ngày (miễn phí 100%, không cần crack, nhẹ máy, phím tắt nhanh).
-5. Cảnh 5 (`cta`, 11–16 từ): Câu kết ngắn gọn có câu hỏi mồi comment cụ thể (hỏi điểm số / thói quen thật của người xem) + nhắc link ở mô tả/bio, KHÔNG kéo dài lê thê để video tự lặp mượt về Cảnh 1.
+CẤU TRÚC ĐÚNG 6 PHÂN CẢNH (`scenes` — tổng 115–142 từ):
+1. Cảnh 1 (`hook`, 10–14 từ, ~3.2s): Mở đầu gây sốc / tò mò trực diện theo khung [{hook_fw['name']}].
+2. Cảnh 2 (`agitate`, 18–24 từ, ~5.5s): Chạm sâu vào tình huống ai dùng PC/điện thoại cũng từng dính hoặc con số gây giật mình.
+3. Cảnh 3 (`step_1`, 22–28 từ, ~6.8s): Bước 1 / Công cụ chính — nêu rõ tên thật, phím tắt hoặc đường dẫn chính xác cần bấm.
+4. Cảnh 4 (`step_2`, 22–28 từ, ~6.8s): Bước 2 / Kết quả ngay trước mắt — điều gì thay đổi tức thì (con số, tốc độ, kết quả thật).
+5. Cảnh 5 (`twist_bonus`, 20–26 từ, ~6.2s): Cú lật bất ngờ / Mẹo nâng cao ít người biết / Cảnh báo lỗi dễ mắc (lý do khiến người xem bấm Lưu & Share!).
+6. Cảnh 6 (`cta`, 14–19 từ, ~4.5s): Câu hỏi tranh luận / thử thách kiểm tra thực tế cực tự nhiên + nhắc link ở mô tả/bio nếu có URL.
 
 ĐỊNH DẠNG MỖI CẢNH:
-- "display_text": Tiếng Việt tự nhiên có dấu câu rõ, giữ nguyên tên tiếng Anh chuẩn (Chrome, Windows, RAM, PDF, Extension, Win + V...).
-- "tts_text": Viết sao cho giọng đọc tiếng Việt đọc lên nghe TỰ NHIÊN NHẤT NHƯ NGƯỜI THẬT. KHÔNG phiên âm gượng gạo kiểu "Ích ten sần" hay "Cờ líp bo" — hãy thay bằng từ Việt tự nhiên ("tiện ích Chrome", "lịch sử sao chép", "trình duyệt", "công cụ"). Giữ nguyên từ quen thuộc giọng đọc chuẩn (Windows, Chrome, Google, Microsoft, RAM, AI, Mac, PDF, YouTube, App, Maps). Thay ký hiệu +, /, -> bằng chữ ("cộng", "hoặc", "vào").
-- "badge_text": Nhãn ngắn 2–4 từ IN HOA thực tế (<= 22 ký tự).
+- "role": "hook" | "agitate" | "step_1" | "step_2" | "twist_bonus" | "cta"
+- "display_text": Tiếng Việt tự nhiên, giữ tên tiếng Anh chuẩn (Windows, Chrome, RAM, PDF, Wi-Fi...).
+- "tts_text": Đọc tự nhiên như người Việt thật; đổi "extension" -> "tiện ích Chrome", thay +, /, -> bằng chữ ("cộng", "hoặc", "vào").
+- "badge_text": Nhãn cực ngắn 2–3 từ IN HOA (<= 18 ký tự).
 - "highlight_word": 1 từ khóa chính nằm trong `display_text`.
-- "visual_focus": chọn trong ["hero_card", "ui_top", "ui_center", "ui_zoom", "shortcut_card"].
-- "stat_value": Con số / phím tắt ngắn (<= 11 ký tự, VD: "0đ", "Win + V", "2 giây", "95% RAM") hoặc "".
-- "stat_label": Nhãn 2–3 từ dưới con số (<= 16 ký tự) hoặc "".
+- "visual_focus": chọn trong ["ui_center", "ui_top", "ui_zoom", "hero_card"].
+- "stat_value": Con số / phím tắt cực ngắn (<= 14 ký tự, VD: "Win + R", "0đ", "95% RAM", "3 giây") hoặc "".
+- "stat_label": Nhãn cực ngắn (<= 16 ký tự) hoặc "".
 
-CÁC TRƯỜNG META, ẢNH BÌA SHOCK ĐẦU VIDEO (0:00 ĐỂ CHỌN THUMBNAIL TRÊN ĐIỆN THOẠI) & ẢNH MINH HỌA THỰC TẾ:
-- "thumb_badge": 2–3 từ IN HOA gây chú ý tức thì trên cùng thumbnail (<= 16 ký tự, VD: "99% CHƯA BIẾT", "CẢNH BÁO GẤP!", "SỰ THẬT SỐC!", "ĐỪNG BỎ QUA!", "MẸO ĐỈNH 0Đ").
-- "thumb_line1": ĐÚNG 2–3 từ IN HOA dòng 1 chữ KHỔNG LỒ màu TRẮNG trên thumbnail (<= 15 ký tự, VD: "WINDOWS CẤM", "MAPS MÁY TÍNH", "TẢI UNIKEY", "Ổ CỨNG 1TB", "DÙNG IDM CRACK").
-- "thumb_line2": ĐÚNG 2–4 từ IN HOA dòng 2 chữ KHỔNG LỒ màu VÀNG NEON gây tò mò/cú twist (<= 18 ký tự, VD: "TẠO THƯ MỤC CON?!", "ẨN NÚT XE MÁY?!", "DÍNH VIRUS NGẦM!", "MẤT TIÊU 69GB?!", "BỎ NGAY ĐI!").
-- "thumb_image_prompt": Mô tả BẰNG TIẾNG ANH (30–50 từ) cho 1 bức ảnh minh họa điện ảnh SIÊU THỰC, ĐÚNG CHỦ ĐỀ, cực kỳ thu hút (tỉ lệ dọc 9:16). Đặt chủ thể nổi bật ở NỬA GIỮA VÀ DƯỚI bức ảnh, phía trên cùng có không gian tối thoáng để đặt tiêu đề chữ to. BẮT BUỘC kết thúc bằng ", photorealistic cinematic dramatic lighting, 8k, strictly zero text, no words, no letters, no watermark".
-- "scene_image_prompts": Mảng ĐÚNG 3 câu mô tả TIẾNG ANH ngắn gọn (25–40 từ/câu) cho 3 cảnh minh họa điện ảnh siêu thực theo diễn biến nội dung video (chủ thể rõ nét, góc chụp cận cảnh sống động, KHÔNG chữ trên ảnh, kết thúc bằng ", photorealistic cinematic lighting, strictly zero text, no letters").
-- "hook_before": ĐÚNG 3–5 từ NGẮN GỌN, ĐÁNH THẲNG NỖI ĐAU hoặc CÂU HỎI TÒ MÒ (<= 24 ký tự, VD: "Maps PC thiếu xe máy?", "Tải Unikey dính virus!", "Windows cấm tên CON?").
-- "hook_after": ĐÚNG 3–5 từ NGẮN GỌN, KẾT QUẢ BÙNG NỔ / CÚ TWIST (<= 24 ký tự, VD: "Hiện nút xe máy 1s!", "Tải đúng bản gốc 0đ", "Sự thật từ năm 1981!").
-- "cover_headline": 2–4 từ GỌN MẠNH cho khung mở đầu (<= 22 ký tự, IN HOA, KHÔNG dùng chữ "BÍ MẬT").
-- "cover_sub": 4–7 từ nói thẳng lợi ích thực tế (<= 40 ký tự).
-- "video_title": Tiêu đề tự nhiên gây tò mò mạnh (<= 66 ký tự, kết thúc bằng " #Shorts", KHÔNG dùng "Bí Mật" hay "Siêu Đỉnh").
-- "video_title_alt": 1 phương án tiêu đề khác góc tiếp cận (<= 66 ký tự, kết thúc bằng " #Shorts").
-- "viewer_benefit_summary": ĐÚNG 1 câu ngắn (< 120 ký tự) nói thẳng công cụ này giúp việc gì (KHÔNG viết meta kiểu "Mở đầu bằng...").
-- "pinned_comment": 1 câu bình luận ghim tự nhiên gồm tên chính xác của công cụ/tiện ích + 1 câu hỏi mồi tranh luận/chấm điểm ngắn.
+THIẾT KẾ THỊ GIÁC SÁNG NÉT — CHỐNG RÁC AI & HIỆN THAO TÁC THẬT (`demo_steps` + `scene_image_prompts`):
+- "demo_steps": Mảng ĐÚNG 2 bước minh họa trực quan bằng đồ họa sắc nét cho Cảnh 3 (`step_1`) và Cảnh 4 (`step_2`) — CHỈ ghi thao tác / con số thật 100% tiếng Việt rõ ràng:
+  [
+    {{"step_badge": "BƯỚC 1 · THAO TÁC", "headline": "tiêu đề ngắn <= 28 ký tự", "keys_or_cmd": "phím tắt / lệnh / tên web thật (VD: Win + R > ncpa.cpl)", "detail": "1 câu giải thích gọn <= 65 ký tự", "metric_left": "CŨ: ...", "metric_right": "MỚI: ..."}},
+    {{"step_badge": "BƯỚC 2 · KẾT QUẢ", "headline": "tiêu đề ngắn <= 28 ký tự", "keys_or_cmd": "kết quả / nút bấm / lệnh bước 2", "detail": "1 câu giải thích gọn <= 65 ký tự", "metric_left": "TRƯỚC: ...", "metric_right": "SAU: ..."}}
+  ]
+- "thumb_badge": 2–3 từ IN HOA cực gắt trên cùng bìa 0:00 (<= 16 ký tự, VD: "99% HIỂU SAI!", "CẢNH BÁO GẤP!", "SỰ THẬT SỐC!", "MẸO CỨU NGUY!").
+- "thumb_line1": ĐÚNG 2–3 từ IN HOA dòng 1 màu TRẮNG (<= 15 ký tự, KHỚP 100% chủ đề!).
+- "thumb_line2": ĐÚNG 2–4 từ IN HOA dòng 2 màu VÀNG NEON (<= 18 ký tự, KHỚP 100% chủ đề!).
+- "thumb_image_prompt": Mô tả BẰNG TIẾNG ANH (30–48 từ) cho 1 bức ảnh nhiếp ảnh thực tế SÁNG RÕ, MÀU SẮC SỐNG ĐỘNG, TƯƠNG PHẢN CAO tỷ lệ dọc 9:16 (TUYỆT ĐỐI KHÔNG vẽ màn hình máy tính có chữ/menu/UI/bảng biểu vì AI hay vẽ chữ rác! Thay bằng vật thể thực tế sống động như: ổ cứng SSD phát sáng, nút bàn phím cơ macro rực sáng, ổ khóa kính bảo mật neon, đĩa mềm cổ điển 1980, biểu tượng tia chớp năng lượng trên laptop sạch không chữ). Đặt chủ thể ở nửa giữa-dưới, phía trên thoáng. Kết thúc bằng ", vertical 9:16 bright vivid commercial studio photography, crisp sharp focus, NO computer screen text, NO UI, strictly zero text, no words, no letters, no watermark".
+- "scene_image_prompts": Mảng ĐÚNG 3 mô tả tiếng Anh cho 3 khung hình nhiếp ảnh thực tế KHÁC NHAU (cho Cảnh 2, Cảnh 5, Cảnh 6 — SÁNG RÕ, GÓC CHỤP KHÁC NHAU, TUYỆT ĐỐI KHÔNG vẽ màn hình có chữ/UI giả!). Mỗi câu kết thúc bằng ", vertical 9:16 vivid bright editorial photography, NO screen text, NO UI, strictly zero text, no words, no letters".
+- "hook_headline": 3–5 từ IN HOA cực ngắn hiện gọn mép trên 3 giây đầu (<= 24 ký tự, KHỚP 100% chủ đề!).
+- "cover_headline": 2–4 từ GỌN MẠNH cho tiêu đề bìa (<= 22 ký tự, IN HOA).
+- "cover_sub": 4–7 từ nói thẳng lợi ích thực tế (<= 38 ký tự).
+- "video_title": Tiêu đề YouTube Shorts hấp dẫn, tự nhiên, KHỚP 100% nội dung (42–66 ký tự, kết thúc bằng " #Shorts").
+- "video_title_alt": Tiêu đề A/B thứ 2 khác góc tiếp cận (<= 66 ký tự, kết thúc bằng " #Shorts").
+- "viewer_benefit_summary": ĐÚNG 1 câu ngắn (< 120 ký tự) nói thẳng công cụ/mẹo này giúp việc gì.
+- "pinned_comment": 1 câu hỏi thử thách / tranh luận thực tế giống Cảnh 6 để ghim bình luận kích tương tác.
 - "tags": 10–12 từ khóa SEO tiếng Việt & tên công cụ.
 - "hashtags": 4–5 hashtag bắt đầu bằng # (bắt buộc có #Shorts và #AppExtensionLab).
 
@@ -219,8 +213,11 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
   "thumb_line2": "...",
   "thumb_image_prompt": "...",
   "scene_image_prompts": ["...", "...", "..."],
-  "hook_before": "...",
-  "hook_after": "...",
+  "demo_steps": [
+    {{"step_badge": "...", "headline": "...", "keys_or_cmd": "...", "detail": "...", "metric_left": "...", "metric_right": "..."}},
+    {{"step_badge": "...", "headline": "...", "keys_or_cmd": "...", "detail": "...", "metric_left": "...", "metric_right": "..."}}
+  ],
+  "hook_headline": "...",
   "cover_headline": "...",
   "cover_sub": "...",
   "video_title": "...",
@@ -236,7 +233,7 @@ Trả về DUY NHẤT 1 JSON hợp lệ:
       "tts_text": "...",
       "badge_text": "...",
       "highlight_word": "...",
-      "visual_focus": "ui_top",
+      "visual_focus": "ui_center",
       "stat_value": "",
       "stat_label": ""
     }}

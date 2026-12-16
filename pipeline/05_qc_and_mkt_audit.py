@@ -76,7 +76,7 @@ def measure_loudness(mp4_path: Path) -> dict[str, float | None]:
 def build_contact_sheet(mp4_path: Path, dur_s: float, out_png: Path, is_vertical: bool = True) -> Path:
     """Extract 9 evenly spaced frames with YouTube Safe Zone overlays into a 3x3 visual audit sheet."""
     tw, th = (360, 640) if is_vertical else (480, 270)
-    timestamps = [min(0.15, dur_s * 0.02)] + [dur_s * (i / 9.2) for i in range(1, 9)]
+    timestamps = [min(0.08, dur_s * 0.02)] + [dur_s * (i / 9.2) for i in range(1, 9)]
     font = ImageFont.truetype(resolve_font("bold"), 18)
     pad = 16
     header_h = 54
@@ -212,7 +212,7 @@ def evaluate_marketing_rubric(script: dict[str, Any], manifest: dict[str, Any], 
         eng_pts += 8
     else:
         warnings.append("Missing comment-bait question in CTA / pinned comment")
-    if any(k in cta_txt.lower() for k in ["đăng ký", "lưu", "subscribe", "comment", "bình luận", "theo dõi", "mô tả", "bio", "dùng thử", "thử ngay", "mấy điểm", "cách nào", "bao nhiêu", "đó là lý do", "vì thế"]):
+    if any(k in cta_txt.lower() for k in ["đăng ký", "lưu", "subscribe", "comment", "bình luận", "theo dõi", "mô tả", "bio", "dùng thử", "thử ngay", "cách nào", "bao nhiêu", "tranh luận", "team", "bạn chọn", "kỷ lục", "bạn đã", "bạn từng", "có đang"]):
         eng_pts += 6
     if "http" in desc or "Thao tác" in desc or "Phím tắt" in desc:
         eng_pts += 6

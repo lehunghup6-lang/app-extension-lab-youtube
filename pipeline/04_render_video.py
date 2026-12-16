@@ -409,11 +409,11 @@ def _draw_karaoke_subtitles(
             active_page = pg
             break
 
-    f_sub = _font("extrabold", 64)
+    f_sub = _font("extrabold", 68)
     draw = ImageDraw.Draw(canvas)
-    bx0, by0, bx1, by1 = 44, 1262, 912, 1534
+    bx0, by0, bx1, by1 = 44, 1255, 912, 1525
 
-    line_h = 104
+    line_h = 106
     total_h = len(active_page) * line_h
     start_y = by0 + ((by1 - by0) - total_h) // 2 + 4
     center_x = (bx0 + bx1) // 2
@@ -429,11 +429,11 @@ def _draw_karaoke_subtitles(
             ws, we = w["offset_s"], w["offset_s"] + max(0.12, w["duration_s"])
             if ws - 0.04 <= scene_t <= we + 0.06:
                 # High-contrast Neon Yellow active pop pill (instant mobile eye anchor!)
-                draw.rounded_rectangle((x - 14, y - 6, x + tw + 14, y + 78), radius=18, fill=(250, 204, 21))
+                draw.rounded_rectangle((x - 14, y - 6, x + tw + 14, y + 82), radius=18, fill=(250, 204, 21))
                 draw.text((x, y), w["text"], font=f_sub, fill=(9, 14, 26))
             else:
                 col = (255, 255, 255) if scene_t >= ws else (203, 213, 225)
-                draw.text((x, y), w["text"], font=f_sub, fill=col, stroke_width=5, stroke_fill=(9, 14, 26))
+                draw.text((x, y), w["text"], font=f_sub, fill=col, stroke_width=6, stroke_fill=(6, 9, 18))
             x += tw + gap
 
 
@@ -475,9 +475,13 @@ def _render_shock_thumbnail_frame(
     canvas = Image.alpha_composite(canvas.convert("RGBA"), vignette).convert("RGB")
     draw = ImageDraw.Draw(canvas)
 
-    # 2. FRAMELESS TOP SHOCK KICKER (Y=158) — Raw glowing crimson-red uppercase text + thin accent slash (NO BOX!)
-    badge = (script.get("thumb_badge") or script.get("series_tag") or "99% CHƯA BIẾT").strip().upper()[:18]
+    # 2. FRAMELESS TOP SHOCK KICKER (Y=158) — Raw glowing crimson-red uppercase text (NEVER clip mid-word!)
+    badge = (script.get("thumb_badge") or script.get("series_tag") or "99% CHƯA BIẾT").strip().upper()
     f_badge = _font("extrabold", 52)
+    while draw.textlength(badge, font=f_badge) > W - 120 and f_badge.size > 34:
+        f_badge = _font("extrabold", f_badge.size - 2)
+    while draw.textlength(badge, font=f_badge) > W - 120 and " " in badge:
+        badge = badge.rsplit(" ", 1)[0]
     bb_k = draw.textbbox((0, 0), badge, font=f_badge, stroke_width=9)
     kw = bb_k[2] - bb_k[0]
     kx = (W - kw) // 2
@@ -1071,14 +1075,15 @@ def run_stage_4(job_dir: Path) -> dict[str, Any]:
     _draw_top_bar(base_bg, logo_rgba, top_pill, theme)
     cached_shadow = _build_stage_shadow(W, 1040)
     cached_mask = _build_edge_feather_mask(W, 1040, fade_px=44)
-    scene_vignette = _build_cinema_vignette_rgba(top_h=340, top_alpha=185, bot_start=1140, bot_alpha=240)
+    scene_vignette = _build_cinema_vignette_rgba(top_h=280, top_alpha=135, bot_start=1160, bot_alpha=225)
 
     live_video_path = manifest.get("live_video_path") or ""
     live_reader = FFmpegFrameReader(live_video_path, W, 1040) if (live_video_path and Path(live_video_path).exists()) else None
-    has_ba_hook = bool((script.get("hook_before") or "").strip() and (script.get("hook_after") or "").strip())
-    hook_card_dur = min(2.35, float(timeline[0]["dur_s"]) * 0.70) if (has_ba_hook and timeline) else 0.0
+    # V6 ZERO-STALL HOOK: NEVER block the first 2.5s behind a dark static text wall!
+    # Jump straight into bright moving visual at 0.17s with a crisp floating top hook banner on Scene 1!
+    hook_top_headline = (script.get("hook_headline") or script.get("cover_headline") or "").strip().upper()[:28]
 
-    f_sub = _font("extrabold", 64)
+    f_sub = _font("extrabold", 68)
     scene_pages = [_chunk_balanced_karaoke_pages(entry["words"], f_sub, max_w=830, max_words_per_line=3) for entry in timeline]
     # ALWAYS render 100% FRAMELESS FULL-BLEED Shock Cover Thumbnail at Frame 0..11 (0.00s-0.40s)!
     shock_cover_img = _render_shock_thumbnail_frame(cover_art, script, domain, theme)
@@ -1108,23 +1113,26 @@ def run_stage_4(job_dir: Path) -> dict[str, Any]:
     last_full_hook_frame: Image.Image | None = None
 
     def _render_scene_frame(sc_idx: int, sc_t: float, prev_view: Image.Image | None = None, alpha: float = 1.0, prog_frac: float = 0.0) -> tuple[Image.Image, Image.Image | None]:
-        nonlocal last_full_hook_frame
         ent = timeline[sc_idx]
         sc_prog = min(1.0, max(0.0, sc_t / max(0.01, ent["dur_s"])))
         meta = ent["meta"]
 
-        # FRAMELESS FULL-BLEED CINEMATIC HOOK (0.40s -> 2.75s): real AI illustration + giant floating text!
-        if sc_idx == 0 and has_ba_hook and sc_t < hook_card_dur:
-            hk_fr = _render_fullbleed_hook_frame(cover_art, script, sc_t, theme, scene_pages[0], progress_frac=prog_frac)
-            last_full_hook_frame = hk_fr
-            return hk_fr, None
-
         s_img = shots[sc_idx % len(shots)]
-        foc = meta.get("visual_focus") or (["ui_top", "ui_zoom", "ui_center", "ui_zoom", "hero_card"][sc_idx % 5])
+        # Keep crisp Action Proof step cards gently framed without cropping out text; use punchy Ken Burns on photos!
+        is_step_card = (sc_idx in (2, 3)) and (s_img.size == (W, H))
+        foc = meta.get("visual_focus") or (["ui_center", "ui_zoom", "ui_top", "ui_center", "ui_zoom", "ui_top"][sc_idx % 6])
 
         if is_fullbleed_art:
-            # 100% FULL-BLEED 1080x1920 photorealistic story illustration (ZERO frames/boxes!)
-            cur_view = _prepare_stage_shot(s_img, W, H, sc_prog, foc)
+            if is_step_card:
+                # Subtle crisp 1.00 -> 1.035 motion zoom on step-proof graphics so text stays 100% inside safe area
+                z_s = 1.0 + 0.035 * ease_out_cubic(sc_prog)
+                cw = int(W / z_s)
+                ch = int(H / z_s)
+                x0 = (W - cw) // 2
+                y0 = (H - ch) // 2
+                cur_view = s_img.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.Resampling.BILINEAR)
+            else:
+                cur_view = _prepare_stage_shot(s_img, W, H, sc_prog, foc)
             if prev_view is not None and prev_view.size == (W, H) and 0.0 <= alpha < 1.0:
                 stage_rgb = Image.blend(prev_view, cur_view, alpha)
             else:
@@ -1149,7 +1157,20 @@ def run_stage_4(job_dir: Path) -> dict[str, Any]:
             if script.get("item_url") and not is_live_playing:
                 _draw_desktop_cursor(fr, 0, 210, W, 1040, sc_idx, sc_prog, accent)
 
-        _draw_callout_row(fr, meta, sc_t, theme)
+        # Scene 1 Instant Hook Top Anchor (floating crisp yellow headline — ZERO dark wall hiding the visual!)
+        if sc_idx == 0 and hook_top_headline:
+            d_hk = ImageDraw.Draw(fr)
+            f_hk, hk_lines = _fit_giant_lines(d_hk, hook_top_headline, max_w=W - 104, start_size=74, min_size=52, max_lines=2)
+            hy = 248 + int((1.0 - ease_out_back(min(1.0, sc_t / 0.24))) * 18)
+            for hln in hk_lines:
+                bb = d_hk.textbbox((0, 0), hln, font=f_hk, stroke_width=9)
+                hx = (W - (bb[2] - bb[0])) // 2
+                d_hk.text((hx, hy - bb[1] + 7), hln, font=f_hk, fill=(4, 6, 12), stroke_width=10, stroke_fill=(4, 6, 12))
+                d_hk.text((hx, hy - bb[1]), hln, font=f_hk, fill=(250, 204, 21), stroke_width=9, stroke_fill=(6, 9, 16))
+                hy += (bb[3] - bb[1]) + 16
+        else:
+            _draw_callout_row(fr, meta, sc_t, theme)
+
         _draw_karaoke_subtitles(fr, scene_pages[sc_idx], sc_t, theme)
 
         # Thin minimal progress line
@@ -1157,11 +1178,6 @@ def run_stage_4(job_dir: Path) -> dict[str, Any]:
         draw.rectangle((48, 1566, 916, 1572), fill=(51, 65, 85))
         fw_bar = max(14, int(868 * min(1.0, prog_frac)))
         draw.rectangle((48, 1566, 48 + fw_bar, 1572), fill=(250, 204, 21))
-
-        # Smooth 0.22s whole-frame dissolve coming OUT of Full-Bleed Hook into Live Stage!
-        if sc_idx == 0 and has_ba_hook and last_full_hook_frame is not None and (sc_t - hook_card_dur) < xfade_s:
-            blend_a = ease_out_cubic((sc_t - hook_card_dur) / xfade_s)
-            fr = Image.blend(last_full_hook_frame, fr, blend_a)
 
         return fr, cur_view
 
