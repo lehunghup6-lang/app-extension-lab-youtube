@@ -639,7 +639,8 @@
           "note": "Mở Command Prompt quyền Admin chạy sfc /scannow để Windows tự đối chiếu và thay thế file lỗi nguyên bản"
         }
       ],
-      "status": "new"
+      "status": "used",
+      "used_at": "2026-12-16 00:11:27"
     },
     {
       "id": "deep_20_tu_dung_cloud_camera_0d_router_cu",
