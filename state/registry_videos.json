@@ -1690,5 +1690,41 @@
     "scheduled_for": "2026-12-17 19:00 GMT+7",
     "status": "uploaded",
     "created_at": "2026-12-16 00:12:01"
+  },
+  {
+    "job_id": "20261217_000515_s1_chuan-hoa-van-ban-word-excel-theo-ng",
+    "format": "short",
+    "pillar": "apps",
+    "hook_id": "time_saved_metric",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "Cách soạn thảo văn bản chuẩn Nghị định 30 cực nhanh với VBAIBot #Shorts",
+    "playlist": "Phần Mềm & App Máy Tính Đáng Dùng",
+    "duration_s": 24.176,
+    "tech_qc_passed": true,
+    "mkt_score": 94,
+    "youtube_video_id": "3CpcYDfIzNQ",
+    "youtube_url": "https://youtube.com/shorts/3CpcYDfIzNQ",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2026-12-18 11:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-12-17 00:09:12"
+  },
+  {
+    "job_id": "20261217_001047_s2_wi-fi-2-4ghz-va-5ghz-o-nha-chon-nham",
+    "format": "short",
+    "pillar": "pc_tips",
+    "hook_id": "pro_vs_rookie",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "Wi-Fi 2.4GHz hay 5GHz: Chọn sai là mất nửa tốc độ mạng! #Shorts",
+    "playlist": "Mẹo Kỹ Thuật & Thủ Thuật Máy Tính",
+    "duration_s": 32.835,
+    "tech_qc_passed": true,
+    "mkt_score": 100,
+    "youtube_video_id": "yhAvo_QfEVk",
+    "youtube_url": "https://youtube.com/shorts/yhAvo_QfEVk",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2026-12-18 19:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-12-17 00:14:18"
   }
 ]

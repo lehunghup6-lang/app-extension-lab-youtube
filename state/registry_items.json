@@ -12324,9 +12324,9 @@
     "summary": "Sóng 5GHz nhanh gấp 3–4 lần và ít nhiễu khi ngồi cùng phòng cục phát, còn 2.4GHz tuy chậm hơn nhưng xuyên tường xa hơn — chọn đúng sóng mạng mượt hẳn.",
     "priority": 77,
     "score": 99.5,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-12-01 10:24:28",
-    "used_at": "",
+    "used_at": "2026-12-17 00:15:53",
     "extra": {
       "preferred_hook": "pro_vs_rookie",
       "shortcut": "2.4GHz vs 5GHz",
@@ -15201,9 +15201,9 @@
     "summary": "Add-in miễn phí cho Word và Excel giúp tự động căn chỉnh phông chữ, lề đoạn văn và thể thức văn bản hành chính theo đúng chuẩn nhà nước. Tiết kiệm hàng giờ soạn thảo thủ công cho dân văn phòng.",
     "priority": 64,
     "score": 95.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-12-15 00:02:56",
-    "used_at": "",
+    "used_at": "2026-12-17 00:10:40",
     "extra": {
       "shortcut": "",
       "command": "",
@@ -15441,6 +15441,102 @@
       "trend_original_title": "Hướng dẫn sử dụng Siri AI tiếng Việt trong iOS 27.3",
       "viral_score": 89,
       "viral_reason": "Chủ đề Siri Tiếng Việt luôn thu hút tương tác cực khủng tại VN."
+    }
+  },
+  {
+    "id": 712,
+    "slug": "3-cai-dat-bao-mat-iphone-bat-buoc-phai-bat-de-chan-sach-cuoc-goi-rac",
+    "url_norm": "",
+    "entity_key": "bao bat buoc cai chan",
+    "pillar": "pc_tips",
+    "source": "reddit_arctic_scams",
+    "title": "3 Cài đặt bảo mật iPhone bắt buộc phải bật để chặn sạch cuộc gọi rác",
+    "url": "",
+    "summary": "Chặn triệt để các cuộc gọi lạ không có trong danh bạ bằng tính năng ẩn trên iPhone. Giúp bạn tránh bị làm phiền bởi các cuộc gọi lừa đảo, quảng cáo chỉ với 1 lần thiết lập.",
+    "priority": 52,
+    "score": 88.0,
+    "status": "new",
+    "created_at": "2026-12-17 00:04:50",
+    "used_at": "",
+    "extra": {
+      "shortcut": "Settings → Apps → Phone → Silence Unknown Callers",
+      "command": "",
+      "platform": "iOS",
+      "inspired_by": "reddit_r/Scams: The 3 settings I change on every parent's phone I touch (PC repair guy here)",
+      "viral_score": 88,
+      "viral_reason": "Nhu cầu chặn cuộc gọi rác iPhone cao, thực tế dễ làm."
+    }
+  },
+  {
+    "id": 713,
+    "slug": "ma-hoa-dau-cuoi-la-gi-tai-sao-nen-dung-app-co-e2ee-de-bao-mat-tin-nhan",
+    "url_norm": "",
+    "entity_key": "bao co cuoi dau de",
+    "pillar": "pc_tips",
+    "source": "vn_vnexpress_sohoa",
+    "title": "Mã hóa đầu cuối là gì? Tại sao nên dùng app có E2EE để bảo mật tin nhắn",
+    "url": "",
+    "summary": "Giải thích đơn giản về mã hóa đầu cuối (E2EE) và tại sao nó bảo vệ tin nhắn của bạn khỏi bị đọc lén. Hướng dẫn kiểm tra ứng dụng nhắn tin nào đang thực sự an toàn.",
+    "priority": 46,
+    "score": 64.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-17 00:04:50",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "iOS/Android",
+      "inspired_by": "VnExpress Số Hóa: Mã hóa đầu cuối tin nhắn quan trọng thế nào",
+      "viral_score": 64,
+      "viral_reason": "Khái niệm E2EE lý thuyết, thiếu tính trực quan và hành động."
+    }
+  },
+  {
+    "id": 714,
+    "slug": "canh-bao-mua-sam-tet-cach-check-link-gia-va-may-dung-truoc-khi-thanh-toan",
+    "url_norm": "",
+    "entity_key": "bao canh mua sam tet",
+    "pillar": "pc_tips",
+    "source": "vn_anonyviet",
+    "title": "Cảnh báo mua sắm Tết: Cách check link giả và máy dựng trước khi thanh toán",
+    "url": "",
+    "summary": "Tổng hợp các bước kiểm tra shop online và thiết bị điện tử trước khi xuống tiền dịp cuối năm. Tránh mất tiền oan vào các trang web lừa đảo hoặc hàng dựng kém chất lượng.",
+    "priority": 46,
+    "score": 0.0,
+    "status": "rejected_duplicate",
+    "created_at": "2026-12-17 00:04:51",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "Web/Mobile",
+      "inspired_by": "AnonyViet: Mua điện thoại, laptop online dịp sale Tết: Làm sao để tránh link giả và máy dựng?",
+      "viral_score": 0,
+      "viral_reason": "Trùng chủ đề kiểm tra link giả lừa đảo với video đã đăng."
+    }
+  },
+  {
+    "id": 715,
+    "slug": "dung-de-lo-ten-file-ca-nhan-qua-cac-pixel-theo-doi-an-tren-web",
+    "url_norm": "",
+    "entity_key": "an ca cac de doi",
+    "pillar": "pc_tips",
+    "source": "global_arstechnica",
+    "title": "Đừng để lộ tên file cá nhân qua các 'pixel theo dõi' ẩn trên web",
+    "url": "",
+    "summary": "Nhiều trang web lưu trữ đang âm thầm gửi tên file và dữ liệu cá nhân của bạn cho bên thứ ba thông qua pixel theo dõi. Cách kiểm tra và chặn đứng hành vi này.",
+    "priority": 46,
+    "score": 78.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-17 00:04:51",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "Cài đặt Privacy Badger",
+      "platform": "Chrome/Firefox",
+      "inspired_by": "Ars Technica: Backblaze customer found a tracking pixel that sent user file names to LinkedIn",
+      "viral_score": 78,
+      "viral_reason": "Cảnh báo pixel theo dõi tò mò, nhưng hơi kỹ thuật."
     }
   }
 ]
