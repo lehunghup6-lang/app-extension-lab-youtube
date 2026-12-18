@@ -1726,5 +1726,41 @@
     "scheduled_for": "2026-12-18 19:30 GMT+7",
     "status": "uploaded",
     "created_at": "2026-12-17 00:14:18"
+  },
+  {
+    "job_id": "20261218_000312_s1_localsend",
+    "format": "short",
+    "pillar": "apps",
+    "hook_id": "instant_challenge",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "Thay Thế AirDrop Bắn File Giữa Windows Và iPhone Siêu Tốc #Shorts",
+    "playlist": "Phần Mềm & App Máy Tính Đáng Dùng",
+    "duration_s": 33.484,
+    "tech_qc_passed": true,
+    "mkt_score": 100,
+    "youtube_video_id": "ps1E-MR-N80",
+    "youtube_url": "https://youtube.com/shorts/ps1E-MR-N80",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2026-12-19 11:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-12-18 00:05:19"
+  },
+  {
+    "job_id": "20261218_000805_s2_sua-triet-de-loi-go-tieng-viet-bi-du",
+    "format": "short",
+    "pillar": "pc_tips",
+    "hook_id": "pain_point_agitation",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "Sửa lỗi gõ Tiếng Việt bị đúp chữ trên Chrome và Excel cực nhanh #Shorts",
+    "playlist": "Mẹo Kỹ Thuật & Thủ Thuật Máy Tính",
+    "duration_s": 31.043,
+    "tech_qc_passed": true,
+    "mkt_score": 100,
+    "youtube_video_id": "aRwHazDSwGI",
+    "youtube_url": "https://youtube.com/shorts/aRwHazDSwGI",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2026-12-19 19:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-12-18 00:11:55"
   }
 ]
