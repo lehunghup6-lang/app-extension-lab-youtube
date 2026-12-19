@@ -3059,9 +3059,9 @@
     "summary": "Đọc toàn bộ thông số phần cứng thật, nhiệt độ CPU/GPU và độ chai pin laptop cực chuẩn khi đi mua máy cũ.",
     "priority": 64,
     "score": 94.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:38:08",
-    "used_at": "",
+    "used_at": "2026-12-19 00:13:19",
     "extra": {
       "series": "Desktop Apps",
       "viral_score": 94,
@@ -12302,9 +12302,9 @@
     "summary": "Thanh phần trăm chỉ ước lượng các bước tải file, còn 1% cuối cùng mới là lúc máy giải nén, kiểm tra chữ ký bảo mật và ghi hàng nghìn file vào ổ cứng.",
     "priority": 76,
     "score": 99.2,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-12-01 10:24:28",
-    "used_at": "",
+    "used_at": "2026-12-19 00:18:02",
     "extra": {
       "preferred_hook": "pain_point_agitation",
       "shortcut": "Loading 99%",
@@ -15705,6 +15705,72 @@
       "inspired_by": "Windows Latest: Windows 11 now wants you to move PCs with OneDrive backup, but its free 5GB couldn’t fit t",
       "viral_score": 94,
       "viral_reason": "Đánh trúng nỗi đau OneDrive tự bật làm đầy 5GB rác ức chế."
+    }
+  },
+  {
+    "id": 723,
+    "slug": "meo-nhan-uu-dai-grabunlimited-mien-phi-giup-tiet-kiem-tien-phi-giao-hang-moi-ngay",
+    "url_norm": "grab.com/vn",
+    "entity_key": "dai giao grabunlimited hang kiem",
+    "pillar": "apps",
+    "source": "vn_anonyviet",
+    "title": "Mẹo nhận ưu đãi GrabUnlimited miễn phí giúp tiết kiệm tiền phí giao hàng mỗi ngày",
+    "url": "https://www.grab.com/vn/",
+    "summary": "Cách kích hoạt gói thành viên GrabUnlimited để nhận hàng loạt mã giảm giá ship và voucher đặt đồ ăn hàng tháng hoàn toàn 0 đồng.",
+    "priority": 46,
+    "score": 75.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-19 00:04:33",
+    "used_at": "",
+    "extra": {
+      "inspired_by": "AnonyViet: Hướng dẫn đăng ký GrabUnlimited 14 tháng miễn phí",
+      "viral_score": 75,
+      "viral_reason": "Đánh đúng nỗi đau tiết kiệm tiền ship, chủ đề đại chúng cao."
+    }
+  },
+  {
+    "id": 724,
+    "slug": "tin-vui-cho-may-yeu-windows-11-chuan-bi-co-ban-cap-nhat-lon-toi-uu-giam-ngon-ram",
+    "url_norm": "",
+    "entity_key": "tin vui yeu",
+    "pillar": "pc_tips",
+    "source": "global_windowslatest",
+    "title": "Tin vui cho máy yếu: Windows 11 chuẩn bị có bản cập nhật lớn tối ưu giảm ngốn RAM",
+    "url": "",
+    "summary": "Microsoft xác nhận đang tiến hành tinh chỉnh lại hệ thống Windows 11 để giảm thêm mức tiêu tốn dung lượng RAM, giúp laptop văn phòng chạy nhiều tác vụ mượt mà hơn.",
+    "priority": 46,
+    "score": 0.0,
+    "status": "rejected_duplicate",
+    "created_at": "2026-12-19 00:04:33",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "Windows 11",
+      "inspired_by": "Windows Latest: Microsoft confirms a Windows 11 update in 2027 will reduce RAM usage again, and testers ge",
+      "viral_score": 0,
+      "viral_reason": "Trùng chủ đề tối ưu RAM Windows đã có video trước đó."
+    }
+  },
+  {
+    "id": 725,
+    "slug": "danh-sach-cac-nha-cung-cap-ten-mien-0-giup-tao-website-ca-nhan-hoan-toan-mien-phi",
+    "url_norm": "nic.eu.org",
+    "entity_key": "ca cac cap cung danh",
+    "pillar": "apps",
+    "source": "vn_anonyviet",
+    "title": "Danh sách các nhà cung cấp tên miền 0$ giúp tạo website cá nhân hoàn toàn miễn phí",
+    "url": "https://nic.eu.org",
+    "summary": "Tổng hợp các nguồn đăng ký tên miền miễn phí uy tín dành cho sinh viên và dân công nghệ muốn tự tạo trang web cá nhân hoặc thử nghiệm dự án mà không tốn chi phí duy trì.",
+    "priority": 46,
+    "score": 45.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-19 00:04:33",
+    "used_at": "",
+    "extra": {
+      "inspired_by": "AnonyViet: Top Tên miền miễn phí 2026: đăng ký 0$",
+      "viral_score": 45,
+      "viral_reason": "Chủ đề hơi ngách, ít người dùng phổ thông quan tâm."
     }
   }
 ]
