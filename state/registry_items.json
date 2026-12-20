@@ -3502,9 +3502,9 @@
     "summary": "Bộ 30 công cụ xử lý PDF offline trên máy tính: gộp, tách, nén, OCR và ký số miễn phí không giới hạn.",
     "priority": 64,
     "score": 94.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:38:12",
-    "used_at": "",
+    "used_at": "2026-12-20 00:08:57",
     "extra": {
       "series": "Desktop Apps",
       "viral_score": 94,
@@ -12434,9 +12434,9 @@
     "summary": "Nắm thanh tiêu đề cửa sổ đang làm việc rồi lắc nhẹ sang trái phải 2 cái để lập tức ẩn toàn bộ các cửa sổ còn lại, lắc lại lần nữa để khôi phục nguyên vị trí.",
     "priority": 76,
     "score": 99.2,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-12-01 10:24:30",
-    "used_at": "",
+    "used_at": "2026-12-20 00:12:31",
     "extra": {
       "preferred_hook": "instant_challenge",
       "shortcut": "Aero Shake (Lắc cửa sổ)",
@@ -15771,6 +15771,78 @@
       "inspired_by": "AnonyViet: Top Tên miền miễn phí 2026: đăng ký 0$",
       "viral_score": 45,
       "viral_reason": "Chủ đề hơi ngách, ít người dùng phổ thông quan tâm."
+    }
+  },
+  {
+    "id": 726,
+    "slug": "trai-nghiem-muse-glimmer-1-5-ai-manh-me-chay-offline-tren-pc",
+    "url_norm": "ai.meta.com",
+    "entity_key": "glimmer muse nghiem trai",
+    "pillar": "ai_tools",
+    "source": "vn_tinhte",
+    "title": "Trải nghiệm Muse Glimmer 1.5: AI mạnh mẽ chạy Offline trên PC",
+    "url": "https://ai.meta.com/",
+    "summary": "Meta vừa ra mắt mô hình AI 30 tỷ tham số có thể chạy trực tiếp trên máy tính cá nhân mà không cần internet. Đây là giải pháp tuyệt vời để xử lý dữ liệu riêng tư mà không lo bị lộ thông tin lên đám mây.",
+    "priority": 46,
+    "score": 82.0,
+    "status": "new",
+    "created_at": "2026-12-20 00:03:33",
+    "used_at": "",
+    "extra": {
+      "shortcut": "N/A",
+      "command": "Local AI",
+      "platform": "Windows/Mac",
+      "inspired_by": "Tinh tế: Meta ra mắt Muse Glimmer 1.5, mô hình AI mở chạy ngay trên máy Mac và PC",
+      "viral_score": 82,
+      "viral_reason": "AI chạy offline bảo mật dữ liệu là xu hướng, đánh trúng nỗi đau lộ thông tin."
+    }
+  },
+  {
+    "id": 727,
+    "slug": "14-thiet-lap-group-policy-giup-ban-lam-chu-hoan-toan-windows-11",
+    "url_norm": "",
+    "entity_key": "14 ban chu group hoan",
+    "pillar": "pc_tips",
+    "source": "vn_quantrimang",
+    "title": "14 thiết lập Group Policy giúp bạn làm chủ hoàn toàn Windows 11",
+    "url": "",
+    "summary": "Tối ưu hóa Windows bằng cách giới hạn USB, quản lý cập nhật và theo dõi đăng nhập trái phép qua Group Policy. Đây là những cài đặt mà mọi quản trị viên máy tính cá nhân đều nên biết.",
+    "priority": 46,
+    "score": 75.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-20 00:03:33",
+    "used_at": "",
+    "extra": {
+      "shortcut": "Win + R → gpedit.msc",
+      "command": "Group Policy Editor",
+      "platform": "Windows 11",
+      "inspired_by": "Quản Trị Mạng: 14 thiết lập Windows Group Policy quản trị viên nên biết",
+      "viral_score": 75,
+      "viral_reason": "Group Policy là tính năng ẩn mạnh mẽ, phù hợp với tệp người dùng thích vọc vạch Windows."
+    }
+  },
+  {
+    "id": 728,
+    "slug": "lo-hong-bao-mat-tren-37-trieu-thiet-bi-thong-minh-govee",
+    "url_norm": "govee.com",
+    "entity_key": "37 bao bi govee hong",
+    "pillar": "extensions",
+    "source": "global_malwarebytes",
+    "title": "Lỗ hổng bảo mật trên 37 triệu thiết bị thông minh Govee",
+    "url": "https://govee.com/",
+    "summary": "Các thiết bị thông minh của Govee từ đèn đến ấm đun nước đều bị lộ khóa bảo mật, cho phép kẻ xấu chiếm quyền điều khiển từ xa. Hãy cập nhật firmware thiết bị ngay lập tức để tránh bị tấn công.",
+    "priority": 46,
+    "score": 85.0,
+    "status": "new",
+    "created_at": "2026-12-20 00:03:33",
+    "used_at": "",
+    "extra": {
+      "shortcut": "N/A",
+      "command": "IoT Security",
+      "platform": "Smart Home",
+      "inspired_by": "Malwarebytes Labs: A not-so-secret key exposed every Govee smart device on the planet",
+      "viral_score": 85,
+      "viral_reason": "Cảnh báo bảo mật thiết bị thông minh gây tò mò, đánh vào tâm lý lo ngại bị theo dõi."
     }
   }
 ]

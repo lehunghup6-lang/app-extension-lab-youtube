@@ -671,7 +671,8 @@
           "note": "Tương thích mọi camera chuẩn RTSP/ONVIF và Direct P2P chạy song song không tranh luồng app gốc; gắn thêm cục UPS mini 12V (~200k–300k) nuôi Modem + Router + Camera ghi tiếp 2–4 tiếng sau khi mất điện"
         }
       ],
-      "status": "new"
+      "status": "used",
+      "used_at": "2026-12-20 00:12:38"
     },
     {
       "id": "deep_09_thay_the_adobe_mien_phi",
