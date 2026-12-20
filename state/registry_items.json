@@ -15844,5 +15844,101 @@
       "viral_score": 85,
       "viral_reason": "Cảnh báo bảo mật thiết bị thông minh gây tò mò, đánh vào tâm lý lo ngại bị theo dõi."
     }
+  },
+  {
+    "id": 729,
+    "slug": "e-scanner-ung-dung-scan-tai-lieu-sach-khong-quang-cao-khong-watermark",
+    "url_norm": "apps.apple.com",
+    "entity_key": "cao dung e khong lieu",
+    "pillar": "apps",
+    "source": "vn_anonyviet",
+    "title": "e-Scanner: Ứng dụng scan tài liệu sạch, không quảng cáo, không watermark",
+    "url": "https://apps.apple.com/",
+    "summary": "Đa số app scan trên điện thoại đều chèn quảng cáo và watermark khó chịu. e-Scanner là giải pháp thay thế hoàn hảo, cho phép quét tài liệu sắc nét hoàn toàn miễn phí.",
+    "priority": 46,
+    "score": 84.0,
+    "status": "new",
+    "created_at": "2026-12-20 02:03:25",
+    "used_at": "",
+    "extra": {
+      "shortcut": "N/A",
+      "command": "N/A",
+      "platform": "iOS",
+      "inspired_by": "AnonyViet: e-Scanner: App scan tài liệu không quảng cáo, không watermark",
+      "viral_score": 84,
+      "viral_reason": "Giải quyết nỗi đau app scan dính watermark, dân văn phòng cần"
+    }
+  },
+  {
+    "id": 730,
+    "slug": "chrome-ngon-700mb-ram-du-da-dong-tat-ngay-tuy-chon-chay-ngam-nay",
+    "url_norm": "",
+    "entity_key": "700mb chay chon da dong",
+    "pillar": "pc_tips",
+    "source": "vn_genk_thuthuat",
+    "title": "Chrome ngốn 700MB RAM dù đã đóng? Tắt ngay tùy chọn chạy ngầm này",
+    "url": "",
+    "summary": "Dù đã tắt cửa sổ, Chrome vẫn giữ các tiến trình chạy ngầm gây ngốn RAM và nóng máy. Hãy vào cài đặt hệ thống của trình duyệt để vô hiệu hóa tính năng này.",
+    "priority": 46,
+    "score": 0.0,
+    "status": "rejected_duplicate",
+    "created_at": "2026-12-20 02:03:25",
+    "used_at": "",
+    "extra": {
+      "shortcut": "chrome://settings/system",
+      "command": "Tắt 'Continue running background apps'",
+      "platform": "Windows",
+      "inspired_by": "GenK Thủ Thuật: Đã đóng Chrome vẫn bị ngốn tới 700MB RAM, thủ phạm nằm ở một tùy chọn ít ai để ý",
+      "viral_score": 0,
+      "viral_reason": "Trùng mẹo tối ưu RAM và cài đặt ẩn Chrome đã đăng"
+    }
+  },
+  {
+    "id": 731,
+    "slug": "laptop-windows-11-hay-bi-nong-khi-gap-may-cap-nhat-ngay-ban-va-nay",
+    "url_norm": "",
+    "entity_key": "ban bi cap gap khi",
+    "pillar": "pc_tips",
+    "source": "global_windowslatest",
+    "title": "Laptop Windows 11 hay bị nóng khi gập máy? Cập nhật ngay bản vá này",
+    "url": "",
+    "summary": "Microsoft vừa thay đổi chính sách ngủ đông (hibernate) giúp laptop thức dậy nhanh hơn và không bị cạn pin khi đang gập máy. Hãy kiểm tra Windows Update để nhận bản vá KB5127.",
+    "priority": 52,
+    "score": 86.0,
+    "status": "new",
+    "created_at": "2026-12-20 02:03:25",
+    "used_at": "",
+    "extra": {
+      "shortcut": "Win+I → Windows Update",
+      "command": "Check for updates",
+      "platform": "Windows 11",
+      "inspired_by": "Windows Latest: Windows 11 laptops now wake up faster and are less likely to die in sleep, as Microsoft sa",
+      "viral_score": 86,
+      "viral_reason": "Giải quyết đúng nỗi đau laptop gập máy bị nóng và hết pin"
+    }
+  },
+  {
+    "id": 732,
+    "slug": "microsoft-vua-tung-ban-va-khan-cap-cho-hon-1-300-lo-hong-bao-mat",
+    "url_norm": "",
+    "entity_key": "300 ban bao cap hon",
+    "pillar": "pc_tips",
+    "source": "global_krebs",
+    "title": "Microsoft vừa tung bản vá khẩn cấp cho hơn 1.300 lỗ hổng bảo mật",
+    "url": "",
+    "summary": "Đây là đợt cập nhật bảo mật lớn thứ hai trong lịch sử của Microsoft. Hãy cập nhật Windows ngay lập tức để vá các lỗ hổng zero-day đang bị tin tặc khai thác.",
+    "priority": 46,
+    "score": 58.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-20 02:03:26",
+    "used_at": "",
+    "extra": {
+      "shortcut": "Win+I → Windows Update",
+      "command": "Update now",
+      "platform": "Windows 11",
+      "inspired_by": "Krebs on Security: Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+      "viral_score": 58,
+      "viral_reason": "Tin tức bảo mật chung chung, thiếu mẹo thao tác trực quan"
+    }
   }
 ]
