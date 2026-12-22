@@ -4739,9 +4739,9 @@
     "summary": "Chuyển đổi mượt HEIC sang JPG, MKV sang MP4, EPUB sang PDF ngay trên trình duyệt siêu sạch.",
     "priority": 64,
     "score": 94.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:38:22",
-    "used_at": "",
+    "used_at": "2026-12-22 00:17:28",
     "extra": {
       "series": "Hidden Websites",
       "viral_score": 94,
@@ -12500,9 +12500,9 @@
     "summary": "Bố cục QWERTY được thiết kế từ năm 1873 để tách rời các cặp chữ hay đi liền nhau, ngăn thanh gõ kim loại trên máy đánh chữ cơ bị kẹt dính khi gõ nhanh.",
     "priority": 76,
     "score": 99.2,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-12-01 10:24:31",
-    "used_at": "",
+    "used_at": "2026-12-22 00:19:58",
     "extra": {
       "preferred_hook": "hidden_gem",
       "shortcut": "Q-W-E-R-T-Y (1873)",
@@ -16275,6 +16275,102 @@
       "inspired_by": "9to5Google: Google Antigravity now lets you create custom UI themes as free tier gets Remote Agents",
       "viral_score": 58,
       "viral_reason": "Tính năng Antigravity và Remote Agent quá kỹ thuật, khó tiếp cận"
+    }
+  },
+  {
+    "id": 747,
+    "slug": "cach-nhan-mien-phi-5-phan-mem-ban-quyen-pc-tri-gia-200-tu-su-kien-wonderfox",
+    "url_norm": "videoconverterfactory.com/giveaway",
+    "entity_key": "200 ban cach gia kien",
+    "pillar": "apps",
+    "source": "vn_anonyviet",
+    "title": "Cách nhận miễn phí 5 phần mềm bản quyền PC trị giá 200$ từ sự kiện WonderFox",
+    "url": "https://www.videoconverterfactory.com/giveaway/",
+    "summary": "Sự kiện WonderFox Christmas Giveaway đang tặng bản quyền 1 năm cho 5 phần mềm hữu ích trên máy tính với tổng trị giá hơn 200 USD. Bạn nên tranh thủ tải về và kích hoạt key bản quyền trước khi đợt nhận quà kết thúc.",
+    "priority": 46,
+    "score": 76.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-22 00:14:17",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "Windows",
+      "inspired_by": "AnonyViet: WonderFox Christmas Giveaway 2026: nhận 5 phần mềm bản quyền miễn phí",
+      "viral_score": 76,
+      "viral_reason": "Săn bản quyền phần mềm PC miễn phí thu hút người dùng phổ thông"
+    }
+  },
+  {
+    "id": 748,
+    "slug": "meo-dang-ky-vps-ubuntu-dam-may-4-core-16gb-ram-mien-phi-100-khong-can-the-atm",
+    "url_norm": "lightning.ai",
+    "entity_key": "100 16gb atm can core",
+    "pillar": "ai_tools",
+    "source": "vn_anonyviet",
+    "title": "Mẹo đăng ký VPS Ubuntu đám mây 4 Core 16GB RAM miễn phí 100% không cần thẻ ATM",
+    "url": "https://lightning.ai",
+    "summary": "Nền tảng Lightning AI cho phép đăng ký máy chủ ảo VPS Ubuntu cấu hình mạnh 4 Core CPU và 16GB RAM hoàn toàn miễn phí. Đây là giải pháp cực ngon để sinh viên và dân công nghệ treo script hoặc chạy thử nghiệm AI mà không lo lộ thông tin thẻ.",
+    "priority": 46,
+    "score": 58.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-22 00:14:17",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "Web / Linux",
+      "inspired_by": "AnonyViet: Đăng ký VPS Lightning AI miễn phí: 4 Core 16GB RAM",
+      "viral_score": 58,
+      "viral_reason": "Chủ đề VPS Ubuntu quá ngách, thiên về lập trình và máy chủ"
+    }
+  },
+  {
+    "id": 749,
+    "slug": "bien-microsoft-office-thanh-tro-ly-ai-tu-dong-doc-va-sua-file-word-excel-bang-mcp",
+    "url_norm": "",
+    "entity_key": "bang bien doc dong excel",
+    "pillar": "pc_tips",
+    "source": "vn_quantrimang",
+    "title": "Biến Microsoft Office thành trợ lý AI tự động đọc và sửa file Word Excel bằng MCP",
+    "url": "",
+    "summary": "Tích hợp các MCP Server vào bộ công cụ Microsoft Office giúp AI tự động rà soát dữ liệu Excel, chỉnh sửa file Word và cập nhật slide PowerPoint. Cách làm này giúp dân văn phòng tiết kiệm hàng giờ xử lý giấy tờ thủ công mỗi ngày.",
+    "priority": 46,
+    "score": 68.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-22 00:14:17",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "mcp install office-server",
+      "platform": "Windows / Office",
+      "inspired_by": "Quản Trị Mạng: 5 MCP server giúp bạn làm việc nhanh hơn với Microsoft Office",
+      "viral_score": 68,
+      "viral_reason": "Ứng dụng AI Excel tốt nhưng thiết lập MCP Server quá kỹ thuật"
+    }
+  },
+  {
+    "id": 750,
+    "slug": "ban-cap-nhat-google-home-moi-tu-dong-hoa-nha-thong-minh-xin-hon-va-xem-camera-muot-hon",
+    "url_norm": "home.google.com",
+    "entity_key": "ban cap home moi",
+    "pillar": "apps",
+    "source": "global_9to5google",
+    "title": "Bản cập nhật Google Home mới: Tự động hóa nhà thông minh xịn hơn và xem camera mượt hơn",
+    "url": "https://home.google.com",
+    "summary": "Google Home vừa ra mắt bản nâng cấp lớn cho tính năng tự động hóa Automations và tối ưu luồng phát video camera nhà thông minh. Giúp bạn dễ dàng tạo các kịch bản bật tắt thiết bị tự động và xem lại camera không lo giật lag.",
+    "priority": 46,
+    "score": 62.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-22 00:14:17",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "Android / iOS",
+      "inspired_by": "9to5Google: Google Home update brings big Automations upgrade, Nest Cam video improvements",
+      "viral_score": 62,
+      "viral_reason": "Tin tức cập nhật Google Home ít tính giật gân và thực hành"
     }
   }
 ]
