@@ -1777,9 +1777,9 @@
     "summary": "Tăng âm lượng riêng từng tab trình duyệt lên tới 600% khi gặp video hoặc cuộc họp online tiếng quá nhỏ.",
     "priority": 64,
     "score": 93.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:37:58",
-    "used_at": "",
+    "used_at": "2026-12-23 00:05:31",
     "extra": {
       "series": "Chrome Extensions",
       "viral_score": 93,
@@ -12456,9 +12456,9 @@
     "summary": "Gõ askew làm lệch cả trang Google, gõ do a barrel roll xoay màn hình 360 độ và gõ google gravity để toàn bộ nút bấm rơi tự do cực vui.",
     "priority": 76,
     "score": 99.1,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-12-01 10:24:30",
-    "used_at": "",
+    "used_at": "2026-12-23 00:07:25",
     "extra": {
       "preferred_hook": "instant_challenge",
       "shortcut": "askew / do a barrel roll",
@@ -16371,6 +16371,102 @@
       "inspired_by": "9to5Google: Google Home update brings big Automations upgrade, Nest Cam video improvements",
       "viral_score": 62,
       "viral_reason": "Tin tức cập nhật Google Home ít tính giật gân và thực hành"
+    }
+  },
+  {
+    "id": 751,
+    "slug": "windows-11-loi-khong-cap-nhat-duoc-dung-cai-lai-thu-ngay-lenh-nay",
+    "url_norm": "",
+    "entity_key": "cai cap duoc khong lai",
+    "pillar": "pc_tips",
+    "source": "vn_genk_thuthuat",
+    "title": "Windows 11 lỗi không cập nhật được? Đừng cài lại, thử ngay lệnh này!",
+    "url": "",
+    "summary": "Bản cập nhật lỗi khiến PC bị treo vòng lặp? Thay vì cài lại Win mất dữ liệu, hãy dùng lệnh sửa lỗi hệ thống tích hợp sẵn để khôi phục trạng thái ổn định.",
+    "priority": 46,
+    "score": 83.0,
+    "status": "new",
+    "created_at": "2026-12-23 00:02:28",
+    "used_at": "",
+    "extra": {
+      "shortcut": "Win + X → Terminal (Admin)",
+      "command": "sfc /scannow",
+      "platform": "Windows 11",
+      "inspired_by": "GenK Thủ Thuật: Windows bị lỗi cập nhật, Microsoft chỉ cách sửa đơn giản: cài lại Windows",
+      "viral_score": 83,
+      "viral_reason": "Mẹo sửa lỗi update Windows 11 hữu ích cho người dùng PC."
+    }
+  },
+  {
+    "id": 752,
+    "slug": "tat-ngay-tinh-nang-generative-ai-trong-photoshop-de-may-chay-nhanh-hon",
+    "url_norm": "adobe.com/products/photoshop.html",
+    "entity_key": "chay de generative hon nang",
+    "pillar": "ai_tools",
+    "source": "global_lifehacker",
+    "title": "Tắt ngay tính năng Generative AI trong Photoshop để máy chạy nhanh hơn",
+    "url": "https://www.adobe.com/products/photoshop.html",
+    "summary": "Adobe vừa cho phép tắt hoàn toàn các tính năng AI tạo sinh. Nếu bạn chỉ cần chỉnh sửa ảnh cơ bản và muốn tiết kiệm tài nguyên RAM, hãy tắt nó ngay.",
+    "priority": 46,
+    "score": 82.0,
+    "status": "new",
+    "created_at": "2026-12-23 00:02:28",
+    "used_at": "",
+    "extra": {
+      "shortcut": "Edit → Preferences → Generative AI",
+      "command": "",
+      "platform": "Windows/macOS",
+      "inspired_by": "Lifehacker: You Can Now (Mostly) Disable AI Tools in Photoshop",
+      "viral_score": 82,
+      "viral_reason": "Mẹo tắt AI Photoshop giúp giảm giật lag và tiết kiệm RAM."
+    }
+  },
+  {
+    "id": 753,
+    "slug": "email-canh-bao-bao-mat-tu-lastpass-99-la-lua-dao-dung-bam",
+    "url_norm": "",
+    "entity_key": "99 bam bao canh dao",
+    "pillar": "pc_tips",
+    "source": "global_lifehacker",
+    "title": "Email cảnh báo bảo mật từ 'LastPass'? 99% là lừa đảo, đừng bấm!",
+    "url": "",
+    "summary": "Hacker đang giả mạo email thông báo bảo mật của LastPass để đánh cắp mật khẩu. Cách nhận biết đơn giản là kiểm tra địa chỉ email người gửi thực sự.",
+    "priority": 46,
+    "score": 58.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-23 00:02:28",
+    "used_at": "",
+    "extra": {
+      "shortcut": "Check header info",
+      "command": "",
+      "platform": "Gmail/Outlook",
+      "inspired_by": "Lifehacker: Here's How to Tell That LastPass Security Email Is Actually a Scam",
+      "viral_score": 58,
+      "viral_reason": "LastPass ít phổ biến với đa số người dùng tại Việt Nam."
+    }
+  },
+  {
+    "id": 754,
+    "slug": "concat-app-edit-video-ai-thay-the-capcut-khong-logo-mien-phi",
+    "url_norm": "concat.app",
+    "entity_key": "concat",
+    "pillar": "apps",
+    "source": "vn_anonyviet",
+    "title": "Concat: App edit video AI thay thế CapCut, không logo, miễn phí",
+    "url": "https://concat.app/",
+    "summary": "Tìm kiếm công cụ edit video không dính watermark? Concat là lựa chọn thay thế tuyệt vời với các tính năng AI hỗ trợ cắt ghép chuyên nghiệp.",
+    "priority": 52,
+    "score": 86.0,
+    "status": "new",
+    "created_at": "2026-12-23 00:02:28",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "Web/PC",
+      "inspired_by": "AnonyViet: Concat phần mềm thay thế CapCut miễn phí và không logo",
+      "viral_score": 86,
+      "viral_reason": "App edit video AI miễn phí không logo thay thế CapCut."
     }
   }
 ]

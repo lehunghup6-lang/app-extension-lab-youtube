@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-22 07:20 GMT+7",
+  "updated_at": "2026-12-23 07:07 GMT+7",
   "channel_stats": {
-    "subscribers": 10,
-    "total_views": 21913,
-    "public_videos": 89,
-    "total_views_tracked": 22942
+    "subscribers": 11,
+    "total_views": 23388,
+    "public_videos": 91,
+    "total_views_tracked": 23762
   },
   "last_comment_counts": {
     "KVbJe0XQN6o": 0,
@@ -95,50 +95,52 @@
     "oC7kXJe776s": 0,
     "_8LlaZ6uKjs": 1,
     "m_u5nqR_kpw": 0,
-    "LwHSoQD5f1U": 0
+    "LwHSoQD5f1U": 0,
+    "BRivvYdoYEM": 0,
+    "ncAc7Rcj76c": 0
   },
-  "new_comments_detected": 1,
+  "new_comments_detected": 0,
   "top_hooks": [
     {
       "hook_id": "pro_vs_rookie",
       "videos": 6,
-      "avg_views": 480.5,
+      "avg_views": 481.0,
       "avg_eng": 0.62
     },
     {
       "hook_id": "instant_challenge",
       "videos": 8,
-      "avg_views": 380.5,
-      "avg_eng": 0.44
+      "avg_views": 437.6,
+      "avg_eng": 0.41
     },
     {
       "hook_id": "hidden_gem",
-      "videos": 16,
-      "avg_views": 371.8,
-      "avg_eng": 0.39
+      "videos": 17,
+      "avg_views": 360.0,
+      "avg_eng": 0.41
     },
     {
       "hook_id": "pain_point_agitation",
-      "videos": 14,
-      "avg_views": 350.0,
-      "avg_eng": 0.47
+      "videos": 15,
+      "avg_views": 336.4,
+      "avg_eng": 0.43
     },
     {
       "hook_id": "time_saved_metric",
       "videos": 7,
-      "avg_views": 272.3,
+      "avg_views": 273.0,
       "avg_eng": 0.8
     },
     {
       "hook_id": "free_killer",
       "videos": 7,
-      "avg_views": 253.4,
-      "avg_eng": 0.63
+      "avg_views": 253.7,
+      "avg_eng": 0.62
     },
     {
       "hook_id": "stop_doing_wrong",
       "videos": 10,
-      "avg_views": 185.0,
+      "avg_views": 185.1,
       "avg_eng": 0.29
     }
   ],
@@ -146,39 +148,39 @@
     {
       "pillar": "pc_tips",
       "videos": 23,
-      "avg_views": 286.3,
-      "total_views": 6585
+      "avg_views": 312.9,
+      "total_views": 7196
     },
     {
       "pillar": "apps",
-      "videos": 31,
-      "avg_views": 277.8,
-      "total_views": 8613
+      "videos": 32,
+      "avg_views": 274.6,
+      "total_views": 8786
     },
     {
       "pillar": "extensions",
-      "videos": 31,
-      "avg_views": 232.5,
-      "total_views": 7207
+      "videos": 32,
+      "avg_views": 225.9,
+      "total_views": 7228
     },
     {
       "pillar": "ai_tools",
       "videos": 4,
-      "avg_views": 134.2,
-      "total_views": 537
+      "avg_views": 138.0,
+      "total_views": 552
     }
   ],
   "top_voices": [
     {
       "voice_id": "vi-VN-NamMinhNeural",
-      "videos": 47,
-      "avg_views": 375.6,
-      "avg_eng": 0.48
+      "videos": 49,
+      "avg_views": 376.1,
+      "avg_eng": 0.46
     },
     {
       "voice_id": "vi-VN-HoaiMyNeural",
       "videos": 14,
-      "avg_views": 191.0,
+      "avg_views": 191.8,
       "avg_eng": 0.47
     }
   ],
@@ -203,11 +205,24 @@
       "pillar": "apps",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 922,
+      "views": 924,
       "likes": 14,
       "comments": 0,
       "eng_rate": 1.52,
       "published_at": "2026-12-03T04:30:19Z"
+    },
+    {
+      "video_id": "oC7kXJe776s",
+      "title": "Tại sao thanh tải Loading trên máy tính luôn đứng im ở 99%? #Shorts",
+      "format": "short",
+      "pillar": "pc_tips",
+      "hook_id": "pain_point_agitation",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 865,
+      "likes": 1,
+      "comments": 0,
+      "eng_rate": 0.12,
+      "published_at": "2026-12-20T12:30:28Z"
     },
     {
       "video_id": "DfLsjm3VnRM",
@@ -242,7 +257,7 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 801,
+      "views": 802,
       "likes": 1,
       "comments": 0,
       "eng_rate": 0.12,
@@ -255,7 +270,7 @@
       "pillar": "pc_tips",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 785,
+      "views": 797,
       "likes": 2,
       "comments": 0,
       "eng_rate": 0.25,
@@ -268,11 +283,24 @@
       "pillar": "pc_tips",
       "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 776,
+      "views": 781,
       "likes": 3,
       "comments": 0,
-      "eng_rate": 0.39,
+      "eng_rate": 0.38,
       "published_at": "2026-12-16T10:30:04Z"
+    },
+    {
+      "video_id": "LwHSoQD5f1U",
+      "title": "Mẹo Windows: Lắc cửa sổ để dọn rác màn hình cực nhanh #Shorts",
+      "format": "short",
+      "pillar": "pc_tips",
+      "hook_id": "instant_challenge",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 760,
+      "likes": 5,
+      "comments": 0,
+      "eng_rate": 0.66,
+      "published_at": "2026-12-21T12:30:04Z"
     },
     {
       "video_id": "T-46dezNM9Q",
@@ -281,37 +309,11 @@
       "pillar": "extensions",
       "hook_id": "instant_challenge",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 754,
+      "views": 756,
       "likes": 3,
       "comments": 0,
       "eng_rate": 0.4,
       "published_at": "2026-12-06T04:30:34Z"
-    },
-    {
-      "video_id": "Aysp-zwkAOI",
-      "title": "Cách kiểm tra laptop cũ chuẩn như thợ với HWiNFO #Shorts",
-      "format": "short",
-      "pillar": "apps",
-      "hook_id": "hidden_gem",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 746,
-      "likes": 3,
-      "comments": 0,
-      "eng_rate": 0.4,
-      "published_at": "2026-12-20T04:30:12Z"
-    },
-    {
-      "video_id": "aRwHazDSwGI",
-      "title": "Sửa lỗi gõ Tiếng Việt bị đúp chữ trên Chrome và Excel cực nhanh #Shorts",
-      "format": "short",
-      "pillar": "pc_tips",
-      "hook_id": "pain_point_agitation",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 737,
-      "likes": 1,
-      "comments": 0,
-      "eng_rate": 0.14,
-      "published_at": "2026-12-19T12:30:21Z"
     }
   ],
   "all_public_metrics": [
@@ -335,11 +337,24 @@
       "pillar": "apps",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 922,
+      "views": 924,
       "likes": 14,
       "comments": 0,
       "eng_rate": 1.52,
       "published_at": "2026-12-03T04:30:19Z"
+    },
+    {
+      "video_id": "oC7kXJe776s",
+      "title": "Tại sao thanh tải Loading trên máy tính luôn đứng im ở 99%? #Shorts",
+      "format": "short",
+      "pillar": "pc_tips",
+      "hook_id": "pain_point_agitation",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 865,
+      "likes": 1,
+      "comments": 0,
+      "eng_rate": 0.12,
+      "published_at": "2026-12-20T12:30:28Z"
     },
     {
       "video_id": "DfLsjm3VnRM",
@@ -374,7 +389,7 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 801,
+      "views": 802,
       "likes": 1,
       "comments": 0,
       "eng_rate": 0.12,
@@ -387,7 +402,7 @@
       "pillar": "pc_tips",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 785,
+      "views": 797,
       "likes": 2,
       "comments": 0,
       "eng_rate": 0.25,
@@ -400,11 +415,24 @@
       "pillar": "pc_tips",
       "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 776,
+      "views": 781,
       "likes": 3,
       "comments": 0,
-      "eng_rate": 0.39,
+      "eng_rate": 0.38,
       "published_at": "2026-12-16T10:30:04Z"
+    },
+    {
+      "video_id": "LwHSoQD5f1U",
+      "title": "Mẹo Windows: Lắc cửa sổ để dọn rác màn hình cực nhanh #Shorts",
+      "format": "short",
+      "pillar": "pc_tips",
+      "hook_id": "instant_challenge",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 760,
+      "likes": 5,
+      "comments": 0,
+      "eng_rate": 0.66,
+      "published_at": "2026-12-21T12:30:04Z"
     },
     {
       "video_id": "T-46dezNM9Q",
@@ -413,7 +441,7 @@
       "pillar": "extensions",
       "hook_id": "instant_challenge",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 754,
+      "views": 756,
       "likes": 3,
       "comments": 0,
       "eng_rate": 0.4,
@@ -439,24 +467,11 @@
       "pillar": "pc_tips",
       "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 737,
+      "views": 739,
       "likes": 1,
       "comments": 0,
       "eng_rate": 0.14,
       "published_at": "2026-12-19T12:30:21Z"
-    },
-    {
-      "video_id": "oC7kXJe776s",
-      "title": "Tại sao thanh tải Loading trên máy tính luôn đứng im ở 99%? #Shorts",
-      "format": "short",
-      "pillar": "pc_tips",
-      "hook_id": "pain_point_agitation",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 729,
-      "likes": 1,
-      "comments": 0,
-      "eng_rate": 0.14,
-      "published_at": "2026-12-20T12:30:28Z"
     },
     {
       "video_id": "BlrFXERIIlc",
@@ -478,7 +493,7 @@
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 718,
+      "views": 721,
       "likes": 2,
       "comments": 0,
       "eng_rate": 0.28,
@@ -641,26 +656,13 @@
       "published_at": "2026-12-13T13:30:37Z"
     },
     {
-      "video_id": "LwHSoQD5f1U",
-      "title": "Mẹo Windows: Lắc cửa sổ để dọn rác màn hình cực nhanh #Shorts",
-      "format": "short",
-      "pillar": "pc_tips",
-      "hook_id": "instant_challenge",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 310,
-      "likes": 3,
-      "comments": 0,
-      "eng_rate": 0.97,
-      "published_at": "2026-12-21T12:30:04Z"
-    },
-    {
       "video_id": "7XDpEryKrfo",
       "title": "Cách kiểm tra độ chai pin laptop chuẩn đét không cần cài app #Shorts",
       "format": "short",
       "pillar": "pc_tips",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 303,
+      "views": 304,
       "likes": 3,
       "comments": 0,
       "eng_rate": 0.99,
@@ -673,10 +675,10 @@
       "pillar": "ai_tools",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 279,
+      "views": 293,
       "likes": 1,
       "comments": 1,
-      "eng_rate": 1.43,
+      "eng_rate": 1.37,
       "published_at": "2026-12-04T12:00:08Z"
     },
     {
@@ -719,6 +721,19 @@
       "published_at": "2026-12-19T04:30:27Z"
     },
     {
+      "video_id": "SXbbiqUr0x8",
+      "title": "Mẹo làm tàng hình thanh Taskbar Windows 11 siêu gọn đẹp #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "instant_challenge",
+      "voice_id": "vi-VN-HoaiMyNeural",
+      "views": 210,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-15T13:30:32Z"
+    },
+    {
       "video_id": "mfEOP7x0pk8",
       "title": "Cách Dứt Điểm Đau Lưng Mỏi Mắt Khi Ngồi Máy Tính #Shorts",
       "format": "short",
@@ -730,19 +745,6 @@
       "comments": 0,
       "eng_rate": 0.49,
       "published_at": "2026-12-14T10:30:10Z"
-    },
-    {
-      "video_id": "SXbbiqUr0x8",
-      "title": "Mẹo làm tàng hình thanh Taskbar Windows 11 siêu gọn đẹp #Shorts",
-      "format": "short",
-      "pillar": "apps",
-      "hook_id": "instant_challenge",
-      "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 205,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-12-15T13:30:32Z"
     },
     {
       "video_id": "rU5_gvsDeoM",
@@ -803,7 +805,7 @@
       "pillar": "apps",
       "hook_id": "free_killer",
       "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 179,
+      "views": 180,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -829,10 +831,10 @@
       "pillar": "apps",
       "hook_id": "free_killer",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 161,
+      "views": 162,
       "likes": 2,
       "comments": 0,
-      "eng_rate": 1.24,
+      "eng_rate": 1.23,
       "published_at": "2026-12-10T04:30:19Z"
     },
     {
@@ -862,6 +864,19 @@
       "published_at": "2026-12-13T04:30:14Z"
     },
     {
+      "video_id": "BRivvYdoYEM",
+      "title": "Tăng Tốc Mạng Và Bảo Vệ Kết Nối PC Với Cloudflare WARP #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "hidden_gem",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 151,
+      "likes": 1,
+      "comments": 0,
+      "eng_rate": 0.66,
+      "published_at": "2026-12-22T04:30:28Z"
+    },
+    {
       "video_id": "1nUtepvLhGU",
       "title": "Sửa Lỗi Google Maps Máy Tính Không Chỉ Đường Xe Máy #Shorts",
       "format": "short",
@@ -873,6 +888,19 @@
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-12-09T13:30:14Z"
+    },
+    {
+      "video_id": "L50PG9kzHWg",
+      "title": "Cách Tải Truyện Audio YouTube Thành Ebook EPUB Cho Máy Đọc Sách",
+      "format": "long",
+      "pillar": "extensions",
+      "hook_id": "long_listicle",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 130,
+      "likes": 2,
+      "comments": 0,
+      "eng_rate": 1.54,
+      "published_at": "2026-12-03T12:00:32Z"
     },
     {
       "video_id": "PR7pznBaN44",
@@ -901,17 +929,17 @@
       "published_at": "2026-11-28T13:30:32Z"
     },
     {
-      "video_id": "L50PG9kzHWg",
-      "title": "Cách Tải Truyện Audio YouTube Thành Ebook EPUB Cho Máy Đọc Sách",
-      "format": "long",
+      "video_id": "DmA_IG0h4xw",
+      "title": "Cách Copy Văn Bản Trên Web Cấm Bôi Đen Khóa Chuột Phải #Shorts",
+      "format": "short",
       "pillar": "extensions",
-      "hook_id": "long_listicle",
+      "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 126,
-      "likes": 2,
+      "views": 119,
+      "likes": 0,
       "comments": 0,
-      "eng_rate": 1.59,
-      "published_at": "2026-12-03T12:00:32Z"
+      "eng_rate": 0.0,
+      "published_at": "2026-12-07T10:30:05Z"
     },
     {
       "video_id": "Ysss1zugv2k",
@@ -925,19 +953,6 @@
       "comments": 0,
       "eng_rate": 0.85,
       "published_at": "2026-11-29T12:30:24Z"
-    },
-    {
-      "video_id": "DmA_IG0h4xw",
-      "title": "Cách Copy Văn Bản Trên Web Cấm Bôi Đen Khóa Chuột Phải #Shorts",
-      "format": "short",
-      "pillar": "extensions",
-      "hook_id": "pain_point_agitation",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 118,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-12-07T10:30:05Z"
     },
     {
       "video_id": "Ibb6PvQn2PA",
@@ -959,10 +974,10 @@
       "pillar": "apps",
       "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 110,
+      "views": 111,
       "likes": 1,
       "comments": 0,
-      "eng_rate": 0.91,
+      "eng_rate": 0.9,
       "published_at": "2026-12-09T10:30:25Z"
     },
     {
@@ -972,7 +987,7 @@
       "pillar": "apps",
       "hook_id": "time_saved_metric",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 98,
+      "views": 103,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -992,6 +1007,19 @@
       "published_at": "2026-12-07T13:30:31Z"
     },
     {
+      "video_id": "J7IobcTaGEE",
+      "title": "Cách Soi Lịch Sử Giá Tránh Bẫy Sale Ảo Khi Mua Hàng Online #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "hidden_gem",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 87,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-15T04:30:12Z"
+    },
+    {
       "video_id": "mA-LnT5Okog",
       "title": "Tại sao mua ổ cứng 1TB cắm vào máy chỉ hiện 931GB? #Shorts",
       "format": "short",
@@ -1005,26 +1033,13 @@
       "published_at": "2026-12-06T10:30:08Z"
     },
     {
-      "video_id": "J7IobcTaGEE",
-      "title": "Cách Soi Lịch Sử Giá Tránh Bẫy Sale Ảo Khi Mua Hàng Online #Shorts",
-      "format": "short",
-      "pillar": "extensions",
-      "hook_id": "hidden_gem",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 84,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-12-15T04:30:12Z"
-    },
-    {
       "video_id": "w5Ra-ZhwhbQ",
       "title": "Cách Đọc Truyện Raw Tiếng Nhật Hàn Không Cần Google Dịch #Shorts",
       "format": "short",
       "pillar": "ai_tools",
       "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 84,
+      "views": 85,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -1089,7 +1104,7 @@
       "pillar": "apps",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 65,
+      "views": 67,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -1167,7 +1182,7 @@
       "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "",
-      "views": 45,
+      "views": 47,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -1193,7 +1208,7 @@
       "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 37,
+      "views": 38,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -1206,7 +1221,7 @@
       "pillar": "pc_tips",
       "hook_id": "stop_doing_wrong",
       "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 35,
+      "views": 36,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -1232,7 +1247,7 @@
       "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 29,
+      "views": 32,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -1245,7 +1260,7 @@
       "pillar": "apps",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 27,
+      "views": 28,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -1271,7 +1286,7 @@
       "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 20,
+      "views": 23,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -1297,7 +1312,7 @@
       "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "",
-      "views": 15,
+      "views": 16,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -1317,6 +1332,19 @@
       "published_at": "2026-12-17T04:30:12Z"
     },
     {
+      "video_id": "bMFBW7iYbmU",
+      "title": "Trước Khi Trả Máy Tính Công Ty: 4 Bước Xóa Triệt Để Mật Khẩu & File Cá Nhân",
+      "format": "long",
+      "pillar": "pc_tips",
+      "hook_id": "long_listicle",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 10,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-09T12:00:05Z"
+    },
+    {
       "video_id": "NmtVHqDBf3M",
       "title": "Cách Nén PDF Dưới 2MB Nộp Hồ Sơ Online & Sửa PDF Miễn Phí Không Mờ",
       "format": "long",
@@ -1328,19 +1356,6 @@
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-12-02T12:00:13Z"
-    },
-    {
-      "video_id": "bMFBW7iYbmU",
-      "title": "Trước Khi Trả Máy Tính Công Ty: 4 Bước Xóa Triệt Để Mật Khẩu & File Cá Nhân",
-      "format": "long",
-      "pillar": "pc_tips",
-      "hook_id": "long_listicle",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 9,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-12-09T12:00:05Z"
     },
     {
       "video_id": "aWmA0xvxclc",
@@ -1362,7 +1377,7 @@
       "pillar": "apps",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 6,
+      "views": 7,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -1375,7 +1390,7 @@
       "pillar": "pc_tips",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 3,
+      "views": 6,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -1471,6 +1486,19 @@
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-12-15T12:00:32Z"
+    },
+    {
+      "video_id": "ncAc7Rcj76c",
+      "title": "Cách Lướt Voz Hàng Trăm Trang Cực Nhanh Không Mỏi Tay #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "pain_point_agitation",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-22T12:30:18Z"
     }
   ]
 }

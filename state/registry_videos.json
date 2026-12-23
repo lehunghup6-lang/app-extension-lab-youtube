@@ -1924,5 +1924,41 @@
     "scheduled_for": "2026-12-23 19:30 GMT+7",
     "status": "uploaded",
     "created_at": "2026-12-22 00:18:00"
+  },
+  {
+    "job_id": "20261223_000254_s1_volume-master-kich-am-luong-toi-600",
+    "format": "short",
+    "pillar": "extensions",
+    "hook_id": "instant_challenge",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "Tăng âm lượng loa laptop lên 600% với Volume Master #Shorts",
+    "playlist": "Chrome Extension & Tiện Ích Trình Duyệt",
+    "duration_s": 39.951,
+    "tech_qc_passed": true,
+    "mkt_score": 100,
+    "youtube_video_id": "n0nNnc2SkG0",
+    "youtube_url": "https://youtube.com/shorts/n0nNnc2SkG0",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2026-12-24 11:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-12-23 00:03:27"
+  },
+  {
+    "job_id": "20261223_000531_s2_3-tu-khoa-an-google-giau-suot-15-nam",
+    "format": "short",
+    "pillar": "pc_tips",
+    "hook_id": "instant_challenge",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "3 Từ Khóa Ẩn Cực Vui Trái Đất Của Google Ít Ai Biết #Shorts",
+    "playlist": "Mẹo Kỹ Thuật & Thủ Thuật Máy Tính",
+    "duration_s": 30.283,
+    "tech_qc_passed": true,
+    "mkt_score": 87,
+    "youtube_video_id": "hSBLB5QvZsM",
+    "youtube_url": "https://youtube.com/shorts/hSBLB5QvZsM",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2026-12-24 19:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-12-23 00:05:59"
   }
 ]
