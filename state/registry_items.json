@@ -2322,9 +2322,9 @@
     "summary": "Hiển thị dấu tích xanh giống Messenger ngay trong Gmail để biết chính xác đối tác đã đọc email lúc nào.",
     "priority": 64,
     "score": 93.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:38:02",
-    "used_at": "",
+    "used_at": "2026-12-24 00:07:39",
     "extra": {
       "series": "Chrome Extensions",
       "viral_score": 93,
@@ -11411,9 +11411,9 @@
     "summary": "Vào Settings -> Privacy & security -> Diagnostics & feedback tắt gửi dữ liệu tùy chọn để giảm tiến trình nền và bảo vệ quyền riêng tư.",
     "priority": 73,
     "score": 99.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 21:38:53",
-    "used_at": "2026-12-01 00:05:09",
+    "used_at": "2026-12-24 00:10:41",
     "extra": {
       "preferred_hook": "stop_doing_wrong",
       "shortcut": "Win + I",
@@ -16467,6 +16467,102 @@
       "inspired_by": "AnonyViet: Concat phần mềm thay thế CapCut miễn phí và không logo",
       "viral_score": 86,
       "viral_reason": "App edit video AI miễn phí không logo thay thế CapCut."
+    }
+  },
+  {
+    "id": 755,
+    "slug": "cach-tao-dia-chi-email-muse-ai-rieng-giup-tro-ly-ai-tu-nhan-va-gui-thu",
+    "url_norm": "muse.ai",
+    "entity_key": "cach chi dia email gui",
+    "pillar": "ai_tools",
+    "source": "vn_anonyviet",
+    "title": "Cách tạo địa chỉ email @muse.ai riêng giúp trợ lý AI tự nhận và gửi thư",
+    "url": "https://muse.ai",
+    "summary": "Muse Mail cấp riêng một hộp thư đuôi @muse.ai cho trợ lý AI để tự xử lý công việc độc lập. Trợ lý AI có thể tự đọc email, gửi báo cáo và nhận nhiệm vụ giao từ đồng nghiệp.",
+    "priority": 46,
+    "score": 68.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-24 00:03:00",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "Web",
+      "inspired_by": "AnonyViet: Cách tạo mail Muse: cấp địa chỉ @muse.ai cho AI Agent",
+      "viral_score": 68,
+      "viral_reason": "Trợ lý AI tự gửi mail khá ngách với người dùng phổ thông"
+    }
+  },
+  {
+    "id": 756,
+    "slug": "sua-loi-ung-dung-windows-11-bi-ngon-ram-lien-tuc-moi-khi-keo-gian-cua-so",
+    "url_norm": "",
+    "entity_key": "bi gian keo khi lien",
+    "pillar": "pc_tips",
+    "source": "global_windowslatest",
+    "title": "Sửa lỗi ứng dụng Windows 11 bị ngốn RAM liên tục mỗi khi kéo giãn cửa sổ",
+    "url": "",
+    "summary": "Microsoft thừa nhận các ứng dụng WinUI trên Windows 11 đang gặp sự cố rò rỉ bộ nhớ RAM. Việc thay đổi kích thước cửa sổ ứng dụng liên tục khiến lượng RAM bị chiếm dụng tăng vọt bất thường.",
+    "priority": 46,
+    "score": 82.0,
+    "status": "new",
+    "created_at": "2026-12-24 00:03:00",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "Windows 11",
+      "inspired_by": "Windows Latest: “There’s a lot of bugs,” Microsoft says of WinUI, as Windows 11’s native apps can eat more",
+      "viral_score": 82,
+      "viral_reason": "Cảnh báo lỗi ngốn RAM trên Windows 11 dễ gây tò mò"
+    }
+  },
+  {
+    "id": 757,
+    "slug": "lawnchair-trinh-khoi-chay-mien-phi-giup-moi-android-co-giao-dien-muot-nhu-pixel",
+    "url_norm": "lawnchair.app",
+    "entity_key": "lawnchair",
+    "pillar": "apps",
+    "source": "global_9to5google",
+    "title": "Lawnchair: Trình khởi chạy miễn phí giúp mọi Android có giao diện mượt như Pixel",
+    "url": "https://lawnchair.app",
+    "summary": "Lawnchair vừa phát hành bản cập nhật lớn hỗ trợ giao diện Material You và máy tính bảng. Ứng dụng giúp biến mọi smartphone Android thành giao diện Google Pixel mượt nhẹ và không quảng cáo.",
+    "priority": 46,
+    "score": 78.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-24 00:03:00",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "Android",
+      "inspired_by": "9to5Google: Lawnchair, the Pixel Launcher for everyone, gets major update with M3E, tablet & foldable ",
+      "viral_score": 78,
+      "viral_reason": "Mẹo biến mọi Android thành Pixel giao diện mượt thu hút"
+    }
+  },
+  {
+    "id": 758,
+    "slug": "nct-flow-ung-dung-nghe-nhac-moi-nhan-nang-cap-vip-tron-doi-hoan-toan-mien-phi",
+    "url_norm": "nct.vn",
+    "entity_key": "flow nct",
+    "pillar": "apps",
+    "source": "vn_anonyviet",
+    "title": "NCT Flow: Ứng dụng nghe nhạc mới nhận nâng cấp VIP trọn đời hoàn toàn miễn phí",
+    "url": "https://nct.vn",
+    "summary": "Ứng dụng nghe nhạc NCT Flow đang triển khai chương trình tặng tài khoản VIP trọn đời cho người dùng. Bạn chỉ cần tải app từ App Store hoặc Google Play và đăng nhập để kích hoạt quyền lợi.",
+    "priority": 52,
+    "score": 90.0,
+    "status": "new",
+    "created_at": "2026-12-24 00:03:00",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "iOS / Android",
+      "inspired_by": "AnonyViet: Nhận NCT Flow VIP trọn đời: Nhạc của tui VIP",
+      "viral_score": 90,
+      "viral_reason": "Kèo nhận VIP nghe nhạc trọn đời cực thu hút người xem VN"
     }
   }
 ]

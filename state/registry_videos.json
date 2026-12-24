@@ -1960,5 +1960,41 @@
     "scheduled_for": "2026-12-24 19:30 GMT+7",
     "status": "uploaded",
     "created_at": "2026-12-23 00:05:59"
+  },
+  {
+    "job_id": "20261224_000407_s1_mailtrack-biet-nguoi-nhan-da-mo-emai",
+    "format": "short",
+    "pillar": "extensions",
+    "hook_id": "pain_point_agitation",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "Mẹo Gmail Biết Ngay Đối Tác Đã Đọc Email Hay Chưa #Shorts",
+    "playlist": "Chrome Extension & Tiện Ích Trình Duyệt",
+    "duration_s": 38.357,
+    "tech_qc_passed": true,
+    "mkt_score": 100,
+    "youtube_video_id": "mJuZ5zNzNns",
+    "youtube_url": "https://youtube.com/shorts/mJuZ5zNzNns",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2026-12-25 11:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-12-24 00:04:40"
+  },
+  {
+    "job_id": "20261224_000739_s2_tat-ngay-tinh-nang-ghi-lich-su-va-th",
+    "format": "short",
+    "pillar": "pc_tips",
+    "hook_id": "stop_doing_wrong",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "Tắt Ngay Tính Năng Chạy Ẩn Này Để Windows 11 Mượt Hơn #Shorts",
+    "playlist": "Mẹo Kỹ Thuật & Thủ Thuật Máy Tính",
+    "duration_s": 33.648,
+    "tech_qc_passed": true,
+    "mkt_score": 95,
+    "youtube_video_id": "8w6Ux9g-6Ig",
+    "youtube_url": "https://youtube.com/shorts/8w6Ux9g-6Ig",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2026-12-25 19:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-12-24 00:08:20"
   }
 ]
