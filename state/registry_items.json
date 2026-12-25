@@ -3038,9 +3038,9 @@
     "summary": "Kiểm tra sức khỏe SSD/HDD, nhiệt độ và tổng số giờ chạy để kịp sao lưu trước khi ổ cứng hỏng.",
     "priority": 64,
     "score": 93.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:38:08",
-    "used_at": "",
+    "used_at": "2026-12-25 00:06:57",
     "extra": {
       "series": "Desktop Apps",
       "viral_score": 93,
@@ -11495,9 +11495,9 @@
     "summary": "Chạy Terminal với quyền Admin và gõ 'sfc /scannow' để Windows tự động quét và khôi phục các tập tin hệ thống bị hỏng cực an toàn.",
     "priority": 73,
     "score": 99.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 21:38:54",
-    "used_at": "",
+    "used_at": "2026-12-25 00:09:44",
     "extra": {
       "preferred_hook": "pain_point_agitation",
       "shortcut": "sfc /scannow",
@@ -16563,6 +16563,102 @@
       "inspired_by": "AnonyViet: Nhận NCT Flow VIP trọn đời: Nhạc của tui VIP",
       "viral_score": 90,
       "viral_reason": "Kèo nhận VIP nghe nhạc trọn đời cực thu hút người xem VN"
+    }
+  },
+  {
+    "id": 759,
+    "slug": "windows-11-bi-loi-cap-nhat-meo-sua-triet-de-ngay-trong-settings-khong-mat-du-lieu",
+    "url_norm": "",
+    "entity_key": "bi cap de du khong",
+    "pillar": "pc_tips",
+    "source": "vn_genk_thuthuat",
+    "title": "Windows 11 bị lỗi cập nhật? Mẹo sửa triệt để ngay trong Settings không mất dữ liệu",
+    "url": "",
+    "summary": "Khi gặp lỗi Windows Update không thể cài bản vá, bạn không cần phải cài lại Win từ đầu gây mất thời gian. Hãy truy cập tính năng tự sửa lỗi hệ thống tích hợp sẵn để khôi phục các file hệ thống bị lỗi.",
+    "priority": 46,
+    "score": 84.0,
+    "status": "new",
+    "created_at": "2026-12-25 00:03:36",
+    "used_at": "",
+    "extra": {
+      "shortcut": "Win + I → System → Recovery",
+      "command": "Fix problems using Windows Update",
+      "platform": "Windows 11",
+      "inspired_by": "GenK Thủ Thuật: Windows bị lỗi cập nhật, Microsoft chỉ cách sửa đơn giản: cài lại Windows",
+      "viral_score": 84,
+      "viral_reason": "Mẹo sửa lỗi Windows 11 phổ biến, tính ứng dụng cao"
+    }
+  },
+  {
+    "id": 760,
+    "slug": "cach-dung-ai-tu-dong-loc-va-phan-loai-hang-tram-email-gmail-moi-ngay",
+    "url_norm": "mail.google.com",
+    "entity_key": "cach dong email gmail hang",
+    "pillar": "ai_tools",
+    "source": "vn_quantrimang",
+    "title": "Cách dùng AI tự động lọc và phân loại hàng trăm email Gmail mỗi ngày",
+    "url": "https://mail.google.com",
+    "summary": "Hòm thư Gmail quá tải làm cho bạn dễ bỏ lỡ các email quan trọng và tốn thời gian sắp xếp thủ công. Kết hợp prompt AI giúp tự động phân loại email quan trọng và gắn nhãn ưu tiên xử lý chỉ trong vài giây.",
+    "priority": 46,
+    "score": 78.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-25 00:03:36",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "Web / Chrome",
+      "inspired_by": "Quản Trị Mạng: Phân loại email Gmail nhanh chóng bằng skill",
+      "viral_score": 78,
+      "viral_reason": "Tiện ích cho dân văn phòng nhưng thao tác AI hơi rườm rà"
+    }
+  },
+  {
+    "id": 761,
+    "slug": "youtube-music-cap-nhat-tinh-nang-xem-anh-bia-full-man-hinh-va-ghim-thu-vien",
+    "url_norm": "music.youtube.com",
+    "entity_key": "anh bia cap full ghim",
+    "pillar": "apps",
+    "source": "global_9to5google",
+    "title": "YouTube Music cập nhật tính năng xem ảnh bìa full màn hình và ghim thư viện",
+    "url": "https://music.youtube.com",
+    "summary": "Ứng dụng YouTube Music vừa tung ra bản cập nhật giao diện mới giúp trải nghiệm nghe nhạc trở nên đắm chìm hơn. Người dùng hiện đã có thể xem ảnh bìa album toàn màn hình và ghim các playlist yêu thích lên đầu thư viện.",
+    "priority": 46,
+    "score": 52.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-25 00:03:36",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "Android / iOS",
+      "inspired_by": "9to5Google: YouTube Music rolling out fullscreen cover art, Library pinning",
+      "viral_score": 52,
+      "viral_reason": "Tin tức cập nhật giao diện nhỏ, thiếu yếu tố viral"
+    }
+  },
+  {
+    "id": 762,
+    "slug": "cap-nhat-ios-khan-cap-apple-vua-va-lo-hong-bao-mat-nguy-hiem-tren-iphone",
+    "url_norm": "",
+    "entity_key": "cap ios khan",
+    "pillar": "pc_tips",
+    "source": "global_malwarebytes",
+    "title": "Cập nhật iOS khẩn cấp: Apple vừa vá lỗ hổng bảo mật nguy hiểm trên iPhone",
+    "url": "",
+    "summary": "Apple khuyến cáo người dùng cập nhật ngay các thiết bị iPhone, iPad và Mac lên phiên bản hệ điều hành mới nhất. Lỗ hổng bảo mật vừa phát hiện đang bị kẻ xấu khai thác thực tế để xâm nhập thiết bị.",
+    "priority": 52,
+    "score": 87.0,
+    "status": "new",
+    "created_at": "2026-12-25 00:03:36",
+    "used_at": "",
+    "extra": {
+      "shortcut": "Settings → General → Software Update",
+      "command": "",
+      "platform": "iOS / iPadOS / macOS",
+      "inspired_by": "Malwarebytes Labs: Apple fixes exploited iPhone flaw in latest security update",
+      "viral_score": 87,
+      "viral_reason": "Cảnh báo bảo mật iPhone khẩn cấp, tính cấp thiết cao"
     }
   }
 ]

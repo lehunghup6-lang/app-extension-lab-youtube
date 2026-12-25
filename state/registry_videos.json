@@ -1996,5 +1996,41 @@
     "scheduled_for": "2026-12-25 19:30 GMT+7",
     "status": "uploaded",
     "created_at": "2026-12-24 00:08:20"
+  },
+  {
+    "job_id": "20261225_000418_s1_crystaldiskinfo",
+    "format": "short",
+    "pillar": "apps",
+    "hook_id": "pro_vs_rookie",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "Mẹo Kiểm Tra Sức Khỏe SSD Tránh Mất Dữ Liệu Rất Dễ #Shorts",
+    "playlist": "Phần Mềm & App Máy Tính Đáng Dùng",
+    "duration_s": 35.156,
+    "tech_qc_passed": true,
+    "mkt_score": 100,
+    "youtube_video_id": "TL3sfAc1DvU",
+    "youtube_url": "https://youtube.com/shorts/TL3sfAc1DvU",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2026-12-26 11:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-12-25 00:04:50"
+  },
+  {
+    "job_id": "20261225_000657_s2_go-1-dong-lenh-sua-sach-loi-file-he-",
+    "format": "short",
+    "pillar": "pc_tips",
+    "hook_id": "pain_point_agitation",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "Sửa Triệt Để Lỗi Màn Hình Xanh Windows Bằng 1 Dòng Lệnh #Shorts",
+    "playlist": "Mẹo Kỹ Thuật & Thủ Thuật Máy Tính",
+    "duration_s": 43.695,
+    "tech_qc_passed": true,
+    "mkt_score": 92,
+    "youtube_video_id": "TE2qQG8jE2U",
+    "youtube_url": "https://youtube.com/shorts/TE2qQG8jE2U",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2026-12-26 19:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-12-25 00:07:30"
   }
 ]
