@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-25 07:09 GMT+7",
+  "updated_at": "2026-12-26 07:10 GMT+7",
   "channel_stats": {
     "subscribers": 13,
-    "total_views": 25943,
-    "public_videos": 95,
-    "total_views_tracked": 27028
+    "total_views": 27315,
+    "public_videos": 97,
+    "total_views_tracked": 27377
   },
   "last_comment_counts": {
     "KVbJe0XQN6o": 0,
@@ -101,85 +101,87 @@
     "iQGKLtDHjds": 0,
     "b95ZHohK8VI": 0,
     "n0nNnc2SkG0": 0,
-    "hSBLB5QvZsM": 0
+    "hSBLB5QvZsM": 0,
+    "mJuZ5zNzNns": 0,
+    "8w6Ux9g-6Ig": 0
   },
   "new_comments_detected": 0,
   "top_hooks": [
     {
       "hook_id": "instant_challenge",
       "videos": 10,
-      "avg_views": 477.3,
-      "avg_eng": 0.46
+      "avg_views": 486.5,
+      "avg_eng": 0.45
     },
     {
       "hook_id": "pro_vs_rookie",
       "videos": 7,
-      "avg_views": 454.4,
-      "avg_eng": 0.77
+      "avg_views": 457.1,
+      "avg_eng": 0.76
     },
     {
       "hook_id": "hidden_gem",
       "videos": 18,
-      "avg_views": 426.1,
+      "avg_views": 435.0,
       "avg_eng": 0.41
     },
     {
       "hook_id": "pain_point_agitation",
-      "videos": 15,
-      "avg_views": 340.8,
-      "avg_eng": 0.42
+      "videos": 16,
+      "avg_views": 321.9,
+      "avg_eng": 0.4
     },
     {
       "hook_id": "time_saved_metric",
       "videos": 7,
-      "avg_views": 273.7,
+      "avg_views": 274.7,
       "avg_eng": 0.8
     },
     {
       "hook_id": "free_killer",
       "videos": 7,
-      "avg_views": 254.7,
+      "avg_views": 254.9,
       "avg_eng": 0.6
     },
     {
       "hook_id": "stop_doing_wrong",
-      "videos": 10,
-      "avg_views": 185.2,
-      "avg_eng": 0.29
+      "videos": 11,
+      "avg_views": 168.5,
+      "avg_eng": 0.27
     }
   ],
   "top_pillars": [
     {
       "pillar": "pc_tips",
-      "videos": 25,
-      "avg_views": 354.2,
-      "total_views": 8856
+      "videos": 26,
+      "avg_views": 348.7,
+      "total_views": 9067
     },
     {
       "pillar": "apps",
       "videos": 33,
-      "avg_views": 298.1,
-      "total_views": 9838
+      "avg_views": 299.5,
+      "total_views": 9882
     },
     {
       "pillar": "extensions",
-      "videos": 33,
-      "avg_views": 234.8,
-      "total_views": 7750
+      "videos": 34,
+      "avg_views": 230.5,
+      "total_views": 7836
     },
     {
       "pillar": "ai_tools",
       "videos": 4,
-      "avg_views": 146.0,
-      "total_views": 584
+      "avg_views": 148.0,
+      "total_views": 592
     }
   ],
   "top_voices": [
     {
       "voice_id": "vi-VN-NamMinhNeural",
-      "videos": 53,
-      "avg_views": 407.6,
-      "avg_eng": 0.49
+      "videos": 55,
+      "avg_views": 398.5,
+      "avg_eng": 0.47
     },
     {
       "voice_id": "vi-VN-HoaiMyNeural",
@@ -203,16 +205,29 @@
       "published_at": "2026-12-18T12:30:38Z"
     },
     {
+      "video_id": "b95ZHohK8VI",
+      "title": "Tại sao bàn phím máy tính lại xếp chữ QWERTY lộn xộn? #Shorts",
+      "format": "short",
+      "pillar": "pc_tips",
+      "hook_id": "hidden_gem",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 983,
+      "likes": 5,
+      "comments": 0,
+      "eng_rate": 0.51,
+      "published_at": "2026-12-23T12:30:07Z"
+    },
+    {
       "video_id": "TvvD5Az49QU",
       "title": "Cách phát hiện virus đào coin ẩn trên Windows siêu nhanh #Shorts",
       "format": "short",
       "pillar": "apps",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 937,
+      "views": 943,
       "likes": 15,
       "comments": 0,
-      "eng_rate": 1.6,
+      "eng_rate": 1.59,
       "published_at": "2026-12-03T04:30:19Z"
     },
     {
@@ -235,7 +250,7 @@
       "pillar": "apps",
       "hook_id": "instant_challenge",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 861,
+      "views": 862,
       "likes": 6,
       "comments": 0,
       "eng_rate": 0.7,
@@ -248,24 +263,11 @@
       "pillar": "apps",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 849,
+      "views": 850,
       "likes": 4,
       "comments": 0,
       "eng_rate": 0.47,
       "published_at": "2026-12-22T04:30:28Z"
-    },
-    {
-      "video_id": "b95ZHohK8VI",
-      "title": "Tại sao bàn phím máy tính lại xếp chữ QWERTY lộn xộn? #Shorts",
-      "format": "short",
-      "pillar": "pc_tips",
-      "hook_id": "hidden_gem",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 836,
-      "likes": 5,
-      "comments": 0,
-      "eng_rate": 0.6,
-      "published_at": "2026-12-23T12:30:07Z"
     },
     {
       "video_id": "LwHSoQD5f1U",
@@ -287,7 +289,7 @@
       "pillar": "extensions",
       "hook_id": "time_saved_metric",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 814,
+      "views": 815,
       "likes": 5,
       "comments": 0,
       "eng_rate": 0.61,
@@ -313,7 +315,7 @@
       "pillar": "pc_tips",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 797,
+      "views": 801,
       "likes": 2,
       "comments": 0,
       "eng_rate": 0.25,
@@ -335,16 +337,29 @@
       "published_at": "2026-12-18T12:30:38Z"
     },
     {
+      "video_id": "b95ZHohK8VI",
+      "title": "Tại sao bàn phím máy tính lại xếp chữ QWERTY lộn xộn? #Shorts",
+      "format": "short",
+      "pillar": "pc_tips",
+      "hook_id": "hidden_gem",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 983,
+      "likes": 5,
+      "comments": 0,
+      "eng_rate": 0.51,
+      "published_at": "2026-12-23T12:30:07Z"
+    },
+    {
       "video_id": "TvvD5Az49QU",
       "title": "Cách phát hiện virus đào coin ẩn trên Windows siêu nhanh #Shorts",
       "format": "short",
       "pillar": "apps",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 937,
+      "views": 943,
       "likes": 15,
       "comments": 0,
-      "eng_rate": 1.6,
+      "eng_rate": 1.59,
       "published_at": "2026-12-03T04:30:19Z"
     },
     {
@@ -367,7 +382,7 @@
       "pillar": "apps",
       "hook_id": "instant_challenge",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 861,
+      "views": 862,
       "likes": 6,
       "comments": 0,
       "eng_rate": 0.7,
@@ -380,24 +395,11 @@
       "pillar": "apps",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 849,
+      "views": 850,
       "likes": 4,
       "comments": 0,
       "eng_rate": 0.47,
       "published_at": "2026-12-22T04:30:28Z"
-    },
-    {
-      "video_id": "b95ZHohK8VI",
-      "title": "Tại sao bàn phím máy tính lại xếp chữ QWERTY lộn xộn? #Shorts",
-      "format": "short",
-      "pillar": "pc_tips",
-      "hook_id": "hidden_gem",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 836,
-      "likes": 5,
-      "comments": 0,
-      "eng_rate": 0.6,
-      "published_at": "2026-12-23T12:30:07Z"
     },
     {
       "video_id": "LwHSoQD5f1U",
@@ -419,7 +421,7 @@
       "pillar": "extensions",
       "hook_id": "time_saved_metric",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 814,
+      "views": 815,
       "likes": 5,
       "comments": 0,
       "eng_rate": 0.61,
@@ -445,7 +447,7 @@
       "pillar": "pc_tips",
       "hook_id": "hidden_gem",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 797,
+      "views": 801,
       "likes": 2,
       "comments": 0,
       "eng_rate": 0.25,
@@ -458,11 +460,24 @@
       "pillar": "pc_tips",
       "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 791,
+      "views": 793,
       "likes": 3,
       "comments": 0,
       "eng_rate": 0.38,
       "published_at": "2026-12-16T10:30:04Z"
+    },
+    {
+      "video_id": "hSBLB5QvZsM",
+      "title": "3 Từ Khóa Ẩn Cực Vui Trái Đất Của Google Ít Ai Biết #Shorts",
+      "format": "short",
+      "pillar": "pc_tips",
+      "hook_id": "instant_challenge",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 770,
+      "likes": 6,
+      "comments": 0,
+      "eng_rate": 0.78,
+      "published_at": "2026-12-24T12:30:15Z"
     },
     {
       "video_id": "T-46dezNM9Q",
@@ -491,43 +506,30 @@
       "published_at": "2026-12-20T04:30:12Z"
     },
     {
-      "video_id": "BlrFXERIIlc",
-      "title": "Dân Công Nghệ Quét File Nghi Ngờ Bằng 70 Trình Diệt Virus #Shorts",
-      "format": "short",
-      "pillar": "apps",
-      "hook_id": "pro_vs_rookie",
-      "voice_id": "",
-      "views": 742,
-      "likes": 6,
-      "comments": 3,
-      "eng_rate": 2.02,
-      "published_at": "2026-11-28T06:25:56Z"
-    },
-    {
       "video_id": "aRwHazDSwGI",
       "title": "Sửa lỗi gõ Tiếng Việt bị đúp chữ trên Chrome và Excel cực nhanh #Shorts",
       "format": "short",
       "pillar": "pc_tips",
       "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 741,
+      "views": 747,
       "likes": 1,
       "comments": 0,
       "eng_rate": 0.13,
       "published_at": "2026-12-19T12:30:21Z"
     },
     {
-      "video_id": "hSBLB5QvZsM",
-      "title": "3 Từ Khóa Ẩn Cực Vui Trái Đất Của Google Ít Ai Biết #Shorts",
+      "video_id": "BlrFXERIIlc",
+      "title": "Dân Công Nghệ Quét File Nghi Ngờ Bằng 70 Trình Diệt Virus #Shorts",
       "format": "short",
-      "pillar": "pc_tips",
-      "hook_id": "instant_challenge",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 728,
+      "pillar": "apps",
+      "hook_id": "pro_vs_rookie",
+      "voice_id": "",
+      "views": 743,
       "likes": 6,
-      "comments": 0,
-      "eng_rate": 0.82,
-      "published_at": "2026-12-24T12:30:15Z"
+      "comments": 3,
+      "eng_rate": 2.02,
+      "published_at": "2026-11-28T06:25:56Z"
     },
     {
       "video_id": "m_u5nqR_kpw",
@@ -536,7 +538,7 @@
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 723,
+      "views": 725,
       "likes": 2,
       "comments": 0,
       "eng_rate": 0.28,
@@ -601,7 +603,7 @@
       "pillar": "extensions",
       "hook_id": "pain_point_agitation",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 629,
+      "views": 630,
       "likes": 3,
       "comments": 0,
       "eng_rate": 0.48,
@@ -614,11 +616,24 @@
       "pillar": "extensions",
       "hook_id": "hidden_gem",
       "voice_id": "",
-      "views": 576,
+      "views": 578,
       "likes": 2,
       "comments": 0,
       "eng_rate": 0.35,
       "published_at": "2026-11-29T10:30:01Z"
+    },
+    {
+      "video_id": "n0nNnc2SkG0",
+      "title": "Tăng âm lượng loa laptop lên 600% với Volume Master #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "instant_challenge",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 510,
+      "likes": 3,
+      "comments": 0,
+      "eng_rate": 0.59,
+      "published_at": "2026-12-24T04:30:24Z"
     },
     {
       "video_id": "-ZB5FxiFQZI",
@@ -627,10 +642,10 @@
       "pillar": "pc_tips",
       "hook_id": "instant_challenge",
       "voice_id": "vi-VN-HoaiMyNeural",
-      "views": 487,
+      "views": 488,
       "likes": 3,
       "comments": 0,
-      "eng_rate": 0.62,
+      "eng_rate": 0.61,
       "published_at": "2026-12-05T10:30:37Z"
     },
     {
@@ -645,19 +660,6 @@
       "comments": 0,
       "eng_rate": 0.21,
       "published_at": "2026-12-17T10:30:11Z"
-    },
-    {
-      "video_id": "n0nNnc2SkG0",
-      "title": "Tăng âm lượng loa laptop lên 600% với Volume Master #Shorts",
-      "format": "short",
-      "pillar": "extensions",
-      "hook_id": "instant_challenge",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 462,
-      "likes": 3,
-      "comments": 0,
-      "eng_rate": 0.65,
-      "published_at": "2026-12-24T04:30:24Z"
     },
     {
       "video_id": "kdmEBZ90XGA",
@@ -718,10 +720,10 @@
       "pillar": "ai_tools",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 321,
+      "views": 329,
       "likes": 1,
       "comments": 1,
-      "eng_rate": 1.25,
+      "eng_rate": 1.22,
       "published_at": "2026-12-04T12:00:08Z"
     },
     {
@@ -744,10 +746,10 @@
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 274,
+      "views": 285,
       "likes": 5,
       "comments": 0,
-      "eng_rate": 1.82,
+      "eng_rate": 1.75,
       "published_at": "2026-12-23T04:30:39Z"
     },
     {
@@ -757,10 +759,10 @@
       "pillar": "apps",
       "hook_id": "pro_vs_rookie",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 255,
+      "views": 260,
       "likes": 2,
       "comments": 0,
-      "eng_rate": 0.78,
+      "eng_rate": 0.77,
       "published_at": "2026-12-02T10:30:11Z"
     },
     {
@@ -770,10 +772,10 @@
       "pillar": "apps",
       "hook_id": "free_killer",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 248,
+      "views": 249,
       "likes": 2,
       "comments": 0,
-      "eng_rate": 0.81,
+      "eng_rate": 0.8,
       "published_at": "2026-12-04T13:30:28Z"
     },
     {
@@ -939,11 +941,24 @@
       "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 135,
+      "views": 138,
       "likes": 2,
       "comments": 0,
-      "eng_rate": 1.48,
+      "eng_rate": 1.45,
       "published_at": "2026-12-03T12:00:32Z"
+    },
+    {
+      "video_id": "2fQCCM3hYsc",
+      "title": "Mẹo Tạo Email Ảo Lấy Mã OTP Tránh Rác Gmail Chỉ Trong 5 Giây #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "pain_point_agitation",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 134,
+      "likes": 1,
+      "comments": 0,
+      "eng_rate": 0.75,
+      "published_at": "2026-12-09T10:30:25Z"
     },
     {
       "video_id": "1nUtepvLhGU",
@@ -985,19 +1000,6 @@
       "published_at": "2026-11-28T13:30:32Z"
     },
     {
-      "video_id": "2fQCCM3hYsc",
-      "title": "Mẹo Tạo Email Ảo Lấy Mã OTP Tránh Rác Gmail Chỉ Trong 5 Giây #Shorts",
-      "format": "short",
-      "pillar": "apps",
-      "hook_id": "pain_point_agitation",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 127,
-      "likes": 1,
-      "comments": 0,
-      "eng_rate": 0.79,
-      "published_at": "2026-12-09T10:30:25Z"
-    },
-    {
       "video_id": "DmA_IG0h4xw",
       "title": "Cách Copy Văn Bản Trên Web Cấm Bôi Đen Khóa Chuột Phải #Shorts",
       "format": "short",
@@ -1024,6 +1026,19 @@
       "published_at": "2026-11-29T12:30:24Z"
     },
     {
+      "video_id": "3CpcYDfIzNQ",
+      "title": "Cách soạn thảo văn bản chuẩn Nghị định 30 cực nhanh với VBAIBot #Shorts",
+      "format": "short",
+      "pillar": "apps",
+      "hook_id": "time_saved_metric",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 114,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-18T04:30:35Z"
+    },
+    {
       "video_id": "Ibb6PvQn2PA",
       "title": "Cắm Sạc Laptop 24/7 Có Làm Chai Pin Như Lời Đồn? #Shorts",
       "format": "short",
@@ -1035,19 +1050,6 @@
       "comments": 0,
       "eng_rate": 0.9,
       "published_at": "2026-12-09T04:30:16Z"
-    },
-    {
-      "video_id": "3CpcYDfIzNQ",
-      "title": "Cách soạn thảo văn bản chuẩn Nghị định 30 cực nhanh với VBAIBot #Shorts",
-      "format": "short",
-      "pillar": "apps",
-      "hook_id": "time_saved_metric",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 108,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-12-18T04:30:35Z"
     },
     {
       "video_id": "stHti73KvFU",
@@ -1238,7 +1240,7 @@
       "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "",
-      "views": 50,
+      "views": 51,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -1251,7 +1253,7 @@
       "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 45,
+      "views": 49,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -1277,7 +1279,7 @@
       "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 38,
+      "views": 41,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
@@ -1336,6 +1338,19 @@
       "published_at": "2026-12-05T12:00:34Z"
     },
     {
+      "video_id": "YryYixSXYTM",
+      "title": "4 Cài Đặt Ẩn Trực Tiếp Trên Chrome Giúp Tải File Nhanh Hơn Và Tiết Kiệm RAM",
+      "format": "long",
+      "pillar": "extensions",
+      "hook_id": "long_listicle",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 27,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-11T12:00:31Z"
+    },
+    {
       "video_id": "nvSl5bx3ngw",
       "title": "Mẹo tự tính tiền xăng chính xác trên Google Maps máy tính #Shorts",
       "format": "short",
@@ -1347,19 +1362,6 @@
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-12-01T13:30:25Z"
-    },
-    {
-      "video_id": "YryYixSXYTM",
-      "title": "4 Cài Đặt Ẩn Trực Tiếp Trên Chrome Giúp Tải File Nhanh Hơn Và Tiết Kiệm RAM",
-      "format": "long",
-      "pillar": "extensions",
-      "hook_id": "long_listicle",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 26,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-12-11T12:00:31Z"
     },
     {
       "video_id": "DpVpWORZhlU",
@@ -1375,6 +1377,32 @@
       "published_at": "2026-12-10T12:00:26Z"
     },
     {
+      "video_id": "mJuZ5zNzNns",
+      "title": "Mẹo Gmail Biết Ngay Đối Tác Đã Đọc Email Hay Chưa #Shorts",
+      "format": "short",
+      "pillar": "extensions",
+      "hook_id": "pain_point_agitation",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 22,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-25T04:30:13Z"
+    },
+    {
+      "video_id": "bMFBW7iYbmU",
+      "title": "Trước Khi Trả Máy Tính Công Ty: 4 Bước Xóa Triệt Để Mật Khẩu & File Cá Nhân",
+      "format": "long",
+      "pillar": "pc_tips",
+      "hook_id": "long_listicle",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 17,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-09T12:00:05Z"
+    },
+    {
       "video_id": "798QNwayYSA",
       "title": "Top 4 Tiện Ích Chrome Cực Nhẹ Cho Dân Văn Phòng Làm Việc Nhanh Hơn",
       "format": "long",
@@ -1388,8 +1416,8 @@
       "published_at": "2026-11-28T12:00:35Z"
     },
     {
-      "video_id": "bMFBW7iYbmU",
-      "title": "Trước Khi Trả Máy Tính Công Ty: 4 Bước Xóa Triệt Để Mật Khẩu & File Cá Nhân",
+      "video_id": "VHQCgCW_itY",
+      "title": "Tại Sao Bấm Shut Down Laptop Không Tắt Thật? 4 Sự Thật Pin & Windows 11",
       "format": "long",
       "pillar": "pc_tips",
       "hook_id": "long_listicle",
@@ -1398,7 +1426,20 @@
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
-      "published_at": "2026-12-09T12:00:05Z"
+      "published_at": "2026-12-14T12:00:11Z"
+    },
+    {
+      "video_id": "NmtVHqDBf3M",
+      "title": "Cách Nén PDF Dưới 2MB Nộp Hồ Sơ Online & Sửa PDF Miễn Phí Không Mờ",
+      "format": "long",
+      "pillar": "apps",
+      "hook_id": "long_listicle",
+      "voice_id": "",
+      "views": 11,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-02T12:00:13Z"
     },
     {
       "video_id": "BBDk-KqX5cI",
@@ -1412,32 +1453,6 @@
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-12-17T04:30:12Z"
-    },
-    {
-      "video_id": "NmtVHqDBf3M",
-      "title": "Cách Nén PDF Dưới 2MB Nộp Hồ Sơ Online & Sửa PDF Miễn Phí Không Mờ",
-      "format": "long",
-      "pillar": "apps",
-      "hook_id": "long_listicle",
-      "voice_id": "",
-      "views": 9,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-12-02T12:00:13Z"
-    },
-    {
-      "video_id": "VHQCgCW_itY",
-      "title": "Tại Sao Bấm Shut Down Laptop Không Tắt Thật? 4 Sự Thật Pin & Windows 11",
-      "format": "long",
-      "pillar": "pc_tips",
-      "hook_id": "long_listicle",
-      "voice_id": "vi-VN-NamMinhNeural",
-      "views": 9,
-      "likes": 0,
-      "comments": 0,
-      "eng_rate": 0.0,
-      "published_at": "2026-12-14T12:00:11Z"
     },
     {
       "video_id": "aWmA0xvxclc",
@@ -1472,10 +1487,10 @@
       "pillar": "apps",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 5,
+      "views": 6,
       "likes": 0,
       "comments": 1,
-      "eng_rate": 60.0,
+      "eng_rate": 50.0,
       "published_at": "2026-12-20T12:00:19Z"
     },
     {
@@ -1529,6 +1544,19 @@
       "comments": 0,
       "eng_rate": 0.0,
       "published_at": "2026-12-13T12:00:23Z"
+    },
+    {
+      "video_id": "8w6Ux9g-6Ig",
+      "title": "Tắt Ngay Tính Năng Chạy Ẩn Này Để Windows 11 Mượt Hơn #Shorts",
+      "format": "short",
+      "pillar": "pc_tips",
+      "hook_id": "stop_doing_wrong",
+      "voice_id": "vi-VN-NamMinhNeural",
+      "views": 1,
+      "likes": 0,
+      "comments": 0,
+      "eng_rate": 0.0,
+      "published_at": "2026-12-25T12:30:21Z"
     },
     {
       "video_id": "4NreiQt6eDM",

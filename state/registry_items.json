@@ -4071,9 +4071,9 @@
     "summary": "Hiển thị trực quan các khối dung lượng trên ổ cứng theo thời gian thực để phát hiện file ẩn chiếm chỗ.",
     "priority": 64,
     "score": 93.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:38:16",
-    "used_at": "",
+    "used_at": "2026-12-26 00:06:59",
     "extra": {
       "series": "Desktop Apps",
       "viral_score": 93,
@@ -14661,9 +14661,9 @@
     "summary": "Lắp camera chỉ lưu thẻ microSD thì trộm bẻ cam rút thẻ là mất sạch bằng chứng! Kiến trúc MeshCloud Cam tận dụng cục Router Wi-Fi Mesh cũ (~3W, ~5k điện/tháng) chạy bộ ghi siêu nhẹ ~1,2 MB RAM tự đóng gói MP4 gốc 3MP + âm thanh đẩy lên Cloud riêng tư mỗi 38 giây hoàn toàn miễn phí.",
     "priority": 180,
     "score": 99.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-12-13 11:15:50",
-    "used_at": "",
+    "used_at": "2026-12-26 00:10:28",
     "extra": {
       "is_my_app": true,
       "app_id": "meshcloud_cam",
@@ -16659,6 +16659,54 @@
       "inspired_by": "Malwarebytes Labs: Apple fixes exploited iPhone flaw in latest security update",
       "viral_score": 87,
       "viral_reason": "Cảnh báo bảo mật iPhone khẩn cấp, tính cấp thiết cao"
+    }
+  },
+  {
+    "id": 763,
+    "slug": "skydive-dieu-khien-may-tinh-bang-ai-nhanh-den-kho-tin",
+    "url_norm": "skydive.ai",
+    "entity_key": "skydive",
+    "pillar": "ai_tools",
+    "source": "vn_anonyviet",
+    "title": "Skydive: Điều khiển máy tính bằng AI nhanh đến khó tin",
+    "url": "https://skydive.ai/",
+    "summary": "Trải nghiệm cảm giác có trợ lý ảo thực hiện các thao tác chuột và bàn phím thay bạn. Tốc độ xử lý của Skydive sẽ giúp bạn tiết kiệm hàng giờ làm việc.",
+    "priority": 46,
+    "score": 78.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-26 00:03:55",
+    "used_at": "",
+    "extra": {
+      "shortcut": "Alt+Space",
+      "command": "AI Control",
+      "platform": "Windows",
+      "inspired_by": "AnonyViet: Hướng dẫn sử dụng Skydive ChatGPT điều khiển máy tính",
+      "viral_score": 78,
+      "viral_reason": "Ý tưởng AI điều khiển PC khá độc đáo nhưng hơi ngách."
+    }
+  },
+  {
+    "id": 764,
+    "slug": "tai-sao-windows-11-van-con-giao-dien-tu-thoi-windows-95",
+    "url_norm": "",
+    "entity_key": "95 con dien giao sao",
+    "pillar": "pc_tips",
+    "source": "global_windowslatest",
+    "title": "Tại sao Windows 11 vẫn còn giao diện từ thời Windows 95?",
+    "url": "",
+    "summary": "Microsoft giải thích lý do các thành phần cũ như Run dialog vẫn tồn tại. Mẹo tối ưu hóa để Windows 11 chạy mượt hơn dù phải gánh các mã nguồn cũ.",
+    "priority": 52,
+    "score": 91.0,
+    "status": "new",
+    "created_at": "2026-12-26 00:03:55",
+    "used_at": "",
+    "extra": {
+      "shortcut": "Win+R",
+      "command": "Cleanmgr",
+      "platform": "Windows 11",
+      "inspired_by": "Windows Latest: Microsoft says replacing Windows 11’s Windows 95-era parts isn’t “a vibe coded weekend pro",
+      "viral_score": 91,
+      "viral_reason": "Chủ đề Fun Fact Windows cực thu hút, kích thích tranh luận cao."
     }
   }
 ]

@@ -2032,5 +2032,41 @@
     "scheduled_for": "2026-12-26 19:30 GMT+7",
     "status": "uploaded",
     "created_at": "2026-12-25 00:07:30"
+  },
+  {
+    "job_id": "20261226_000421_s1_spacesniffer",
+    "format": "short",
+    "pillar": "apps",
+    "hook_id": "instant_challenge",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "Cách dọn ổ cứng đầy siêu nhanh với SpaceSniffer #Shorts",
+    "playlist": "Phần Mềm & App Máy Tính Đáng Dùng",
+    "duration_s": 27.192,
+    "tech_qc_passed": true,
+    "mkt_score": 100,
+    "youtube_video_id": "4glTVDhytL8",
+    "youtube_url": "https://youtube.com/shorts/4glTVDhytL8",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2026-12-27 11:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-12-26 00:05:24"
+  },
+  {
+    "job_id": "20261226_000659_s2_trom-vat-luon-ca-camera-rut-the-nho-",
+    "format": "short",
+    "pillar": "apps",
+    "hook_id": "pain_point_agitation",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "Trộm bẻ camera rút thẻ nhớ? Giải pháp đẩy Cloud 0 đồng cực hay! #Shorts",
+    "playlist": "Phần Mềm & App Máy Tính Đáng Dùng",
+    "duration_s": 34.088,
+    "tech_qc_passed": true,
+    "mkt_score": 100,
+    "youtube_video_id": "tZqif9ef5eM",
+    "youtube_url": "https://youtube.com/shorts/tZqif9ef5eM",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2026-12-27 19:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-12-26 00:08:39"
   }
 ]
