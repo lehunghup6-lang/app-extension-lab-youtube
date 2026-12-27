@@ -16732,5 +16732,101 @@
       "viral_score": 45,
       "viral_reason": "Công cụ quá ngách, ít người dùng phổ thông, khó viral."
     }
+  },
+  {
+    "id": 766,
+    "slug": "iphone-bi-chiem-quyen-qua-airdrop-du-khong-bam-nhan-cap-nhat-ios-ngay",
+    "url_norm": "",
+    "entity_key": "airdrop bam bi chiem du",
+    "pillar": "pc_tips",
+    "source": "vn_tinhte",
+    "title": "iPhone bị chiếm quyền qua AirDrop dù không bấm nhận: Cập nhật iOS ngay!",
+    "url": "",
+    "summary": "Lỗ hổng zero-day trên iOS cho phép kẻ gian gửi mã độc chiếm quyền điều khiển iPhone qua AirDrop ở cự cự gần mà nạn nhân không cần tương tác. Hãy nâng cấp iOS lên bản mới nhất hoặc tạm thời tắt AirDrop để đảm bảo an toàn.",
+    "priority": 52,
+    "score": 88.0,
+    "status": "new",
+    "created_at": "2026-12-27 02:02:28",
+    "used_at": "",
+    "extra": {
+      "shortcut": "Control Center → AirDrop → Receiving Off",
+      "command": "",
+      "platform": "iOS",
+      "inspired_by": "Tinh tế: iPhone chưa lên iOS 27.3.1 có thể bị chiếm quyền qua AirDrop dù chủ máy không nhấn gì",
+      "viral_score": 88,
+      "viral_reason": "Cảnh báo bảo mật AirDrop hot, tác động lớn người dùng iPhone."
+    }
+  },
+  {
+    "id": 767,
+    "slug": "meo-tao-o-tich-checkbox-tu-doi-chu-trong-excel-cuc-tien-cho-dan-van-phong",
+    "url_norm": "",
+    "entity_key": "checkbox chu cuc dan doi",
+    "pillar": "pc_tips",
+    "source": "vn_anonyviet",
+    "title": "Mẹo tạo ô tích Checkbox tự đổi chữ trong Excel cực tiện cho dân văn phòng",
+    "url": "",
+    "summary": "Thay vì gõ tay từng trạng thái công việc, bạn có thể chèn ô tích Checkbox kết hợp hàm điều kiện để bảng tính Excel tự đổi chữ Hoàn thành cực chuyên nghiệp. Giúp tiết kiệm đáng kể thời gian theo dõi tiến độ công việc.",
+    "priority": 46,
+    "score": 85.0,
+    "status": "new",
+    "created_at": "2026-12-27 02:02:28",
+    "used_at": "",
+    "extra": {
+      "shortcut": "Developer → Insert → Checkbox",
+      "command": "=IF(A1=TRUE, \"Hoàn thành\", \"Đang làm\")",
+      "platform": "Microsoft Excel",
+      "inspired_by": "AnonyViet: Cách tạo checkbox tiến độ trong Excel tự động đổi chữ",
+      "viral_score": 85,
+      "viral_reason": "Mẹo Excel thực tế, cực hợp dân văn phòng và sinh viên."
+    }
+  },
+  {
+    "id": 768,
+    "slug": "cach-bat-che-do-giao-dien-compact-thu-gon-hien-thi-tren-windows-11",
+    "url_norm": "",
+    "entity_key": "bat cach che compact dien",
+    "pillar": "pc_tips",
+    "source": "global_windowslatest",
+    "title": "Cách bật chế độ giao diện Compact thu gọn hiển thị trên Windows 11",
+    "url": "",
+    "summary": "Các ứng dụng WinUI mới trên Windows 11 thường bị thừa khoảng trắng khiến diện tích hiển thị bị thu hẹp so với phần mềm cũ. Bật ngay tùy chọn Compact View trong File Explorer để gom gọn danh sách file trực quan hơn.",
+    "priority": 46,
+    "score": 75.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-27 02:02:28",
+    "used_at": "",
+    "extra": {
+      "shortcut": "View → Show → Compact view",
+      "command": "",
+      "platform": "Windows 11",
+      "inspired_by": "Windows Latest: Old Win32 still beats WinUI in one big way, as Microsoft confirms Windows 11’s legacy tool",
+      "viral_score": 75,
+      "viral_reason": "Mẹo giao diện Windows 11 hay nhưng tệp người dùng vừa phải."
+    }
+  },
+  {
+    "id": 769,
+    "slug": "meo-dung-tro-ly-ai-lap-danh-sach-sam-sua-va-viec-can-lam-don-tet",
+    "url_norm": "",
+    "entity_key": "can danh don lam lap",
+    "pillar": "pc_tips",
+    "source": "vn_quantrimang",
+    "title": "Mẹo dùng trợ lý AI lập danh sách sắm sửa và việc cần làm đón Tết",
+    "url": "",
+    "summary": "Sử dụng các prompt mẫu chuyên dụng cho trợ lý AI để tự động hóa việc sắp xếp lịch trình dọn dẹp, lên danh sách mua sắm và chia việc gia đình cực kỳ khoa học. Giúp bạn chuẩn bị đón Tết nhẹ nhàng và không bị sót việc.",
+    "priority": 46,
+    "score": 62.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-27 02:02:28",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "Web / PC",
+      "inspired_by": "Quản Trị Mạng: Đón Tết nhẹ nhàng hơn với skill trợ lý",
+      "viral_score": 62,
+      "viral_reason": "Chủ đề AI chung chung, thiếu yếu tố tò mò thị giác."
+    }
   }
 ]
