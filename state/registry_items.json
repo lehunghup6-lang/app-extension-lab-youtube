@@ -5325,9 +5325,9 @@
     "summary": "Công cụ web tối giản không quảng cáo giúp lưu nội dung media công khai để nghiên cứu và học tập nhanh gọn.",
     "priority": 64,
     "score": 93.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:38:27",
-    "used_at": "",
+    "used_at": "2026-12-27 00:06:36",
     "extra": {
       "series": "Hidden Websites",
       "viral_score": 93,
@@ -11103,9 +11103,9 @@
     "summary": "Khi màn hình máy tính bị đen hoặc đứng hình đột ngột, bấm Win + Ctrl + Shift + B để khởi động lại driver đồ họa trong 1 giây không mất file đang làm.",
     "priority": 72,
     "score": 99.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 17:59:28",
-    "used_at": "",
+    "used_at": "2026-12-27 00:09:39",
     "extra": {
       "preferred_hook": "hidden_gem",
       "shortcut": "Win + Ctrl + Shift + B",
@@ -16707,6 +16707,30 @@
       "inspired_by": "Windows Latest: Microsoft says replacing Windows 11’s Windows 95-era parts isn’t “a vibe coded weekend pro",
       "viral_score": 91,
       "viral_reason": "Chủ đề Fun Fact Windows cực thu hút, kích thích tranh luận cao."
+    }
+  },
+  {
+    "id": 765,
+    "slug": "geocanvas-cong-cu-ve-hinh-hoc-dong-mien-phi-ngay-tren-trinh-duyet",
+    "url_norm": "geocanvas.com",
+    "entity_key": "geocanvas",
+    "pillar": "extensions",
+    "source": "vn_quantrimang",
+    "title": "GeoCanvas: Công cụ vẽ hình học động miễn phí ngay trên trình duyệt",
+    "url": "https://geocanvas.com",
+    "summary": "Không cần cài đặt phần mềm nặng nề, GeoCanvas cho phép bạn vẽ và chỉnh sửa hình học trực quan. Công cụ cực hữu ích cho học sinh và giáo viên cần làm việc nhanh.",
+    "priority": 46,
+    "score": 45.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-27 00:02:37",
+    "used_at": "",
+    "extra": {
+      "shortcut": "N/A",
+      "command": "N/A",
+      "platform": "Web",
+      "inspired_by": "Quản Trị Mạng: GeoCanvas công cụ vẽ hình học động trực tuyến",
+      "viral_score": 45,
+      "viral_reason": "Công cụ quá ngách, ít người dùng phổ thông, khó viral."
     }
   }
 ]

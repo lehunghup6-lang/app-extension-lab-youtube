@@ -703,7 +703,8 @@
           "note": "Chỉnh sửa nội dung, ký tên, nén và gộp PDF hoàn toàn miễn phí không giới hạn số lượt"
         }
       ],
-      "status": "new"
+      "status": "used",
+      "used_at": "2026-12-27 00:09:39"
     },
     {
       "id": "deep_13_chuyen_file_anh_4k_khong_mo",
