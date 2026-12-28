@@ -1502,9 +1502,9 @@
     "summary": "Tiện ích mã nguồn mở hỗ trợ tiếp cận âm thanh giúp xử lý nhanh các hộp xác minh phức tạp cho người dùng.",
     "priority": 64,
     "score": 92.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:37:56",
-    "used_at": "",
+    "used_at": "2026-12-28 00:06:02",
     "extra": {
       "series": "Chrome Extensions",
       "viral_score": 92,
@@ -11081,9 +11081,9 @@
     "summary": "Nhấn Ctrl + Shift + Esc vào mục Startup Apps và Disable các phần mềm không cần thiết để Windows mở máy nhanh gấp đôi.",
     "priority": 71,
     "score": 98.5,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 17:59:28",
-    "used_at": "",
+    "used_at": "2026-12-28 00:08:04",
     "extra": {
       "preferred_hook": "stop_doing_wrong",
       "shortcut": "Ctrl + Shift + Esc",
@@ -16971,6 +16971,120 @@
       "inspired_by": "The Hacker News",
       "viral_score": 90,
       "viral_reason": "Cảnh báo bảo mật Wi-Fi gây tò mò, dễ thực hành ngay"
+    }
+  },
+  {
+    "id": 776,
+    "slug": "canh-bao-chieu-lua-goi-dien-gia-danh-cong-an-yeu-cau-tich-hop-vneid",
+    "url_norm": "",
+    "entity_key": "an bao canh cau chieu",
+    "pillar": "pc_tips",
+    "source": "vn_genk_ict",
+    "title": "Cảnh báo chiêu lừa gọi điện giả danh công an yêu cầu tích hợp VNeID",
+    "url": "",
+    "summary": "Cảnh báo thủ đoạn lừa đảo mới giả danh cán bộ công an gọi điện hối thúc người dân làm thủ tục tích hợp giấy tờ qua đường link lạ. Người dùng tuyệt đối không bấm vào liên kết hoặc làm theo hướng dẫn qua điện thoại để tránh bị mất tài khoản.",
+    "priority": 64,
+    "score": 93.0,
+    "status": "new",
+    "created_at": "2026-12-28 00:03:17",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "Android, iOS",
+      "inspired_by": "GenK Tin ICT: Người dân có tài khoản định danh VNeID chú ý thông báo quan trọng từ Công an",
+      "viral_score": 93,
+      "viral_reason": "Cảnh báo lừa đảo VNeID rất hot và thiết thực tại VN."
+    }
+  },
+  {
+    "id": 777,
+    "slug": "meo-dang-ky-google-ai-pro-gia-re-chi-bang-1-4-gia-goc-tren-iphone",
+    "url_norm": "one.google.com",
+    "entity_key": "bang chi dang gia goc",
+    "pillar": "ai_tools",
+    "source": "vn_anonyviet",
+    "title": "Mẹo đăng ký Google AI Pro giá rẻ chỉ bằng 1/4 giá gốc trên iPhone",
+    "url": "https://one.google.com",
+    "summary": "Cách săn gói ưu đãi Google AI Pro với giá chỉ 4,99 USD/tháng áp dụng cho tài khoản iOS thay vì mức giá chuẩn 19,99 USD. Giúp người dùng trải nghiệm mô hình AI cao cấp Gemini Advanced với chi phí vô cùng tiết kiệm.",
+    "priority": 46,
+    "score": 76.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-28 00:03:17",
+    "used_at": "",
+    "extra": {
+      "inspired_by": "AnonyViet: Cách Đăng ký Google AI Pro chỉ 4,99$/tháng (130K)",
+      "viral_score": 76,
+      "viral_reason": "Mẹo mua hàng vẫn tốn phí nên sức hút giảm bớt."
+    }
+  },
+  {
+    "id": 778,
+    "slug": "cach-nhan-giay-chung-nhan-khoa-hoc-chinh-chu-tu-dai-hoc-stanford-mien-phi",
+    "url_norm": "",
+    "entity_key": "cach chinh chu chung dai",
+    "pillar": "pc_tips",
+    "source": "vn_anonyviet",
+    "title": "Cách nhận giấy chứng nhận khóa học chính chủ từ Đại học Stanford miễn phí",
+    "url": "",
+    "summary": "Hướng dẫn các bước đăng ký và hoàn thành ngắn gọn khóa học trực tuyến từ Stanford Medicine để nhận certificate uy tín. Giúp sinh viên và người đi làm làm đẹp hồ sơ CV mà không tốn bất kỳ chi phí nào.",
+    "priority": 46,
+    "score": 79.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-28 00:03:17",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "Trình duyệt Web",
+      "inspired_by": "AnonyViet: Cách nhận 3 chứng chỉ Khóa học Stanford trong 15 phút",
+      "viral_score": 79,
+      "viral_reason": "Chứng chỉ Stanford hay nhưng tiếng Anh làm hẹp người xem."
+    }
+  },
+  {
+    "id": 779,
+    "slug": "meo-hoc-mien-phi-tron-bo-bai-giang-cac-khoa-hoc-ai-hang-dau-tren-coursera",
+    "url_norm": "coursera.org",
+    "entity_key": "bai bo cac coursera dau",
+    "pillar": "ai_tools",
+    "source": "vn_anonyviet",
+    "title": "Mẹo học miễn phí trọn bộ bài giảng các khóa học AI hàng đầu trên Coursera",
+    "url": "https://www.coursera.org",
+    "summary": "Tận dụng chế độ học Audit miễn phí trên nền tảng Coursera để truy cập toàn bộ bài giảng chất lượng cao về trí tuệ nhân tạo. Giải pháp tuyệt vời giúp người dùng tự nâng cao kiến thức AI bài bản mà không phải nâng cấp tài khoản.",
+    "priority": 46,
+    "score": 82.0,
+    "status": "new",
+    "created_at": "2026-12-28 00:03:17",
+    "used_at": "",
+    "extra": {
+      "inspired_by": "AnonyViet: 7 khóa học AI Coursera: nổi bật và cách học iễn phí",
+      "viral_score": 82,
+      "viral_reason": "Mẹo học Audit Coursera hữu ích cho sinh viên học AI."
+    }
+  },
+  {
+    "id": 780,
+    "slug": "can-chuan-bi-gi-cho-kich-ban-mat-ket-noi-internet-va-mat-dien-trong-72-gio",
+    "url_norm": "",
+    "entity_key": "72 ban bi can chuan",
+    "pillar": "pc_tips",
+    "source": "vn_vnexpress_sohoa",
+    "title": "Cần chuẩn bị gì cho kịch bản mất kết nối Internet và mất điện trong 72 giờ?",
+    "url": "",
+    "summary": "Tổng hợp các lưu ý công nghệ quan trọng và phương án sao lưu dữ liệu ngoại tuyến cần thiết khi mạng di động hoặc điện lưới gặp sự cố. Giúp bạn chủ động bảo vệ thiết bị và duy trì khả năng liên lạc trong tình huống khẩn cấp.",
+    "priority": 46,
+    "score": 72.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-28 00:03:17",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "Windows, iOS, Android",
+      "inspired_by": "VnExpress Số Hóa: Các nước chuẩn bị cho kịch bản '72 giờ mất kết nối'",
+      "viral_score": 72,
+      "viral_reason": "Chủ đề dự phòng 72h hơi lý thuyết, ít thao tác trực quan."
     }
   }
 ]

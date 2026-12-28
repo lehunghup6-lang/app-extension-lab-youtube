@@ -2122,5 +2122,41 @@
     "scheduled_for": "2026-12-27 19:00 GMT+7",
     "status": "uploaded",
     "created_at": "2026-12-27 00:10:04"
+  },
+  {
+    "job_id": "20261228_000334_s1_buster-captcha-solver-for-humans",
+    "format": "short",
+    "pillar": "extensions",
+    "hook_id": "instant_challenge",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "Mẹo Vượt Captcha Tự Động Trong 3 Giây Bằng Buster #Shorts",
+    "playlist": "Chrome Extension & Tiện Ích Trình Duyệt",
+    "duration_s": 33.939,
+    "tech_qc_passed": true,
+    "mkt_score": 100,
+    "youtube_video_id": "GvqeINcpWYk",
+    "youtube_url": "https://youtube.com/shorts/GvqeINcpWYk",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2026-12-29 11:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-12-28 00:04:02"
+  },
+  {
+    "job_id": "20261228_000602_s2_tat-ngay-cac-app-tu-chay-ngam-lam-la",
+    "format": "short",
+    "pillar": "pc_tips",
+    "hook_id": "stop_doing_wrong",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "Tắt Ngay App Ngầm Này Giúp Windows Mở Máy Nhanh Gấp Đôi! #Shorts",
+    "playlist": "Mẹo Kỹ Thuật & Thủ Thuật Máy Tính",
+    "duration_s": 36.102,
+    "tech_qc_passed": true,
+    "mkt_score": 100,
+    "youtube_video_id": "_0_i3y3UO30",
+    "youtube_url": "https://youtube.com/shorts/_0_i3y3UO30",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2026-12-29 19:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-12-28 00:06:25"
   }
 ]

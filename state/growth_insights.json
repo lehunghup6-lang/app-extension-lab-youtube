@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-28 01:45 GMT+7",
+  "updated_at": "2026-12-28 07:08 GMT+7",
   "channel_stats": {
     "subscribers": 14,
     "total_views": 28670,
     "public_videos": 102,
-    "total_views_tracked": 29060
+    "total_views_tracked": 29063
   },
   "last_comment_counts": {
     "KVbJe0XQN6o": 0,
@@ -172,13 +172,13 @@
       "pillar": "extensions",
       "videos": 34,
       "avg_views": 231.8,
-      "total_views": 7880
+      "total_views": 7881
     },
     {
       "pillar": "ai_tools",
       "videos": 4,
-      "avg_views": 155.0,
-      "total_views": 620
+      "avg_views": 155.5,
+      "total_views": 622
     }
   ],
   "top_voices": [
@@ -725,10 +725,10 @@
       "pillar": "ai_tools",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 354,
+      "views": 356,
       "likes": 2,
       "comments": 1,
-      "eng_rate": 1.41,
+      "eng_rate": 1.4,
       "published_at": "2026-12-04T12:00:08Z"
     },
     {
@@ -1310,7 +1310,7 @@
       "pillar": "extensions",
       "hook_id": "long_listicle",
       "voice_id": "vi-VN-NamMinhNeural",
-      "views": 45,
+      "views": 46,
       "likes": 0,
       "comments": 0,
       "eng_rate": 0.0,
