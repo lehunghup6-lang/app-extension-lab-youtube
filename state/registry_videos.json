@@ -2158,5 +2158,41 @@
     "scheduled_for": "2026-12-29 19:30 GMT+7",
     "status": "uploaded",
     "created_at": "2026-12-28 00:06:25"
+  },
+  {
+    "job_id": "20261229_000353_s1_quicklook-for-windows",
+    "format": "short",
+    "pillar": "apps",
+    "hook_id": "pro_vs_rookie",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "Mang tính năng xem file 1 nốt nhạc của Mac lên Windows với QuickLook #Shorts",
+    "playlist": "Phần Mềm & App Máy Tính Đáng Dùng",
+    "duration_s": 36.031,
+    "tech_qc_passed": true,
+    "mkt_score": 93,
+    "youtube_video_id": "ACfcT-YAVSA",
+    "youtube_url": "https://youtube.com/shorts/ACfcT-YAVSA",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2026-12-30 11:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-12-29 00:07:30"
+  },
+  {
+    "job_id": "20261229_000929_s2_lay-lai-ngay-tab-chrome-vua-lo-tay-b",
+    "format": "short",
+    "pillar": "pc_tips",
+    "hook_id": "pain_point_agitation",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "Mẹo lấy lại tab Chrome lỡ tắt nhầm cực nhanh #Shorts",
+    "playlist": "Mẹo Kỹ Thuật & Thủ Thuật Máy Tính",
+    "duration_s": 32.342,
+    "tech_qc_passed": true,
+    "mkt_score": 94,
+    "youtube_video_id": "QA92ZCSIM7o",
+    "youtube_url": "https://youtube.com/shorts/QA92ZCSIM7o",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2026-12-30 19:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-12-29 00:11:48"
   }
 ]
