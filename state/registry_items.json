@@ -4407,9 +4407,9 @@
     "summary": "Gộp Messenger, Telegram, WhatsApp, Instagram, Discord vào duy nhất 1 cửa sổ gọn nhẹ trên máy tính.",
     "priority": 64,
     "score": 92.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:38:19",
-    "used_at": "",
+    "used_at": "2026-12-31 00:09:41",
     "extra": {
       "series": "Desktop Apps",
       "viral_score": 92,
@@ -9639,9 +9639,9 @@
     "summary": "So sánh trực tiếp cách làm thủ công rườm rà với tốc độ 45 giây giãn cơ cứu cột sống ngay tại bàn làm việc khi dùng Đứng Dậy Thôi! (Stand Up Buddy).",
     "priority": 179,
     "score": 98.8,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:55:59",
-    "used_at": "",
+    "used_at": "2026-12-31 00:14:13",
     "extra": {
       "is_my_app": true,
       "app_id": "stand_up_buddy",
@@ -17370,6 +17370,102 @@
       "inspired_by": "Quản Trị Mạng: Tạo Skill AI thử thách thay đổi bản thân trong 30 ngày",
       "viral_score": 80,
       "viral_reason": "Chủ đề đổi bản thân hay nhưng chưa đủ kịch tính."
+    }
+  },
+  {
+    "id": 793,
+    "slug": "meo-dung-ai-tu-dong-kiem-tra-va-sua-loi-cong-thuc-excel-google-sheets",
+    "url_norm": "",
+    "entity_key": "dong excel kiem loi sheets",
+    "pillar": "ai_tools",
+    "source": "vn_quantrimang",
+    "title": "Mẹo dùng AI tự động kiểm tra và sửa lỗi công thức Excel, Google Sheets",
+    "url": "",
+    "summary": "Không cần nhớ các hàm phức tạp, AI giúp bạn phát hiện lỗi sai, sửa công thức Excel hoặc Google Sheets và giải thích từng bước cực kỳ dễ hiểu.",
+    "priority": 52,
+    "score": 90.0,
+    "status": "new",
+    "created_at": "2026-12-31 00:03:39",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "Excel / Google Sheets",
+      "inspired_by": "Quản Trị Mạng: Skill viết, kiểm tra và sửa công thức Excel, Google Sheets",
+      "viral_score": 90,
+      "viral_reason": "Ý tưởng mới, gãi đúng nỗi đau Excel của dân văn phòng."
+    }
+  },
+  {
+    "id": 794,
+    "slug": "cach-thay-nen-anh-the-xanh-trang-ngay-trong-word-khong-can-photoshop",
+    "url_norm": "",
+    "entity_key": "anh cach can khong nen",
+    "pillar": "pc_tips",
+    "source": "vn_anonyviet",
+    "title": "Cách thay nền ảnh thẻ xanh trắng ngay trong Word không cần Photoshop",
+    "url": "",
+    "summary": "Hướng dẫn thao tác tách nền và đổi màu nền ảnh thẻ chuẩn đẹp trực tiếp bằng Microsoft Word mà không cần cài phần mềm chỉnh sửa ảnh phức tạp.",
+    "priority": 64,
+    "score": 92.0,
+    "status": "new",
+    "created_at": "2026-12-31 00:03:39",
+    "used_at": "",
+    "extra": {
+      "shortcut": "Picture Format → Remove Background",
+      "command": "",
+      "platform": "Microsoft Word",
+      "inspired_by": "AnonyViet: Cách thay nền ảnh thẻ trong Word chuẩn đẹp như thợ làm",
+      "viral_score": 92,
+      "viral_reason": "Mẹo Word cực đại chúng, thao tác trực quan, độ viral cao."
+    }
+  },
+  {
+    "id": 795,
+    "slug": "slitaz-he-dieu-hanh-100mb-nhe-sieu-cap-giup-hoi-sinh-laptop-may-tinh-cu",
+    "url_norm": "slitaz.org",
+    "entity_key": "slitaz",
+    "pillar": "apps",
+    "source": "global_zdnet",
+    "title": "SliTaz: Hệ điều hành 100MB nhẹ siêu cấp giúp hồi sinh laptop máy tính cũ",
+    "url": "https://www.slitaz.org",
+    "summary": "Hệ điều hành Linux siêu nhẹ chỉ 100MB có thể chạy mượt mà trực tiếp từ USB hoặc RAM, biến những chiếc máy tính đời cũ thành máy làm việc nhanh gọn.",
+    "priority": 46,
+    "score": 64.0,
+    "status": "rejected_low_viral",
+    "created_at": "2026-12-31 00:03:39",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "Windows / Linux / PC",
+      "inspired_by": "ZDNet: This 100MB Linux distro is incredibly lightweight and fast – even on old PCs",
+      "viral_score": 64,
+      "viral_reason": "Ngách kỹ thuật Linux, khó áp dụng cho người dùng phổ thông."
+    }
+  },
+  {
+    "id": 796,
+    "slug": "cach-tao-so-dien-thoai-my-mien-phi-de-nhan-ma-otp-va-dang-ky-tai-khoan",
+    "url_norm": "",
+    "entity_key": "cach dang de dien khoan",
+    "pillar": "pc_tips",
+    "source": "vn_anonyviet",
+    "title": "Cách tạo số điện thoại Mỹ miễn phí để nhận mã OTP và đăng ký tài khoản",
+    "url": "",
+    "summary": "Mẹo tận dụng gói credit dùng thử của Photon để sở hữu số điện thoại Mỹ miễn phí, hỗ trợ nhận SMS kích hoạt các dịch vụ online an toàn.",
+    "priority": 46,
+    "score": 85.0,
+    "status": "new",
+    "created_at": "2026-12-31 00:03:39",
+    "used_at": "",
+    "extra": {
+      "shortcut": "",
+      "command": "",
+      "platform": "Web / Mobile",
+      "inspired_by": "AnonyViet: Cách tạo Số điện thoại Mỹ miễn phí 7 tháng bằng Photon",
+      "viral_score": 85,
+      "viral_reason": "Nhu cầu cao khi đăng ký dịch vụ nước ngoài, rất hút tương tác."
     }
   }
 ]

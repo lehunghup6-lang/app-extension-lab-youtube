@@ -2230,5 +2230,41 @@
     "scheduled_for": "2026-12-31 19:30 GMT+7",
     "status": "uploaded",
     "created_at": "2026-12-30 00:10:15"
+  },
+  {
+    "job_id": "20261231_000638_s1_beeper-gom-toan-bo-ung-dung-chat-vao",
+    "format": "short",
+    "pillar": "apps",
+    "hook_id": "instant_challenge",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "Gom Toàn Bộ App Chat Vào 1 Cửa Sổ Rất Nhẹ Cho Máy Tính #Shorts",
+    "playlist": "Phần Mềm & App Máy Tính Đáng Dùng",
+    "duration_s": 38.946,
+    "tech_qc_passed": true,
+    "mkt_score": 100,
+    "youtube_video_id": "GxLXNrLFvhE",
+    "youtube_url": "https://youtube.com/shorts/GxLXNrLFvhE",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2027-01-01 11:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-12-31 00:07:23"
+  },
+  {
+    "job_id": "20261231_000941_s2_truoc-va-sau-khi-dung-dung-day-thoi-",
+    "format": "short",
+    "pillar": "extensions",
+    "hook_id": "stop_doing_wrong",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "Đừng Đặt Báo Thức Nhắc Đứng Dậy Nữa, Dùng Mẹo Này! #Shorts",
+    "playlist": "Chrome Extension & Tiện Ích Trình Duyệt",
+    "duration_s": 38.224,
+    "tech_qc_passed": true,
+    "mkt_score": 92,
+    "youtube_video_id": "r0ImDdNBHKo",
+    "youtube_url": "https://youtube.com/shorts/r0ImDdNBHKo",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2027-01-01 19:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2026-12-31 00:11:46"
   }
 ]
