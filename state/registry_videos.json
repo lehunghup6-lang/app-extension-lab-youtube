@@ -2266,5 +2266,41 @@
     "scheduled_for": "2027-01-01 19:30 GMT+7",
     "status": "uploaded",
     "created_at": "2026-12-31 00:11:46"
+  },
+  {
+    "job_id": "20270101_000531_s1_flightradar24-theo-doi-moi-chuyen-ba",
+    "format": "short",
+    "pillar": "apps",
+    "hook_id": "pro_vs_rookie",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "Cách theo dõi mọi chuyến bay 3D trực tiếp cực dễ #Shorts",
+    "playlist": "Phần Mềm & App Máy Tính Đáng Dùng",
+    "duration_s": 25.402,
+    "tech_qc_passed": true,
+    "mkt_score": 100,
+    "youtube_video_id": "qhvEl32BwOo",
+    "youtube_url": "https://youtube.com/shorts/qhvEl32BwOo",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2027-01-02 11:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2027-01-01 00:09:19"
+  },
+  {
+    "job_id": "20270101_001056_s2_cai-dat-va-cap-nhat-cung-luc-20-phan",
+    "format": "short",
+    "pillar": "pc_tips",
+    "hook_id": "pro_vs_rookie",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "Cách cập nhật toàn bộ phần mềm Windows chỉ với 1 dòng lệnh #Shorts",
+    "playlist": "Mẹo Kỹ Thuật & Thủ Thuật Máy Tính",
+    "duration_s": 32.604,
+    "tech_qc_passed": true,
+    "mkt_score": 100,
+    "youtube_video_id": "qriiUn9gMck",
+    "youtube_url": "https://youtube.com/shorts/qriiUn9gMck",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2027-01-02 19:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2027-01-01 00:14:02"
   }
 ]
