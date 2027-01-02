@@ -2302,5 +2302,41 @@
     "scheduled_for": "2027-01-02 19:30 GMT+7",
     "status": "uploaded",
     "created_at": "2027-01-01 00:14:02"
+  },
+  {
+    "job_id": "20270102_000304_s1_wiztree",
+    "format": "short",
+    "pillar": "apps",
+    "hook_id": "hidden_gem",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "Cách dọn rác ổ C cực nhanh với WizTree #Shorts",
+    "playlist": "Phần Mềm & App Máy Tính Đáng Dùng",
+    "duration_s": 29.155,
+    "tech_qc_passed": true,
+    "mkt_score": 100,
+    "youtube_video_id": "pexK9hz1-Qk",
+    "youtube_url": "https://youtube.com/shorts/pexK9hz1-Qk",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2027-01-03 11:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2027-01-02 00:03:16"
+  },
+  {
+    "job_id": "20270102_000500_s2_tat-nhanh-quang-cao-va-goi-y-phien-p",
+    "format": "short",
+    "pillar": "pc_tips",
+    "hook_id": "stop_doing_wrong",
+    "voice_id": "vi-VN-NamMinhNeural",
+    "title": "Cách tắt quảng cáo Start Menu Windows 11 trong 15 giây #Shorts",
+    "playlist": "Mẹo Kỹ Thuật & Thủ Thuật Máy Tính",
+    "duration_s": 29.295,
+    "tech_qc_passed": true,
+    "mkt_score": 100,
+    "youtube_video_id": "Dy3a1FOFnTQ",
+    "youtube_url": "https://youtube.com/shorts/Dy3a1FOFnTQ",
+    "publish_mode": "scheduled",
+    "scheduled_for": "2027-01-03 19:30 GMT+7",
+    "status": "uploaded",
+    "created_at": "2027-01-02 00:05:13"
   }
 ]

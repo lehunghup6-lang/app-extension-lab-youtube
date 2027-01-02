@@ -262,9 +262,9 @@
     "summary": "Quét toàn bộ ổ cứng trong 3 giây và hiển thị bản đồ dung lượng để tìm và xóa file rác ngốn ổ C ngay.",
     "priority": 52,
     "score": 91.0,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 11:21:11",
-    "used_at": "",
+    "used_at": "2027-01-02 00:05:00",
     "extra": {
       "viral_score": 91,
       "viral_reason": "Trực quan hóa ổ cứng, xem rất sướng mắt, dễ viral."
@@ -11227,9 +11227,9 @@
     "summary": "Vào Settings -> Personalization -> Start rồi tắt mục Show recommendations for tips để Start Menu Windows 11 gọn sạch và mượt hơn.",
     "priority": 69,
     "score": 97.5,
-    "status": "new",
+    "status": "uploaded",
     "created_at": "2026-11-28 17:59:31",
-    "used_at": "",
+    "used_at": "2027-01-02 00:06:52",
     "extra": {
       "preferred_hook": "stop_doing_wrong",
       "shortcut": "Win + I",
@@ -17634,6 +17634,78 @@
       "inspired_by": "Lifehacker: The Best Ways to Insulate Your Windows for Winter (and Two Things You Shouldn't Do)",
       "viral_score": 25,
       "viral_reason": "Mẹo đời sống gia đình không thuộc lĩnh vực công nghệ hay PC."
+    }
+  },
+  {
+    "id": 804,
+    "slug": "7-cach-tat-windows-update-tren-win-11-ngung-tu-dong-cap-nhat-gay-loi",
+    "url_norm": "",
+    "entity_key": "cach update win",
+    "pillar": "pc_tips",
+    "source": "vn_quantrimang",
+    "title": "7 cách tắt Windows Update trên Win 11: Ngừng tự động cập nhật gây lỗi",
+    "url": "",
+    "summary": "Windows 11 thường xuyên tự cập nhật gây treo máy hoặc ngốn băng thông không cần thiết. Hướng dẫn 7 cách tắt triệt để từ Service đến Group Policy để bạn làm chủ hoàn toàn hệ thống.",
+    "priority": 46,
+    "score": 85.0,
+    "status": "new",
+    "created_at": "2027-01-02 00:02:23",
+    "used_at": "",
+    "extra": {
+      "shortcut": "Win + R → services.msc",
+      "command": "wuauserv",
+      "platform": "Windows 11",
+      "inspired_by": "Quản Trị Mạng: 7 cách tắt Update Windows 11, ngừng cập nhật Win 11",
+      "viral_score": 85,
+      "viral_reason": "Nỗi đau Windows Update phổ biến, dễ làm, đánh trúng tâm lý người dùng."
+    }
+  },
+  {
+    "id": 805,
+    "slug": "cach-tat-apple-intelligence-tren-iphone-de-giai-phong-10gb-bo-nho",
+    "url_norm": "",
+    "entity_key": "10gb bo cach de giai",
+    "pillar": "pc_tips",
+    "source": "global_lifehacker",
+    "title": "Cách tắt Apple Intelligence trên iPhone để giải phóng 10GB bộ nhớ",
+    "url": "",
+    "summary": "Apple Intelligence chiếm hơn 10GB dung lượng lưu trữ quý giá trên iPhone của bạn. Nếu không sử dụng, hãy tắt ngay tính năng này để lấy lại không gian trống cho ảnh và ứng dụng.",
+    "priority": 64,
+    "score": 92.0,
+    "status": "new",
+    "created_at": "2027-01-02 00:02:24",
+    "used_at": "",
+    "extra": {
+      "shortcut": "Settings → Apple Intelligence & Siri",
+      "command": "Turn Off",
+      "platform": "iOS",
+      "inspired_by": "Lifehacker: How to Turn Off Apple Intelligence on Your iPhone",
+      "viral_score": 92,
+      "viral_reason": "Đánh vào nỗi đau thiếu dung lượng iPhone, tính năng mới gây tò mò."
+    }
+  },
+  {
+    "id": 806,
+    "slug": "dung-lam-2-viec-nay-khi-cach-nhiet-cua-so-mua-dong-keo-hong-kinh",
+    "url_norm": "",
+    "entity_key": "cach dong hong keo khi",
+    "pillar": "pc_tips",
+    "source": "global_lifehacker",
+    "title": "Đừng làm 2 việc này khi cách nhiệt cửa sổ mùa đông kẻo hỏng kính",
+    "url": "",
+    "summary": "Nhiều mẹo cách nhiệt cửa sổ trên mạng thực tế có thể gây nứt kính hoặc ẩm mốc tường. Tìm hiểu ngay những sai lầm cần tránh để giữ ấm phòng an toàn và hiệu quả.",
+    "priority": 46,
+    "score": 0.0,
+    "status": "rejected_duplicate",
+    "created_at": "2027-01-02 00:02:24",
+    "used_at": "",
+    "extra": {
+      "shortcut": "N/A",
+      "command": "N/A",
+      "platform": "Home",
+      "inspired_by": "Lifehacker: The Best Ways to Insulate Your Windows for Winter (and Two Things You Shouldn't Do)",
+      "viral_score": 0,
+      "viral_reason": "Chủ đề mẹo vặt gia đình không phù hợp với định hướng kênh công nghệ."
     }
   }
 ]
